@@ -5,7 +5,7 @@ export function saveUserLayout(data) {
   return request({
     url: '/work/firstpageLayout/save',
     method: 'post',
-    data: data
+    data
   })
 }
 

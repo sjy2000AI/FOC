@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.WorkJsonLogMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.work.domain.WorkJsonLog">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="jsonType" column="json_type" jdbcType="VARCHAR"/>
+            <result property="jsonInText" column="json_in_text" jdbcType="VARCHAR"/>
+            <result property="jsonOutText" column="json_out_text" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="version" column="version" jdbcType="INTEGER"/>
+            <result property="isDeleted" column="is_deleted" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,json_type,json_in_text,
+        json_out_text,create_by,create_time,
+        update_by,update_time,remark,
+        version,is_deleted
+    </sql>
+</mapper>

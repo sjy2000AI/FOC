@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmVatInvoiceItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmVatInvoiceItem">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vatnum" column="vatnum" jdbcType="VARCHAR"/>
+        <result property="zposnr" column="zposnr" jdbcType="VARCHAR"/>
+        <result property="bstkd" column="bstkd" jdbcType="VARCHAR"/>
+        <result property="lifex" column="lifex" jdbcType="VARCHAR"/>
+        <result property="vbelnV1" column="vbeln_v1" jdbcType="VARCHAR"/>
+        <result property="posnrSo" column="posnr_so" jdbcType="VARCHAR"/>
+        <result property="vbelnV2" column="vbeln_v2" jdbcType="VARCHAR"/>
+        <result property="posnrDn" column="posnr_dn" jdbcType="VARCHAR"/>
+        <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+        <result property="num" column="num" jdbcType="VARCHAR"/>
+        <result property="ivtype" column="ivtype" jdbcType="VARCHAR"/>
+        <result property="vatco" column="vatco" jdbcType="VARCHAR"/>
+        <result property="netwr" column="netwr" jdbcType="DECIMAL"/>
+        <result property="netwrx" column="netwrx" jdbcType="DECIMAL"/>
+        <result property="btype" column="btype" jdbcType="VARCHAR"/>
+        <result property="taxno" column="taxno" jdbcType="VARCHAR"/>
+        <result property="sapbtype" column="sapbtype" jdbcType="VARCHAR"/>
+        <result property="bstatus" column="bstatus" jdbcType="VARCHAR"/>
+        <result property="fkdat" column="fkdat" jdbcType="DATE"/>
+        <result property="maktx" column="maktx" jdbcType="VARCHAR"/>
+        <result property="guige" column="guige" jdbcType="VARCHAR"/>
+        <result property="tax" column="tax" jdbcType="DECIMAL"/>
+        <result property="prize" column="prize" jdbcType="DECIMAL"/>
+        <result property="fkimg" column="fkimg" jdbcType="DECIMAL"/>
+        <result property="vrkmeZh" column="vrkme_zh" jdbcType="VARCHAR"/>
+        <result property="vrkme" column="vrkme" jdbcType="VARCHAR"/>
+        <result property="netwrV3" column="netwr_v3" jdbcType="DECIMAL"/>
+        <result property="mwsbp" column="mwsbp" jdbcType="DECIMAL"/>
+        <result property="vatnetwr" column="vatnetwr" jdbcType="DECIMAL"/>
+        <result property="ymwsbp" column="ymwsbp" jdbcType="DECIMAL"/>
+        <result property="vatsta" column="vatsta" jdbcType="VARCHAR"/>
+        <result property="kunag" column="kunag" jdbcType="VARCHAR"/>
+        <result property="name1" column="name1" jdbcType="VARCHAR"/>
+        <result property="fkart" column="fkart" jdbcType="VARCHAR"/>
+        <result property="zivdate" column="zivdate" jdbcType="DATE"/>
+        <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+        <result property="butxt" column="butxt" jdbcType="VARCHAR"/>
+        <result property="zevatIp" column="zevat_ip" jdbcType="VARCHAR"/>
+        <result property="zevatPdf" column="zevat_pdf" jdbcType="VARCHAR"/>
+        <result property="spart" column="spart" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vatnum,zposnr,bstkd,lifex,
+        vbeln_v1,posnr_so,vbeln_v2,posnr_dn,
+        vbeln,num,ivtype,vatco,
+        netwr,netwrx,btype,taxno,sapbtype,bstatus,
+        fkdat,maktx,guige,tax,prize,fkimg,
+        vrkme_zh,vrkme,netwr_v3,mwsbp,vatnetwr,ymwsbp,
+        vatsta,kunag,name1,fkart,zivdate,matnr,butxt,
+        zevat_ip,zevat_pdf,spart,
+        create_by,create_time,update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_vat_invoice_item(
+        vatnum,zposnr,bstkd,lifex,
+        vbeln_v1,posnr_so,vbeln_v2,posnr_dn,
+        vbeln,num,ivtype,vatco,
+        netwr,netwrx,btype,taxno,sapbtype,bstatus,
+        fkdat,maktx,guige,tax,prize,fkimg,
+        vrkme_zh,vrkme,netwr_v3,mwsbp,vatnetwr,ymwsbp,
+        vatsta,kunag,name1,fkart,zivdate,matnr,butxt,
+        zevat_ip,zevat_pdf,spart,
+        create_by,create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vatnum}, #{item.zposnr}, #{item.bstkd}, #{item.lifex},
+            #{item.vbelnV1}, #{item.posnrSo}, #{item.vbelnV2}, #{item.posnrDn},
+            #{item.vbeln}, #{item.num}, #{item.ivtype}, #{item.vatco},
+            #{item.netwr}, #{item.netwrx}, #{item.btype}, #{item.taxno}, #{item.sapbtype}, #{item.bstatus},
+            #{item.fkdat}, #{item.maktx}, #{item.guige}, #{item.tax}, #{item.prize}, #{item.fkimg},
+            #{item.vrkmeZh}, #{item.vrkme}, #{item.netwrV3}, #{item.mwsbp}, #{item.vatnetwr}, #{item.ymwsbp},
+            #{item.vatsta}, #{item.kunag}, #{item.name1}, #{item.fkart}, #{item.zivdate}, #{item.matnr}, #{item.butxt},
+            #{item.zevatIp}, #{item.zevatPdf}, #{item.spart},
+            #{item.createBy}, sysdate(), #{item.updateBy}, sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        zposnr = values(zposnr),
+        bstkd = values(bstkd),
+        lifex = values(lifex),
+        vbeln_v1 = values(vbeln_v1),
+        posnr_so = values(posnr_so),
+        vbeln_v2 = values(vbeln_v2),
+        posnr_dn = values(posnr_dn),
+        vbeln = values(vbeln),
+        num = values(num),
+        ivtype = values(ivtype),
+        vatco = values(vatco),
+        netwr = values(netwr),
+        netwrx = values(netwrx),
+        btype = values(btype),
+        taxno = values(taxno),
+        sapbtype = values(sapbtype),
+        bstatus = values(bstatus),
+        fkdat = values(fkdat),
+        maktx = values(maktx),
+        guige = values(guige),
+        tax = values(tax),
+        prize = values(prize),
+        fkimg = values(fkimg),
+        vrkme_zh = values(vrkme_zh),
+        vrkme = values(vrkme),
+        netwr_v3 = values(netwr_v3),
+        mwsbp = values(mwsbp),
+        vatnetwr = values(vatnetwr),
+        ymwsbp = values(ymwsbp),
+        vatsta = values(vatsta),
+        kunag = values(kunag),
+        name1 = values(name1),
+        fkart = values(fkart),
+        zivdate = values(zivdate),
+        matnr = values(matnr),
+        butxt = values(butxt),
+        zevat_ip = values(zevat_ip),
+        zevat_pdf = values(zevat_pdf),
+        spart = values(spart),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <delete id="deleteByVatnumList" parameterType="java.util.List">
+        delete from mdm_vat_invoice_item
+        where vatnum in
+        <foreach collection="list" item="vatnum" open="(" separator="," close=")">
+            #{vatnum}
+        </foreach>
+    </delete>
+
+</mapper>

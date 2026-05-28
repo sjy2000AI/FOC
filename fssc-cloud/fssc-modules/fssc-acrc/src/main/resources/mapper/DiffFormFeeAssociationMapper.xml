@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormFeeAssociationMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.DiffFormFeeAssociation">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="itemIndex" column="item_index" jdbcType="DECIMAL"/>
+            <result property="feeAmount" column="fee_amount" jdbcType="DECIMAL"/>
+            <result property="relationBusId" column="relation_bus_id" jdbcType="VARCHAR"/>
+            <result property="relationItemIndex" column="relation_item_index" jdbcType="DECIMAL"/>
+            <result property="reFeeAmount" column="re_fee_amount" jdbcType="DECIMAL"/>
+            <result property="paidAmount" column="paid_amount" jdbcType="DECIMAL"/>
+            <result property="currAmount" column="curr_amount" jdbcType="DECIMAL"/>
+            <result property="relationBu" column="relation_bu" jdbcType="VARCHAR"/>
+            <result property="relationItemSeq" column="relation_item_seq" jdbcType="DECIMAL"/>
+            <result property="relationExpenseName" column="relation_expense_name" jdbcType="VARCHAR"/>
+            <result property="relationBuckleAmountNotax" column="relation_buckle_amount_notax" jdbcType="DECIMAL"/>
+            <result property="relationBuckleAmount" column="relation_buckle_amount" jdbcType="DECIMAL"/>
+            <result property="relationSplitAmount" column="relation_split_amount" jdbcType="DECIMAL"/>
+            <result property="itemSeq" column="item_seq" jdbcType="DECIMAL"/>
+            <result property="expenseName" column="expense_name" jdbcType="VARCHAR"/>
+            <result property="buckleAmountNotax" column="buckle_amount_notax" jdbcType="DECIMAL"/>
+            <result property="buckleAmount" column="buckle_amount" jdbcType="DECIMAL"/>
+            <result property="splitAmount" column="split_amount" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,sales_org,bu,
+        cust,business_id,item_index,
+        fee_amount,relation_bus_id,relation_item_index,
+        re_fee_amount,paid_amount,curr_amount,
+        relation_burelation_item_seq,relation_expense_name,
+        relation_buckle_amount_notax,relation_buckle_amount,relation_split_amount,
+        item_seq,expense_name,buckle_amount_notax,buckle_amount,split_amount,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+</mapper>

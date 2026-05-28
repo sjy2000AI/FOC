@@ -14,7 +14,7 @@ export function addSysUserNotice(data) {
   return request({
     url: '/fop-system/SysUserNotice',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -23,14 +23,14 @@ export function updateSysUserNotice(data) {
   return request({
     url: '/fop-system/SysUserNotice',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除个人公告
 export function delSysUserNotice(id) {
   return request({
-    url: '/fop-system/SysUserNotice/' + id,
+    url: `/fop-system/SysUserNotice/${id}`,
     method: 'delete'
   })
 }
@@ -38,7 +38,7 @@ export function delSysUserNotice(id) {
 // 标记公告为已读
 export function markAsRead(noticeId) {
   return request({
-    url: '/fop-system/SysUserNotice/markAsRead/' + noticeId,
+    url: `/fop-system/SysUserNotice/markAsRead/${noticeId}`,
     method: 'put'
   })
 }

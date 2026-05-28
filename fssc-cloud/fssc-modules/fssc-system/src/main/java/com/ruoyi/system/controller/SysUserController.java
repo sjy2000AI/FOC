@@ -1,0 +1,489 @@
+package com.ruoyi.system.controller;
+
+import com.ruoyi.common.core.constant.CommonConstants;
+import com.ruoyi.common.core.domain.R;
+import com.ruoyi.common.core.utils.StringUtils;
+import com.ruoyi.common.core.utils.poi.ExcelUtil;
+import com.ruoyi.common.core.web.controller.BaseController;
+import com.ruoyi.common.core.web.domain.AjaxResult;
+import com.ruoyi.common.core.web.page.TableDataInfo;
+import com.ruoyi.common.log.annotation.ExiLog;
+import com.ruoyi.common.log.annotation.Log;
+import com.ruoyi.common.log.enums.BusinessType;
+import com.ruoyi.common.log.enums.InterfaceType;
+import com.ruoyi.common.security.annotation.InnerAuth;
+import com.ruoyi.common.security.annotation.Logical;
+import com.ruoyi.common.security.annotation.RequiresPermissions;
+import com.ruoyi.common.security.utils.SecurityUtils;
+import com.ruoyi.system.api.domain.SysDept;
+import com.ruoyi.system.api.domain.SysRole;
+import com.ruoyi.system.api.domain.SysUser;
+import com.ruoyi.system.api.model.LoginUser;
+import com.ruoyi.system.domain.SysUserIamMapping;
+import com.ruoyi.system.service.*;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.Operation;
+import org.apache.commons.lang3.ArrayUtils;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/**
+ * 用户信息
+ *
+ * @author ruoyi
+ */
+@RestController
+@RequestMapping("/user")
+public class SysUserController extends BaseController {
+
+    private final ISysUserService userService;
+
+    private final ISysRoleService roleService;
+
+    private final ISysDeptService deptService;
+
+    private final ISysPostService postService;
+
+    private final ISysPermissionService permissionService;
+
+    private final ISysConfigService configService;
+
+    private final SysUserIamMappingService userIamMappingService;
+
+    public SysUserController(ISysUserService userService,
+                             ISysRoleService roleService,
+                             ISysDeptService deptService,
+                             ISysPostService postService,
+                             ISysPermissionService permissionService,
+                             ISysConfigService configService, SysUserIamMappingService userIamMappingService) {
+        this.userService = userService;
+        this.roleService = roleService;
+        this.deptService = deptService;
+        this.postService = postService;
+        this.permissionService = permissionService;
+        this.configService = configService;
+        this.userIamMappingService = userIamMappingService;
+    }
+
+    /**
+     * 获取用户列表
+     */
+    @ApiOperation(value = "分页查询用户信息")
+    @RequiresPermissions(value = {"system:user:list", "system:deployment:add", "system:deployment:edit"}, logical = Logical.OR)
+    @GetMapping("/list")
+    public TableDataInfo list(SysUser user) {
+        startPage();
+        List<SysUser> list = userService.selectUserList(user);
+        return getDataTable(list);
+    }
+
+    @ApiOperation(value = "根据用户ID查询用户信息")
+    @GetMapping("/single/{userid}")
+    public R<SysUser> userById(@ApiParam(value = "用户ID") @PathVariable("userid") Long userId) {
+        SysUser sysUser = userService.selectUserById(userId);
+        if (StringUtils.isNull(sysUser)) {
+            return R.fail("用户ID不正确");
+        }
+        return R.ok(sysUser);
+    }
+
+    @ApiOperation(value = "根据用户ID查询用户信息")
+    @GetMapping("/byhrUserId/{hrUserId}")
+    public R<List<SysUser>> byhrUserId(@ApiParam(value = "员工HR编号") @PathVariable("hrUserId") String hrUserId) {
+        if (StringUtils.isEmpty(hrUserId)) {
+            return R.fail("用户ID不正确");
+        }
+        SysUser filter = new SysUser();
+        filter.setUserHrId(hrUserId);
+        filter.setStatus(CommonConstants.NORMAL + "");
+        List<SysUser> sysUsers = userService.selectUserList(filter);
+        if (StringUtils.isNull(sysUsers)) {
+            return R.fail("用户ID不正确");
+        }
+        return R.ok(sysUsers);
+    }
+
+    @Log(title = "用户管理", businessType = BusinessType.EXPORT)
+    @RequiresPermissions("system:user:export")
+    @PostMapping("/export")
+    public void export(HttpServletResponse response, SysUser user) {
+        List<SysUser> list = userService.selectUserList(user);
+        ExcelUtil<SysUser> util = new ExcelUtil<SysUser>(SysUser.class);
+        util.exportExcel(response, list, "用户数据");
+    }
+
+    @Log(title = "用户管理", businessType = BusinessType.IMPORT)
+    @RequiresPermissions("system:user:import")
+    @PostMapping("/importData")
+    public AjaxResult importData(MultipartFile file, boolean updateSupport) throws Exception {
+        ExcelUtil<SysUser> util = new ExcelUtil<SysUser>(SysUser.class);
+        List<SysUser> userList = util.importExcel(file.getInputStream());
+        String operName = SecurityUtils.getUsername();
+        String message = userService.importUser(userList, updateSupport, operName);
+        return success(message);
+    }
+
+    @PostMapping("/importTemplate")
+    public void importTemplate(HttpServletResponse response) throws IOException {
+        ExcelUtil<SysUser> util = new ExcelUtil<SysUser>(SysUser.class);
+        util.importTemplateExcel(response, "用户数据");
+    }
+
+    /**
+     * 获取当前用户信息
+     */
+    @InnerAuth
+    @GetMapping("/info/{username}")
+    public R<LoginUser> info(@PathVariable("username") String username) {
+        SysUser sysUser = userService.selectUserByUserName(username);
+        if (StringUtils.isNull(sysUser)) {
+            return R.fail("未查询到用户信息！");
+        }
+        // 角色集合
+        Set<String> roles = permissionService.getRolePermission(sysUser);
+        // 权限集合
+        Set<String> permissions = permissionService.getMenuPermission(sysUser);
+        LoginUser sysUserVo = new LoginUser();
+        sysUserVo.setSysUser(sysUser);
+        sysUserVo.setRoles(roles);
+        sysUserVo.setPermissions(permissions);
+        return R.ok(sysUserVo);
+    }
+
+    /**
+     * 根据企业微信账号查询用户信息
+     *
+     * @param wxUserId 企业微信账号
+     * @return: com.ruoyi.common.core.domain.R<com.ruoyi.system.api.model.LoginUser>
+     * @author: zhanliangliang
+     * @time: 2024/7/25 10:35
+     */
+    @GetMapping("/info/wechat/{userId}")
+    public R<LoginUser> infoByWxUserId(@PathVariable("userId") String wxUserId) {
+        SysUser sysUser = userService.selectUserByWxUserId(wxUserId);
+        if (StringUtils.isNull(sysUser)) {
+            return R.fail("未查询到用户信息！");
+        }
+        // 角色集合
+        Set<String> roles = permissionService.getRolePermission(sysUser);
+        // 权限集合
+        Set<String> permissions = permissionService.getMenuPermission(sysUser);
+        LoginUser sysUserVo = new LoginUser();
+        sysUserVo.setSysUser(sysUser);
+        sysUserVo.setRoles(roles);
+        sysUserVo.setPermissions(permissions);
+        return R.ok(sysUserVo);
+    }
+
+    /**
+     * 根据域账号查询员工信息
+     *
+     * @param username 域账号
+     * @return: com.ruoyi.common.core.domain.R<com.ruoyi.system.api.domain.SysUser>
+     * @author: zhanliangliang
+     * @time: 2024/3/27 10:03
+     */
+    @InnerAuth
+    @GetMapping("/single-ad/{username}")
+    public R<SysUser> userByAd(@PathVariable("username") String username) {
+        SysUser sysUser = userService.selectUserInfoByUserName(username);
+        if (StringUtils.isNull(sysUser)) {
+            return R.fail("未查询到用户信息！");
+        }
+        return R.ok(sysUser);
+    }
+
+    /**
+     * 按公司,员工号,域账号,员工名称获取公司下的员工主数据
+     *
+     * @param: user
+     * @return:
+     * @author: guof
+     * @time: 2024年4月21日18:49:20
+     */
+    @PostMapping("/userInfo")
+    public R<List<SysUser>> userInfo(@RequestBody SysUser sysUser) {
+        return R.ok(userService.selectUserInfo(sysUser));
+    }
+
+    /**
+     * 员工号,域账号,员工名称获取员工主数据
+     *
+     * @param: user
+     * @return:
+     * @author: guof
+     * @time: 2024年4月21日18:49:20
+     */
+    @GetMapping("/info/suggest/{term}")
+    public R<List<SysUser>> getUserInfo(@PathVariable("term") String term) {
+        return R.ok(userService.selectUserInfo(term));
+    }
+
+    /**
+     * 注册用户信息
+     */
+    @InnerAuth
+    @PostMapping("/register")
+    public R<Boolean> register(@RequestBody SysUser sysUser) {
+        String username = sysUser.getUserName();
+        if (!("true".equals(configService.selectConfigByKey("sys.account.registerUser")))) {
+            return R.fail("当前系统没有开启注册功能！");
+        }
+        if (!userService.checkUserNameUnique(sysUser)) {
+            return R.fail("保存用户'" + username + "'失败，注册账号已存在");
+        }
+        return R.ok(userService.registerUser(sysUser));
+    }
+
+    /**
+     * 获取用户信息
+     *
+     * @return 用户信息
+     */
+    @GetMapping("getInfo")
+    public AjaxResult getInfo() {
+        //SysUser user = userService.selectUserById(SecurityUtils.getUserId());
+        SysUser user = userService.selectUserByUserName(SecurityUtils.getUsername());
+        // 角色集合
+        Set<String> roles = permissionService.getRolePermission(user);
+        // 权限集合
+        Set<String> permissions = permissionService.getMenuPermission(user);
+        AjaxResult ajax = AjaxResult.success();
+        ajax.put("user", user);
+        ajax.put("roles", roles);
+        ajax.put("permissions", permissions);
+        return ajax;
+    }
+
+    /**
+     * 根据用户编号获取详细信息
+     */
+    @RequiresPermissions("system:user:query")
+    @GetMapping(value = {"/", "/{userId}"})
+    public AjaxResult getInfo(@PathVariable(value = "userId", required = false) Long userId) {
+        userService.checkUserDataScope(userId);
+        AjaxResult ajax = AjaxResult.success();
+        List<SysRole> roles = roleService.selectRoleAll();
+        //是否超级管理员
+        int count = roleService.countAdminRoleByUserId(SecurityUtils.getUserId());
+        ajax.put("roles", count > 0 ? roles : roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList()));
+        ajax.put("posts", postService.selectPostAll());
+        if (StringUtils.isNotNull(userId)) {
+            SysUser sysUser = userService.selectUserById(userId);
+            ajax.put(AjaxResult.DATA_TAG, sysUser);
+            ajax.put("postIds", postService.selectPostListByUserId(userId));
+            ajax.put("roleIds", sysUser.getRoles().stream().map(SysRole::getRoleId).toList());
+        }
+        return ajax;
+    }
+
+    /**
+     * 新增用户
+     */
+    @RequiresPermissions("system:user:add")
+    @Log(title = "用户管理", businessType = BusinessType.INSERT)
+    @PostMapping
+    public AjaxResult add(@Validated @RequestBody SysUser user) {
+        if (!userService.checkUserNameUnique(user)) {
+            return error("新增用户'" + user.getUserName() + "'失败，登录账号已存在");
+        } else if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user)) {
+            return error("新增用户'" + user.getUserName() + "'失败，手机号码已存在");
+        } else if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(user)) {
+            return error("新增用户'" + user.getUserName() + "'失败，邮箱账号已存在");
+        }
+        user.setCreateBy(SecurityUtils.getUsername());
+        user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
+        return toAjax(userService.insertUser(user));
+    }
+
+    /**
+     * 修改用户
+     */
+    @RequiresPermissions("system:user:edit")
+    @Log(title = "用户管理", businessType = BusinessType.UPDATE)
+    @PutMapping
+    public AjaxResult edit(@Validated @RequestBody SysUser user) {
+        userService.checkUserAllowed(user);
+        userService.checkUserDataScope(user.getUserId());
+        if (!userService.checkUserNameUnique(user)) {
+            return error("修改用户'" + user.getUserName() + "'失败，登录账号已存在");
+        } else if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user)) {
+            return error("修改用户'" + user.getUserName() + "'失败，手机号码已存在");
+        } else if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(user)) {
+            return error("修改用户'" + user.getUserName() + "'失败，邮箱账号已存在");
+        }
+        user.setUpdateBy(SecurityUtils.getUsername());
+        return toAjax(userService.updateUser(user));
+    }
+
+    /**
+     * 删除用户
+     */
+    @RequiresPermissions("system:user:remove")
+    @Log(title = "用户管理", businessType = BusinessType.DELETE)
+    @DeleteMapping("/{userIds}")
+    public AjaxResult remove(@PathVariable Long[] userIds) {
+        if (ArrayUtils.contains(userIds, SecurityUtils.getUserId())) {
+            return error("当前用户不能删除");
+        }
+        return toAjax(userService.deleteUserByIds(userIds));
+    }
+
+    /**
+     * 重置密码
+     */
+    @RequiresPermissions("system:user:edit")
+    @Log(title = "用户管理", businessType = BusinessType.UPDATE)
+    @PutMapping("/resetPwd")
+    public AjaxResult resetPwd(@RequestBody SysUser user) {
+        userService.checkUserAllowed(user);
+        userService.checkUserDataScope(user.getUserId());
+        user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
+        user.setUpdateBy(SecurityUtils.getUsername());
+        return toAjax(userService.resetPwd(user));
+    }
+
+    /**
+     * 状态修改
+     */
+    @RequiresPermissions("system:user:edit")
+    @Log(title = "用户管理", businessType = BusinessType.UPDATE)
+    @PutMapping("/changeStatus")
+    public AjaxResult changeStatus(@RequestBody SysUser user) {
+        userService.checkUserAllowed(user);
+        userService.checkUserDataScope(user.getUserId());
+        user.setUpdateBy(SecurityUtils.getUsername());
+        return toAjax(userService.updateUserStatus(user));
+    }
+
+    /**
+     * 根据用户编号获取授权角色
+     */
+    @RequiresPermissions("system:user:query")
+    @GetMapping("/authRole/{userId}")
+    public AjaxResult authRole(@PathVariable("userId") Long userId) {
+        AjaxResult ajax = AjaxResult.success();
+        SysUser user = userService.selectUserById(userId);
+        List<SysRole> roles = roleService.selectRolesByUserId(userId);
+        int count = roleService.countAdminRoleByUserId(SecurityUtils.getUserId());
+        ajax.put("user", user);
+        ajax.put("roles", count > 0 ? roles : roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList()));
+        return ajax;
+    }
+
+    /**
+     * 用户授权角色
+     */
+    @RequiresPermissions("system:user:edit")
+    @Log(title = "用户管理", businessType = BusinessType.GRANT)
+    @PutMapping("/authRole")
+    public AjaxResult insertAuthRole(Long userId, Long[] roleIds) {
+        userService.checkUserDataScope(userId);
+        userService.insertUserAuth(userId, roleIds);
+        return success();
+    }
+
+    /**
+     * 获取部门树列表
+     */
+    @RequiresPermissions("system:user:list")
+    @GetMapping("/deptTree")
+    public AjaxResult deptTree(SysDept dept) {
+        return success(deptService.selectDeptTreeList(dept));
+    }
+
+    /**
+     * 根据域账号查询员工信息
+     *
+     * @param username 域账号
+     * @return: com.ruoyi.common.core.domain.R<com.ruoyi.system.api.domain.SysUser>
+     * @author: zhanliangliang
+     * @time: 2024/3/27 10:03
+     */
+    @GetMapping("/single/{username}/info")
+    public R<SysUser> getUserWxIdByAd(@PathVariable("username") String username) {
+        SysUser sysUser = userService.selectUserInfoByUserName(username);
+        if (StringUtils.isNull(sysUser)) {
+            return R.fail("未查询到用户信息！");
+        }
+
+        return R.ok(sysUser);
+    }
+
+    /**
+     * 修改用户企业微信号
+     */
+    @RequiresPermissions("system:user:edit")
+    @Log(title = "修改用户企业微信号", businessType = BusinessType.UPDATE)
+    @PutMapping("/updateUserWxId")
+    public AjaxResult updateUserWxId(@Validated @RequestBody SysUser user) {
+        user.setUpdateBy(SecurityUtils.getUsername());
+        return toAjax(userService.updateUserWxId(user));
+    }
+
+    /**
+     * 导入IAM和FSSC员工关联关系
+     */
+    @Log(title = "导入IAM和FSSC员工关联关系", businessType = BusinessType.IMPORT)
+    @RequiresPermissions("system:user:import")
+    @PostMapping("/iamUserMapping")
+    public R<Boolean> addIamUserMapping(@RequestBody List<SysUserIamMapping> userIamMappings) throws Exception {
+        return R.ok(userIamMappingService.saveOrUpdateBatch(userIamMappings));
+    }
+
+    /**
+     * @MethodName: getMobileInfo
+     * @Description: 获取用户信息(移动端)
+     * @Author: yangmingrui
+     * @Date: 2025/1/20 21:47
+     * @return: com.ruoyi.common.core.web.domain.AjaxResult
+     */
+    @GetMapping("/mobile/getInfo")
+    public AjaxResult getMobileInfo() {
+        SysUser user = userService.selectUserByUserName(SecurityUtils.getUsername());
+        // 角色集合
+        Set<String> roles = permissionService.getRolePermission(user);
+        // 权限集合
+        Set<String> permissions = permissionService.getMobileMenuPermission(user);
+        AjaxResult ajax = AjaxResult.success();
+        ajax.put("user", user);
+        ajax.put("roles", roles);
+        ajax.put("permissions", permissions);
+        return ajax;
+    }
+
+    @PutMapping("/updateWxIdByUserName")
+    @InnerAuth
+    public R<Integer> updateWxIdByUserName(@RequestBody SysUser sysUser) {
+        return R.ok(userService.updateWxIdByUserName(sysUser));
+    }
+
+    /**
+     * 批量根据域账号查询用户
+     *
+     * @param adAccounts 域账号
+     * @return: com.ruoyi.common.core.domain.R<List < SysUser>>
+     * @author: zhouming
+     * @time: 2025年6月8日 14:06
+     */
+    @PostMapping("/batch-ad/info")
+    @ExiLog(title = "批量根据域账号查询用户", type = InterfaceType.FSSC2_SERVICE)
+    public R<List<SysUser>> getWxIdByAdAccounts(@RequestBody List<String> adAccounts) {
+        return R.ok(userService.selectUserByAd(adAccounts));
+    }
+
+    @Operation(summary = "根据域账号或者姓名模糊查询用户信息，只返回50条")
+    @GetMapping("/selectUser")
+    public R<List<SysUser>> selectUser(@RequestParam(required = false, value = "userNameOrNickName") String userNameOrNickName) {
+        return R.ok(userService.selectUser(userNameOrNickName));
+    }
+
+}

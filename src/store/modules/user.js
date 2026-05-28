@@ -13,7 +13,6 @@ const useUserStore = defineStore('user', {
     num: 0
   }),
   actions: {
-
     // cas 登录获取token
     casLogin(query) {
       console.log('casLogin 接收到的参数:', query)

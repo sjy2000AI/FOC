@@ -1,0 +1,6 @@
+cn.wilmar.acrc.api.factory.RemoteAcrcHeadFallbackFactory
+cn.wilmar.acrc.api.factory.RemoteBatchFormFallbackFactory
+cn.wilmar.acrc.api.factory.RemoteAcrcFormRuleFallbackFactory
+cn.wilmar.acrc.api.factory.RemoteSapDataFallbackFactory
+cn.wilmar.acrc.api.factory.RemoteOperationLogFallbackFactory
+cn.wilmar.acrc.api.factory.RemoteAcrcFlowEventFallbackFactory

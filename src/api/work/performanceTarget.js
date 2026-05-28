@@ -20,7 +20,7 @@ export function listAllPerformanceTarget() {
 // 查询绩效目标管理详细
 export function getPerformanceTarget(id) {
   return request({
-    url: '/work/performanceTarget/' + id,
+    url: `/work/performanceTarget/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addPerformanceTarget(data) {
   return request({
     url: '/work/performanceTarget',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updatePerformanceTarget(data) {
   return request({
     url: '/work/performanceTarget',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除绩效目标管理
 export function delPerformanceTarget(id) {
   return request({
-    url: '/work/performanceTarget/' + id,
+    url: `/work/performanceTarget/${id}`,
     method: 'delete'
   })
 }

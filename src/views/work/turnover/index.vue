@@ -1,56 +1,60 @@
 <template>
   <div class="app-container">
     <!--查询表单-->
-    <el-card >
+    <el-card>
       <el-text size="large">搜索条件</el-text>
       <vxe-form
-          :data="queryParams1"
-          title-align="right"
-          title-width="120"
-          @submit="handleQuery1"
-          @reset="resetQuery1"
-          style="z-index:1;"
+        :data="queryParams1"
+        title-align="right"
+        title-width="120"
+        @submit="handleQuery1"
+        @reset="resetQuery1"
+        style="z-index: 1"
       >
         <vxe-form-item title="单据号" field="documentNumber" :span="6" :item-render="{}">
           <template #default="{ data }">
             <vxe-input
-                v-model="data.documentNumber"
-                placeholder="请输入"
-                clearable
-                @keyup.enter="handleQuery1"
+              v-model="data.documentNumber"
+              placeholder="请输入"
+              clearable
+              @keyup.enter="handleQuery1"
             />
           </template>
         </vxe-form-item>
-          <vxe-form-item title="前置单据号" field="preFormNo" :span="6" :item-render="{}">
-              <template #default="{ data }">
-                  <vxe-input
-                          v-model="data.preFormNo"
-                          placeholder="请输入"
-                          clearable
-                          @keyup.enter="handleQuery1"
-                  />
-              </template>
-          </vxe-form-item>
+        <vxe-form-item title="前置单据号" field="preFormNo" :span="6" :item-render="{}">
+          <template #default="{ data }">
+            <vxe-input
+              v-model="data.preFormNo"
+              placeholder="请输入"
+              clearable
+              @keyup.enter="handleQuery1"
+            />
+          </template>
+        </vxe-form-item>
         <vxe-form-item title="单据类型" field="documentTypeCode" :span="6" :item-render="{}">
           <template #default="{ data }">
             <vxe-select
-                v-model="data.documentTypeCode"
-                placeholder="请选择"
-                filterable
-                transfer
-                clearable
+              v-model="data.documentTypeCode"
+              placeholder="请选择"
+              filterable
+              transfer
+              clearable
             >
               <vxe-option
-                  v-for="(item, index) in mDataList"
-                  :key="index"
-                  :label="item.documentTypeDesc + '  ' + item.documentTypeCode"
-                  :value="item.documentTypeCode"
+                v-for="(item, index) in mDataList"
+                :key="index"
+                :label="item.documentTypeDesc + '  ' + item.documentTypeCode"
+                :value="item.documentTypeCode"
               >
                 <el-row>
                   <el-col :span="16">
                     <span style="font-size: 13px">{{ item.documentTypeDesc }}</span></el-col
                   >
-                  <el-col :span="8"><span style="color: var(--el-text-color-secondary); font-size: 13px">{{item.documentTypeCode }}</span></el-col>
+                  <el-col :span="8"
+                    ><span style="color: var(--el-text-color-secondary); font-size: 13px">{{
+                      item.documentTypeCode
+                    }}</span></el-col
+                  >
                 </el-row>
               </vxe-option>
             </vxe-select>
@@ -59,54 +63,54 @@
         <vxe-form-item title="流程类型" field="processType" :span="6" :item-render="{}">
           <template #default="{ data }">
             <vxe-input
-                v-model="data.processType"
-                placeholder="请输入"
-                clearable
-                @keyup.enter="handleQuery1"
+              v-model="data.processType"
+              placeholder="请输入"
+              clearable
+              @keyup.enter="handleQuery1"
             />
           </template>
         </vxe-form-item>
         <vxe-form-item title="业务类型" field="businessType" :span="6" :item-render="{}">
           <template #default="{ data }">
             <vxe-input
-                v-model="data.businessType"
-                placeholder="请输入"
-                clearable
-                @keyup.enter="handleQuery1"
+              v-model="data.businessType"
+              placeholder="请输入"
+              clearable
+              @keyup.enter="handleQuery1"
             />
           </template>
         </vxe-form-item>
         <vxe-form-item title="提单人" field="applicant" :span="6" :item-render="{}">
           <template #default="{ data }">
             <vxe-input
-                v-model="data.submitterDesc"
-                placeholder="请输入"
-                clearable
-                @keyup.enter="handleQuery1"
+              v-model="data.submitterDesc"
+              placeholder="请输入"
+              clearable
+              @keyup.enter="handleQuery1"
             />
           </template>
         </vxe-form-item>
         <vxe-form-item title="公司" field="companyCode" :span="6" :item-render="{}">
           <template #default="{ data }">
             <vxe-input
-                v-model="data.companyCode"
-                placeholder="请输入"
-                clearable
-                @keyup.enter="handleQuery1"
+              v-model="data.companyCode"
+              placeholder="请输入"
+              clearable
+              @keyup.enter="handleQuery1"
             />
           </template>
         </vxe-form-item>
         <vxe-form-item title="到达任务池时间" field="taskDate" :span="12" :item-render="{}">
           <template #default="{ data }">
             <el-date-picker
-                v-model="data.taskDateRange"
-                type="datetimerange"
-                start-placeholder="开始时间"
-                end-placeholder="结束时间"
-                format="YYYY-MM-DD HH:mm:ss"
-                value-format="YYYY-MM-DD HH:mm:ss"
-                date-format="YYYY-MM-DD"
-                time-format="HH:mm:ss"
+              v-model="data.taskDateRange"
+              type="datetimerange"
+              start-placeholder="开始时间"
+              end-placeholder="结束时间"
+              format="YYYY-MM-DD HH:mm:ss"
+              value-format="YYYY-MM-DD HH:mm:ss"
+              date-format="YYYY-MM-DD"
+              time-format="HH:mm:ss"
             />
           </template>
         </vxe-form-item>
@@ -120,18 +124,18 @@
       </vxe-form>
     </el-card>
 
-    <el-card style="margin-top: 15px;">
+    <el-card style="margin-top: 15px">
       单据信息
-      <vxe-toolbar ref="toolbarRef" >
+      <vxe-toolbar ref="toolbarRef">
         <template #tools>
           <!--导出-->
           <el-tooltip effect="dark" :content="'导出'" placement="top">
             <vxe-button
-                class="tool-item"
-                circle
-                icon="vxe-icon-download"
-                @click="handleExportZhu"
-                v-hasPermi="['work:epmpendingturn:export']"
+              class="tool-item"
+              circle
+              icon="vxe-icon-download"
+              @click="handleExportZhu"
+              v-hasPermi="['work:epmpendingturn:export']"
             />
           </el-tooltip>
           <!--刷新-->
@@ -144,11 +148,11 @@
           </el-tooltip>
           <!--列显隐-->
           <el-tooltip effect="dark" content="布局配置" placement="top">
-          <span>
-            <el-popover title="布局配置" :width="250" placement="left" trigger="click">
-              <div class="checkbox_overflow">
-                <!-- 单列拖拽 -->
-                <draggable
+            <span>
+              <el-popover title="布局配置" :width="250" placement="left" trigger="click">
+                <div class="checkbox_overflow">
+                  <!-- 单列拖拽 -->
+                  <draggable
                     v-model="columnList1"
                     item-key="prop"
                     @change="getEendZhu"
@@ -158,94 +162,94 @@
                     dragClass="dragClass"
                     ghostClass="ghostClass"
                     chosenClass="chosenClass"
-                >
-                  <template #item="{ element }">
-                    <el-row type="flex" justify="center" align="middle">
-                      <el-col :span="4" style="cursor: move">
-                        <el-icon><Rank /></el-icon>
-                      </el-col>
-                      <el-col :span="20">
-                        <vxe-checkbox
+                  >
+                    <template #item="{ element }">
+                      <el-row type="flex" justify="center" align="middle">
+                        <el-col :span="4" style="cursor: move">
+                          <el-icon><Rank /></el-icon>
+                        </el-col>
+                        <el-col :span="20">
+                          <vxe-checkbox
                             v-model="element.visible"
                             :content="element.label"
                             :checked-value="true"
                             :unchecked-value="false"
-                        ></vxe-checkbox>
-                      </el-col>
-                    </el-row>
-                  </template>
-                </draggable>
-              </div>
-              <el-row justify="end">
-                <el-button type="warning" size="small" icon="RefreshLeft" @click="resetLayoutZhu"
-                >重置</el-button
-                >
-                <el-button type="info" size="small" icon="Star" @click="handleLayoutSetZhu"
-                >配置</el-button
-                >
-                <el-button type="primary" size="small" icon="Download" @click="personalLayoutZhu"
-                >保存</el-button
-                >
-              </el-row>
-              <!--触发按钮-->
-              <template #reference>
-                <vxe-button
+                          ></vxe-checkbox>
+                        </el-col>
+                      </el-row>
+                    </template>
+                  </draggable>
+                </div>
+                <el-row justify="end">
+                  <el-button type="warning" size="small" icon="RefreshLeft" @click="resetLayoutZhu"
+                    >重置</el-button
+                  >
+                  <el-button type="info" size="small" icon="Star" @click="handleLayoutSetZhu"
+                    >配置</el-button
+                  >
+                  <el-button type="primary" size="small" icon="Download" @click="personalLayoutZhu"
+                    >保存</el-button
+                  >
+                </el-row>
+                <!--触发按钮-->
+                <template #reference>
+                  <vxe-button
                     class="tool-item"
                     circle
                     icon="vxe-icon-custom-column"
                     style="float: right"
-                ></vxe-button>
-              </template>
-            </el-popover>
-          </span>
+                  ></vxe-button>
+                </template>
+              </el-popover>
+            </span>
           </el-tooltip>
         </template>
       </vxe-toolbar>
 
       <vxe-table
-          border
-          round
-          show-overflow
-          size="small"
-          :loading="loading1"
-          ref="tableRef1"
-          align="center"
-          :data="epmpendingList1"
-          :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
-          :column-config="{ resizable: true, isHover: true }"
-          :row-config="{ isCurrent: true }"
-          :scroll-y="{ enabled: true }"
-          @cell-click="cellClickEvent"
-          @checkbox-change="checkboxChange1"
-          @checkbox-all="selectAllCheckboxChange1"
-          class="mytable-scrollbar"
-          style="z-index: 0"
-          max-height="600"
+        border
+        round
+        show-overflow
+        size="small"
+        :loading="loading1"
+        ref="tableRef1"
+        align="center"
+        :data="epmpendingList1"
+        :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
+        :column-config="{ resizable: true, isHover: true }"
+        :row-config="{ isCurrent: true }"
+        :scroll-y="{ enabled: true }"
+        @cell-click="cellClickEvent"
+        @checkbox-change="checkboxChange1"
+        @checkbox-all="selectAllCheckboxChange1"
+        class="mytable-scrollbar"
+        style="z-index: 0"
+        max-height="600"
       >
         <vxe-column type="seq" width="50" fixed="left"></vxe-column>
         <template v-for="(column, index) of columnList1" :key="index">
           <vxe-column
-              v-if="column.prop === 'documentLevel'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-if="column.prop === 'documentLevel'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
@@ -253,60 +257,61 @@
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'documentNumber'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'documentNumber'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
               <el-link
-                  type="primary"
-                  :href="`/work/checkpoint-turnover/index/${row.pushTimes}/${row.documentNumber}/${row.isCvm1}/${row.isCvm2}/1`"
-                  target="_blank">
+                type="primary"
+                :href="`/work/checkpoint-turnover/index/${row.pushTimes}/${row.documentNumber}/${row.isCvm1}/${row.isCvm2}/1`"
+                target="_blank"
+              >
                 {{ row.documentNumber }}
               </el-link>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'billFlag'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'billFlag'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
@@ -321,95 +326,96 @@
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'documentSpilitId'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'documentSpilitId'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
               <el-button
-                  type="primary"
-                  icon="Search"
-                  text
-                  size="small"
-                  @click="getDocumentSplit(row.documentSpilitId, row.documentRuleEngine)"
-              >分单规则</el-button>
+                type="primary"
+                icon="Search"
+                text
+                size="small"
+                @click="getDocumentSplit(row.documentSpilitId, row.documentRuleEngine)"
+                >分单规则</el-button
+              >
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'ownerName'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'ownerName'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
               <el-tag
-                  type="info"
-                  v-if="row.billFlag === '1' || row.billFlag === '2' || row.billFlag === '3'"
-              >未认领</el-tag
+                type="info"
+                v-if="row.billFlag === '1' || row.billFlag === '2' || row.billFlag === '3'"
+                >未认领</el-tag
               >
               <span v-if="row.billFlag === '4' || row.billFlag === '8'">{{ row.ownerName }}</span>
               <el-tag type="info" v-if="row.billFlag === '9'">流转完毕</el-tag>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'currentNodeId'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'currentNodeId'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
@@ -421,328 +427,323 @@
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'companyCode'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'companyCode'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
-            <span v-if="row.companyDesc">{{
-                row.companyCode + '-' + row.companyDesc
-              }}</span>
+              <span v-if="row.companyDesc">{{ row.companyCode + '-' + row.companyDesc }}</span>
               <span v-else>{{ row.companyCode }}</span>
             </template>
           </vxe-column>
           <vxe-column
-                  v-else-if="column.prop === 'totalAmout'"
-                  :field="column.prop"
-                  :title="column.label"
-                  :width="column.width"
-                  :visible="column.visible"
-                  :filters="filterOptions"
-                  :filter-method="filterMethod"
-                  :filter-reset-method="clearSelected"
-                  header-align="center"
-                  align="right"
-                  sortable
-                  :formatter="formatAmount"
+            v-else-if="column.prop === 'totalAmout'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            header-align="center"
+            align="right"
+            sortable
+            :formatter="formatAmount"
           >
             <template #filter="{ $panel, column }">
               <el-input
-                      clearable
-                      v-for="(option, index) in column.filters"
-                      :key="index"
-                      v-model="option.data"
-                      @input="$panel.changeOption($event, !!option.data, option)"
-                      @keyup.enter.native="$panel.confirmFilter()"
-                      @change="clearSelected"
-                      placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'businessType'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'businessType'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
-            <span v-if="row.businessTypeDesc">{{
+              <span v-if="row.businessTypeDesc">{{
                 row.businessType + '-' + row.businessTypeDesc
               }}</span>
               <span v-else>{{ row.businessType }}</span>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'processType'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'processType'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
-            <span v-if="row.peocessTypeDesc">{{
+              <span v-if="row.peocessTypeDesc">{{
                 row.processType + '-' + row.peocessTypeDesc
               }}</span>
               <span v-else>{{ row.processType }}</span>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'instanceFirst'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'instanceFirst'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
-            <span v-if="row.instanceFirstDesc">{{
+              <span v-if="row.instanceFirstDesc">{{
                 row.instanceFirst + '-' + row.instanceFirstDesc
               }}</span>
               <span v-else>{{ row.instanceFirst }}</span>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'instanceSecond'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'instanceSecond'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
-            <span v-if="row.instanceSecondDesc">{{
+              <span v-if="row.instanceSecondDesc">{{
                 row.instanceSecond + '-' + row.instanceSecondDesc
               }}</span>
               <span v-else>{{ row.instanceSecond }}</span>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'instanceReject'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'instanceReject'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
-            <span v-if="row.instanceRejectDesc">{{
+              <span v-if="row.instanceRejectDesc">{{
                 row.instanceReject + '-' + row.instanceRejectDesc
               }}</span>
               <span v-else>{{ row.instanceReject }}</span>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'currentNode'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'currentNode'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
-            <span v-if="row.currentNodeDesc">{{
+              <span v-if="row.currentNodeDesc">{{
                 row.currentNode + '-' + row.currentNodeDesc
               }}</span>
               <span v-else>{{ row.currentNode }}</span>
             </template>
           </vxe-column>
           <vxe-column
-              v-else
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
           </vxe-column>
         </template>
       </vxe-table>
 
-
       <!--分页-->
-<!--      <vxe-pager-->
-<!--          background-->
-<!--          v-model:current-page="queryParams1.pageNum"-->
-<!--          v-model:page-size="queryParams1.pageSize"-->
-<!--          :total="total1"-->
-<!--          @page-change="getList1"-->
-<!--          :page-sizes="[10, 20, 50, 100, 500]"-->
-<!--          :layouts="[-->
-<!--        'Home',-->
-<!--        'PrevJump',-->
-<!--        'PrevPage',-->
-<!--        'JumpNumber',-->
-<!--        'NextPage',-->
-<!--        'NextJump',-->
-<!--        'End',-->
-<!--        'Sizes',-->
-<!--        'FullJump',-->
-<!--        'Total'-->
-<!--      ]"-->
-<!--      >-->
-<!--      </vxe-pager>-->
+      <!--      <vxe-pager-->
+      <!--          background-->
+      <!--          v-model:current-page="queryParams1.pageNum"-->
+      <!--          v-model:page-size="queryParams1.pageSize"-->
+      <!--          :total="total1"-->
+      <!--          @page-change="getList1"-->
+      <!--          :page-sizes="[10, 20, 50, 100, 500]"-->
+      <!--          :layouts="[-->
+      <!--        'Home',-->
+      <!--        'PrevJump',-->
+      <!--        'PrevPage',-->
+      <!--        'JumpNumber',-->
+      <!--        'NextPage',-->
+      <!--        'NextJump',-->
+      <!--        'End',-->
+      <!--        'Sizes',-->
+      <!--        'FullJump',-->
+      <!--        'Total'-->
+      <!--      ]"-->
+      <!--      >-->
+      <!--      </vxe-pager>-->
       <!-- 分页 -->
-      <div class="pagination-info">
-        共 {{ total1 }} 条记录
-      </div>
+      <div class="pagination-info">共 {{ total1 }} 条记录</div>
     </el-card>
     <!--排序对话框-->
     <vxe-modal
-        v-model="showSortModalZhu"
-        title="排序配置"
-        width="800"
-        min-width="800"
-        resize
-        show-zoom
-        esc-closable
-        destroy-on-close
+      v-model="showSortModalZhu"
+      title="排序配置"
+      width="800"
+      min-width="800"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
     >
       <el-row :gutter="10" type="flex" style="flex-wrap: wrap">
         <el-col :span="11">
           <el-card class="sort-card">
             <template #header>列信息</template>
             <draggable
-                v-model="columnSortListZhu"
-                item-key="column"
-                :group="groupAZ"
-                animation="300"
-                dragClass="dragClass"
-                ghostClass="ghostClass"
-                chosenClass="chosenClass"
+              v-model="columnSortListZhu"
+              item-key="column"
+              :group="groupAZ"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
             >
               <template #item="{ element }">
                 <el-row justify="space-between" type="flex" align="middle">
@@ -754,11 +755,11 @@
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                        v-model="element.sort"
-                        :open-value="true"
-                        :close-value="false"
-                        open-label="升序"
-                        close-label="降序"
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
                     ></vxe-switch>
                   </el-col>
                 </el-row>
@@ -773,13 +774,13 @@
           <el-card>
             <template #header>排序信息</template>
             <draggable
-                v-model="selectColumnSortListZhu"
-                item-key="column"
-                :group="groupBZ"
-                animation="300"
-                dragClass="dragClass"
-                ghostClass="ghostClass"
-                chosenClass="chosenClass"
+              v-model="selectColumnSortListZhu"
+              item-key="column"
+              :group="groupBZ"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
             >
               <template #item="{ element }">
                 <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
@@ -791,11 +792,11 @@
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                        v-model="element.sort"
-                        :open-value="true"
-                        :close-value="false"
-                        open-label="升序"
-                        close-label="降序"
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
                     ></vxe-switch>
                   </el-col>
                 </el-row>
@@ -805,70 +806,69 @@
         </el-col>
       </el-row>
       <el-row justify="end"
-      ><vxe-button status="primary" @click="setSortZhu" class="mt10">设置排序</vxe-button></el-row
+        ><vxe-button status="primary" @click="setSortZhu" class="mt10">设置排序</vxe-button></el-row
       >
     </vxe-modal>
   </div>
-
 
   <!--  午关-->
   <div class="app-container">
     <!--查询表单-->
     <vxe-form
-        :data="queryParams"
-        v-show="showSearch"
-        title-align="right"
-        title-width="120"
-        @submit="handleQuery"
-        @reset="resetQuery"
+      :data="queryParams"
+      v-show="showSearch"
+      title-align="right"
+      title-width="120"
+      @submit="handleQuery"
+      @reset="resetQuery"
     >
       <vxe-form-item title="单据号" field="documentNumber" :span="6" :item-render="{}">
         <template #default="{ data }">
           <vxe-input
-              v-model="data.documentNumber"
-              placeholder="请输入"
-              clearable
-              @keyup.enter="handleQuery"
+            v-model="data.documentNumber"
+            placeholder="请输入"
+            clearable
+            @keyup.enter="handleQuery"
           />
         </template>
       </vxe-form-item>
       <vxe-form-item title="节点名称" field="bussNodeName" :span="6" :item-render="{}">
         <template #default="{ data }">
           <vxe-input
-              v-model="data.bussNodeName"
-              placeholder="请输入"
-              clearable
-              @keyup.enter="handleQuery"
+            v-model="data.bussNodeName"
+            placeholder="请输入"
+            clearable
+            @keyup.enter="handleQuery"
           />
         </template>
       </vxe-form-item>
       <vxe-form-item title="审批人" field="approverDesc" :span="6" :item-render="{}">
         <template #default="{ data }">
           <vxe-input
-              v-model="data.approverDesc"
-              placeholder="请输入"
-              clearable
-              @keyup.enter="handleQuery"
+            v-model="data.approverDesc"
+            placeholder="请输入"
+            clearable
+            @keyup.enter="handleQuery"
           />
         </template>
       </vxe-form-item>
       <vxe-form-item title="授权人" field="authorizer" :span="6" :item-render="{}">
         <template #default="{ data }">
           <vxe-input
-              v-model="data.authorizer"
-              placeholder="请输入"
-              clearable
-              @keyup.enter="handleQuery"
+            v-model="data.authorizer"
+            placeholder="请输入"
+            clearable
+            @keyup.enter="handleQuery"
           />
         </template>
       </vxe-form-item>
       <vxe-form-item title="审批结果" field="approveRes" :span="6" :item-render="{}">
         <template #default="{ data }">
           <vxe-input
-              v-model="data.approveRes"
-              placeholder="请输入"
-              clearable
-              @keyup.enter="handleQuery"
+            v-model="data.approveRes"
+            placeholder="请输入"
+            clearable
+            @keyup.enter="handleQuery"
           />
         </template>
       </vxe-form-item>
@@ -899,11 +899,11 @@
           <!--导出-->
           <el-tooltip effect="dark" :content="'导出'" placement="top">
             <vxe-button
-                class="tool-item"
-                circle
-                icon="vxe-icon-download"
-                @click="handleExport"
-                v-hasPermi="['work:EpmpendingTurnover:export']"
+              class="tool-item"
+              circle
+              icon="vxe-icon-download"
+              @click="handleExport"
+              v-hasPermi="['work:EpmpendingTurnover:export']"
             />
           </el-tooltip>
           <!--刷新-->
@@ -916,11 +916,11 @@
           </el-tooltip>
           <!--列显隐-->
           <el-tooltip effect="dark" content="列布局配置" placement="top">
-          <span>
-            <el-popover title="列布局配置" :width="200" placement="left" trigger="click">
-              <div class="checkbox_overflow">
-                <!-- 单列拖拽 -->
-                <draggable
+            <span>
+              <el-popover title="列布局配置" :width="200" placement="left" trigger="click">
+                <div class="checkbox_overflow">
+                  <!-- 单列拖拽 -->
+                  <draggable
                     v-model="columnList"
                     item-key="prop"
                     @change="getEend"
@@ -930,86 +930,87 @@
                     dragClass="dragClass"
                     ghostClass="ghostClass"
                     chosenClass="chosenClass"
-                >
-                  <template #item="{ element }">
-                    <el-row type="flex" justify="center" align="middle" class="item">
-                      <el-col :span="2">
-                        <el-icon><Rank /></el-icon>
-                      </el-col>
-                      <el-col :span="22">
-                        <vxe-checkbox
+                  >
+                    <template #item="{ element }">
+                      <el-row type="flex" justify="center" align="middle" class="item">
+                        <el-col :span="2">
+                          <el-icon><Rank /></el-icon>
+                        </el-col>
+                        <el-col :span="22">
+                          <vxe-checkbox
                             v-model="element.visible"
                             :content="element.label"
                             size="default"
                             :checked-value="true"
                             :unchecked-value="false"
                             class="checkbox_item"
-                        ></vxe-checkbox>
-                      </el-col>
-                    </el-row>
-                  </template>
-                </draggable>
-              </div>
-              <el-row justify="end">
-                <el-button type="warning" size="small" @click="handleLayoutSet">配置模板</el-button>
-                <el-button type="primary" size="small" @click="personalLayout">保存</el-button>
-              </el-row>
-              <!--触发按钮-->
-              <template #reference>
-                <vxe-button
+                          ></vxe-checkbox>
+                        </el-col>
+                      </el-row>
+                    </template>
+                  </draggable>
+                </div>
+                <el-row justify="end">
+                  <el-button type="warning" size="small" @click="handleLayoutSet"
+                    >配置模板</el-button
+                  >
+                  <el-button type="primary" size="small" @click="personalLayout">保存</el-button>
+                </el-row>
+                <!--触发按钮-->
+                <template #reference>
+                  <vxe-button
                     class="tool-item"
                     circle
                     icon="vxe-icon-custom-column"
                     style="float: right"
-                ></vxe-button>
-              </template>
-            </el-popover>
-          </span>
+                  ></vxe-button>
+                </template>
+              </el-popover>
+            </span>
           </el-tooltip>
         </template>
       </vxe-toolbar>
       <vxe-table
-          border
-          round
-          show-overflow
-          size="small"
-          ref="tableRef"
-          align="center"
-          :loading="loading"
-          :data="turnoverList"
-          :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
-          :column-config="{ resizable: true, isHover: true }"
-          :row-config="{ isCurrent: true }"
-          :scroll-y="{ enabled: true }"
-          @checkbox-change="checkboxChange"
-          @checkbox-all="selectAllCheckboxChange"
-          class="mytable-scrollbar"
+        border
+        round
+        show-overflow
+        size="small"
+        ref="tableRef"
+        align="center"
+        :loading="loading"
+        :data="turnoverList"
+        :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
+        :column-config="{ resizable: true, isHover: true }"
+        :row-config="{ isCurrent: true }"
+        :scroll-y="{ enabled: true }"
+        @checkbox-change="checkboxChange"
+        @checkbox-all="selectAllCheckboxChange"
+        class="mytable-scrollbar"
       >
-
         <vxe-column type="seq" width="50" fixed="left"></vxe-column>
         <template v-for="(column, index) of columnList" :key="index">
           <vxe-column
-              v-if="column.prop === 'approveRes'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-if="column.prop === 'approveRes'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
@@ -1017,58 +1018,58 @@
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'bussNodeName'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'bussNodeName'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
-            <span v-if="row.bussNodeNameDesc">{{
+              <span v-if="row.bussNodeNameDesc">{{
                 row.bussNodeName + '-' + row.bussNodeNameDesc
               }}</span>
               <span v-else>{{ row.bussNodeName }}</span>
             </template>
           </vxe-column>
           <vxe-column
-              v-else-if="column.prop === 'fsscType'"
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else-if="column.prop === 'fsscType'"
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
             <template #default="{ row }">
@@ -1076,27 +1077,27 @@
             </template>
           </vxe-column>
           <vxe-column
-              v-else
-              :field="column.prop"
-              :title="column.label"
-              :width="column.width"
-              :visible="column.visible"
-              :filters="filterOptions"
-              :filter-method="filterMethod"
-              :filter-reset-method="clearSelected"
-              align="center"
-              sortable
+            v-else
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            :filter-reset-method="clearSelected"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                  clearable
-                  v-for="(option, index) in column.filters"
-                  :key="index"
-                  v-model="option.data"
-                  @input="$panel.changeOption($event, !!option.data, option)"
-                  @keyup.enter.native="$panel.confirmFilter()"
-                  @change="clearSelected"
-                  placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
           </vxe-column>
@@ -1104,47 +1105,46 @@
       </vxe-table>
       <!--分页-->
       <vxe-pager
-          background
-          v-model:current-page="queryParams.pageNum"
-          v-model:page-size="queryParams.pageSize"
-          :total="total"
-          @page-change="getList"
-          :page-sizes="[10, 20, 50, 100, 500, 1000, 5000, 10000]"
-          :layouts="[
-        'Home',
-        'PrevJump',
-        'PrevPage',
-        'JumpNumber',
-        'NextPage',
-        'NextJump',
-        'End',
-        'Sizes',
-        'FullJump',
-        'Total'
-      ]"
+        background
+        v-model:current-page="queryParams.pageNum"
+        v-model:page-size="queryParams.pageSize"
+        :total="total"
+        @page-change="getList"
+        :page-sizes="[10, 20, 50, 100, 500, 1000, 5000, 10000]"
+        :layouts="[
+          'Home',
+          'PrevJump',
+          'PrevPage',
+          'JumpNumber',
+          'NextPage',
+          'NextJump',
+          'End',
+          'Sizes',
+          'FullJump',
+          'Total'
+        ]"
       >
       </vxe-pager>
     </el-card>
 
-
     <!-- 添加或修改对话框 -->
     <vxe-modal
-        v-model="open"
-        :title="title"
-        width="900"
-        min-width="800"
-        min-height="500"
-        :loading="submitLoading"
-        resize
-        destroy-on-close
+      v-model="open"
+      :title="title"
+      width="900"
+      min-width="800"
+      min-height="500"
+      :loading="submitLoading"
+      resize
+      destroy-on-close
     >
       <template #default>
         <vxe-form
-            :data="form"
-            :rules="formRules"
-            title-align="right"
-            title-width="120"
-            @submit="submitForm"
+          :data="form"
+          :rules="formRules"
+          title-align="right"
+          title-width="120"
+          @submit="submitForm"
         >
           <vxe-form-item field="epmpendingId" title="任务池ID" :span="12" :item-render="{}">
             <template #default="{ data }">
@@ -1207,44 +1207,39 @@
               <vxe-textarea v-model="data.approveComment" placeholder="请输入"></vxe-textarea>
             </template>
           </vxe-form-item>
-          <vxe-form-item
-              field="taskDate"
-              title="任务创建时间"
-              :span="12"
-              :item-render="{}"
-          >
+          <vxe-form-item field="taskDate" title="任务创建时间" :span="12" :item-render="{}">
             <template #default="{ data }">
               <el-date-picker
-                  v-model="data.taskDate"
-                  type="datetime"
-                  format="YYYY-MM-DD HH:mm:ss"
-                  value-format="YYYY-MM-DD HH:mm:ss"
-                  date-format="YYYY-MM-DD"
-                  time-format="HH:mm:ss"
+                v-model="data.taskDate"
+                type="datetime"
+                format="YYYY-MM-DD HH:mm:ss"
+                value-format="YYYY-MM-DD HH:mm:ss"
+                date-format="YYYY-MM-DD"
+                time-format="HH:mm:ss"
               />
             </template>
           </vxe-form-item>
           <vxe-form-item field="approveTime" title="审批时间" :span="12" :item-render="{}">
             <template #default="{ data }">
               <el-date-picker
-                  v-model="data.approveTime"
-                  type="datetime"
-                  format="YYYY-MM-DD HH:mm:ss"
-                  value-format="YYYY-MM-DD HH:mm:ss"
-                  date-format="YYYY-MM-DD"
-                  time-format="HH:mm:ss"
+                v-model="data.approveTime"
+                type="datetime"
+                format="YYYY-MM-DD HH:mm:ss"
+                value-format="YYYY-MM-DD HH:mm:ss"
+                date-format="YYYY-MM-DD"
+                time-format="HH:mm:ss"
               />
             </template>
           </vxe-form-item>
           <vxe-form-item field="startTime" title="打开时间" :span="12" :item-render="{}">
             <template #default="{ data }">
               <el-date-picker
-                  v-model="data.startTime"
-                  type="datetime"
-                  format="YYYY-MM-DD HH:mm:ss"
-                  value-format="YYYY-MM-DD HH:mm:ss"
-                  date-format="YYYY-MM-DD"
-                  time-format="HH:mm:ss"
+                v-model="data.startTime"
+                type="datetime"
+                format="YYYY-MM-DD HH:mm:ss"
+                value-format="YYYY-MM-DD HH:mm:ss"
+                date-format="YYYY-MM-DD"
+                time-format="HH:mm:ss"
               />
             </template>
           </vxe-form-item>
@@ -1285,25 +1280,20 @@
 
     <!-- 查看详细信息 -->
     <vxe-modal
-        v-model="showDetail"
-        title="详细信息"
-        width="800"
-        min-width="800"
-        resize
-        show-zoom
-        destroy-on-close
+      v-model="showDetail"
+      title="详细信息"
+      width="800"
+      min-width="800"
+      resize
+      show-zoom
+      destroy-on-close
     >
       <el-descriptions :column="2" border>
-        <el-descriptions-item label="任务池ID">{{
-            form.epmpendingId }}</el-descriptions-item>
-        <el-descriptions-item label="单据号">
-          {{ form.documentNumber }}</el-descriptions-item>
-        <el-descriptions-item label="轮次">
-          {{ form.pushTimes }}</el-descriptions-item>
-        <el-descriptions-item label="节点ID">
-          {{ form.bussNodeId }}</el-descriptions-item>
-        <el-descriptions-item label="节点名称">
-          {{ form.bussNodeName }}</el-descriptions-item>
+        <el-descriptions-item label="任务池ID">{{ form.epmpendingId }}</el-descriptions-item>
+        <el-descriptions-item label="单据号"> {{ form.documentNumber }}</el-descriptions-item>
+        <el-descriptions-item label="轮次"> {{ form.pushTimes }}</el-descriptions-item>
+        <el-descriptions-item label="节点ID"> {{ form.bussNodeId }}</el-descriptions-item>
+        <el-descriptions-item label="节点名称"> {{ form.bussNodeName }}</el-descriptions-item>
         <el-descriptions-item label="userCode">{{ form.userCode }}</el-descriptions-item>
         <el-descriptions-item label="approverDesc">{{ form.approverDesc }}</el-descriptions-item>
         <el-descriptions-item label="operator">{{ form.operator }}</el-descriptions-item>
@@ -1311,34 +1301,30 @@
         <el-descriptions-item label="authorizer">{{ form.authorizer }}</el-descriptions-item>
         <el-descriptions-item label="审批结果">{{ form.approveRes }}</el-descriptions-item>
         <el-descriptions-item label="审批意见">{{ form.approveComment }}</el-descriptions-item>
-        <el-descriptions-item label="任务创建时间">{{
-            form.taskDate
-          }}</el-descriptions-item>
+        <el-descriptions-item label="任务创建时间">{{ form.taskDate }}</el-descriptions-item>
         <el-descriptions-item label="审批时间">{{ form.approveTime }}</el-descriptions-item>
         <el-descriptions-item label="来源系统">{{ form.sourceSystem }}</el-descriptions-item>
-        <el-descriptions-item label="是否FOC节点">{{
-            form.isFoc
-          }}</el-descriptions-item>
+        <el-descriptions-item label="是否FOC节点">{{ form.isFoc }}</el-descriptions-item>
         <el-descriptions-item label="备注">{{ form.remark }}</el-descriptions-item>
       </el-descriptions>
     </vxe-modal>
 
     <!--页面模板配置-->
     <vxe-modal
-        v-model="showLayoutSet"
-        title="配置页面布局模板"
-        width="500"
-        min-width="500"
-        resize
-        show-zoom
-        destroy-on-close
+      v-model="showLayoutSet"
+      title="配置页面布局模板"
+      width="500"
+      min-width="500"
+      resize
+      show-zoom
+      destroy-on-close
     >
       <vxe-form :data="layout" title-width="100" @submit="departmentLayout">
         <vxe-form-item
-            field="layoutDeptId"
-            title="模板级别"
-            :item-render="{}"
-            :title-prefix="{
+          field="layoutDeptId"
+          title="模板级别"
+          :item-render="{}"
+          :title-prefix="{
             message: '请选择 公司/部门/小组 以配置模板级别',
             icon: 'vxe-icon-question-circle-fill'
           }"
@@ -1346,12 +1332,12 @@
           <template #default="{ data }">
             <!--部门树-->
             <el-tree-select
-                v-model="data.layoutDeptId"
-                :data="deptOptions"
-                :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
-                value-key="deptId"
-                placeholder="选择上级部门"
-                check-strictly
+              v-model="data.layoutDeptId"
+              :data="deptOptions"
+              :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
+              value-key="deptId"
+              placeholder="选择上级部门"
+              check-strictly
             />
           </template>
         </vxe-form-item>
@@ -1363,25 +1349,24 @@
         </vxe-form-item>
       </vxe-form>
     </vxe-modal>
-
 
     <!--页面模板配置zhu-->
     <vxe-modal
-        v-model="showLayoutSetZhu"
-        title="配置页面布局模板"
-        width="500"
-        min-width="500"
-        resize
-        show-zoom
-        esc-closable
-        destroy-on-close
+      v-model="showLayoutSetZhu"
+      title="配置页面布局模板"
+      width="500"
+      min-width="500"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
     >
       <vxe-form :data="layout" title-width="100" @submit="departmentLayoutZhu">
         <vxe-form-item
-            field="layoutDeptId"
-            title="模板级别"
-            :item-render="{}"
-            :title-prefix="{
+          field="layoutDeptId"
+          title="模板级别"
+          :item-render="{}"
+          :title-prefix="{
             message: '请选择 公司/部门/小组 以配置模板级别',
             icon: 'vxe-icon-question-circle-fill'
           }"
@@ -1389,12 +1374,12 @@
           <template #default="{ data }">
             <!--部门树-->
             <el-tree-select
-                v-model="data.layoutDeptId"
-                :data="deptOptionsZhu"
-                :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
-                value-key="deptId"
-                placeholder="选择上级部门"
-                check-strictly
+              v-model="data.layoutDeptId"
+              :data="deptOptionsZhu"
+              :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
+              value-key="deptId"
+              placeholder="选择上级部门"
+              check-strictly
             />
           </template>
         </vxe-form-item>
@@ -1407,29 +1392,28 @@
       </vxe-form>
     </vxe-modal>
 
-
     <!--排序对话框-->
     <vxe-modal
-        v-model="showSortModal"
-        title="排序配置"
-        width="800"
-        min-width="800"
-        height="500"
-        min-height="500"
-        destroy-on-close
+      v-model="showSortModal"
+      title="排序配置"
+      width="800"
+      min-width="800"
+      height="500"
+      min-height="500"
+      destroy-on-close
     >
       <el-row :gutter="10" type="flex" style="flex-wrap: wrap">
         <el-col :span="11">
           <el-card class="sort-card">
             <template #header>列信息</template>
             <draggable
-                v-model="columnSortList"
-                item-key="column"
-                :group="groupA"
-                animation="300"
-                dragClass="dragClass"
-                ghostClass="ghostClass"
-                chosenClass="chosenClass"
+              v-model="columnSortList"
+              item-key="column"
+              :group="groupA"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
             >
               <template #item="{ element }">
                 <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
@@ -1441,11 +1425,11 @@
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                        v-model="element.sort"
-                        :open-value="true"
-                        :close-value="false"
-                        open-label="升序"
-                        close-label="降序"
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
                     ></vxe-switch>
                   </el-col>
                 </el-row>
@@ -1460,13 +1444,13 @@
           <el-card>
             <template #header>排序信息</template>
             <draggable
-                v-model="selectColumnSortList"
-                item-key="column"
-                :group="groupB"
-                animation="300"
-                dragClass="dragClass"
-                ghostClass="ghostClass"
-                chosenClass="chosenClass"
+              v-model="selectColumnSortList"
+              item-key="column"
+              :group="groupB"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
             >
               <template #item="{ element }">
                 <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
@@ -1478,11 +1462,11 @@
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                        v-model="element.sort"
-                        :open-value="true"
-                        :close-value="false"
-                        open-label="升序"
-                        close-label="降序"
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
                     ></vxe-switch>
                   </el-col>
                 </el-row>
@@ -1492,29 +1476,29 @@
         </el-col>
       </el-row>
       <el-row justify="end"
-      ><vxe-button status="primary" @click="setSort" class="mt10">设置排序</vxe-button></el-row
+        ><vxe-button status="primary" @click="setSort" class="mt10">设置排序</vxe-button></el-row
       >
     </vxe-modal>
 
     <!-- 导入对话框 -->
     <vxe-modal
-        v-model="upload.open"
-        :title="upload.title"
-        width="500"
-        height="330"
-        destroy-on-close
+      v-model="upload.open"
+      :title="upload.title"
+      width="500"
+      height="330"
+      destroy-on-close
     >
       <el-upload
-          ref="uploadRef"
-          :limit="1"
-          accept=".xlsx, .xls"
-          :headers="upload.headers"
-          :action="upload.url + '?updateSupport=' + upload.updateSupport"
-          :disabled="upload.isUploading"
-          :on-progress="handleFileUploadProgress"
-          :on-success="handleFileSuccess"
-          :auto-upload="false"
-          drag
+        ref="uploadRef"
+        :limit="1"
+        accept=".xlsx, .xls"
+        :headers="upload.headers"
+        :action="upload.url + '?updateSupport=' + upload.updateSupport"
+        :disabled="upload.isUploading"
+        :on-progress="handleFileUploadProgress"
+        :on-success="handleFileSuccess"
+        :auto-upload="false"
+        drag
       >
         <el-icon class="el-icon--upload">
           <upload-filled />
@@ -1524,11 +1508,11 @@
           <div class="el-upload__tip text-center">
             <span>仅允许导入xls、xlsx格式文件。</span>
             <el-link
-                type="primary"
-                :underline="false"
-                style="font-size: 12px; vertical-align: baseline"
-                @click="importTemplate"
-            >下载模板
+              type="primary"
+              :underline="false"
+              style="font-size: 12px; vertical-align: baseline"
+              @click="importTemplate"
+              >下载模板
             </el-link>
           </div>
         </template>
@@ -1561,12 +1545,14 @@ import { getlayout, saveLayoutDept, saveLayoutPersonal } from '@//api/system/lay
 import { getCurrentInstance, nextTick, onMounted, reactive, ref, toRefs } from 'vue'
 import { getDept, listDept } from '@//api/system/dept'
 import { getToken } from '@//utils/auth'
-import {
-  listEpmpending, listturnover
-} from '@//api/work/epmpending'
+import { listEpmpending, listturnover } from '@//api/work/epmpending'
+
 const { proxy } = getCurrentInstance()
 // eslint-disable-next-line camelcase
-const { work_approve_res, epmpending_turnover_fssc_type } = proxy.useDict('work_approve_res', 'epmpending_turnover_fssc_type')
+const { work_approve_res, epmpending_turnover_fssc_type } = proxy.useDict(
+  'work_approve_res',
+  'epmpending_turnover_fssc_type'
+)
 const showSearch1 = ref(false)
 const tableRef = ref()
 const tableRef1 = ref()
@@ -1734,7 +1720,7 @@ const data = reactive({
     version: null,
     bussNodeList: [],
     fsscType: null,
-    bussNodeDesc: null,
+    bussNodeDesc: null
   },
   formRules: {}
 })
@@ -1744,24 +1730,24 @@ const multiple1 = ref(true)
 const total1 = ref(0)
 const epmpendingList1 = ref([])
 const defaultColumnList1 = [
-    {
-        label: '公司',
-        prop: 'companyCode',
-        width: '200',
-        visible: true
-    },
-    {
+  {
+    label: '公司',
+    prop: 'companyCode',
+    width: '200',
+    visible: true
+  },
+  {
     label: '单据号',
     prop: 'documentNumber',
     width: '200',
     visible: true
   },
-    {
-        label: '前置单据号',
-        prop: 'preFormNo',
-        width: '200',
-        visible: true
-    },
+  {
+    label: '前置单据号',
+    prop: 'preFormNo',
+    width: '200',
+    visible: true
+  },
   {
     label: '单据类型',
     prop: 'documentTypeCode',
@@ -1832,7 +1818,7 @@ function initLayout1() {
       // 将布局json赋值给checkedColumnList
       const list = JSON.parse(res.msg)
       // 列配置同步：新增、修改（遍历defaultColumnList）
-      defaultColumnList1.forEach((value) =>{
+      defaultColumnList1.forEach((value) => {
         // 新增：不存在，则在list后面追加
         if (list.some((item) => item.label === value.label) === false) {
           // 这里用深拷贝
@@ -1841,14 +1827,14 @@ function initLayout1() {
         // 修改：存在且prop不同
         else {
           const currentList1 = list.find((item) => item.label === value.label)
-          if (currentList1 && currentList1.prop !== value.prop){
+          if (currentList1 && currentList1.prop !== value.prop) {
             currentList1.prop = value.prop
           }
         }
       })
       // 列配置同步：删除
       list.forEach((value, index) => {
-        if(defaultColumnList1.some((item) => item.label === value.label) === false){
+        if (defaultColumnList1.some((item) => item.label === value.label) === false) {
           list.splice(index, 1)
         }
       })
@@ -1878,7 +1864,7 @@ function getList1() {
   clearSelected1()
   listturnover(queryParams1.value).then((response) => {
     if (response.rows.length > 0) {
-      queryParams.value.documentNumber =response.rows[0].documentNumber
+      queryParams.value.documentNumber = response.rows[0].documentNumber
       getList()
     }
     epmpendingList1.value = response.rows
@@ -1939,16 +1925,15 @@ function resetQuery1() {
   queryParams1.value.pageNum = 1
   queryParams.value.pageNum = 1
   epmpendingList1.value = []
-  total1.value=0
-  total.value=0
+  total1.value = 0
+  total.value = 0
   turnoverList.value = []
 }
 const clearSelected1 = (column) => {
   // 清空选择框
   try {
     column.options[0].data = ''
-  } catch (e) {
-  }
+  } catch (e) {}
   tableRef1.value.clearCheckboxRow()
 }
 const data1 = reactive({
@@ -1964,7 +1949,7 @@ const data1 = reactive({
     documentDocuParam: null,
     documentPendingParam: null,
     documentNumber: null,
-      preFormNo:null,
+    preFormNo: null,
     sourceDocumentNumber: null,
     documentType: null,
     pushTimes: null,
@@ -2090,14 +2075,14 @@ function initLayout() {
 // 个人级别布局
 function personalLayout() {
   saveLayoutPersonal(JSON.stringify(columnList.value), 'work_turnover')
-      .then(() => {
-        VXETable.modal.message({ content: '个人布局保存成功', status: 'success' })
-        showLayoutSet.value = false
-      })
-      .catch((error) => {
-        // 提交失败后，建议用confirm框提示
-        VXETable.modal.confirm({ content: error, status: 'error' })
-      })
+    .then(() => {
+      VXETable.modal.message({ content: '个人布局保存成功', status: 'success' })
+      showLayoutSet.value = false
+    })
+    .catch((error) => {
+      // 提交失败后，建议用confirm框提示
+      VXETable.modal.confirm({ content: error, status: 'error' })
+    })
   initColumnSort()
 }
 
@@ -2105,41 +2090,45 @@ function personalLayout() {
 function formatAmount(row, column, cellValue) {
   if (row.cellValue !== null && row.cellValue !== undefined) {
     // 尝试将 cellValue 转换为数字
-    const numericValue = parseFloat(row.cellValue);
-    console.log('numericValue:', numericValue);  // 调试信息
+    const numericValue = parseFloat(row.cellValue)
+    console.log('numericValue:', numericValue) // 调试信息
     if (!isNaN(row.cellValue)) {
-      if(Number.isInteger(row.cellValue)){
-        return row.cellValue.toLocaleString('en-US');
+      if (Number.isInteger(row.cellValue)) {
+        return row.cellValue.toLocaleString('en-US')
       }
-      return row.cellValue.toLocaleString('en-US', { style: 'decimal', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return row.cellValue.toLocaleString('en-US', {
+        style: 'decimal',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
     }
   }
-  return '';
+  return ''
 }
 
 function personalLayoutZhu() {
   saveLayoutPersonal(JSON.stringify(columnList1.value), 'work_epmpending_my_work_pending')
-      .then(() => {
-        VXETable.modal.message({ content: '个人布局保存成功', status: 'success' })
-        showLayoutSetZhu.value = false
-      })
-      .catch((error) => {
-        // 提交失败后，建议用confirm框提示
-        VXETable.modal.confirm({ content: error, status: 'error' })
-      })
+    .then(() => {
+      VXETable.modal.message({ content: '个人布局保存成功', status: 'success' })
+      showLayoutSetZhu.value = false
+    })
+    .catch((error) => {
+      // 提交失败后，建议用confirm框提示
+      VXETable.modal.confirm({ content: error, status: 'error' })
+    })
   initColumnSortZhu()
 }
 
 // 重置页面布局
 function resetLayoutZhu() {
   delLayoutPerson('work_epmpending_my_work_pending')
-      .then(() => {
-        VXETable.modal.message({ status: 'success', content: '重置成功' })
-        initLayout1()
-      })
-      .catch((error) => {
-        VXETable.modal.confirm({ status: 'error', error })
-      })
+    .then(() => {
+      VXETable.modal.message({ status: 'success', content: '重置成功' })
+      initLayout1()
+    })
+    .catch((error) => {
+      VXETable.modal.confirm({ status: 'error', error })
+    })
 }
 // 部门级别布局
 const deptOptions = ref([])
@@ -2170,16 +2159,20 @@ function departmentLayout() {
   getDept(layout.layoutDeptId).then((res) => {
     VXETable.modal.confirm(`模板配置层级为 ${res.data.deptName}`).then(() => {
       // 发送配置到后端
-      saveLayoutDept(JSON.stringify(columnList1.value), 'work_epmpending_my_work_pending', layout.layoutDeptId)
-          .then(() => {
-            VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
-            showLayoutSet.value = false
-          })
-          .catch((error) => {
-            // 提交失败后，建议用confirm框提示
-            VXETable.modal.confirm({ content: error, status: 'error' })
-            showLayoutSet.value = false
-          })
+      saveLayoutDept(
+        JSON.stringify(columnList1.value),
+        'work_epmpending_my_work_pending',
+        layout.layoutDeptId
+      )
+        .then(() => {
+          VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
+          showLayoutSet.value = false
+        })
+        .catch((error) => {
+          // 提交失败后，建议用confirm框提示
+          VXETable.modal.confirm({ content: error, status: 'error' })
+          showLayoutSet.value = false
+        })
     })
   })
   initColumnSortZhu()
@@ -2190,15 +2183,15 @@ function departmentLayoutZhu() {
     VXETable.modal.confirm(`模板配置层级为 ${res.data.deptName}`).then(() => {
       // 发送配置到后端
       saveLayoutDept(JSON.stringify(columnList.value), 'work_turnover', layout.layoutDeptId)
-          .then(() => {
-            VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
-            showLayoutSet.value = false
-          })
-          .catch((error) => {
-            // 提交失败后，建议用confirm框提示
-            VXETable.modal.confirm({ content: error, status: 'error' })
-            showLayoutSet.value = false
-          })
+        .then(() => {
+          VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
+          showLayoutSet.value = false
+        })
+        .catch((error) => {
+          // 提交失败后，建议用confirm框提示
+          VXETable.modal.confirm({ content: error, status: 'error' })
+          showLayoutSet.value = false
+        })
     })
   })
   initColumnSort()
@@ -2221,8 +2214,8 @@ const filterOptions = ref([{ data: '' }])
 const filterMethod = ({ option, row, column }) => {
   if (option.data) {
     return XEUtils.toValueString(row[column.field])
-        .toUpperCase()
-        .includes(option.data.toUpperCase())
+      .toUpperCase()
+      .includes(option.data.toUpperCase())
   }
   return true
 }
@@ -2231,8 +2224,7 @@ const clearSelected = (column) => {
   // 清空选择框
   try {
     column.options[0].data = ''
-  } catch (e) {
-  }
+  } catch (e) {}
   tableRef.value.clearCheckboxRow()
 }
 
@@ -2410,28 +2402,28 @@ function submitForm() {
   submitLoading.value = true
   if (form.value.id != null) {
     updateTurnover(form.value)
-        .then(() => {
-          VXETable.modal.message({ content: '修改成功', status: 'success' })
-          open.value = false
-          getList()
-          submitLoading.value = false
-        })
-        .catch((error) => {
-          VXETable.modal.confirm({ content: error, status: 'error' })
-          submitLoading.value = false
-        })
+      .then(() => {
+        VXETable.modal.message({ content: '修改成功', status: 'success' })
+        open.value = false
+        getList()
+        submitLoading.value = false
+      })
+      .catch((error) => {
+        VXETable.modal.confirm({ content: error, status: 'error' })
+        submitLoading.value = false
+      })
   } else {
     addTurnover(form.value)
-        .then(() => {
-          VXETable.modal.message({ content: '新增成功', status: 'success' })
-          open.value = false
-          getList()
-          submitLoading.value = false
-        })
-        .catch((error) => {
-          VXETable.modal.confirm({ content: error, status: 'error' })
-          submitLoading.value = false
-        })
+      .then(() => {
+        VXETable.modal.message({ content: '新增成功', status: 'success' })
+        open.value = false
+        getList()
+        submitLoading.value = false
+      })
+      .catch((error) => {
+        VXETable.modal.confirm({ content: error, status: 'error' })
+        submitLoading.value = false
+      })
   }
 }
 
@@ -2439,38 +2431,38 @@ function submitForm() {
 function handleDelete(row) {
   const ids = row.id || checkedRows.value.map((item) => item.id)
   VXETable.modal
-      .confirm('是否确认删除')
-      .then(function () {
-        return delTurnover(ids)
-      })
-      .then(() => {
-        getList()
-        VXETable.modal.message({ content: '删除成功', status: 'success' })
-      })
-      .catch((error) => {
-        VXETable.modal.confirm({ content: error, status: 'error' })
-      })
+    .confirm('是否确认删除')
+    .then(function () {
+      return delTurnover(ids)
+    })
+    .then(() => {
+      getList()
+      VXETable.modal.message({ content: '删除成功', status: 'success' })
+    })
+    .catch((error) => {
+      VXETable.modal.confirm({ content: error, status: 'error' })
+    })
 }
 
 // 导出按钮操作
 function handleExport() {
   proxy.download(
-      'work/EpmpendingTurnover/export',
-      {
-        ...queryParams.value
-      },
-      `审批记录_${new Date().getTime()}.xlsx`
+    'work/EpmpendingTurnover/export',
+    {
+      ...queryParams.value
+    },
+    `审批记录_${new Date().getTime()}.xlsx`
   )
 }
 
 // 导出主表按钮操作
 function handleExportZhu() {
   proxy.download(
-      'work/epmpending/exportTurn',
-      {
-        ...queryParams1.value
-      },
-      `单据信息_${new Date().getTime()}.xlsx`
+    'work/epmpending/exportTurn',
+    {
+      ...queryParams1.value
+    },
+    `单据信息_${new Date().getTime()}.xlsx`
   )
 }
 
@@ -2492,9 +2484,9 @@ function handleImport() {
 // 下载模板操作
 function importTemplate() {
   proxy.download(
-      'work/turnover/importTemplate',
-      {},
-      `Turnover_template_${new Date().getTime()}.xlsx`
+    'work/turnover/importTemplate',
+    {},
+    `Turnover_template_${new Date().getTime()}.xlsx`
   )
 }
 // 文件上传中处理
@@ -2507,9 +2499,9 @@ const handleFileSuccess = (response, file) => {
   upload.isUploading = false
   proxy.$refs.uploadRef.handleRemove(file)
   proxy.$alert(
-      `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${response.msg}</div>`,
-      '导入结果',
-      { dangerouslyUseHTMLString: true }
+    `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${response.msg}</div>`,
+    '导入结果',
+    { dangerouslyUseHTMLString: true }
   )
   getList()
 }
@@ -2522,28 +2514,26 @@ function submitFileForm() {
 const tableHeight = ref(500)
 const calculateFirstSectionHeight = () => {
   // 获取当前窗口的高度
-  const windowHeight = window.innerHeight;
+  const windowHeight = window.innerHeight
   // 偏移量，即需要减去的像素值
-  const offset = 250;
-  //转换为字符串，并添加单位 'px'，将
-  tableHeight.value = `${windowHeight - offset}px`;
-  //打印高度
-  console.log(tableHeight.value);
+  const offset = 250
+  // 转换为字符串，并添加单位 'px'，将
+  tableHeight.value = `${windowHeight - offset}px`
+  // 打印高度
+  console.log(tableHeight.value)
 }
 
 onMounted(() => {
-
   // 调用 calculateFirstSectionHeight 函数来计算并更新第一部分的 高
-  calculateFirstSectionHeight();
+  calculateFirstSectionHeight()
   // 使用 window.addEventListener 监听窗口大小变化事件，在窗口大小发生变化时自动重新计算和更新第一部分的高度。
-  window.addEventListener('resize', calculateFirstSectionHeight);
+  window.addEventListener('resize', calculateFirstSectionHeight)
 })
 
 onBeforeUnmount(() => {
   // 取消监听窗口大小变化事件，以避免出现内存泄漏。
-  window.removeEventListener('resize', calculateFirstSectionHeight);
+  window.removeEventListener('resize', calculateFirstSectionHeight)
 })
-
 </script>
 
 <style lang="scss" scoped>

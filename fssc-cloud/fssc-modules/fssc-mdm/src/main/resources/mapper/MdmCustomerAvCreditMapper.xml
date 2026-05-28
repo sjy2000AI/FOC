@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmCustomerAvCreditMapper">
+
+    <resultMap id="CustAvCreditMap" type="com.ruoyi.system.api.domain.MdmCustomerAvCredit">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+        <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+        <result property="zqctrl" column="zqctrl" jdbcType="VARCHAR"/>
+        <result property="mddat" column="mddat" jdbcType="TIMESTAMP"/>
+        <result property="dbwae" column="dbwae" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustAvCredit_Column_List">
+        id,kunnr,bukrs,
+        kkber,zqctrl,mddat,
+        dbwae,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        insert into mdm_customer_av_credit (
+        kunnr,bukrs,
+        kkber,zqctrl,mddat,
+        dbwae,
+        create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.kunnr},
+            #{item.bukrs},
+            #{item.kkber},
+            #{item.zqctrl},
+            #{item.mddat},
+            #{item.dbwae},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        kunnr = values(kunnr),
+        bukrs = values(bukrs),
+        kkber = values(kkber),
+        zqctrl = values(zqctrl),
+        mddat = values(mddat),
+        dbwae = values(dbwae),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <select id="batchQueryCustAvCredit" resultType="com.ruoyi.system.api.domain.MdmCustomerAvCredit">
+        select * from mdm_customer_av_credit
+        where (bukrs, kunnr, dbwae) in
+        <foreach collection="list" item="item" separator="," open="(" close=")">
+            (#{item.bukrs}, #{item.kunnr}, #{item.dbwae})
+        </foreach>
+    </select>
+
+</mapper>

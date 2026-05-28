@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormPaymentItemMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormPaymentItem">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="pBusinessLineId" column="p_business_line_id" jdbcType="VARCHAR"/>
+            <result property="documentCategory" column="document_category" jdbcType="VARCHAR"/>
+            <result property="pSysNo" column="p_sys_no" jdbcType="VARCHAR"/>
+            <result property="invoiceRequisitionNo" column="invoice_requisition_no" jdbcType="VARCHAR"/>
+            <result property="invoiceNo" column="invoice_no" jdbcType="VARCHAR"/>
+            <result property="invoiceCode" column="invoice_code" jdbcType="VARCHAR"/>
+            <result property="invoiceType" column="invoice_type" jdbcType="VARCHAR"/>
+            <result property="paperDrewDate" column="paper_drew_date" jdbcType="TIMESTAMP"/>
+            <result property="taxAmt" column="tax_amt" jdbcType="DECIMAL"/>
+            <result property="amtWithoutTax" column="amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="amtWithTax" column="amt_with_tax" jdbcType="VARCHAR"/>
+            <result property="attribute1" column="attribute1" jdbcType="VARCHAR"/>
+            <result property="attribute2" column="attribute2" jdbcType="VARCHAR"/>
+            <result property="attribute3" column="attribute3" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,p_business_line_id,
+        document_category,p_sys_no,invoice_requisition_no,
+        invoice_no,invoice_code,invoice_type,
+        paper_drew_date,tax_amt,amt_without_tax,
+        amt_with_tax,attribute1,attribute2,
+        attribute3,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_payment_item(
+        p_business_id,p_business_line_id,
+        document_category,p_sys_no,invoice_requisition_no,
+        invoice_no,invoice_code,invoice_type,
+        paper_drew_date,tax_amt,amt_without_tax,
+        amt_with_tax,attribute1,attribute2,
+        attribute3,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.pBusinessLineId},
+            #{item.documentCategory},
+            #{item.pSysNo},
+            #{item.invoiceRequisitionNo},
+            #{item.invoiceNo},
+            #{item.invoiceCode},
+            #{item.invoiceType},
+            #{item.paperDrewDate},
+            #{item.taxAmt},
+            #{item.amtWithoutTax},
+            #{item.amtWithTax},
+            #{item.attribute1},
+            #{item.attribute2},
+            #{item.attribute3},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        p_business_line_id = values(p_business_line_id),
+        document_category = values(document_category),
+        p_sys_no = values(p_sys_no),
+        invoice_requisition_no = values(invoice_requisition_no),
+        invoice_no = values(invoice_no),
+        invoice_code = values(invoice_code),
+        invoice_type = values(invoice_type),
+        paper_drew_date = values(paper_drew_date),
+        tax_amt = values(tax_amt),
+        amt_without_tax = values(amt_without_tax),
+        amt_with_tax = values(amt_with_tax),
+        attribute1 = values(attribute1),
+        attribute2 = values(attribute2),
+        attribute3 = values(attribute3),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

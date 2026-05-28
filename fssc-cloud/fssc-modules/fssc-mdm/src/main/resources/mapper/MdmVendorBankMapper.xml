@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmVendorBankMapper">
+
+    <!-- MdmVendorBank 结果映射 -->
+    <resultMap type="cn.wilmar.mdm.domain.MdmVendorBank" id="MdmVendorBankResult">
+        <result property="id" column="id"/>
+        <result property="vendorCode" column="vendor_code"/>
+        <result property="bankCountryCode" column="bank_country_code"/>
+        <result property="bankCode" column="bank_code"/>
+        <result property="bankAccountNumberAll" column="bank_account_number_all"/>
+        <result property="bankType" column="bank_type"/>
+        <result property="accountHolderName" column="account_holder_name"/>
+        <result property="bankAccountNumber" column="bank_account_number"/>
+        <result property="bankReference" column="bank_reference"/>
+        <result property="bankName" column="bank_name"/>
+        <result property="branchCode" column="branch_code"/>
+        <result property="cityText" column="city_text"/>
+        <result property="provinceText" column="province_text"/>
+        <result property="bankSign" column="bank_sign"/>
+        <!-- BaseEntity 字段 -->
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="remark" column="remark"/>
+    </resultMap>
+
+    <!-- 基础列定义 -->
+    <sql id="BaseColumns">
+        id,
+        vendor_code,
+        bank_country_code,
+        bank_code,
+        bank_account_number_all,
+        bank_type,
+        account_holder_name,
+        bank_account_number,
+        bank_reference,
+        bank_name,
+        branch_code,
+        city_text,
+        province_text,
+        bank_sign,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+    </sql>
+
+    <!-- 批量保存或更新 (MySQL ON DUPLICATE KEY UPDATE) -->
+    <insert id="batchSaveOrUpdate">
+        INSERT INTO mdm_vendor_bank (
+        vendor_code,
+        bank_country_code,
+        bank_code,
+        bank_account_number_all,
+        bank_type,
+        account_holder_name,
+        bank_account_number,
+        bank_reference,
+        bank_name,
+        branch_code,
+        city_text,
+        province_text,
+        bank_sign,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.vendorCode},
+            #{item.bankCountryCode},
+            #{item.bankCode},
+            #{item.bankAccountNumberAll},
+            #{item.bankType},
+            #{item.accountHolderName},
+            #{item.bankAccountNumber},
+            #{item.bankReference},
+            #{item.bankName},
+            #{item.branchCode},
+            #{item.cityText},
+            #{item.provinceText},
+            #{item.bankSign},
+            #{item.createBy},
+            #{item.createTime},
+            #{item.updateBy},
+            #{item.updateTime}
+            )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        bank_country_code = VALUES(bank_country_code),
+        bank_code = VALUES(bank_code),
+        bank_account_number_all = VALUES(bank_account_number_all),
+        bank_type = VALUES(bank_type),
+        account_holder_name = VALUES(account_holder_name),
+        bank_account_number = VALUES(bank_account_number),
+        bank_reference = VALUES(bank_reference),
+        bank_name = VALUES(bank_name),
+        branch_code = VALUES(branch_code),
+        city_text = VALUES(city_text),
+        province_text = VALUES(province_text),
+        bank_sign = VALUES(bank_sign),
+        update_by = VALUES(update_by),
+        update_time = VALUES(update_time)
+    </insert>
+</mapper>

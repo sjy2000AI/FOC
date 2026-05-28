@@ -23,7 +23,14 @@
         </div>
 
         <!-- 参照按钮：用 margin-left: auto 推到最右侧 -->
-        <el-button class="refer-btn" @click="openMyapplyModal = true;getMyapplyList()" :disabled="isViewOnly">
+        <el-button
+          class="refer-btn"
+          @click="
+            openMyapplyModal = true
+            getMyapplyList()
+          "
+          :disabled="isViewOnly"
+        >
           参照
         </el-button>
       </div>
@@ -175,8 +182,8 @@
             type="danger"
             plain
             @click="
-              showRejectSection = true;
-              showReviewSection = false;
+              showRejectSection = true
+              showReviewSection = false
             "
             v-if="!isViewOnly && !showRejectSection"
           >
@@ -331,9 +338,9 @@
       <span class="dialog-footer">
         <el-button
           @click="
-            openMyapplyModal = false;
-            selectedMyapply = null;
-            myapplySearchKey = '';
+            openMyapplyModal = false
+            selectedMyapply = null
+            myapplySearchKey = ''
           "
           :disabled="isViewOnly"
         >
@@ -486,7 +493,7 @@ const form = reactive({
   rejectionReason: '', // 驳回原因
   createBy: null,
   flowInstanceId: null,
-  billFlag:null
+  billFlag: null
 })
 
 // 表单验证规则（新增驳回原因必填规则）
@@ -707,11 +714,11 @@ async function submitRealForm() {
 
         try {
           // 1. 调用 updateAction9（你原来的）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
             try {
-              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber);
+              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber)
               if (saveTurnoverRes.code === 200) {
                 VXETable.modal.message({ content: '流转节点保存成功', status: 'success' })
               } else {
@@ -727,7 +734,10 @@ async function submitRealForm() {
               })
             }
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -744,7 +754,7 @@ async function submitRealForm() {
 
       // 6. 延迟跳转页面
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           window.location.href = currentUrl
         } else {
@@ -752,7 +762,7 @@ async function submitRealForm() {
         }
       }, 2000)
     } else {
-      ElMessage.error(`表单提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`表单提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('提交错误：', error)
@@ -804,11 +814,11 @@ async function submitRejectForm() {
 
         try {
           // 1. 调用 updateAction9（你原来的）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
             try {
-              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber);
+              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber)
               if (saveTurnoverRes.code === 200) {
                 VXETable.modal.message({ content: '流转节点保存成功', status: 'success' })
               } else {
@@ -824,7 +834,10 @@ async function submitRejectForm() {
               })
             }
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -841,7 +854,7 @@ async function submitRejectForm() {
 
       // 6. 延迟跳转页面
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           window.location.href = currentUrl
         } else {
@@ -849,7 +862,7 @@ async function submitRejectForm() {
         }
       }, 1500)
     } else {
-      ElMessage.error(`驳回提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`驳回提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('驳回提交错误：', error)
@@ -883,7 +896,7 @@ function confirmDelete() {
         form.deletedReason = ''
         router.push({ path: '/work/mysuggest/myapply' })
       } else {
-        ElMessage.error('作废失败：' + response.msg)
+        ElMessage.error(`作废失败：${response.msg}`)
       }
     })
     .catch((error) => {
@@ -981,7 +994,7 @@ const getMyapplyList = async () => {
     myapplyList.value = response.rows || []
     myapplyTotal.value = response.total || 0
   } catch (error) {
-    ElMessage.error('获取申请单列表失败：' + (error.message || '网络错误'))
+    ElMessage.error(`获取申请单列表失败：${error.message || '网络错误'}`)
     myapplyList.value = []
     myapplyTotal.value = 0
   } finally {

@@ -20,7 +20,7 @@ export function listAllMarketList() {
 // 查询1.0卖场清单详细
 export function getMarketList(id) {
   return request({
-    url: '/work/marketList/' + id,
+    url: `/work/marketList/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addMarketList(data) {
   return request({
     url: '/work/marketList',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateMarketList(data) {
   return request({
     url: '/work/marketList',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除1.0卖场清单
 export function delMarketList(id) {
   return request({
-    url: '/work/marketList/' + id,
+    url: `/work/marketList/${id}`,
     method: 'delete'
   })
 }

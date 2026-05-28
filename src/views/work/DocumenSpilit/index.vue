@@ -315,12 +315,24 @@
         >
           <template #header>
             <span v-if="item.prop === 'flowtype'">
-              流程类型<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">100</el-tag>
+              流程类型<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >100</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.flowtype }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.flowtypeParam }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.flowtypeParam }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -332,12 +344,24 @@
         >
           <template #header>
             <span v-if="item.prop === 'businesstype'">
-              业务类型<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">1000</el-tag>
+              业务类型<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >1000</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.businesstype }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.businesstypeParam }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.businesstypeParam }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -349,12 +373,24 @@
         >
           <template #header>
             <span v-if="item.prop === 'costClass'">
-              费用小类<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">10000</el-tag>
+              费用小类<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >10000</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.costClass }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.costClassParam }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.costClassParam }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -366,12 +402,24 @@
         >
           <template #header>
             <span v-if="item.prop === 'sellOrg'">
-              销售组织<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">1300</el-tag>
+              销售组织<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >1300</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.sellOrg }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.sellOrgParam }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.sellOrgParam }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -383,12 +431,24 @@
         >
           <template #header>
             <span v-if="item.prop === 'groupName'">
-              集团<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">1500</el-tag>
+              集团<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >1500</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.groupName }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.groupNameParam }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.groupNameParam }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -400,12 +460,24 @@
         >
           <template #header>
             <span v-if="item.prop === 'systemCode'">
-              系统<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">3000</el-tag>
+              系统<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >3000</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.systemCode }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.systemCodeParam }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.systemCodeParam }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -417,12 +489,24 @@
         >
           <template #header>
             <span v-if="item.prop === 'client'">
-              客户<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">5000</el-tag>
+              客户<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >5000</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.client }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.clientParam }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.clientParam }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -445,7 +529,7 @@
             ></el-input>
           </template>
           <template #default="{ row }">
-             [{{ row.levelMinScore }},{{ row.levelMaxScore }})
+            [{{ row.levelMinScore }},{{ row.levelMaxScore }})
           </template>
         </el-table-column>
         <el-table-column
@@ -457,14 +541,26 @@
         >
           <template #header>
             <span v-if="item.prop === 'invoiceMethodTxt'">
-              开票方式<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">5</el-tag>
+              开票方式<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >5</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.invoiceMethodTxt }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{-->
-<!--              scope.row.invoiceMethodTxtParam-->
-<!--            }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{-->
+            <!--              scope.row.invoiceMethodTxtParam-->
+            <!--            }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -476,12 +572,24 @@
         >
           <template #header>
             <span v-if="item.prop === 'documentRisk'">
-              风险等级<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">0</el-tag>
+              风险等级<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >0</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.documentRisk }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.documentRiskParam }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{ scope.row.documentRiskParam }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -493,14 +601,26 @@
         >
           <template #header>
             <span v-if="item.prop === 'applicantCredit'">
-              信用等级<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">1</el-tag>
+              信用等级<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >1</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.applicantCredit }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{-->
-<!--              scope.row.applicantCreditParam-->
-<!--            }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{-->
+            <!--              scope.row.applicantCreditParam-->
+            <!--            }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -512,14 +632,26 @@
         >
           <template #header>
             <span v-if="item.prop === 'auditResultCvm'">
-              智能审核结果<el-tag type="info" style="margin-left: 10px; font-size: 12px; color: black; font-weight: bold; border-color: white; background-color: white;font-color:blcak;">10</el-tag>
+              智能审核结果<el-tag
+                type="info"
+                style="
+                  margin-left: 10px;
+                  font-size: 12px;
+                  color: black;
+                  font-weight: bold;
+                  border-color: white;
+                  background-color: white;
+                  font-color: blcak;
+                "
+                >10</el-tag
+              >
             </span>
           </template>
           <template #default="scope">
             <span>{{ scope.row.auditResultCvm }}</span>
-<!--            <el-tag type="info" style="margin-left: 10px">{{-->
-<!--              scope.row.auditResultCvmParam-->
-<!--            }}</el-tag>-->
+            <!--            <el-tag type="info" style="margin-left: 10px">{{-->
+            <!--              scope.row.auditResultCvmParam-->
+            <!--            }}</el-tag>-->
           </template>
         </el-table-column>
         <el-table-column
@@ -1011,7 +1143,12 @@
         <el-form-item label="一审" prop="auditPostFirst">
           <el-row :gutter="10" class="w-100p">
             <el-col :span="12">
-              <el-select v-model="form.auditPostFirst" filterable class="w-100p" placeholder="请选择一审岗">
+              <el-select
+                v-model="form.auditPostFirst"
+                filterable
+                class="w-100p"
+                placeholder="请选择一审岗"
+              >
                 <el-option :key="'-'" :label="'-'" :value="'-'"></el-option>
                 <el-option
                   v-for="item in postJson.共享一审岗"
@@ -1037,7 +1174,12 @@
         <el-form-item label="二审" prop="auditPostSecond">
           <el-row :gutter="10" class="w-100p">
             <el-col :span="12">
-              <el-select v-model="form.auditPostSecond" filterable class="w-100p" placeholder="请选择二审岗">
+              <el-select
+                v-model="form.auditPostSecond"
+                filterable
+                class="w-100p"
+                placeholder="请选择二审岗"
+              >
                 <el-option :key="'-'" :label="'-'" :value="'-'"></el-option>
                 <el-option
                   v-for="item in postJson.共享二审岗"
@@ -1079,7 +1221,12 @@
         <el-form-item label="退单" prop="auditPostReject">
           <el-row :gutter="10" class="w-100p">
             <el-col :span="12">
-              <el-select v-model="form.auditPostReject" filterable class="w-100p" placeholder="请选择退单岗">
+              <el-select
+                v-model="form.auditPostReject"
+                filterable
+                class="w-100p"
+                placeholder="请选择退单岗"
+              >
                 <el-option :key="'-'" :label="'-'" :value="'-'"></el-option>
                 <el-option
                   v-for="item in postJson.共享退单岗"
@@ -1107,10 +1254,10 @@
             <el-col :span="2.5"><b>最小</b></el-col>
             <el-col :span="7">
               <el-input-number
-                      v-model="form.levelMinScore"
-                      class="w-100p"
-                      placeholder=""
-                      controls-position="right"
+                v-model="form.levelMinScore"
+                class="w-100p"
+                placeholder=""
+                controls-position="right"
               />
             </el-col>
             <el-col :span="2.5"><b>最大</b></el-col>
@@ -1122,15 +1269,15 @@
                 controls-position="right"
               />
             </el-col>
-<!--            <el-col :span="1.5"><b>系数</b></el-col>-->
-<!--            <el-col :span="4">-->
-<!--              <el-input-number-->
-<!--                v-model="form.levelScoreParam"-->
-<!--                class="w-100p"-->
-<!--                placeholder=""-->
-<!--                controls-position="right"-->
-<!--              />-->
-<!--            </el-col>-->
+            <!--            <el-col :span="1.5"><b>系数</b></el-col>-->
+            <!--            <el-col :span="4">-->
+            <!--              <el-input-number-->
+            <!--                v-model="form.levelScoreParam"-->
+            <!--                class="w-100p"-->
+            <!--                placeholder=""-->
+            <!--                controls-position="right"-->
+            <!--              />-->
+            <!--            </el-col>-->
           </el-row>
         </el-form-item>
 
@@ -1225,13 +1372,13 @@
 <script setup name="DocumenSpilit">
 /** import引入 */
 import {
-    listDocumenSpilit,
-    getDocumenSpilit,
-    delDocumenSpilit,
-    addDocumenSpilit,
-    updateDocumenSpilit,
-    splitSelect,
-    doSplit
+  listDocumenSpilit,
+  getDocumenSpilit,
+  delDocumenSpilit,
+  addDocumenSpilit,
+  updateDocumenSpilit,
+  splitSelect,
+  doSplit
 } from '@//api/work/DocumenSpilit'
 import Sortable from 'sortablejs'
 import { getlayout, saveLayoutDept, saveLayoutPersonal } from '@//api/system/layout'
@@ -1243,21 +1390,21 @@ import { listAllWorkDocumenMdata } from '@//api/work/WorkDocumenMdata'
 /** 变量 */
 const { proxy } = getCurrentInstance()
 const {
-    documentrisk_people,
-    documentrisk_credit,
-    documentrisk_result,
-    documentrisk_level,
-    split_post_second_condition,
-    common_boolean,
-    invoice_method_txt
+  documentrisk_people,
+  documentrisk_credit,
+  documentrisk_result,
+  documentrisk_level,
+  split_post_second_condition,
+  common_boolean,
+  invoice_method_txt
 } = proxy.useDict(
-        'documentrisk_people',
-        'documentrisk_credit',
-        'documentrisk_result',
-        'documentrisk_level',
-        'split_post_second_condition',
-        'common_boolean',
-        'invoice_method_txt'
+  'documentrisk_people',
+  'documentrisk_credit',
+  'documentrisk_result',
+  'documentrisk_level',
+  'split_post_second_condition',
+  'common_boolean',
+  'invoice_method_txt'
 )
 
 const DocumenSpilitList = ref([])
@@ -1297,914 +1444,914 @@ let sortable
 const showPopover = ref(false)
 const tableRef = ref()
 const tableData = reactive({
-    key: new Date().getTime(),
-    data: [],
-    checkedColumnList: [
-        {
-            label: '',
-            prop: 'selection',
-            width: '50',
-            visible: true
-        },
-        {
-            label: '序号',
-            prop: 'orderNum',
-            width: '60',
-            visible: true
-        },
+  key: new Date().getTime(),
+  data: [],
+  checkedColumnList: [
+    {
+      label: '',
+      prop: 'selection',
+      width: '50',
+      visible: true
+    },
+    {
+      label: '序号',
+      prop: 'orderNum',
+      width: '60',
+      visible: true
+    },
 
-      {
-        label: '流程类型 100',
-        prop: 'flowtype',
-        width: '200',
-        visible: true
-      },
-      {
-        label: '业务类型 1000',
-            prop: 'businesstype',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '费用小类 10000',
-            prop: 'costClass',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '销售组织 1300',
-            prop: 'sellOrg',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '集团 1500',
-            prop: 'groupName',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '系统 3000',
-            prop: 'systemCode',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '客户',
-            prop: 'client',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '开票方式',
-            prop: 'invoiceMethodTxt',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '风险等级',
-            prop: 'documentRisk',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '信用等级',
-            prop: 'applicantCredit',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '智能审核结果',
-            prop: 'auditResultCvm',
-            width: '200',
-            visible: true
-        },
-        {
-            label: '是否人工审核',
-            prop: 'auditIsPerson',
-            width: '150',
-            visible: true
-        },
-        {
-            label: '优先级',
-            prop: 'documentLevel',
-            width: '150',
-            visible: true
-        },
-        {
-            label: '单据类型编码',
-            prop: 'documentTypeCode',
-            width: '150',
-            visible: true
-        },
-        {
-            label: '单据类型',
-            prop: 'documentTypeDesc',
-            width: '150',
-            visible: true
-        },
-        {
-            label: '一审',
-            prop: 'auditPostFirst',
-            width: '300',
-            visible: true
-        },
-        {
-            label: '二审',
-            prop: 'auditPostSecond',
-            width: '300',
-            visible: true
-        },
-        {
-            label: '二审生效条件',
-            prop: 'postSecondActiveCondition',
-            width: '200',
-            visible: false
-        },
-        {
-            label: '退单',
-            prop: 'auditPostReject',
-            width: '300',
-            visible: true
-        },
-      {
-        label: '特定岗位条件指标',
-        prop: 'levelMinScore',
-        width: '300',
-        visible: true
-      },
-        {
-            label: '最新修改时间',
-            prop: 'updateTime',
-            width: '150',
-            visible: true
-        },
-        {
-            label: '最新修改人',
-            prop: 'updateBy',
-            width: '150',
-            visible: true
-        },
-        {
-            label: '备注',
-            prop: 'remark',
-            width: '300',
-            visible: true
-        }
-    ]
+    {
+      label: '流程类型 100',
+      prop: 'flowtype',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '业务类型 1000',
+      prop: 'businesstype',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '费用小类 10000',
+      prop: 'costClass',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '销售组织 1300',
+      prop: 'sellOrg',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '集团 1500',
+      prop: 'groupName',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '系统 3000',
+      prop: 'systemCode',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '客户',
+      prop: 'client',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '开票方式',
+      prop: 'invoiceMethodTxt',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '风险等级',
+      prop: 'documentRisk',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '信用等级',
+      prop: 'applicantCredit',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '智能审核结果',
+      prop: 'auditResultCvm',
+      width: '200',
+      visible: true
+    },
+    {
+      label: '是否人工审核',
+      prop: 'auditIsPerson',
+      width: '150',
+      visible: true
+    },
+    {
+      label: '优先级',
+      prop: 'documentLevel',
+      width: '150',
+      visible: true
+    },
+    {
+      label: '单据类型编码',
+      prop: 'documentTypeCode',
+      width: '150',
+      visible: true
+    },
+    {
+      label: '单据类型',
+      prop: 'documentTypeDesc',
+      width: '150',
+      visible: true
+    },
+    {
+      label: '一审',
+      prop: 'auditPostFirst',
+      width: '300',
+      visible: true
+    },
+    {
+      label: '二审',
+      prop: 'auditPostSecond',
+      width: '300',
+      visible: true
+    },
+    {
+      label: '二审生效条件',
+      prop: 'postSecondActiveCondition',
+      width: '200',
+      visible: false
+    },
+    {
+      label: '退单',
+      prop: 'auditPostReject',
+      width: '300',
+      visible: true
+    },
+    {
+      label: '特定岗位条件指标',
+      prop: 'levelMinScore',
+      width: '300',
+      visible: true
+    },
+    {
+      label: '最新修改时间',
+      prop: 'updateTime',
+      width: '150',
+      visible: true
+    },
+    {
+      label: '最新修改人',
+      prop: 'updateBy',
+      width: '150',
+      visible: true
+    },
+    {
+      label: '备注',
+      prop: 'remark',
+      width: '300',
+      visible: true
+    }
+  ]
 })
 // 表格相关数据
 const columnList = ref([
-    {
-        label: '',
-        prop: 'selection',
-        width: '50',
-        visible: true
-    },
-    {
-        label: '序号',
-        prop: 'orderNum',
-        width: '60',
-        visible: true
-    },
+  {
+    label: '',
+    prop: 'selection',
+    width: '50',
+    visible: true
+  },
+  {
+    label: '序号',
+    prop: 'orderNum',
+    width: '60',
+    visible: true
+  },
 
-    {
-        label: '流程类型',
-        prop: 'flowtype',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '业务类型',
-        prop: 'businesstype',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '费用小类',
-        prop: 'costClass',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '销售组织',
-        prop: 'sellOrg',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '集团',
-        prop: 'groupName',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '系统',
-        prop: 'systemCode',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '客户',
-        prop: 'client',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '开票方式',
-        prop: 'invoiceMethodTxt',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '风险等级',
-        prop: 'documentRisk',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '信用等级',
-        prop: 'applicantCredit',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '智能审核结果',
-        prop: 'auditResultCvm',
-        width: '200',
-        visible: true
-    },
-    {
-        label: '是否人工审核',
-        prop: 'auditIsPerson',
-        width: '150',
-        visible: true
-    },
-    {
-        label: '优先级',
-        prop: 'documentLevel',
-        width: '150',
-        visible: true
-    },
-    {
-        label: '单据类型编码',
-        prop: 'documentTypeCode',
-        width: '150',
-        visible: true
-    },
-    {
-        label: '单据类型',
-        prop: 'documentTypeDesc',
-        width: '150',
-        visible: true
-    },
-    {
-        label: '一审',
-        prop: 'auditPostFirst',
-        width: '300',
-        visible: true
-    },
-    {
-        label: '二审',
-        prop: 'auditPostSecond',
-        width: '300',
-        visible: true
-    },
-    {
-        label: '二审生效条件',
-        prop: 'postSecondActiveCondition',
-        width: '200',
-        visible: false
-    },
-    {
-        label: '退单',
-        prop: 'auditPostReject',
-        width: '300',
-        visible: true
-    },
+  {
+    label: '流程类型',
+    prop: 'flowtype',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '业务类型',
+    prop: 'businesstype',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '费用小类',
+    prop: 'costClass',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '销售组织',
+    prop: 'sellOrg',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '集团',
+    prop: 'groupName',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '系统',
+    prop: 'systemCode',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '客户',
+    prop: 'client',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '开票方式',
+    prop: 'invoiceMethodTxt',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '风险等级',
+    prop: 'documentRisk',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '信用等级',
+    prop: 'applicantCredit',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '智能审核结果',
+    prop: 'auditResultCvm',
+    width: '200',
+    visible: true
+  },
+  {
+    label: '是否人工审核',
+    prop: 'auditIsPerson',
+    width: '150',
+    visible: true
+  },
+  {
+    label: '优先级',
+    prop: 'documentLevel',
+    width: '150',
+    visible: true
+  },
+  {
+    label: '单据类型编码',
+    prop: 'documentTypeCode',
+    width: '150',
+    visible: true
+  },
+  {
+    label: '单据类型',
+    prop: 'documentTypeDesc',
+    width: '150',
+    visible: true
+  },
+  {
+    label: '一审',
+    prop: 'auditPostFirst',
+    width: '300',
+    visible: true
+  },
+  {
+    label: '二审',
+    prop: 'auditPostSecond',
+    width: '300',
+    visible: true
+  },
+  {
+    label: '二审生效条件',
+    prop: 'postSecondActiveCondition',
+    width: '200',
+    visible: false
+  },
+  {
+    label: '退单',
+    prop: 'auditPostReject',
+    width: '300',
+    visible: true
+  },
   {
     label: '特定岗位条件指标',
     prop: 'levelMinScore',
     width: '300',
     visible: true
   },
-    {
-        label: '最新修改时间',
-        prop: 'updateTime',
-        width: '150',
-        visible: true
-    },
-    {
-        label: '最新修改人',
-        prop: 'updateBy',
-        width: '150',
-        visible: true
-    },
-    {
-        label: '备注',
-        prop: 'remark',
-        width: '300',
-        visible: true
-    }
+  {
+    label: '最新修改时间',
+    prop: 'updateTime',
+    width: '150',
+    visible: true
+  },
+  {
+    label: '最新修改人',
+    prop: 'updateBy',
+    width: '150',
+    visible: true
+  },
+  {
+    label: '备注',
+    prop: 'remark',
+    width: '300',
+    visible: true
+  }
 ])
 const showLayoutSet = ref(false) // 显示布局配置dialog
 
 /** 用户导入参数 */
 const upload = reactive({
-    // 是否显示弹出层（用户导入）
-    open: false,
-    // 弹出层标题（用户导入）
-    title: '',
-    // 是否禁用上传
-    isUploading: false,
-    // 是否更新已经存在的用户数据
-    updateSupport: 0,
-    // 设置上传的请求头部
-    headers: { Authorization: `Bearer ${getToken()}` },
-    // 上传的地址
-    url: `${import.meta.env.VITE_APP_BASE_API}/work/DocumenSpilit/importData`
+  // 是否显示弹出层（用户导入）
+  open: false,
+  // 弹出层标题（用户导入）
+  title: '',
+  // 是否禁用上传
+  isUploading: false,
+  // 是否更新已经存在的用户数据
+  updateSupport: 0,
+  // 设置上传的请求头部
+  headers: { Authorization: `Bearer ${getToken()}` },
+  // 上传的地址
+  url: `${import.meta.env.VITE_APP_BASE_API}/work/DocumenSpilit/importData`
 })
 
 const data = reactive({
-    form: {},
-    queryParams: {
-        pageNum: 1,
-        pageSize: 10,
-        flowtype: null,
-        businesstype: null,
-        costClass: null,
-        sellOrg: null,
-        groupName: null,
-        systemCode: null,
-        client: null,
-        invoiceMethod: null,
-        invoiceMethodTxt: null,
-        documentRisk: null,
-        applicantCredit: null,
-        auditResultCvm: null,
-        auditIsPerson: null,
-        auditPostFirst: null,
-        auditPostSecond: null,
-        auditPostReject: null,
-        documentLevel: null,
-        fetchDocuParam: null,
-        pendingParam: null
-    },
-    rules: {
-        flowtype: [{ required: true, message: '流程类型不能为空', trigger: 'blur' }],
-        businesstype: [{ required: true, message: '业务类型不能为空', trigger: 'blur' }],
-        costClass: [{ required: true, message: '费用小类不能为空', trigger: 'blur' }],
-        sellOrg: [{ required: true, message: '销售组织不能为空', trigger: 'blur' }],
-        groupName: [{ required: true, message: '集团不能为空', trigger: 'blur' }],
-        systemCode: [{ required: true, message: '系统不能为空', trigger: 'blur' }],
-        client: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
-        invoiceMethodTxt: [{ required: true, message: '开票方式不能为空', trigger: 'blur' }],
-        documentRisk: [{ required: true, message: '单据风险等级不能为空', trigger: 'blur' }],
-        applicantCredit: [{ required: true, message: '申请人信用等级不能为空', trigger: 'blur' }],
-        auditResultCvm: [{ required: true, message: '智能审核结果不能为空', trigger: 'blur' }],
-        auditIsPerson: [{ required: true, message: '是否人工审核不能为空', trigger: 'blur' }],
-        documentLevel: [{ required: true, message: '优先级不能为空', trigger: 'blur' }],
-        documentTypeCode: [{ required: true, message: '单据类型不能为空', trigger: 'blur' }]
-    }
+  form: {},
+  queryParams: {
+    pageNum: 1,
+    pageSize: 10,
+    flowtype: null,
+    businesstype: null,
+    costClass: null,
+    sellOrg: null,
+    groupName: null,
+    systemCode: null,
+    client: null,
+    invoiceMethod: null,
+    invoiceMethodTxt: null,
+    documentRisk: null,
+    applicantCredit: null,
+    auditResultCvm: null,
+    auditIsPerson: null,
+    auditPostFirst: null,
+    auditPostSecond: null,
+    auditPostReject: null,
+    documentLevel: null,
+    fetchDocuParam: null,
+    pendingParam: null
+  },
+  rules: {
+    flowtype: [{ required: true, message: '流程类型不能为空', trigger: 'blur' }],
+    businesstype: [{ required: true, message: '业务类型不能为空', trigger: 'blur' }],
+    costClass: [{ required: true, message: '费用小类不能为空', trigger: 'blur' }],
+    sellOrg: [{ required: true, message: '销售组织不能为空', trigger: 'blur' }],
+    groupName: [{ required: true, message: '集团不能为空', trigger: 'blur' }],
+    systemCode: [{ required: true, message: '系统不能为空', trigger: 'blur' }],
+    client: [{ required: true, message: '客户不能为空', trigger: 'blur' }],
+    invoiceMethodTxt: [{ required: true, message: '开票方式不能为空', trigger: 'blur' }],
+    documentRisk: [{ required: true, message: '单据风险等级不能为空', trigger: 'blur' }],
+    applicantCredit: [{ required: true, message: '申请人信用等级不能为空', trigger: 'blur' }],
+    auditResultCvm: [{ required: true, message: '智能审核结果不能为空', trigger: 'blur' }],
+    auditIsPerson: [{ required: true, message: '是否人工审核不能为空', trigger: 'blur' }],
+    documentLevel: [{ required: true, message: '优先级不能为空', trigger: 'blur' }],
+    documentTypeCode: [{ required: true, message: '单据类型不能为空', trigger: 'blur' }]
+  }
 })
 
 const { queryParams, form, rules } = toRefs(data)
 
 /** 方法 */
 onMounted(() => {
-    _initSetLayout()
-    initTableHeaderDrag() // 初始化拖拽事件
-    initSplitSelect()
+  _initSetLayout()
+  initTableHeaderDrag() // 初始化拖拽事件
+  initSplitSelect()
 })
 
 // 初始化sortable
 function initTableHeaderDrag() {
-    if (sortable) {
-        sortable.destroy()
-    }
-    const el = tableRef.value.$el.querySelector('.el-table__header-wrapper tr')
-    sortable = Sortable.create(el, {
-        animation: 500,
-        onEnd(evt) {
-            const oldItem = tableData.checkedColumnList[evt.oldIndex]
-            tableData.checkedColumnList.splice(evt.oldIndex, 1)
-            tableData.checkedColumnList.splice(evt.newIndex, 0, oldItem)
-            tableData.key = new Date().getTime() // 变更key，强制重绘table。如果不强制变更的话，会出现一些奇奇怪怪的问题，列宽度调整也会出现问题
+  if (sortable) {
+    sortable.destroy()
+  }
+  const el = tableRef.value.$el.querySelector('.el-table__header-wrapper tr')
+  sortable = Sortable.create(el, {
+    animation: 500,
+    onEnd(evt) {
+      const oldItem = tableData.checkedColumnList[evt.oldIndex]
+      tableData.checkedColumnList.splice(evt.oldIndex, 1)
+      tableData.checkedColumnList.splice(evt.newIndex, 0, oldItem)
+      tableData.key = new Date().getTime() // 变更key，强制重绘table。如果不强制变更的话，会出现一些奇奇怪怪的问题，列宽度调整也会出现问题
 
-            nextTick(() => {
-                initTableHeaderDrag() // 因为table被强制重新绘制，因此需要重新监听
-            })
-        }
-    })
+      nextTick(() => {
+        initTableHeaderDrag() // 因为table被强制重新绘制，因此需要重新监听
+      })
+    }
+  })
 }
 function handleHeaderDragend(newWidth, oldWidth, column, event) {
-    for (const item of tableData.checkedColumnList) {
-        if (item.label === column.label) {
-            item.width = newWidth
-        }
+  for (const item of tableData.checkedColumnList) {
+    if (item.label === column.label) {
+      item.width = newWidth
     }
-    initTableHeaderDrag() // 重新注册，防止变更宽度后无法拖动
+  }
+  initTableHeaderDrag() // 重新注册，防止变更宽度后无法拖动
 }
 // 显隐列执行的操作
 function changeCol() {
-    const curShowList = [] // 当前visible的元素的prop列表
-    for (const item of columnList.value) {
-        if (item.visible === true) {
-            curShowList.push({ content: item, tag: false })
-        }
+  const curShowList = [] // 当前visible的元素的prop列表
+  for (const item of columnList.value) {
+    if (item.visible === true) {
+      curShowList.push({ content: item, tag: false })
     }
-    // console.log("curShowList",curShowList)
-    const tempList = []
-    for (const val of tableData.checkedColumnList) {
-        for (const i of curShowList) {
-            if (i.content.prop === val.prop) {
-                i.tag = true
-                tempList.push(val)
-            }
-        }
+  }
+  // console.log("curShowList",curShowList)
+  const tempList = []
+  for (const val of tableData.checkedColumnList) {
+    for (const i of curShowList) {
+      if (i.content.prop === val.prop) {
+        i.tag = true
+        tempList.push(val)
+      }
     }
-    // 检查没加进去的
-    for (const j of curShowList) {
-        if (!j.tag) {
-            tempList.push(j.content)
-        }
+  }
+  // 检查没加进去的
+  for (const j of curShowList) {
+    if (!j.tag) {
+      tempList.push(j.content)
     }
-    tableData.checkedColumnList = tempList
-    // console.log("tableData.checkedColumnList",tableData.checkedColumnList);
-    // console.log("=>",tableData.checkedColumnList);
+  }
+  tableData.checkedColumnList = tempList
+  // console.log("tableData.checkedColumnList",tableData.checkedColumnList);
+  // console.log("=>",tableData.checkedColumnList);
 }
 function _initSetLayout() {
-    // setColumn(tableData.checkedColumnList);
-    getlayout('work_DocumenSpilit').then((res) => {
-        // 查询到了用户自定义布局
-        if (res.msg !== null && res.msg !== undefined) {
-            // 1. 将布局json赋值给checkedColumnList
-            const list = JSON.parse(res.msg)
-            // console.log(typeof (list));
-            // console.log(list);
-            tableData.checkedColumnList = list
-            // 2. 将visible信息给到columnList
-            const visibleList = []
-            for (const item of list) {
-                if (item.visible) {
-                    visibleList.push(item.prop)
-                }
-            }
-            for (const val of columnList.value) {
-                if (!(visibleList.indexOf(val.prop) !== -1)) {
-                    val.visible = false
-                }
-            }
+  // setColumn(tableData.checkedColumnList);
+  getlayout('work_DocumenSpilit').then((res) => {
+    // 查询到了用户自定义布局
+    if (res.msg !== null && res.msg !== undefined) {
+      // 1. 将布局json赋值给checkedColumnList
+      const list = JSON.parse(res.msg)
+      // console.log(typeof (list));
+      // console.log(list);
+      tableData.checkedColumnList = list
+      // 2. 将visible信息给到columnList
+      const visibleList = []
+      for (const item of list) {
+        if (item.visible) {
+          visibleList.push(item.prop)
         }
-        // 未查询到用户自定义布局，用原始布局即可
-    })
+      }
+      for (const val of columnList.value) {
+        if (!(visibleList.indexOf(val.prop) !== -1)) {
+          val.visible = false
+        }
+      }
+    }
+    // 未查询到用户自定义布局，用原始布局即可
+  })
 }
 // 个人保存布局
 function _saveLayoutPersonal() {
-    saveLayoutPersonal(JSON.stringify(tableData.checkedColumnList), 'work_DocumenSpilit').then(
-            (res) => {
-                if (res.code === 200) {
-                    proxy.$modal.notifySuccess(res.msg)
-                } else {
-                    proxy.$modal.notifyError(res.msg)
-                }
-                showPopover.value = false
-            }
-    )
+  saveLayoutPersonal(JSON.stringify(tableData.checkedColumnList), 'work_DocumenSpilit').then(
+    (res) => {
+      if (res.code === 200) {
+        proxy.$modal.notifySuccess(res.msg)
+      } else {
+        proxy.$modal.notifyError(res.msg)
+      }
+      showPopover.value = false
+    }
+  )
 }
 
 // 设置布局模板
 const deptOptions = ref([])
 const layoutDeptId = ref() // 布局模板对应的部门
 function handleLayoutSet() {
-    showLayoutSet.value = true
-    listDept().then((response) => {
-        deptOptions.value = proxy.handleTree(response.data, 'deptId')
-    })
+  showLayoutSet.value = true
+  listDept().then((response) => {
+    deptOptions.value = proxy.handleTree(response.data, 'deptId')
+  })
 }
 // 设置布局模板
 function setTemplate() {
-    getDept(layoutDeptId.value).then((res) => {
-        proxy.$modal.confirm(`模板配置选择的对象为 ${res.data.deptName}`).then(() => {
-            // 发送配置到后端
-            saveLayoutDept(
-                    JSON.stringify(tableData.checkedColumnList),
-                    'work_DocumenSpilit',
-                    layoutDeptId.value
-            ).then((res) => {
-                if (res.code === 200) {
-                    proxy.$modal.notifySuccess(res.msg)
-                } else {
-                    proxy.$modal.notifyError(res.msg)
-                }
-                showLayoutSet.value = false
-                showPopover.value = false
-            })
-        })
+  getDept(layoutDeptId.value).then((res) => {
+    proxy.$modal.confirm(`模板配置选择的对象为 ${res.data.deptName}`).then(() => {
+      // 发送配置到后端
+      saveLayoutDept(
+        JSON.stringify(tableData.checkedColumnList),
+        'work_DocumenSpilit',
+        layoutDeptId.value
+      ).then((res) => {
+        if (res.code === 200) {
+          proxy.$modal.notifySuccess(res.msg)
+        } else {
+          proxy.$modal.notifyError(res.msg)
+        }
+        showLayoutSet.value = false
+        showPopover.value = false
+      })
     })
+  })
 }
 
 /* 判断是否标注出警告行 */
 function tableRowClassName({ row, rowIndex }) {
-    if (row.effectiveLeft < 0) {
-        // console.log("ok: ",row.effectiveLeft)
-        return 'warning-row'
-    }
+  if (row.effectiveLeft < 0) {
+    // console.log("ok: ",row.effectiveLeft)
+    return 'warning-row'
+  }
 
-    return ''
+  return ''
 }
 
 /** 单击选中行数据 */
 function onClickRow(row) {
-    proxy.$refs.tableRef.toggleRowSelection(row)
+  proxy.$refs.tableRef.toggleRowSelection(row)
 }
 /** 保存选中的数据编号 */
 function getRowKey(row) {
-    return row.id // 真理针对具体的id字段名修改
+  return row.id // 真理针对具体的id字段名修改
 }
 
 /** 查询分单规则列表 */
 function getList() {
-    loading.value = true
-    listDocumenSpilit(queryParams.value).then((response) => {
-        DocumenSpilitList.value = response.rows
-        total.value = response.total
-        loading.value = false
-    })
+  loading.value = true
+  listDocumenSpilit(queryParams.value).then((response) => {
+    DocumenSpilitList.value = response.rows
+    total.value = response.total
+    loading.value = false
+  })
 }
 
 // 取消按钮
 function cancel() {
-    open.value = false
-    reset()
+  open.value = false
+  reset()
 }
 
 // 表单重置
 function reset() {
-    form.value = {
-        id: null,
-        flowtype: null,
-        businesstype: null,
-        costClass: null,
-        sellOrg: null,
-        groupName: null,
-        systemCode: null,
-        client: null,
-        invoiceMethod: null,
-        invoiceMethodTxt: null,
-        documentRisk: null,
-        applicantCredit: null,
-        auditResultCvm: null,
-        auditIsPerson: null,
-        auditPostFirst: null,
-        auditPostSecond: null,
-        isPostSecondActive: null,
-        // 二审生效条件
-        postSecondActiveCondition: '0',
-        auditPostReject: null,
-        createBy: null,
-        createTime: null,
-        updateBy: null,
-        updateTime: null,
-        remark: null,
-        isDeleted: null,
-        documentLevel: null,
-        fetchDocuParam: null,
-        pendingParam: null,
-        version: null,
-        flowtypeParam: null,
-        businesstypeParam: null,
-        costClassParam: null,
-        sellOrgParam: null,
-        groupNameParam: null,
-        systemCodeParam: null,
-        clientParam: null,
-        invoiceMethodTxtParam: null,
-        documentRiskParam: null,
-        applicantCreditParam: null,
-        auditResultCvmParam: null,
-      levelMinScore: null,
-      levelMaxScore: null,
-      levelScoreParam: null
-    }
-    proxy.resetForm('DocumenSpilitRef')
-    flowtypeBool.value = false
-    businesstypeBool.value = false
-    costClassBool.value = false
-    sellOrgBool.value = false
-    groupNameBool.value = false
-    systemCodeBool.value = false
-    clientBool.value = false
-    invoiceMethodBool.value = false
-    documentRiskBool.value = false
-    applicantCreditBool.value = false
-    auditResultCvmBool.value = false
+  form.value = {
+    id: null,
+    flowtype: null,
+    businesstype: null,
+    costClass: null,
+    sellOrg: null,
+    groupName: null,
+    systemCode: null,
+    client: null,
+    invoiceMethod: null,
+    invoiceMethodTxt: null,
+    documentRisk: null,
+    applicantCredit: null,
+    auditResultCvm: null,
+    auditIsPerson: null,
+    auditPostFirst: null,
+    auditPostSecond: null,
+    isPostSecondActive: null,
+    // 二审生效条件
+    postSecondActiveCondition: '0',
+    auditPostReject: null,
+    createBy: null,
+    createTime: null,
+    updateBy: null,
+    updateTime: null,
+    remark: null,
+    isDeleted: null,
+    documentLevel: null,
+    fetchDocuParam: null,
+    pendingParam: null,
+    version: null,
+    flowtypeParam: null,
+    businesstypeParam: null,
+    costClassParam: null,
+    sellOrgParam: null,
+    groupNameParam: null,
+    systemCodeParam: null,
+    clientParam: null,
+    invoiceMethodTxtParam: null,
+    documentRiskParam: null,
+    applicantCreditParam: null,
+    auditResultCvmParam: null,
+    levelMinScore: null,
+    levelMaxScore: null,
+    levelScoreParam: null
+  }
+  proxy.resetForm('DocumenSpilitRef')
+  flowtypeBool.value = false
+  businesstypeBool.value = false
+  costClassBool.value = false
+  sellOrgBool.value = false
+  groupNameBool.value = false
+  systemCodeBool.value = false
+  clientBool.value = false
+  invoiceMethodBool.value = false
+  documentRiskBool.value = false
+  applicantCreditBool.value = false
+  auditResultCvmBool.value = false
 }
 
 /** 搜索按钮操作 */
 function handleQuery() {
-    queryParams.value.pageNum = 1
-    getList()
+  queryParams.value.pageNum = 1
+  getList()
 }
 
 /** 重置按钮操作 */
 function resetQuery() {
-    proxy.resetForm('queryRef')
-    handleQuery()
+  proxy.resetForm('queryRef')
+  handleQuery()
 }
 
 // 多选框选中数据
 function handleSelectionChange(selection) {
-    ids.value = selection.map((item) => item.id)
-    secondIds.value = selection.map((item) => item.secondId)
-    single.value = selection.length != 1
-    multiple.value = !selection.length
+  ids.value = selection.map((item) => item.id)
+  secondIds.value = selection.map((item) => item.secondId)
+  single.value = selection.length != 1
+  multiple.value = !selection.length
 }
 
 /** 获取一审、二审、三审 */
 function initSplitSelect() {
-    splitSelect().then((res) => {
-        // let resJson = JSON.parse(res.data);
-        postJson.value = res.data
-        console.log(postJson.value)
-    })
+  splitSelect().then((res) => {
+    // let resJson = JSON.parse(res.data);
+    postJson.value = res.data
+    console.log(postJson.value)
+  })
 }
 
 /** 新增按钮操作 */
 function handleAdd() {
-    reset()
-    getDocumenSpilit().then((response) => {
-        businessOptions.value = response.businesstypes
-        costOptions.value = response.costtypes
-        flowOptions.value = response.flowtypes
-        open.value = true
-        title.value = '添加分单规则'
-    })
+  reset()
+  getDocumenSpilit().then((response) => {
+    businessOptions.value = response.businesstypes
+    costOptions.value = response.costtypes
+    flowOptions.value = response.flowtypes
+    open.value = true
+    title.value = '添加分单规则'
+  })
 }
 
 function handleCost() {}
 /** 修改按钮操作 */
 function handleUpdate(row) {
-    reset()
-    const _id = row.id || ids.value
-    getDocumenSpilit(_id).then((response) => {
-        form.value = response.data
-        form.value.costClass = response.costClassList
-        businessOptions.value = response.businesstypes
-        costOptions.value = response.costtypes
-        flowOptions.value = response.flowtypes
-        open.value = true
-        title.value = '修改分单规则'
-        // 设定几个switch的boolean值
-        if (form.value.flowtype === '通配') {
-            flowtypeBool.value = true
-        }
-        if (form.value.businesstype === '通配') {
-            businesstypeBool.value = true
-        }
-        if (form.value.costClass && form.value.costClass[0] === '通配') {
-            costClassBool.value = true
-        }
-        if (form.value.sellOrg === '通配') {
-            sellOrgBool.value = true
-        }
-        if (form.value.groupName === '通配') {
-            groupNameBool.value = true
-        }
-        if (form.value.systemCode === '通配') {
-            systemCodeBool.value = true
-        }
-        if (form.value.client === '通配') {
-            clientBool.value = true
-        }
-        if (form.value.invoiceMethodTxt === '通配') {
-            invoiceMethodBool.value = true
-        }
-        if (form.value.documentRisk === '通配') {
-            documentRiskBool.value = true
-        }
-        if (form.value.applicantCredit === '通配') {
-            applicantCreditBool.value = true
-        }
-        if (form.value.auditResultCvm === '通配') {
-            auditResultCvmBool.value = true
-        }
-    })
+  reset()
+  const _id = row.id || ids.value
+  getDocumenSpilit(_id).then((response) => {
+    form.value = response.data
+    form.value.costClass = response.costClassList
+    businessOptions.value = response.businesstypes
+    costOptions.value = response.costtypes
+    flowOptions.value = response.flowtypes
+    open.value = true
+    title.value = '修改分单规则'
+    // 设定几个switch的boolean值
+    if (form.value.flowtype === '通配') {
+      flowtypeBool.value = true
+    }
+    if (form.value.businesstype === '通配') {
+      businesstypeBool.value = true
+    }
+    if (form.value.costClass && form.value.costClass[0] === '通配') {
+      costClassBool.value = true
+    }
+    if (form.value.sellOrg === '通配') {
+      sellOrgBool.value = true
+    }
+    if (form.value.groupName === '通配') {
+      groupNameBool.value = true
+    }
+    if (form.value.systemCode === '通配') {
+      systemCodeBool.value = true
+    }
+    if (form.value.client === '通配') {
+      clientBool.value = true
+    }
+    if (form.value.invoiceMethodTxt === '通配') {
+      invoiceMethodBool.value = true
+    }
+    if (form.value.documentRisk === '通配') {
+      documentRiskBool.value = true
+    }
+    if (form.value.applicantCredit === '通配') {
+      applicantCreditBool.value = true
+    }
+    if (form.value.auditResultCvm === '通配') {
+      auditResultCvmBool.value = true
+    }
+  })
 }
 /** 提交按钮 */
 function submitForm() {
-    proxy.$refs.DocumenSpilitRef.validate((valid) => {
-        if (valid) {
-            if (form.value.id != null) {
-                updateDocumenSpilit(form.value).then(() => {
-                    proxy.$modal.notifySuccess('修改成功')
-                    open.value = false
-                    getList()
-                })
-            } else {
-                addDocumenSpilit(form.value).then(() => {
-                    proxy.$modal.notifySuccess('新增成功')
-                    open.value = false
-                    getList()
-                })
-            }
-        }
-    })
+  proxy.$refs.DocumenSpilitRef.validate((valid) => {
+    if (valid) {
+      if (form.value.id != null) {
+        updateDocumenSpilit(form.value).then(() => {
+          proxy.$modal.notifySuccess('修改成功')
+          open.value = false
+          getList()
+        })
+      } else {
+        addDocumenSpilit(form.value).then(() => {
+          proxy.$modal.notifySuccess('新增成功')
+          open.value = false
+          getList()
+        })
+      }
+    }
+  })
 }
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-    const _secondIds = row.id || secondIds.value
-    console.log(_secondIds)
-    proxy.$modal
-            .confirm('是否确认删除')
-            .then(function () {
-                return delDocumenSpilit(_secondIds)
-            })
-            .then(() => {
-                getList()
-                proxy.$modal.notifySuccess('删除成功')
-            })
-            .catch(() => {})
+  const _secondIds = row.id || secondIds.value
+  console.log(_secondIds)
+  proxy.$modal
+    .confirm('是否确认删除')
+    .then(function () {
+      return delDocumenSpilit(_secondIds)
+    })
+    .then(() => {
+      getList()
+      proxy.$modal.notifySuccess('删除成功')
+    })
+    .catch(() => {})
 }
 
 /** 导出按钮操作 */
 function handleExport() {
-    proxy.download(
-            'work/DocumenSpilit/export',
-            {
-                ...queryParams.value
-            },
-            `分单规则_${new Date().getTime()}.xlsx`
-    )
+  proxy.download(
+    'work/DocumenSpilit/export',
+    {
+      ...queryParams.value
+    },
+    `分单规则_${new Date().getTime()}.xlsx`
+  )
 }
 
 /** 打开详细drawer */
 function onOpenDetail(row) {
-    reset()
-    const _id = row.id || ids.value
-    getDocumenSpilit(_id).then((response) => {
-        form.value = response.data
-        showDetail.value = true
-    })
+  reset()
+  const _id = row.id || ids.value
+  getDocumenSpilit(_id).then((response) => {
+    form.value = response.data
+    showDetail.value = true
+  })
 }
 /** 关闭详细drawer */
 function onCancelDetail() {
-    showDetail.value = false
+  showDetail.value = false
 }
 
 /** 导入按钮操作 */
 function handleImport() {
-    upload.title = '分单规则导入'
-    upload.open = true
+  upload.title = '分单规则导入'
+  upload.open = true
 }
 /** 下载模板操作 */
 function importTemplate() {
-    proxy.download(
-            'work/DocumenSpilit/importTemplate',
-            {},
-            `DocumenSpilit_template_${new Date().getTime()}.xlsx`
-    )
+  proxy.download(
+    'work/DocumenSpilit/importTemplate',
+    {},
+    `DocumenSpilit_template_${new Date().getTime()}.xlsx`
+  )
 }
 /** 文件上传中处理 */
 const handleFileUploadProgress = (event, file, fileList) => {
-    upload.isUploading = true
+  upload.isUploading = true
 }
 /** 文件上传成功处理 */
 const handleFileSuccess = (response, file, fileList) => {
-    upload.open = false
-    upload.isUploading = false
-    proxy.$refs.uploadRef.handleRemove(file)
-    proxy.$alert(
-            `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${response.msg}</div>`,
-            '导入结果',
-            { dangerouslyUseHTMLString: true }
-    )
-    getList()
+  upload.open = false
+  upload.isUploading = false
+  proxy.$refs.uploadRef.handleRemove(file)
+  proxy.$alert(
+    `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${response.msg}</div>`,
+    '导入结果',
+    { dangerouslyUseHTMLString: true }
+  )
+  getList()
 }
 /** 提交上传文件 */
 function submitFileForm() {
-    proxy.$refs.uploadRef.submit()
+  proxy.$refs.uploadRef.submit()
 }
 // 通配的转换
 function onSwitchflowtypeBool() {
-    if (flowtypeBool.value) {
-        form.value.flowtype = '通配'
-    } else {
-        form.value.flowtype = null
-    }
+  if (flowtypeBool.value) {
+    form.value.flowtype = '通配'
+  } else {
+    form.value.flowtype = null
+  }
 }
 function onSwitchbusinesstypeBool() {
-    if (businesstypeBool.value) {
-        form.value.businesstype = '通配'
-    } else {
-        form.value.businesstype = null
-    }
+  if (businesstypeBool.value) {
+    form.value.businesstype = '通配'
+  } else {
+    form.value.businesstype = null
+  }
 }
 function onSwitchcostClassBool() {
-    if (costClassBool.value) {
-        form.value.costClass = ['通配']
-    } else {
-        form.value.costClass = []
-    }
+  if (costClassBool.value) {
+    form.value.costClass = ['通配']
+  } else {
+    form.value.costClass = []
+  }
 }
 function onSwitchsellOrgBool() {
-    if (sellOrgBool.value) {
-        form.value.sellOrg = '通配'
-    } else {
-        form.value.sellOrg = null
-    }
+  if (sellOrgBool.value) {
+    form.value.sellOrg = '通配'
+  } else {
+    form.value.sellOrg = null
+  }
 }
 function onSwitchgroupNameBool() {
-    if (groupNameBool.value) {
-        form.value.groupName = '通配'
-    } else {
-        form.value.groupName = null
-    }
+  if (groupNameBool.value) {
+    form.value.groupName = '通配'
+  } else {
+    form.value.groupName = null
+  }
 }
 function onSwitchsystemCodeBool() {
-    if (systemCodeBool.value) {
-        form.value.systemCode = '通配'
-    } else {
-        form.value.systemCode = null
-    }
+  if (systemCodeBool.value) {
+    form.value.systemCode = '通配'
+  } else {
+    form.value.systemCode = null
+  }
 }
 function onSwitchclientBool() {
-    if (clientBool.value) {
-        form.value.client = '通配'
-    } else {
-        form.value.client = null
-    }
+  if (clientBool.value) {
+    form.value.client = '通配'
+  } else {
+    form.value.client = null
+  }
 }
 function onSwitchinvoiceMethodBool() {
-    if (invoiceMethodBool.value) {
-        form.value.invoiceMethodTxt = '通配'
-    } else {
-        form.value.invoiceMethodTxt = null
-    }
+  if (invoiceMethodBool.value) {
+    form.value.invoiceMethodTxt = '通配'
+  } else {
+    form.value.invoiceMethodTxt = null
+  }
 }
 function onSwitchdocumentRiskBool() {
-    if (documentRiskBool.value) {
-        form.value.documentRisk = '通配'
-    } else {
-        form.value.documentRisk = null
-    }
+  if (documentRiskBool.value) {
+    form.value.documentRisk = '通配'
+  } else {
+    form.value.documentRisk = null
+  }
 }
 function onSwitchapplicantCreditBool() {
-    if (applicantCreditBool.value) {
-        form.value.applicantCredit = '通配'
-    } else {
-        form.value.applicantCredit = null
-    }
+  if (applicantCreditBool.value) {
+    form.value.applicantCredit = '通配'
+  } else {
+    form.value.applicantCredit = null
+  }
 }
 function onSwitchauditResultCvmBool() {
-    if (auditResultCvmBool.value) {
-        form.value.auditResultCvm = '通配'
-    } else {
-        form.value.auditResultCvm = null
-    }
+  if (auditResultCvmBool.value) {
+    form.value.auditResultCvm = '通配'
+  } else {
+    form.value.auditResultCvm = null
+  }
 }
 
 // 单据类型编码发生改变后，级联修改到单据类型上
 function onChangeDocumentType() {
-    documentTypeList.value.forEach(function (item) {
-        if (item.documentTypeCode === form.value.documentTypeCode) {
-            form.value.documentTypeDesc = item.documentTypeDesc
-        }
-    })
+  documentTypeList.value.forEach(function (item) {
+    if (item.documentTypeCode === form.value.documentTypeCode) {
+      form.value.documentTypeDesc = item.documentTypeDesc
+    }
+  })
 }
 
 // 表格高度动态变化
 const tableHeight = ref(500)
 const calculateFirstSectionHeight = () => {
-    // 获取当前窗口的高度
-    const windowHeight = window.innerHeight
-    // 偏移量，即需要减去的像素值
-    const offset = 250
-    // 转换为字符串，并添加单位 'px'，将
-    tableHeight.value = `${windowHeight - offset}px`
-    // 打印高度
-    console.log(tableHeight.value)
+  // 获取当前窗口的高度
+  const windowHeight = window.innerHeight
+  // 偏移量，即需要减去的像素值
+  const offset = 250
+  // 转换为字符串，并添加单位 'px'，将
+  tableHeight.value = `${windowHeight - offset}px`
+  // 打印高度
+  console.log(tableHeight.value)
 }
 
 onMounted(() => {
-    // 调用 calculateFirstSectionHeight 函数来计算并更新第一部分的 高
-    calculateFirstSectionHeight()
-    // 使用 window.addEventListener 监听窗口大小变化事件，在窗口大小发生变化时自动重新计算和更新第一部分的高度。
-    window.addEventListener('resize', calculateFirstSectionHeight)
+  // 调用 calculateFirstSectionHeight 函数来计算并更新第一部分的 高
+  calculateFirstSectionHeight()
+  // 使用 window.addEventListener 监听窗口大小变化事件，在窗口大小发生变化时自动重新计算和更新第一部分的高度。
+  window.addEventListener('resize', calculateFirstSectionHeight)
 })
 
 onBeforeUnmount(() => {
-    // 取消监听窗口大小变化事件，以避免出现内存泄漏。
-    window.removeEventListener('resize', calculateFirstSectionHeight)
+  // 取消监听窗口大小变化事件，以避免出现内存泄漏。
+  window.removeEventListener('resize', calculateFirstSectionHeight)
 })
 
 onMounted(() => {
-    getList()
-    // 获取单据类型主数据
-    listAllWorkDocumenMdata().then((response) => {
-        documentTypeList.value = response.data
-    })
+  getList()
+  // 获取单据类型主数据
+  listAllWorkDocumenMdata().then((response) => {
+    documentTypeList.value = response.data
+  })
 })
 </script>
 

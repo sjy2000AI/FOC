@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.diff.mapper.MdmKmisCsMapper">
+
+    <resultMap id="MdmKmisCsResultMap" type="cn.wilmar.diff.api.domain.MdmKmisCs">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+            <result property="gjahr" column="gjahr" jdbcType="INTEGER"/>
+            <result property="spart" column="spart" jdbcType="VARCHAR"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="csid" column="csid" jdbcType="VARCHAR"/>
+            <result property="cscode" column="cscode" jdbcType="VARCHAR"/>
+            <result property="cstext" column="cstext" jdbcType="VARCHAR"/>
+            <result property="ztype" column="ztype" jdbcType="VARCHAR"/>
+            <result property="cname" column="cname" jdbcType="VARCHAR"/>
+            <result property="cdate" column="cdate" jdbcType="VARCHAR"/>
+            <result property="ctims" column="ctims" jdbcType="VARCHAR"/>
+            <result property="cstype" column="cstype" jdbcType="VARCHAR"/>
+            <result property="changeAt" column="change_at" jdbcType="TIMESTAMP"/>
+            <result property="billid" column="billid" jdbcType="VARCHAR"/>
+            <result property="sno" column="sno" jdbcType="VARCHAR"/>
+            <result property="logId" column="log_id" jdbcType="BIGINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Mdm_Kmis_Cs_Column_List">
+        id,vkorg,vtweg,
+        gjahr,spart,kunnr,
+        csid,cscode,cstext,
+        ztype,cname,cdate,
+        ctims,cstype,change_at,
+        billid,sno,log_id,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        insert into mdm_kmis_cs(
+        vkorg, vtweg, gjahr, spart, kunnr,
+        csid, cscode,cstext,ztype, cname,
+        cdate, ctims, cstype, change_at, billid,
+        sno, log_id, create_by, update_by
+        )
+        values
+        <foreach collection="list" item="item" separator=','>
+            (#{item.vkorg},#{item.vtweg},#{item.gjahr},#{item.spart},#{item.kunnr},
+            #{item.csid},#{item.cscode},#{item.cstext},#{item.ztype},#{item.cname},
+            #{item.cdate},#{item.ctims},#{item.cstype},#{item.changeAt},#{item.billid},
+            #{item.sno},#{item.logId},#{item.createBy},#{item.updateBy})
+        </foreach>
+        on duplicate key update
+        gjahr = VALUES(gjahr),
+        cscode = VALUES(cscode),
+        cstext = VALUES(cstext),
+        ztype = VALUES(ztype),
+        cstype = VALUES(cstype),
+        log_id = VALUES(log_id)
+    </insert>
+
+</mapper>

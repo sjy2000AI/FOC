@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmCustomerAreaMapper">
+
+    <resultMap id="CustAreaResult" type="com.ruoyi.system.api.domain.MdmCustomerArea">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="CHAR"/>
+        <result property="kkber" column="kkber" jdbcType="CHAR"/>
+        <result property="kkbtx" column="kkbtx" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustAreaSelectList">
+        select id,
+               kunnr,
+               bukrs,
+               kkber,
+               kkbtx,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_customer_area
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_area(
+        kunnr,bukrs,
+        kkber,kkbtx,create_by,
+        create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.kunnr}, #{item.bukrs},
+            #{item.kkber}, #{item.kkbtx}, #{item.createBy},
+            sysdate(), #{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        kunnr = values(kunnr),
+        bukrs = values(bukrs),
+        kkber = values(kkber),
+        kkbtx = values(kkbtx),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

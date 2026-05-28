@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapSoItemCondMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapSoItemCond">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+        <result property="kposn" column="kposn" jdbcType="VARCHAR"/>
+        <result property="kschl" column="kschl" jdbcType="VARCHAR"/>
+        <result property="kawrt" column="kawrt" jdbcType="DECIMAL"/>
+        <result property="kbetr" column="kbetr" jdbcType="DECIMAL"/>
+        <result property="waers" column="waers" jdbcType="VARCHAR"/>
+        <result property="kpein" column="kpein" jdbcType="VARCHAR"/>
+        <result property="kmein" column="kmein" jdbcType="VARCHAR"/>
+        <result property="kumza" column="kumza" jdbcType="VARCHAR"/>
+        <result property="kumne" column="kumne" jdbcType="VARCHAR"/>
+        <result property="knumh" column="knumh" jdbcType="VARCHAR"/>
+        <result property="kwert" column="kwert" jdbcType="DECIMAL"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vbeln,kposn,kschl,
+        kawrt,kbetr,waers,
+        kpein,kmein,kumza,
+        kumne,knumh,kwert,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_so_item_cond(
+        vbeln,kposn,kschl,
+        kawrt,kbetr,waers,
+        kpein,kmein,kumza,
+        kumne,knumh,kwert,
+        create_by,create_time,update_by,
+        update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vbeln},#{item.kposn},#{item.kschl},
+            #{item.kawrt},#{item.kbetr},#{item.waers},
+            #{item.kpein},#{item.kmein},#{item.kumza},
+            #{item.kumne},#{item.knumh},#{item.kwert},
+            #{item.createBy}, sysdate(),
+            #{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        vbeln = values(vbeln),
+        kposn = values(kposn),
+        kschl = values(kschl),
+        kawrt = values(kawrt),
+        kbetr = values(kbetr),
+        waers = values(waers),
+        kpein = values(kpein),
+        kmein = values(kmein),
+        kumza = values(kumza),
+        kumne = values(kumne),
+        knumh = values(knumh),
+        kwert = values(kwert),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

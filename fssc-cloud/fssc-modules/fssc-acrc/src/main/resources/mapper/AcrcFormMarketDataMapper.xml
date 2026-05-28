@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormMarketDataMapper">
+
+    <resultMap id="MarketDataMap" type="cn.wilmar.acrc.api.domain.AcrcFormMarketData">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+        <result property="acctStatus" column="acct_status" jdbcType="VARCHAR"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="stmtAmt" column="stmt_amt" jdbcType="DECIMAL"/>
+        <result property="stmtTotalAmt" column="stmt_total_amt" jdbcType="DECIMAL"/>
+        <result property="voucherType" column="voucher_type" jdbcType="VARCHAR"/>
+        <result property="voucherTypeTxt" column="voucher_type_txt" jdbcType="VARCHAR"/>
+        <result property="store" column="store" jdbcType="VARCHAR"/>
+        <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+        <result property="sendToTxt" column="send_to_txt" jdbcType="VARCHAR"/>
+        <result property="rrDate" column="rr_date" jdbcType="TIMESTAMP"/>
+        <result property="poNo" column="po_no" jdbcType="VARCHAR"/>
+        <result property="mrNo" column="mr_no" jdbcType="VARCHAR"/>
+        <result property="goods" column="goods" jdbcType="VARCHAR"/>
+        <result property="goodsTxt" column="goods_txt" jdbcType="VARCHAR"/>
+        <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+        <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+        <result property="amount" column="amount" jdbcType="DECIMAL"/>
+        <result property="amtInbox" column="amt_inbox" jdbcType="DECIMAL"/>
+        <result property="price" column="price" jdbcType="DECIMAL"/>
+        <result property="priceInbox" column="price_inbox" jdbcType="DECIMAL"/>
+        <result property="tax" column="tax" jdbcType="VARCHAR"/>
+        <result property="priceBefDiscExtax" column="price_bef_disc_extax" jdbcType="DECIMAL"/>
+        <result property="priceAftDiscExtax" column="price_aft_disc_extax" jdbcType="DECIMAL"/>
+        <result property="priceBefDisc" column="price_bef_disc" jdbcType="DECIMAL"/>
+        <result property="priceAftDisc" column="price_aft_disc" jdbcType="DECIMAL"/>
+        <result property="deductPoint" column="deduct_point" jdbcType="VARCHAR"/>
+        <result property="sapDeductPoint" column="sap_deduct_point" jdbcType="DECIMAL"/>
+        <result property="expenseName" column="expense_name" jdbcType="VARCHAR"/>
+        <result property="comments" column="comments" jdbcType="VARCHAR"/>
+        <result property="sapCust" column="sap_cust" jdbcType="VARCHAR"/>
+        <result property="salesOrder" column="sales_order" jdbcType="VARCHAR"/>
+        <result property="bolNo" column="bol_no" jdbcType="VARCHAR"/>
+        <result property="diffMoney" column="diff_money" jdbcType="DECIMAL"/>
+        <result property="diffPrice" column="diff_price" jdbcType="DECIMAL"/>
+        <result property="diffAmt" column="diff_amt" jdbcType="DECIMAL"/>
+        <result property="diffMinAmt" column="diff_min_amt" jdbcType="DECIMAL"/>
+        <result property="bearer" column="bearer" jdbcType="VARCHAR"/>
+        <result property="virtualNo" column="virtual_no" jdbcType="VARCHAR"/>
+        <result property="fetchNo" column="fetch_no" jdbcType="VARCHAR"/>
+        <result property="matchNo" column="match_no" jdbcType="VARCHAR"/>
+        <result property="sourceType" column="source_type" jdbcType="VARCHAR"/>
+        <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+        <result property="acctStatusTxt" column="acct_status_txt" jdbcType="VARCHAR"/>
+        <result property="expenseNo" column="expense_no" jdbcType="VARCHAR"/>
+        <result property="isDelete" column="is_delete" jdbcType="TINYINT"/>
+        <result property="origPrice" column="orig_price" jdbcType="DECIMAL"/>
+        <result property="promPrice" column="prom_price" jdbcType="DECIMAL"/>
+        <result property="saleTo" column="sale_to" jdbcType="VARCHAR"/>
+        <result property="saleToTxt" column="sale_to_txt" jdbcType="VARCHAR"/>
+        <result property="slNo" column="sl_no" jdbcType="VARCHAR"/>
+        <result property="deleteReason" column="delete_reason" jdbcType="VARCHAR"/>
+        <result property="deleteTime" column="delete_time" jdbcType="VARCHAR"/>
+        <result property="slDele" column="sl_dele" jdbcType="VARCHAR"/>
+        <result property="deleteBy" column="delete_by" jdbcType="VARCHAR"/>
+        <result property="sgbz" column="sgbz" jdbcType="VARCHAR"/>
+        <result property="slDataType" column="sl_data_type" jdbcType="VARCHAR"/>
+        <result property="basePrice" column="base_price" jdbcType="DECIMAL"/>
+        <result property="sourceSysId" column="source_sys_id" jdbcType="VARCHAR"/>
+        <result property="shsl" column="shsl" jdbcType="DECIMAL"/>
+        <result property="mtchReason" column="mtch_reason" jdbcType="VARCHAR"/>
+        <result property="mtchReasonTxt" column="mtch_reason_txt" jdbcType="VARCHAR"/>
+        <result property="orderMtchReason" column="order_mtch_reason" jdbcType="VARCHAR"/>
+        <result property="orderMtchReasonTxt" column="order_mtch_reason_txt" jdbcType="VARCHAR"/>
+        <result property="barCode" column="bar_code" jdbcType="VARCHAR"/>
+        <result property="sumAmount" column="sum_amount" jdbcType="DECIMAL"/>
+        <result property="mergeUuid" column="merge_uuid" jdbcType="VARCHAR"/>
+        <result property="isMerge" column="is_merge" jdbcType="TINYINT"/>
+        <result property="uploadBy" column="upload_by" jdbcType="VARCHAR"/>
+        <result property="uploadByTxt" column="upload_by_txt" jdbcType="VARCHAR"/>
+        <result property="uploadTime" column="upload_time" jdbcType="TIMESTAMP"/>
+        <result property="operationType" column="operation_type" jdbcType="VARCHAR"/>
+        <result property="operationTypeTxt" column="operation_type_txt" jdbcType="VARCHAR"/>
+        <result property="mtchKey" column="mtch_key" jdbcType="VARCHAR"/>
+        <result property="mtchReasonRemark" column="mtch_reason_remark" jdbcType="VARCHAR"/>
+        <result property="mtchMode" column="mtch_mode" jdbcType="TINYINT"/>
+        <result property="minUnitNum" column="min_unit_num" jdbcType="DECIMAL"/>
+        <result property="minUnit" column="min_unit" jdbcType="VARCHAR"/>
+        <result property="groupNo" column="group_no" jdbcType="INTEGER"/>
+        <result property="productLine" column="product_line" jdbcType="VARCHAR"/>
+        <result property="settlementUnit" column="settlement_unit" jdbcType="VARCHAR"/>
+        <result property="packUnit" column="pack_unit" jdbcType="VARCHAR"/>
+        <result property="acctUnit" column="acct_unit" jdbcType="VARCHAR"/>
+        <result property="acctNum" column="acct_num" jdbcType="DECIMAL"/>
+        <result property="sysCode" column="sys_code" jdbcType="VARCHAR"/>
+        <result property="sysTxt" column="sys_txt" jdbcType="VARCHAR"/>
+        <result property="bu" column="bu" jdbcType="VARCHAR"/>
+        <result property="buTxt" column="bu_txt" jdbcType="VARCHAR"/>
+        <result property="grpDesc" column="grp_desc" jdbcType="VARCHAR"/>
+        <result property="fixedQuanPack" column="fixed_quan_pack" jdbcType="VARCHAR"/>
+        <result property="contractStartDate" column="contract_start_date" jdbcType="DATE"/>
+        <result property="contractEndDate" column="contract_end_date" jdbcType="DATE"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="manualInvoiceNo" column="manual_invoice_no" jdbcType="VARCHAR"/>
+        <result property="matchedQuantityFlag" column="matched_quantity_flag" jdbcType="INTEGER"/>
+        <result property="matchedSingleSideFlag" column="matched_single_side_flag" jdbcType="INTEGER"/>
+        <result property="quantityTolerance" column="quantity_tolerance" jdbcType="DECIMAL"/>
+    </resultMap>
+
+    <sql id="Market_Data_List">
+        id,doc_no,acct_status,
+        batch_no,stmt_amt,stmt_total_amt,
+        voucher_type,voucher_type_txt,store,
+        send_to,send_to_txt,rr_date,
+        po_no,mr_no,goods,
+        goods_txt,mrtl,mrtl_txt,
+        amount,amt_inbox,price,
+        price_inbox,tax,price_bef_disc_extax,
+        price_aft_disc_extax,price_bef_disc,price_aft_disc,
+        deduct_point,sap_deduct_point,expense_name,
+        comments,sap_cust,sales_order,
+        bol_no,diff_money,diff_price,
+        diff_amt,diff_min_amt,bearer,virtual_no,
+        fetch_no,match_no,source_type,
+        sales_org,acct_status_txt,expense_no,
+        is_delete,orig_price,prom_price,
+        sale_to,sale_to_txt,sl_no,
+        delete_reason,delete_time,
+        sl_dele,delete_by,sgbz,
+        sl_data_type,base_price,source_sys_id,
+        shsl,mtch_reason,mtch_reason_txt,
+        order_mtch_reason,order_mtch_reason_txt,bar_code,
+        sum_amount,merge_uuid,is_merge,
+        upload_by,upload_by_txt,
+        upload_time,operation_type,operation_type_txt,
+        mtch_key,mtch_reason_remark,mtch_mode,min_unit_num,min_unit,group_no,
+        product_line,settlement_unit,pack_unit,acct_unit,acct_num,
+        sys_code,sys_txt,bu,bu_txt,grp_desc,
+        fixed_quan_pack,contract_start_date,contract_end_date,
+        create_by,create_time,update_by,
+        update_time,manual_invoice_no,matched_quantity_flag,
+        quantity_tolerance,matched_single_side_flag
+    </sql>
+
+    <insert id="coverMarketData" useGeneratedKeys="true" keyProperty="id" parameterType="java.util.List">
+        insert into acrc_form_market_data(
+        id,doc_no,acct_status,
+        batch_no,stmt_amt,stmt_total_amt,
+        voucher_type,voucher_type_txt,store,
+        send_to,send_to_txt,rr_date,
+        po_no,mr_no,goods,
+        goods_txt,mrtl,mrtl_txt,
+        amount,amt_inbox,price,
+        price_inbox,tax,price_bef_disc_extax,
+        price_aft_disc_extax,price_bef_disc,price_aft_disc,
+        deduct_point,sap_deduct_point,expense_name,
+        comments,sap_cust,sales_order,
+        bol_no,diff_money,diff_price,
+        diff_amt,diff_min_amt,bearer,virtual_no,
+        fetch_no,match_no,source_type,
+        sales_org,acct_status_txt,expense_no,
+        is_delete,orig_price,prom_price,
+        sale_to,sale_to_txt,sl_no,
+        delete_reason,delete_time,
+        sl_dele,delete_by,sgbz,
+        sl_data_type,base_price,source_sys_id,
+        shsl,mtch_reason,mtch_reason_txt,
+        order_mtch_reason,order_mtch_reason_txt,bar_code,
+        sum_amount,merge_uuid,is_merge,
+        upload_by,upload_by_txt,
+        upload_time,operation_type,operation_type_txt,
+        mtch_key,mtch_reason_remark,mtch_mode,min_unit_num,min_unit,group_no,
+        product_line,settlement_unit,pack_unit,acct_unit,acct_num,
+        sys_code,sys_txt,bu,bu_txt,grp_desc,
+        fixed_quan_pack,contract_start_date, contract_end_date,
+        create_by,create_time,update_by,
+        update_time,matched_quantity_flag,quantity_tolerance,matched_single_side_flag
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.id},
+            #{item.docNo},
+            #{item.acctStatus},
+            #{item.batchNo},
+            #{item.stmtAmt},
+            #{item.stmtTotalAmt},
+            #{item.voucherType},
+            #{item.voucherTypeTxt},
+            #{item.store},
+            #{item.sendTo},
+            #{item.sendToTxt},
+            #{item.rrDate},
+            #{item.poNo},
+            #{item.mrNo},
+            #{item.goods},
+            #{item.goodsTxt},
+            #{item.mrtl},
+            #{item.mrtlTxt},
+            #{item.amount},
+            #{item.amtInbox},
+            #{item.price},
+            #{item.priceInbox},
+            #{item.tax},
+            #{item.priceBefDiscExtax},
+            #{item.priceAftDiscExtax},
+            #{item.priceBefDisc},
+            #{item.priceAftDisc},
+            #{item.deductPoint},
+            #{item.sapDeductPoint},
+            #{item.expenseName},
+            #{item.comments},
+            #{item.sapCust},
+            #{item.salesOrder},
+            #{item.bolNo},
+            #{item.diffMoney},
+            #{item.diffPrice},
+            #{item.diffAmt},
+            #{item.diffMinAmt},
+            #{item.bearer},
+            #{item.virtualNo},
+            #{item.fetchNo},
+            #{item.matchNo},
+            #{item.sourceType},
+            #{item.salesOrg},
+            #{item.acctStatusTxt},
+            #{item.expenseNo},
+            #{item.isDelete},
+            #{item.origPrice},
+            #{item.promPrice},
+            #{item.saleTo},
+            #{item.saleToTxt},
+            #{item.slNo},
+            #{item.deleteReason},
+            #{item.deleteTime},
+            #{item.slDele},
+            #{item.deleteBy},
+            #{item.sgbz},
+            #{item.slDataType},
+            #{item.basePrice},
+            #{item.sourceSysId},
+            #{item.shsl},
+            #{item.mtchReason},
+            #{item.mtchReasonTxt},
+            #{item.orderMtchReason},
+            #{item.orderMtchReasonTxt},
+            #{item.barCode},
+            #{item.sumAmount},
+            #{item.mergeUuid},
+            #{item.isMerge},
+            #{item.uploadBy},
+            #{item.uploadByTxt},
+            #{item.uploadTime},
+            #{item.operationType},
+            #{item.operationTypeTxt},
+            #{item.mtchKey},
+            #{item.mtchReasonRemark},
+            #{item.mtchMode},
+            #{item.minUnitNum},
+            #{item.minUnit},
+            #{item.groupNo},
+            #{item.productLine},
+            #{item.settlementUnit},
+            #{item.packUnit},
+            #{item.acctUnit},
+            #{item.acctNum},
+            #{item.sysCode},
+            #{item.sysTxt},
+            #{item.bu},
+            #{item.buTxt},
+            #{item.grpDesc},
+            #{item.fixedQuanPack},
+            #{item.contractStartDate},
+            #{item.contractEndDate},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate(),
+            #{item.matchedQuantityFlag},
+            #{item.quantityTolerance},
+            #{item.matchedSingleSideFlag}
+            )
+        </foreach>
+        on duplicate key
+        update
+        doc_no = values(doc_no),
+        acct_status = values(acct_status),
+        batch_no = values(batch_no),
+        stmt_amt = values(stmt_amt),
+        stmt_total_amt = values(stmt_total_amt),
+        voucher_type = values(voucher_type),
+        voucher_type_txt = values(voucher_type_txt),
+        store = values(store),
+        send_to = values(send_to),
+        send_to_txt = values(send_to_txt),
+        rr_date = values(rr_date),
+        po_no = values(po_no),
+        mr_no = values(mr_no),
+        goods = values(goods),
+        goods_txt = values(goods_txt),
+        mrtl = values(mrtl),
+        mrtl_txt = values(mrtl_txt),
+        amount = values(amount),
+        amt_inbox = values(amt_inbox),
+        price = values(price),
+        price_inbox = values(price_inbox),
+        tax = values(tax),
+        price_bef_disc_extax = values(price_bef_disc_extax),
+        price_aft_disc_extax = values(price_aft_disc_extax),
+        price_bef_disc = values(price_bef_disc),
+        price_aft_disc = values(price_aft_disc),
+        deduct_point = values(deduct_point),
+        sap_deduct_point = values(sap_deduct_point),
+        expense_name = values(expense_name),
+        comments = values(comments),
+        sap_cust = values(sap_cust),
+        sales_order = values(sales_order),
+        bol_no = values(bol_no),
+        diff_money = values(diff_money),
+        diff_price = values(diff_price),
+        diff_amt = values(diff_amt),
+        diff_min_amt = values(diff_min_amt),
+        bearer = values(bearer),
+        virtual_no = values(virtual_no),
+        fetch_no = values(fetch_no),
+        match_no = values(match_no),
+        source_type = values(source_type),
+        sales_org = values(sales_org),
+        acct_status_txt = values(acct_status_txt),
+        expense_no = values(expense_no),
+        is_delete = values(is_delete),
+        orig_price = values(orig_price),
+        prom_price = values(prom_price),
+        sale_to = values(sale_to),
+        sale_to_txt = values(sale_to_txt),
+        sl_no = values(sl_no),
+        delete_reason = values(delete_reason),
+        delete_time = values(delete_time),
+        sl_dele = values(sl_dele),
+        delete_by = values(delete_by),
+        sgbz = values(sgbz),
+        sl_data_type = values(sl_data_type),
+        base_price = values(base_price),
+        source_sys_id = values(source_sys_id),
+        shsl = values(shsl),
+        mtch_reason = values(mtch_reason),
+        mtch_reason_txt = values(mtch_reason_txt),
+        order_mtch_reason = values(order_mtch_reason),
+        order_mtch_reason_txt = values(order_mtch_reason_txt),
+        bar_code = values(bar_code),
+        sum_amount = values(sum_amount),
+        merge_uuid = values(merge_uuid),
+        is_merge = values(is_merge),
+        upload_by = values(upload_by),
+        upload_by_txt = values(upload_by_txt),
+        upload_time = values(upload_time),
+        operation_type = values(operation_type),
+        operation_type_txt = values(operation_type_txt),
+        mtch_key = values(mtch_key),
+        mtch_reason_remark = values(mtch_reason_remark),
+        mtch_mode = values(mtch_mode),
+        min_unit_num = values(min_unit_num),
+        min_unit = values(min_unit),
+        group_no = values(group_no),
+        product_line = values(product_line),
+        settlement_unit = values(settlement_unit),
+        pack_unit = values(pack_unit),
+        acct_unit = values(acct_unit),
+        acct_num = values(acct_num),
+        sys_code = values(sys_code),
+        sys_txt = values(sys_txt),
+        bu = values(bu),
+        bu_txt = values(bu_txt),
+        grp_desc = values(grp_desc),
+        fixed_quan_pack = values(fixed_quan_pack),
+        contract_start_date = values(contract_start_date),
+        contract_end_date = values(contract_end_date),
+        update_by = values(update_by),
+        update_time = sysdate(),
+        matched_quantity_flag = values(matched_quantity_flag),
+        quantity_tolerance = values(quantity_tolerance),
+        matched_single_side_flag = values(matched_single_side_flag)
+    </insert>
+    <select id="searchUnMarketMrtlByBoxPage" resultType="java.lang.String">
+        with m as (select mg.mrtl, mg.group_id, mg.group_item
+                   from diff_cfg_mrtl_map mg
+                   where mg.vkorg = #{batchHead.salesOrg}
+                     and mg.bu = #{batchHead.bu}
+                     and mg.kunnr = #{batchHead.cust}
+                     and mg.status_flag=0)
+        select temp.mrtl
+        from (select distinct t.mrtl
+              from acrc_form_market_data t
+              where t.batch_no = #{batchHead.batchNo}
+                and t.source_type = 'U'
+                and t.sl_data_type = 'S'
+                and t.matched_quantity_flag = 0
+                and not exists (select 1 from m where m.mrtl = t.mrtl)
+              union all
+              select min(m.mrtl) as mrtl
+              from acrc_form_market_data t
+                       join m on m.mrtl = t.mrtl
+              where t.batch_no = #{batchHead.batchNo}
+                and t.source_type = 'U'
+                and t.sl_data_type = 'S'
+                and t.matched_quantity_flag = 0
+              group by m.group_id) temp
+        order by temp.mrtl
+    </select>
+    <select id="searchUnMarketMrtlByNotBoxPage" resultType="java.lang.String">
+        with m as (select mg.mrtl, mg.group_id, mg.group_item
+                   from diff_cfg_mrtl_map mg
+                   where mg.vkorg = #{batchHead.salesOrg}
+                     and mg.bu = #{batchHead.bu}
+                     and mg.kunnr = #{batchHead.cust}
+                     and mg.status_flag=0)
+        select temp.mrtl
+        from (select distinct t.mrtl
+              from acrc_form_market_data t
+              where t.batch_no = #{batchHead.batchNo}
+                and t.source_type = 'U'
+                and t.sl_data_type = 'S'
+                and t.matched_quantity_flag = 0
+                and not exists (select 1 from m where m.mrtl = t.mrtl)
+              union all
+              select min(m.mrtl) as mrtl
+              from acrc_form_market_data t
+                       join m on m.mrtl = t.mrtl
+              where t.batch_no = #{batchHead.batchNo}
+                and t.source_type = 'U'
+                and t.sl_data_type = 'S'
+                and t.matched_quantity_flag = 0
+              group by m.group_id) temp
+        order by temp.mrtl
+    </select>
+    <select id="searchMarketedMrtlByBoxPage" resultType="java.lang.String">
+        with m as (select mg.mrtl, mg.group_id, mg.group_item
+                   from diff_cfg_mrtl_map mg
+                   where mg.vkorg = #{batchHead.salesOrg}
+                     and mg.bu = #{batchHead.bu}
+                     and mg.kunnr = #{batchHead.cust}
+                     and mg.status_flag=0)
+        select temp.mrtl
+        from (select distinct t.mrtl
+              from acrc_form_market_data t
+              where t.batch_no = #{batchHead.batchNo}
+                and (t.source_type = 'M'
+                  or (t.source_type = 'U' and t.matched_quantity_flag = 1))
+                and t.sl_data_type = 'S'
+                and not exists (select 1 from m where m.mrtl = t.mrtl)
+              union all
+              select min(m.mrtl) as mrtl
+              from acrc_form_market_data t
+                       join m on m.mrtl = t.mrtl
+              where t.batch_no = #{batchHead.batchNo}
+                and (t.source_type = 'M'
+                  or (t.source_type = 'U' and t.matched_quantity_flag = 1))
+                and t.sl_data_type = 'S'
+              group by m.group_id
+              union all
+              select distinct t.mrtl
+              from acrc_form_sap_data t
+              where t.batch_no = #{batchHead.batchNo}
+                and t.source_type = 'M' and t.matched_single_side_flag = 1) temp
+        order by temp.mrtl
+    </select>
+    <select id="searchMarketedMrtlByNotBoxPage" resultType="java.lang.String">
+        with m as (select mg.mrtl, mg.group_id, mg.group_item
+                   from diff_cfg_mrtl_map mg
+                   where mg.vkorg = #{batchHead.salesOrg}
+                     and mg.bu = #{batchHead.bu}
+                     and mg.kunnr = #{batchHead.cust}
+                     and mg.status_flag=0)
+        select temp.mrtl
+        from (select distinct t.mrtl
+              from acrc_form_market_data t
+              where t.batch_no = #{batchHead.batchNo}
+                and (t.source_type = 'M'
+                  or (t.source_type = 'U' and t.matched_quantity_flag = 1))
+                and t.sl_data_type = 'S'
+                and not exists (select 1 from m where m.mrtl = t.mrtl)
+              union all
+              select min(m.mrtl) as mrtl
+              from acrc_form_market_data t
+                       join m on m.mrtl = t.mrtl
+              where t.batch_no = #{batchHead.batchNo}
+                and (t.source_type = 'M'
+                  or (t.source_type = 'U' and t.matched_quantity_flag = 1))
+                and t.sl_data_type = 'S'
+                and m.mrtl is not null
+              group by m.group_id
+              union all
+              select distinct t.mrtl
+              from acrc_form_sap_data t
+              where t.batch_no = #{batchHead.batchNo}
+                and t.source_type = 'M' and t.matched_single_side_flag = 1) temp
+        order by temp.mrtl
+    </select>
+    <select id="searchUnMarketMrtlAllMapByBox" resultType="java.lang.String">
+        with m as (select mg.mrtl, mg.group_id, mg.group_item
+                   from diff_cfg_mrtl_map mg
+                   where mg.vkorg = #{batchHead.salesOrg}
+                     and mg.bu = #{batchHead.bu}
+                     and mg.kunnr = #{batchHead.cust}
+                     and mg.status_flag=0)
+        select m.mrtl
+        from m
+        where m.group_id in (select distinct m.group_id
+                             from acrc_form_market_data t
+                                      join m on m.mrtl = t.mrtl
+                             where t.batch_no = #{batchHead.batchNo}
+                               and t.source_type = 'U'
+                               and t.sl_data_type = 'S'
+                               and t.matched_quantity_flag = 1
+        )
+    </select>
+    <select id="searchUnMarketMrtlAllMapByNotBox" resultType="java.lang.String">
+        with m as (select mg.mrtl, mg.group_id, mg.group_item
+                   from diff_cfg_mrtl_map mg
+                   where mg.vkorg = #{batchHead.salesOrg}
+                     and mg.bu = #{batchHead.bu}
+                     and mg.kunnr = #{batchHead.cust}
+                     and mg.status_flag=0)
+        select m.mrtl
+        from m
+        where m.group_id in (select distinct m.group_id
+                             from acrc_form_market_data t
+                                      join m on m.mrtl = t.mrtl
+                             where t.batch_no = #{batchHead.batchNo}
+                               and t.source_type = 'U'
+                               and t.sl_data_type = 'S'
+                               and t.matched_quantity_flag = 1
+        )
+    </select>
+
+</mapper>

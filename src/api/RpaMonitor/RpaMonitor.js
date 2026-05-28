@@ -76,7 +76,7 @@ export function removeDoc(id) {
   })
 }
 
-//上传文件
+// 上传文件
 export function fileAdd(data) {
   return request({
     url: '/fop-system/RpaMonitor/fileAdd',

@@ -187,7 +187,6 @@ const onSubmitCar = () => {
     VXETable.modal.message({ content: '时间段不可超过7天', status: 'error' })
   }
 }
-
 </script>
 
 <style>

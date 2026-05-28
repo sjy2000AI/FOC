@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmCustomerCompanyMapper">
+
+    <resultMap id="CustomerCompanyResult" type="com.ruoyi.system.api.domain.MdmCustomerCompany">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="CHAR"/>
+        <result property="akont" column="akont" jdbcType="VARCHAR"/>
+        <result property="zterm" column="zterm" jdbcType="CHAR"/>
+        <result property="kverm" column="kverm" jdbcType="VARCHAR"/>
+        <result property="nodel" column="nodel" jdbcType="TINYINT"/>
+        <result property="sperr" column="sperr" jdbcType="TINYINT"/>
+        <result property="loevm" column="loevm" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustomerCompanySelectList">
+        select id,
+               kunnr,
+               bukrs,
+               akont,
+               zterm,
+               kverm,
+               nodel,
+               sperr,
+               loevm,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_customer_company
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_company (
+        kunnr,bukrs,
+        akont,zterm,kverm,
+        nodel,sperr,loevm,
+        create_by,create_time,update_by,
+        update_time
+        )values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.kunnr},#{item.bukrs},
+            #{item.akont},#{item.zterm},#{item.kverm},
+            #{item.nodel},#{item.sperr},#{item.loevm},
+            #{item.createBy},sysdate(),#{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        kunnr = values(kunnr),
+        bukrs = values(bukrs),
+        akont = values(akont),
+        zterm = values(zterm),
+        kverm = values(kverm),
+        nodel = values(nodel),
+        sperr = values(sperr),
+        loevm = values(loevm),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+    <select id="batchQueryCustBukrs" resultType="com.ruoyi.system.api.domain.MdmCustomerCompany">
+        select * from mdm_customer_company
+        where (bukrs, kunnr) in
+        <foreach collection="list" item="item" separator="," open="(" close=")">
+            (#{item.bukrs}, #{item.kunnr})
+        </foreach>
+    </select>
+</mapper>

@@ -20,7 +20,7 @@ export function listAllPerformancecheckpoint() {
 // 查询绩效规则校验详细
 export function getPerformancecheckpoint(id) {
   return request({
-    url: '/work/Performancecheckpoint/' + id,
+    url: `/work/Performancecheckpoint/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addPerformancecheckpoint(data) {
   return request({
     url: '/work/Performancecheckpoint',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updatePerformancecheckpoint(data) {
   return request({
     url: '/work/Performancecheckpoint',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除绩效规则校验
 export function delPerformancecheckpoint(id) {
   return request({
-    url: '/work/Performancecheckpoint/' + id,
+    url: `/work/Performancecheckpoint/${id}`,
     method: 'delete'
   })
 }

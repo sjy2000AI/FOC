@@ -112,8 +112,8 @@
             >
           </el-col>
           <el-col :span="1.5">
-            <el-button color="#7B68EE" plain icon="Pointer" @click="sendAll"
-              :disabled="timeFlag">选中培训点击报名</el-button
+            <el-button color="#7B68EE" plain icon="Pointer" @click="sendAll" :disabled="timeFlag"
+              >选中培训点击报名</el-button
             >
           </el-col>
         </el-row>
@@ -742,7 +742,7 @@ import { getlayout, saveLayoutDept, saveLayoutPersonal } from '@//api/system/lay
 import { getCurrentInstance, nextTick, onMounted, reactive, ref, toRefs } from 'vue'
 import { getDept, listDept } from '@//api/system/dept'
 import { getToken } from '@//utils/auth'
-import { filedownload } from "@//api/system/user";
+import { filedownload } from '@//api/system/user'
 
 const ids = ref([])
 const states = ref([])
@@ -913,19 +913,19 @@ nextTick(() => {
 const checkedRows = ref([])
 function checkboxChange() {
   checkedRows.value = tableRef.value.getCheckboxRecords()
-  if (checkedRows.value.length==0) {
-    timeFlag.value=false
-  }else {
+  if (checkedRows.value.length == 0) {
+    timeFlag.value = false
+  } else {
     for (let i = 0; i < checkedRows.value.length; i++) {
-      const dateTime = checkedRows.value[i].trainDate + " " + checkedRows.value[i].endTime
-      console.log(dateTime);
+      const dateTime = `${checkedRows.value[i].trainDate} ${checkedRows.value[i].endTime}`
+      console.log(dateTime)
       const knowDate = new Date(dateTime)
       const currentDate = new Date()
       if (currentDate > knowDate) {
-        timeFlag.value=true
+        timeFlag.value = true
         break
       }
-      timeFlag.value=false
+      timeFlag.value = false
     }
   }
   ids.value = checkedRows.value.map((item) => item.id)
@@ -939,19 +939,19 @@ function resetSingleMultiple() {
 }
 function selectAllCheckboxChange(checked) {
   checkedRows.value = checked.records
-  if (checkedRows.value.length==0) {
-    timeFlag.value=false
-  }else {
+  if (checkedRows.value.length == 0) {
+    timeFlag.value = false
+  } else {
     for (let i = 0; i < checkedRows.value.length; i++) {
-      const dateTime = checkedRows.value[i].trainDate + " " + checkedRows.value[i].endTime
-      console.log(dateTime);
+      const dateTime = `${checkedRows.value[i].trainDate} ${checkedRows.value[i].endTime}`
+      console.log(dateTime)
       const knowDate = new Date(dateTime)
       const currentDate = new Date()
       if (currentDate > knowDate) {
-        timeFlag.value=true
+        timeFlag.value = true
         break
       }
-      timeFlag.value=false
+      timeFlag.value = false
     }
   }
   ids.value = checkedRows.value.map((item) => item.id)
@@ -1199,8 +1199,7 @@ function handleDelete(row) {
       getList()
       proxy.$modal.message({ content: '删除成功', status: 'success' })
     })
-      .catch(() => {
-      });
+    .catch(() => {})
 }
 
 // 导出按钮操作
@@ -1296,13 +1295,13 @@ function end() {
   dialogVisible.value = false
 }
 
-function  filedownloads(f) {
-  const data = (JSON).parse(f.url)
+function filedownloads(f) {
+  const data = JSON.parse(f.url)
   filedownload(data).then((response) => {
     const url = window.URL.createObjectURL(new Blob([response]))
     const link = document.createElement('a')
     link.href = url
-    link.setAttribute('download', f.createBy +"-"+data.name)
+    link.setAttribute('download', `${f.createBy}-${data.name}`)
     document.body.appendChild(link)
     link.click()
   })
@@ -1401,13 +1400,13 @@ onMounted(() => {
 .vxe-input--inner[disabled] {
   color: #3e3939;
 }
-.el-dialog{
-    display: flex;
-    flex-direction: column;
-    margin:0 !important;
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
+.el-dialog {
+  display: flex;
+  flex-direction: column;
+  margin: 0 !important;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 </style>

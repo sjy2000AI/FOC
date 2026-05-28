@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.EmOvertimeMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.EmOvertime" id="EmOvertimeResult">
+        <result property="id"    column="id"    />
+        <result property="lcbh"    column="lcbh"    />
+        <result property="jbsy"    column="jbsy"    />
+        <result property="xm"    column="xm"    />
+        <result property="zh"    column="zh"    />
+        <result property="rybh"    column="rybh"    />
+        <result property="lsgs"    column="lsgs"    />
+        <result property="lsbm"    column="lsbm"    />
+        <result property="sqrq"    column="sqrq"    />
+        <result property="sqrqxz"    column="sqrqxz"    />
+        <result property="zsfs"    column="zsfs"    />
+        <result property="yjksrq"    column="yjksrq"    />
+        <result property="yjkssj"    column="yjkssj"    />
+        <result property="yjjsrq"    column="yjjsrq"    />
+        <result property="yjjssj"    column="yjjssj"    />
+        <result property="sjksrq"    column="sjksrq"    />
+        <result property="sjkssj"    column="sjkssj"    />
+        <result property="sjjsrq"    column="sjjsrq"    />
+        <result property="sjjssj"    column="sjjssj"    />
+        <result property="jblx"    column="jblx"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectEmOvertimeVo">
+        select ids, id, lcbh, jbsy, xm, zh, rybh, lsgs, lsbm, sqrq, sqrqxz, zsfs, yjksrq, yjkssj, yjjsrq, yjjssj, sjksrq, sjkssj, sjjsrq, sjjssj, jblx, create_by, create_time, update_by, update_time, remark, is_deleted from train_em_overtime
+    </sql>
+
+    <select id="selectEmOvertimeList" parameterType="cn.wilmar.train.domain.EmOvertime" resultMap="EmOvertimeResult">
+        <include refid="selectEmOvertimeVo"/>
+        <where>  
+            <if test="lcbh != null  and lcbh != ''"> and lcbh = #{lcbh}</if>
+            <if test="jbsy != null  and jbsy != ''"> and jbsy = #{jbsy}</if>
+            <if test="xm != null  and xm != ''"> and xm = #{xm}</if>
+            <if test="zh != null  and zh != ''"> and zh = #{zh}</if>
+            <if test="rybh != null  and rybh != ''"> and rybh = #{rybh}</if>
+            <if test="lsgs != null  and lsgs != ''"> and lsgs = #{lsgs}</if>
+            <if test="lsbm != null  and lsbm != ''"> and lsbm = #{lsbm}</if>
+            <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''">and sqrq between #{beginDatetime} and #{endDatetime}</if>
+            <if test="sqrqxz != null  and sqrqxz != ''"> and sqrqxz = #{sqrqxz}</if>
+            <if test="zsfs != null  and zsfs != ''"> and zsfs = #{zsfs}</if>
+            <if test="yjksrq != null  and yjksrq != ''"> and yjksrq = #{yjksrq}</if>
+            <if test="yjkssj != null  and yjkssj != ''"> and yjkssj = #{yjkssj}</if>
+            <if test="yjjsrq != null  and yjjsrq != ''"> and yjjsrq = #{yjjsrq}</if>
+            <if test="yjjssj != null  and yjjssj != ''"> and yjjssj = #{yjjssj}</if>
+            <if test="sjksrq != null  and sjksrq != ''"> and sjksrq = #{sjksrq}</if>
+            <if test="sjkssj != null  and sjkssj != ''"> and sjkssj = #{sjkssj}</if>
+            <if test="sjjsrq != null  and sjjsrq != ''"> and sjjsrq = #{sjjsrq}</if>
+            <if test="sjjssj != null  and sjjssj != ''"> and sjjssj = #{sjjssj}</if>
+            <if test="jblx != null  and jblx != ''"> and jblx = #{jblx}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="sqrqSort != null  and sqrqSort != ''">
+                order by sqrq
+                <choose>
+                    <when test="sqrqSort == 'asc' or sqrqSort == 'ASC'">asc</when>
+                    <when test="sqrqSort == 'desc' or sqrqSort == 'DESC'">desc</when>
+                    <otherwise>desc</otherwise>
+                </choose>
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectEmOvertimeByIds" parameterType="Long" resultMap="EmOvertimeResult">
+        <include refid="selectEmOvertimeVo"/>
+        where ids = #{ids}
+    </select>
+        
+    <insert id="insertEmOvertime" parameterType="cn.wilmar.train.domain.EmOvertime" useGeneratedKeys="true" keyProperty="ids">
+        insert into train_em_overtime
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="lcbh != null">lcbh,</if>
+            <if test="jbsy != null">jbsy,</if>
+            <if test="xm != null">xm,</if>
+            <if test="zh != null">zh,</if>
+            <if test="rybh != null">rybh,</if>
+            <if test="lsgs != null">lsgs,</if>
+            <if test="lsbm != null">lsbm,</if>
+            <if test="sqrq != null">sqrq,</if>
+            <if test="sqrqxz != null">sqrqxz,</if>
+            <if test="zsfs != null">zsfs,</if>
+            <if test="yjksrq != null">yjksrq,</if>
+            <if test="yjkssj != null">yjkssj,</if>
+            <if test="yjjsrq != null">yjjsrq,</if>
+            <if test="yjjssj != null">yjjssj,</if>
+            <if test="sjksrq != null">sjksrq,</if>
+            <if test="sjkssj != null">sjkssj,</if>
+            <if test="sjjsrq != null">sjjsrq,</if>
+            <if test="sjjssj != null">sjjssj,</if>
+            <if test="jblx != null">jblx,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="lcbh != null">#{lcbh},</if>
+            <if test="jbsy != null">#{jbsy},</if>
+            <if test="xm != null">#{xm},</if>
+            <if test="zh != null">#{zh},</if>
+            <if test="rybh != null">#{rybh},</if>
+            <if test="lsgs != null">#{lsgs},</if>
+            <if test="lsbm != null">#{lsbm},</if>
+            <if test="sqrq != null">#{sqrq},</if>
+            <if test="sqrqxz != null">#{sqrqxz},</if>
+            <if test="zsfs != null">#{zsfs},</if>
+            <if test="yjksrq != null">#{yjksrq},</if>
+            <if test="yjkssj != null">#{yjkssj},</if>
+            <if test="yjjsrq != null">#{yjjsrq},</if>
+            <if test="yjjssj != null">#{yjjssj},</if>
+            <if test="sjksrq != null">#{sjksrq},</if>
+            <if test="sjkssj != null">#{sjkssj},</if>
+            <if test="sjjsrq != null">#{sjjsrq},</if>
+            <if test="sjjssj != null">#{sjjssj},</if>
+            <if test="jblx != null">#{jblx},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmOvertime" parameterType="cn.wilmar.train.domain.EmOvertime">
+        update train_em_overtime
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="id != null">id = #{id},</if>
+            <if test="lcbh != null">lcbh = #{lcbh},</if>
+            <if test="jbsy != null">jbsy = #{jbsy},</if>
+            <if test="xm != null">xm = #{xm},</if>
+            <if test="zh != null">zh = #{zh},</if>
+            <if test="rybh != null">rybh = #{rybh},</if>
+            <if test="lsgs != null">lsgs = #{lsgs},</if>
+            <if test="lsbm != null">lsbm = #{lsbm},</if>
+            <if test="sqrq != null">sqrq = #{sqrq},</if>
+            <if test="sqrqxz != null">sqrqxz = #{sqrqxz},</if>
+            <if test="zsfs != null">zsfs = #{zsfs},</if>
+            <if test="yjksrq != null">yjksrq = #{yjksrq},</if>
+            <if test="yjkssj != null">yjkssj = #{yjkssj},</if>
+            <if test="yjjsrq != null">yjjsrq = #{yjjsrq},</if>
+            <if test="yjjssj != null">yjjssj = #{yjjssj},</if>
+            <if test="sjksrq != null">sjksrq = #{sjksrq},</if>
+            <if test="sjkssj != null">sjkssj = #{sjkssj},</if>
+            <if test="sjjsrq != null">sjjsrq = #{sjjsrq},</if>
+            <if test="sjjssj != null">sjjssj = #{sjjssj},</if>
+            <if test="jblx != null">jblx = #{jblx},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where ids = #{ids}
+    </update>
+
+    <delete id="deleteEmOvertimeByIds" parameterType="Long">
+        delete from train_em_overtime where ids = #{ids}
+    </delete>
+
+    <delete id="deleteEmOvertimeByIdss" parameterType="String">
+        delete from train_em_overtime where ids in 
+        <foreach item="ids" collection="array" open="(" separator="," close=")">
+            #{ids}
+        </foreach>
+    </delete>
+</mapper>

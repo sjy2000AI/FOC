@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.ProjectInfoMapper">
+    
+    <resultMap type="cn.wilmar.system.domain.ProjectInfo" id="ProjectInfoResult">
+        <result property="projectId"    column="project_id"    />
+        <result property="projectCode"    column="project_code"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="rpaName"    column="rpa_name"    />
+        <result property="department"    column="department"    />
+        <result property="business"    column="business"    />
+        <result property="useMachine"    column="use_machine"    />
+        <result property="projectSystem"    column="project_system"    />
+        <result property="dealType"    column="deal_type"    />
+        <result property="formalFlg"    column="formal_flg"    />
+        <result property="outputPan"    column="output_pan"    />
+        <result property="transactionDtName"    column="transaction_dt_name"    />
+        <result property="transactionIdName"    column="transaction_id_name"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlg"    column="del_flg"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <resultMap id="UploadFileVo" type="cn.wilmar.system.domain.vo.UploadFileVo">
+        <result property="id" column="id"/>
+        <result property="projectId" column="project_id"/>
+        <result property="url" column="file_url"/>
+    </resultMap>
+
+    <resultMap id="ProjectInfoProjectRecordResult" type="cn.wilmar.system.domain.ProjectInfo" extends="ProjectInfoResult">
+        <collection property="projectRecordList" notNullColumn="sub_project_record_id" javaType="java.util.List" resultMap="ProjectRecordResult" />
+    </resultMap>
+
+    <resultMap type="cn.wilmar.system.domain.ProjectRecord" id="ProjectRecordResult">
+        <result property="projectRecordId"    column="sub_project_record_id"    />
+        <result property="projectId"    column="sub_project_id"    />
+        <result property="projectName"    column="sub_project_name"    />
+        <result property="runMachine"    column="sub_run_machine"    />
+        <result property="startTime"    column="sub_start_time"    />
+        <result property="endTime"    column="sub_end_time"    />
+        <result property="delFlg"    column="sub_del_flg"    />
+        <result property="createBy"    column="sub_create_by"    />
+        <result property="updateBy"    column="sub_update_by"    />
+        <result property="createTime"    column="sub_create_time"    />
+        <result property="updateTime"    column="sub_update_time"    />
+    </resultMap>
+
+    <sql id="selectProjectInfoVo">
+        select project_id, project_code, project_name, rpa_name, department, business, use_machine, project_system, deal_type, formal_flg, output_pan, transaction_dt_name, transaction_id_name, remark, del_flg, create_by, update_by, create_time, update_time from project_info
+    </sql>
+
+    <select id="selectProjectInfoList" parameterType="cn.wilmar.system.domain.ProjectInfo" resultMap="ProjectInfoResult">
+        <include refid="selectProjectInfoVo"/>
+        <where>  
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="rpaName != null  and rpaName != ''"> and rpa_name like concat('%', #{rpaName}, '%')</if>
+            <if test="department != null  and department != ''"> and department like concat('%', #{department}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectProjectInfoByProjectId" parameterType="Long" resultMap="ProjectInfoProjectRecordResult">
+        select a.project_id, a.project_code, a.project_name, a.rpa_name, a.department, a.business, a.use_machine, a.project_system, a.deal_type, a.formal_flg, a.output_pan, a.transaction_dt_name, a.transaction_id_name, a.remark, a.del_flg, a.create_by, a.update_by, a.create_time, a.update_time,
+ b.project_record_id as sub_project_record_id, b.project_id as sub_project_id, b.project_name as sub_project_name, b.run_machine as sub_run_machine, b.start_time as sub_start_time, b.end_time as sub_end_time, b.del_flg as sub_del_flg, b.create_by as sub_create_by, b.update_by as sub_update_by, b.create_time as sub_create_time, b.update_time as sub_update_time
+        from project_info a
+        left join project_record b on b.project_id = a.project_id
+        where a.project_id = #{projectId}
+        order by sub_create_time desc
+    </select>
+
+    <select id="selectFileUrlsById" resultMap="UploadFileVo">
+        select id, project_id, file_url from project_info_file
+        where project_id = #{projectId}
+    </select>
+
+    <insert id="insertProjectInfo" parameterType="cn.wilmar.system.domain.ProjectInfo">
+        insert into project_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">project_id,</if>
+            <if test="projectCode != null">project_code,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="rpaName != null">rpa_name,</if>
+            <if test="department != null">department,</if>
+            <if test="business != null">business,</if>
+            <if test="useMachine != null">use_machine,</if>
+            <if test="projectSystem != null">project_system,</if>
+            <if test="dealType != null">deal_type,</if>
+            <if test="formalFlg != null">formal_flg,</if>
+            <if test="outputPan != null">output_pan,</if>
+            <if test="transactionDtName != null">transaction_dt_name,</if>
+            <if test="transactionIdName != null">transaction_id_name,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlg != null">del_flg,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">#{projectId},</if>
+            <if test="projectCode != null">#{projectCode},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="rpaName != null">#{rpaName},</if>
+            <if test="department != null">#{department},</if>
+            <if test="business != null">#{business},</if>
+            <if test="useMachine != null">#{useMachine},</if>
+            <if test="projectSystem != null">#{projectSystem},</if>
+            <if test="dealType != null">#{dealType},</if>
+            <if test="formalFlg != null">#{formalFlg},</if>
+            <if test="outputPan != null">#{outputPan},</if>
+            <if test="transactionDtName != null">#{transactionDtName},</if>
+            <if test="transactionIdName != null">#{transactionIdName},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlg != null">#{delFlg},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProjectInfo" parameterType="cn.wilmar.system.domain.ProjectInfo">
+        update project_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectCode != null">project_code = #{projectCode},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="rpaName != null">rpa_name = #{rpaName},</if>
+            <if test="department != null">department = #{department},</if>
+            <if test="business != null">business = #{business},</if>
+            <if test="useMachine != null">use_machine = #{useMachine},</if>
+            <if test="projectSystem != null">project_system = #{projectSystem},</if>
+            <if test="dealType != null">deal_type = #{dealType},</if>
+            <if test="formalFlg != null">formal_flg = #{formalFlg},</if>
+            <if test="outputPan != null">output_pan = #{outputPan},</if>
+            <if test="transactionDtName != null">transaction_dt_name = #{transactionDtName},</if>
+            <if test="transactionIdName != null">transaction_id_name = #{transactionIdName},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlg != null">del_flg = #{delFlg},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where project_id = #{projectId}
+    </update>
+
+    <update id="updateFileUrl">
+        update project_info
+        set file_url = #{url}
+        where project_id = #{id}
+    </update>
+
+    <delete id="deleteProjectInfoByProjectId" parameterType="Long">
+        delete from project_info where project_id = #{projectId}
+    </delete>
+
+    <delete id="deleteProjectInfoByProjectIds" parameterType="String">
+        update project_info set del_flg = '1' where project_id in
+        <foreach item="projectId" collection="array" open="(" separator="," close=")">
+            #{projectId}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteProjectRecordByProjectIds" parameterType="String">
+        delete from project_record where project_id in 
+        <foreach item="projectId" collection="array" open="(" separator="," close=")">
+            #{projectId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteProjectRecordByProjectId" parameterType="Long">
+        delete from project_record where project_id = #{projectId}
+    </delete>
+
+    <delete id="deleteFileRecordsByProjectId">
+        delete from project_info_file
+        where project_id = #{projectId}
+    </delete>
+
+    <delete id="deleteFileById" parameterType="Long">
+        delete from project_info_file
+        where id = #{id}
+    </delete>
+
+    <insert id="batchProjectRecord">
+        insert into project_record( project_record_id, project_id, project_name, run_machine, start_time, end_time, del_flg, create_by, update_by, create_time, update_time) values
+		<foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.projectRecordId}, #{item.projectId}, #{item.projectName}, #{item.runMachine}, #{item.startTime}, #{item.endTime}, #{item.delFlg}, #{item.createBy}, #{item.updateBy}, #{item.createTime}, #{item.updateTime})
+        </foreach>
+    </insert>
+
+    <insert id="insertFileRecordsBatch" parameterType="cn.wilmar.system.domain.vo.UploadFileVo">
+        insert into project_info_file(project_id, file_url)
+        values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.url})
+        </foreach>
+    </insert>
+</mapper>

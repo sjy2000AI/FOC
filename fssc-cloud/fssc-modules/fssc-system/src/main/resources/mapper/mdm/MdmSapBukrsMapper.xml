@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmSapBukrsMapper">
+
+    <resultMap id="mdmSapBukrsMap" type="com.ruoyi.system.api.domain.MdmSapBukrs">
+            <id property="id" column="id" jdbcType="TINYINT"/>
+            <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+            <result property="name1" column="name1" jdbcType="VARCHAR"/>
+            <result property="stceg" column="stceg" jdbcType="VARCHAR"/>
+            <result property="street" column="street" jdbcType="VARCHAR"/>
+            <result property="tel" column="tel" jdbcType="VARCHAR"/>
+            <result property="banka" column="banka" jdbcType="VARCHAR"/>
+            <result property="bankn" column="bankn" jdbcType="VARCHAR"/>
+            <result property="proz2" column="proz2" jdbcType="DECIMAL"/>
+            <result property="gstype" column="gstype" jdbcType="TINYINT"/>
+            <result property="znonsap" column="znonsap" jdbcType="TINYINT"/>
+            <result property="waers" column="waers" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="mdmSapBukrs_Column_List">
+        select
+            id,bukrs,name1,
+            stceg,street,tel,
+            banka,bankn,proz2,
+            gstype,znonsap,waers,
+            create_by,create_time,update_by,
+            update_time
+        from mdm_sap_bukrs
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_bukrs (
+            bukrs,name1,stceg,street,tel,banka,bankn,proz2,
+            gstype,znonsap,waers,create_by,create_time,
+            update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.bukrs},
+            #{item.name1},
+            #{item.stceg},
+            #{item.street},
+            #{item.tel},
+            #{item.banka},
+            #{item.bankn},
+            #{item.proz2},
+            #{item.gstype},
+            #{item.znonsap},
+            #{item.waers},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        bukrs = values(bukrs),
+        name1 = values(name1),
+        stceg = values(stceg),
+        street = values(street),
+        tel = values(tel),
+        banka = values(banka),
+        bankn = values(bankn),
+        proz2 = values(proz2),
+        gstype = values(gstype),
+        znonsap = values(znonsap),
+        waers = values(waers),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

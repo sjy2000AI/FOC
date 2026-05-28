@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.ModuleConfigMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.ModuleConfig" id="ModuleConfigResult">
+        <result property="id"    column="id"    />
+        <result property="moduleService"    column="module_service"    />
+        <result property="moduleDetail"    column="module_detail"    />
+        <result property="onlineTime"    column="online_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectModuleConfigVo">
+        select id, module_service, module_detail, online_time, create_by, create_time, update_by, update_time, remark, version, is_deleted from work_module_config
+    </sql>
+
+    <select id="selectModuleConfigList" parameterType="cn.wilmar.work.domain.ModuleConfig" resultMap="ModuleConfigResult">
+        <include refid="selectModuleConfigVo"/>
+        <where>  
+            <if test="moduleService != null  and moduleService != ''"> and module_service = #{moduleService}</if>
+            <if test="moduleDetail != null  and moduleDetail != ''"> and module_detail = #{moduleDetail}</if>
+            <if test="onlineTime != null "> and online_time = #{onlineTime}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectModuleConfigById" parameterType="String" resultMap="ModuleConfigResult">
+        <include refid="selectModuleConfigVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertModuleConfig" parameterType="cn.wilmar.work.domain.ModuleConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into work_module_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="moduleService != null">module_service,</if>
+            <if test="moduleDetail != null">module_detail,</if>
+            <if test="onlineTime != null">online_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="moduleService != null">#{moduleService},</if>
+            <if test="moduleDetail != null">#{moduleDetail},</if>
+            <if test="onlineTime != null">#{onlineTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateModuleConfig" parameterType="cn.wilmar.work.domain.ModuleConfig">
+        update work_module_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="moduleService != null">module_service = #{moduleService},</if>
+            <if test="moduleDetail != null">module_detail = #{moduleDetail},</if>
+            <if test="onlineTime != null">online_time = #{onlineTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteModuleConfigById" parameterType="String">
+        delete from work_module_config where id = #{id}
+    </delete>
+
+    <delete id="deleteModuleConfigByIds" parameterType="String">
+        delete from work_module_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

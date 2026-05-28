@@ -286,7 +286,7 @@
           <vxe-form-item align="center" title-align="left" :span="24">
             <template #default>
               <vxe-button type="submit" status="primary">提交</vxe-button>
-              <vxe-button type="cancel"  @click="end">取消</vxe-button>
+              <vxe-button type="cancel" @click="end">取消</vxe-button>
             </template>
           </vxe-form-item>
         </vxe-form>
@@ -862,8 +862,7 @@ function handleDelete(row) {
       getList()
       proxy.$modal.message({ content: '删除成功', status: 'success' })
     })
-      .catch(() => {
-      });
+    .catch(() => {})
 }
 
 // 导出按钮操作
@@ -922,7 +921,7 @@ function submitFileForm() {
 }
 
 function end() {
-    open.value = false
+  open.value = false
 }
 
 // 表格高度动态变化

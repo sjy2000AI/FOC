@@ -20,7 +20,7 @@ export function listAllBusinesstype() {
 // 查询业务类型主数据维护详细
 export function getBusinesstype(id) {
   return request({
-    url: '/work/businesstype/' + id,
+    url: `/work/businesstype/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addBusinesstype(data) {
   return request({
     url: '/work/businesstype',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,7 +39,7 @@ export function updateBusinesstype(data) {
   return request({
     url: '/work/businesstype',
     method: 'put',
-    data: data
+    data
   })
 }
 

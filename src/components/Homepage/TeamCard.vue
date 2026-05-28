@@ -17,7 +17,8 @@
           class="value-seg"
           :class="seg.className || ''"
           :style="{ color: seg.color || '' }"
-        >{{ seg.text }}</span>
+          >{{ seg.text }}</span
+        >
       </div>
       <div class="core-value" v-else>{{ value }}</div>
     </div>
@@ -32,7 +33,8 @@
             class="footer-seg"
             :class="seg.className || ''"
             :style="{ color: seg.color || '' }"
-          >{{ seg.text }}</span>
+            >{{ seg.text }}</span
+          >
         </div>
       </template>
       <template v-else-if="trend && trendType">
@@ -68,8 +70,12 @@ const props = defineProps({
   footerSegments: { type: Array, default: () => [] }
 })
 
-const valueSegmentsToShow = computed(() => Array.isArray(props.valueSegments) ? props.valueSegments : [])
-const footerSegmentsToShow = computed(() => Array.isArray(props.footerSegments) ? props.footerSegments : [])
+const valueSegmentsToShow = computed(() =>
+  Array.isArray(props.valueSegments) ? props.valueSegments : []
+)
+const footerSegmentsToShow = computed(() =>
+  Array.isArray(props.footerSegments) ? props.footerSegments : []
+)
 </script>
 
 <style scoped lang="scss">

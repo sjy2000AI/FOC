@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentAuditResultCheckpointRunstepsMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumentAuditResultCheckpointRunsteps" id="DocumentAuditResultCheckpointRunstepsResult">
+        <result property="id"    column="id"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="itemNo"    column="item_no"    />
+        <result property="checkpointId"    column="checkpoint_id"    />
+        <result property="operator"    column="operator"    />
+        <result property="aPath"    column="a_path"    />
+        <result property="aIsValue"    column="a_is_value"    />
+        <result property="aValue"    column="a_value"    />
+        <result property="bPath"    column="b_path"    />
+        <result property="bIsValue"    column="b_is_value"    />
+        <result property="bValue"    column="b_value"    />
+        <result property="resultValue"    column="result_value"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectDocumentAuditResultCheckpointRunstepsVo">
+        select id, document_number, item_no, checkpoint_id, operator, a_path, a_is_value, a_value, b_path, b_is_value, b_value, result_value, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_document_audit_result_checkpoint_runsteps
+    </sql>
+
+    <select id="selectDocumentAuditResultCheckpointRunstepsList" parameterType="cn.wilmar.work.domain.DocumentAuditResultCheckpointRunsteps" resultMap="DocumentAuditResultCheckpointRunstepsResult">
+        <include refid="selectDocumentAuditResultCheckpointRunstepsVo"/>
+        <where>  
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="itemNo != null  and itemNo != ''"> and item_no = #{itemNo}</if>
+            <if test="checkpointId != null  and checkpointId != ''"> and checkpoint_id = #{checkpointId}</if>
+            <if test="operator != null  and operator != ''"> and operator = #{operator}</if>
+            <if test="aPath != null  and aPath != ''"> and a_path = #{aPath}</if>
+            <if test="aIsValue != null "> and a_is_value = #{aIsValue}</if>
+            <if test="aValue != null  and aValue != ''"> and a_value = #{aValue}</if>
+            <if test="bPath != null  and bPath != ''"> and b_path = #{bPath}</if>
+            <if test="bIsValue != null "> and b_is_value = #{bIsValue}</if>
+            <if test="bValue != null  and bValue != ''"> and b_value = #{bValue}</if>
+            <if test="resultValue != null  and resultValue != ''"> and result_value = #{resultValue}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectDocumentAuditResultCheckpointRunstepsById" parameterType="String" resultMap="DocumentAuditResultCheckpointRunstepsResult">
+        <include refid="selectDocumentAuditResultCheckpointRunstepsVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectDocumentAuditResultCheckpointRunstepsCount" resultType="java.lang.Long">
+        select count(0) from work_document_audit_result_checkpoint_runsteps
+        <where>
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="itemNo != null  and itemNo != ''"> and item_no = #{itemNo}</if>
+            <if test="checkpointId != null  and checkpointId != ''"> and checkpoint_id = #{checkpointId}</if>
+            <if test="operator != null  and operator != ''"> and operator = #{operator}</if>
+            <if test="aPath != null  and aPath != ''"> and a_path = #{aPath}</if>
+            <if test="aIsValue != null "> and a_is_value = #{aIsValue}</if>
+            <if test="aValue != null  and aValue != ''"> and a_value = #{aValue}</if>
+            <if test="bPath != null  and bPath != ''"> and b_path = #{bPath}</if>
+            <if test="bIsValue != null "> and b_is_value = #{bIsValue}</if>
+            <if test="bValue != null  and bValue != ''"> and b_value = #{bValue}</if>
+            <if test="resultValue != null  and resultValue != ''"> and result_value = #{resultValue}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <insert id="insertDocumentAuditResultCheckpointRunsteps" parameterType="cn.wilmar.work.domain.DocumentAuditResultCheckpointRunsteps" useGeneratedKeys="true" keyProperty="id">
+        insert into work_document_audit_result_checkpoint_runsteps
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">document_number,</if>
+            <if test="itemNo != null">item_no,</if>
+            <if test="checkpointId != null">checkpoint_id,</if>
+            <if test="operator != null">operator,</if>
+            <if test="aPath != null">a_path,</if>
+            <if test="aIsValue != null">a_is_value,</if>
+            <if test="aValue != null">a_value,</if>
+            <if test="bPath != null">b_path,</if>
+            <if test="bIsValue != null">b_is_value,</if>
+            <if test="bValue != null">b_value,</if>
+            <if test="resultValue != null">result_value,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="itemNo != null">#{itemNo},</if>
+            <if test="checkpointId != null">#{checkpointId},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="aPath != null">#{aPath},</if>
+            <if test="aIsValue != null">#{aIsValue},</if>
+            <if test="aValue != null">#{aValue},</if>
+            <if test="bPath != null">#{bPath},</if>
+            <if test="bIsValue != null">#{bIsValue},</if>
+            <if test="bValue != null">#{bValue},</if>
+            <if test="resultValue != null">#{resultValue},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <insert id="insertsaveBatch">
+        INSERT INTO ${name} (document_number, push_times, item_no, checkpoint_id, run_steps_no, operator, a_path, a_is_value, a_value,b_path,b_is_value,b_value,result_value)
+        VALUES
+        <foreach collection="runstepsList" item="runsteps" separator=",">
+            (
+            #{runsteps.documentNumber},
+            #{runsteps.pushTimes},
+            #{runsteps.itemNo},
+            #{runsteps.checkpointId},
+            #{runsteps.runStepsNo},
+            #{runsteps.operator},
+            #{runsteps.aPath},
+            #{runsteps.aIsValue},
+            #{runsteps.aValue},
+            #{runsteps.bPath},
+            #{runsteps.bIsValue},
+            #{runsteps.bValue},
+            #{runsteps.resultValue}
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateDocumentAuditResultCheckpointRunsteps" parameterType="cn.wilmar.work.domain.DocumentAuditResultCheckpointRunsteps">
+        update work_document_audit_result_checkpoint_runsteps
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="itemNo != null">item_no = #{itemNo},</if>
+            <if test="checkpointId != null">checkpoint_id = #{checkpointId},</if>
+            <if test="operator != null">operator = #{operator},</if>
+            <if test="aPath != null">a_path = #{aPath},</if>
+            <if test="aIsValue != null">a_is_value = #{aIsValue},</if>
+            <if test="aValue != null">a_value = #{aValue},</if>
+            <if test="bPath != null">b_path = #{bPath},</if>
+            <if test="bIsValue != null">b_is_value = #{bIsValue},</if>
+            <if test="bValue != null">b_value = #{bValue},</if>
+            <if test="resultValue != null">result_value = #{resultValue},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumentAuditResultCheckpointRunstepsById" parameterType="String">
+        delete from work_document_audit_result_checkpoint_runsteps where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumentAuditResultCheckpointRunstepsByIds" parameterType="String">
+        delete from work_document_audit_result_checkpoint_runsteps where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="removeBatch" >
+        delete from ${newNameStep} where document_number = #{documentNumber} and push_times=#{pushTimes}
+    </delete>
+
+    <select id="selectLatestRunstep" resultType="cn.wilmar.work.domain.DocumentAuditResultCheckpointRunsteps">
+        SELECT *
+        FROM ${newName}
+        WHERE document_number = #{documentNumber}
+          AND push_times = #{pushTimes}
+          AND checkpoint_id = #{checkpointId}
+          AND run_steps_no = #{runStep}
+        ORDER BY create_time DESC
+            LIMIT 1
+    </select>
+
+    <select id="selectIdRunste" resultType="cn.wilmar.work.domain.DocumentAuditResultCheckpointRunsteps">
+        SELECT *
+        FROM ${newName}
+        WHERE document_number = #{documentNumber}
+          AND push_times = #{pushTimes}
+          AND checkpoint_id = #{checkpointId}
+        ORDER BY id DESC
+            LIMIT 1
+    </select>
+</mapper>

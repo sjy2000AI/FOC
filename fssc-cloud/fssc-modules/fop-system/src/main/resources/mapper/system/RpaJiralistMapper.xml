@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.RpaJiralistMapper">
+
+    <resultMap type="cn.wilmar.system.domain.RpaJiralist" id="RpaJiralistResult">
+        <result property="id"    column="id"    />
+        <result property="moduleDesc"    column="module_desc"    />
+        <result property="regMonth"    column="reg_month"    />
+        <result property="reasonFirst"    column="reason_first"    />
+        <result property="reasonSecond"    column="reason_second"    />
+        <result property="reasonThird"    column="reason_third"    />
+        <result property="reasonOverview"    column="reason_overview"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="reason"    column="reason"    />
+        <result property="reasonDesc"    column="reason_desc"    />
+        <result property="solutionDesc"    column="solution_desc"    />
+        <result property="pendingDesc"    column="pending_desc"    />
+        <result property="solutionAnalysis"    column="solution_analysis"    />
+        <result property="jiraNumber"    column="jira_number"    />
+        <result property="jiraState"    column="jira_state"    />
+        <result property="jiraStartTime"    column="jira_start_time"    />
+        <result property="jiraEndTime"    column="jira_end_time"    />
+        <result property="followUper"    column="follow_uper"    />
+        <result property="systemModule"    column="system_module"    />
+        <result property="runMachine"    column="run_machine"    />
+        <result property="runName"    column="run_name"    />
+        <result property="isSystemReason"    column="is_system_reason"    />
+        <result property="isOptimize"    column="is_optimize"    />
+        <result property="jiraCreateTime"    column="jira_create_time"    />
+        <result property="jiraCloseTime"    column="jira_close_time"    />
+        <result property="jiraFlag"    column="jira_flag"    />
+        <result property="assignee"    column="assignee"    />
+        <result property="assigneeName"    column="assignee_name"    />
+        <result property="issueType"    column="issue_type"    />
+        <result property="jiraCreateBy"    column="jira_create_by"    />
+        <result property="epmCategory"    column="epm_category"    />
+    </resultMap>
+
+    <sql id="selectRpaJiralistVo">
+        select id, module_desc, reg_month, reason_first, reason_second, reason_third, reason_overview, project_name, reason, reason_desc, solution_desc, pending_desc, solution_analysis, jira_number, jira_state, jira_start_time, jira_end_time, follow_uper, system_module, run_machine, run_name, is_system_reason, is_optimize, jira_create_time, jira_close_time,jira_flag,remark, issue_type,assignee, assignee_name, jira_create_by, epm_category from rpa_jiralist
+    </sql>
+
+    <select id="selectRpaJiralistList" parameterType="cn.wilmar.system.domain.RpaJiralist" resultMap="RpaJiralistResult">
+        <include refid="selectRpaJiralistVo"/>
+        <where>
+            <if test="moduleDesc != null  and moduleDesc != ''"> and module_desc = #{moduleDesc}</if>
+            <if test="regMonth != null  and regMonth != ''"> and reg_month = #{regMonth}</if>
+            <if test="reasonFirst != null  and reasonFirst != ''"> and reason_first = #{reasonFirst}</if>
+            <if test="reasonSecond != null  and reasonSecond != ''"> and reason_second = #{reasonSecond}</if>
+            <if test="reasonThird != null  and reasonThird != ''"> and reason_third like concat('%', #{reasonThird}, '%')</if>
+            <if test="reasonOverview != null  and reasonOverview != ''"> and reason_overview like concat('%', #{reasonOverview}, '%')</if>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="reason != null  and reason != ''"> and reason = #{reason}</if>
+            <if test="reasonDesc != null  and reasonDesc != ''"> and reason_desc = #{reasonDesc}</if>
+            <if test="solutionDesc != null  and solutionDesc != ''"> and solution_desc = #{solutionDesc}</if>
+            <if test="pendingDesc != null  and pendingDesc != ''"> and pending_desc = #{pendingDesc}</if>
+            <if test="solutionAnalysis != null  and solutionAnalysis != ''"> and solution_analysis = #{solutionAnalysis}</if>
+            <if test="jiraNumber != null  and jiraNumber != ''"> and jira_number = #{jiraNumber}</if>
+            <if test="jiraState != null  and jiraState != ''"> and jira_state = #{jiraState}</if>
+            <if test="jiraStartTime != null "> and jira_start_time = #{jiraStartTime}</if>
+            <if test="jiraEndTime != null "> and jira_end_time = #{jiraEndTime}</if>
+            <if test="followUper != null  and followUper != ''"> and follow_uper = #{followUper}</if>
+            <if test="systemModule != null  and systemModule != ''"> and system_module = #{systemModule}</if>
+            <if test="runMachine != null  and runMachine != ''"> and run_machine = #{runMachine}</if>
+            <if test="runName != null  and runName != ''"> and run_name like concat('%', #{runName}, '%')</if>
+            <if test="isSystemReason != null  and isSystemReason != ''"> and is_system_reason = #{isSystemReason}</if>
+            <if test="isOptimize != null  and isOptimize != ''"> and is_optimize = #{isOptimize}</if>
+            <if test="jiraCreateTime != null "> and jira_create_time = #{jiraCreateTime}</if>
+            <if test="jiraCloseTime != null "> and jira_close_time = #{jiraCloseTime}</if>
+            <if test="jiraFlag != null and jiraFlag != ''"> and jira_flag = #{jiraFlag}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="remark != null "> and remark = #{remark}</if>
+            <if test="assignee != null  and assignee != ''"> and assignee = #{assignee}</if>
+            <if test="issueType != null  and issueType != ''"> and issue_type = #{issueType}</if>
+            <if test="assigneeName != null  and assigneeName != ''"> and assignee_name = #{assigneeName}</if>
+             <if test="jiraCreateBy != null  and jiraCreateBy != ''"> and jira_create_by = #{jiraCreateBy}</if>
+              <if test="epmCategory != null  and epmCategory != ''"> and epm_category = #{epmCategory}</if>
+        </where>
+    </select>
+
+    <select id="selectRpaJiralistById" parameterType="String" resultMap="RpaJiralistResult">
+        <include refid="selectRpaJiralistVo"/>
+        where id = #{id} and is_deleted = 0
+    </select>
+
+    <insert id="insertRpaJiralist" parameterType="cn.wilmar.system.domain.RpaJiralist" useGeneratedKeys="true" keyProperty="id">
+        insert into rpa_jiralist
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="moduleDesc != null">module_desc,</if>
+            <if test="regMonth != null">reg_month,</if>
+            <if test="reasonFirst != null">reason_first,</if>
+            <if test="reasonSecond != null">reason_second,</if>
+            <if test="reasonThird != null">reason_third,</if>
+            <if test="reasonOverview != null">reason_overview,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="reason != null">reason,</if>
+            <if test="reasonDesc != null">reason_desc,</if>
+            <if test="solutionDesc != null">solution_desc,</if>
+            <if test="pendingDesc != null">pending_desc,</if>
+            <if test="solutionAnalysis != null">solution_analysis,</if>
+            <if test="jiraNumber != null">jira_number,</if>
+            <if test="jiraState != null">jira_state,</if>
+            <if test="jiraStartTime != null">jira_start_time,</if>
+            <if test="jiraEndTime != null">jira_end_time,</if>
+            <if test="followUper != null">follow_uper,</if>
+            <if test="systemModule != null">system_module,</if>
+            <if test="runMachine != null">run_machine,</if>
+            <if test="runName != null">run_name,</if>
+            <if test="isSystemReason != null">is_system_reason,</if>
+            <if test="isOptimize != null">is_optimize,</if>
+            <if test="jiraCreateTime != null">jira_create_time,</if>
+            <if test="jiraCloseTime != null">jira_close_time,</if>
+            <if test="jiraFlag != null">jira_flag,</if>
+            <if test="remark != null">remark,</if>
+            <if test="assignee != null">assignee,</if>
+            <if test="issueType != null">issue_type,</if>
+            <if test="assigneeName != null">assignee_name,</if>
+            <if test="jiraCreateBy != null">jira_create_by,</if>
+            <if test="epmCategory != null">epm_category,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="moduleDesc != null">#{moduleDesc},</if>
+            <if test="regMonth != null">#{regMonth},</if>
+            <if test="reasonFirst != null">#{reasonFirst},</if>
+            <if test="reasonSecond != null">#{reasonSecond},</if>
+            <if test="reasonThird != null">#{reasonThird},</if>
+            <if test="reasonOverview != null">#{reasonOverview},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="reasonDesc != null">#{reasonDesc},</if>
+            <if test="solutionDesc != null">#{solutionDesc},</if>
+            <if test="pendingDesc != null">#{pendingDesc},</if>
+            <if test="solutionAnalysis != null">#{solutionAnalysis},</if>
+            <if test="jiraNumber != null">#{jiraNumber},</if>
+            <if test="jiraState != null">#{jiraState},</if>
+            <if test="jiraStartTime != null">#{jiraStartTime},</if>
+            <if test="jiraEndTime != null">#{jiraEndTime},</if>
+            <if test="followUper != null">#{followUper},</if>
+            <if test="systemModule != null">#{systemModule},</if>
+            <if test="runMachine != null">#{runMachine},</if>
+            <if test="runName != null">#{runName},</if>
+            <if test="isSystemReason != null">#{isSystemReason},</if>
+            <if test="isOptimize != null">#{isOptimize},</if>
+            <if test="jiraCreateTime != null">#{jiraCreateTime},</if>
+            <if test="jiraCloseTime != null">#{jiraCloseTime},</if>
+            <if test="jiraFlag != null">#{jira_flag},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="assignee != null">#{assignee},</if>
+            <if test="issueType != null">#{issueType},</if>
+            <if test="assigneeName != null">#{assigneeName},</if>
+            <if test="jiraCreateBy != null">#{jiraCreateBy},</if>
+            <if test="epmCategory != null">#{epmCategory},</if>
+        </trim>
+    </insert>
+
+    <update id="updateRpaJiralist" parameterType="cn.wilmar.system.domain.RpaJiralist">
+        update rpa_jiralist
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="moduleDesc != null">module_desc = #{moduleDesc},</if>
+            <if test="regMonth != null">reg_month = #{regMonth},</if>
+            <if test="reasonFirst != null">reason_first = #{reasonFirst},</if>
+            <if test="reasonSecond != null">reason_second = #{reasonSecond},</if>
+            <if test="reasonThird != null">reason_third = #{reasonThird},</if>
+            <if test="reasonOverview != null">reason_overview = #{reasonOverview},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="reasonDesc != null">reason_desc = #{reasonDesc},</if>
+            <if test="solutionDesc != null">solution_desc = #{solutionDesc},</if>
+            <if test="pendingDesc != null">pending_desc = #{pendingDesc},</if>
+            <if test="solutionAnalysis != null">solution_analysis = #{solutionAnalysis},</if>
+            <if test="jiraNumber != null">jira_number = #{jiraNumber},</if>
+            <if test="jiraState != null">jira_state = #{jiraState},</if>
+            <if test="jiraStartTime != null">jira_start_time = #{jiraStartTime},</if>
+            <if test="jiraEndTime != null">jira_end_time = #{jiraEndTime},</if>
+            <if test="followUper != null">follow_uper = #{followUper},</if>
+            <if test="systemModule != null">system_module = #{systemModule},</if>
+            <if test="runMachine != null">run_machine = #{runMachine},</if>
+            <if test="runName != null">run_name = #{runName},</if>
+            <if test="isSystemReason != null">is_system_reason = #{isSystemReason},</if>
+            <if test="isOptimize != null">is_optimize = #{isOptimize},</if>
+            <if test="jiraCreateTime != null">jira_create_time = #{jiraCreateTime},</if>
+            <if test="jiraCloseTime != null">jira_close_time = #{jiraCloseTime},</if>
+            <if test="jiraFlag != null">jira_flag = #{jiraFlag},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="assignee != null">assignee = #{assignee},</if>
+            <if test="issueType != null">issue_type = #{issueType},</if>
+            <if test="assigneeName != null">assignee_name = #{assigneeName},</if>
+            <if test="jiraCreateBy != null">jira_create_by = #{jiraCreateBy},</if>
+            <if test="epmCategory != null">epm_category = #{epmCategory},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteRpaJiralistById" parameterType="Long">
+        delete from rpa_jiralist where id = #{id}
+    </delete>
+
+    <!--    <delete id="deleteRpaJiralistByIds" parameterType="String">-->
+    <!--        delete from rpa_jiralist where id in -->
+    <!--        <foreach item="id" collection="array" open="(" separator="," close=")">-->
+    <!--            #{id}-->
+    <!--        </foreach>-->
+    <!--    </delete>-->
+    <update id="deleteRpaJiralistByIds" parameterType="String">
+        update rpa_jiralist set is_deleted = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <update id="pigeonholeRpaJiralistByIds" parameterType="String">
+        update rpa_jiralist set jira_flag = '2' where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+</mapper>

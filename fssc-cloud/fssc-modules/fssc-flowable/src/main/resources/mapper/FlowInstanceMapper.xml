@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.flowable.mapper.FlowInstanceMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.flowable.api.domain.FlowInstance">
+        <id property="flowInstanceId" column="flow_instance_id" jdbcType="VARCHAR"/>
+        <result property="flowDefId" column="flow_def_id" jdbcType="VARCHAR"/>
+        <result property="flowDefName" column="flow_def_name" jdbcType="VARCHAR"/>
+        <result property="flowDisplayName" column="flow_display_name" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+        <result property="submitRound" column="submit_round" jdbcType="TINYINT"/>
+        <result property="status" column="status" jdbcType="VARCHAR"/>
+        <result property="formId" column="form_id" jdbcType="INTEGER"/>
+        <result property="formCode" column="form_code" jdbcType="VARCHAR"/>
+        <result property="formName" column="form_name" jdbcType="VARCHAR"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="businessType" column="business_type" jdbcType="VARCHAR"/>
+        <result property="businessTypeTxt" column="business_type_txt" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createByTxt" column="create_by_txt" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="applicant" column="applicant" jdbcType="VARCHAR"/>
+        <result property="applicantTxt" column="applicant_txt" jdbcType="VARCHAR"/>
+        <result property="completedTime" column="completed_time" jdbcType="TIMESTAMP"/>
+        <result property="canceledTime" column="canceled_time" jdbcType="TIMESTAMP"/>
+        <result property="signId" column="sign_id" jdbcType="VARCHAR"/>
+        <result property="signName" column="sign_name" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="selectFlowFormReportVo">
+        select i.flow_instance_id,
+               i.flow_def_id,
+               i.flow_def_name,
+               i.flow_display_name,
+               i.bukrs,
+               i.submit_round,
+               i.status,
+               i.form_id,
+               i.form_code,
+               i.form_name,
+               i.business_id,
+               i.business_type,
+               i.business_type_txt,
+               i.create_by,
+               i.create_by_txt,
+               i.create_time,
+               i.applicant,
+               i.applicant_txt,
+               i.completed_time,
+               i.canceled_time,
+               i.sign_id,
+               i.sign_name,
+               d.comm_data,
+               t.completed_by     as canceledBy,
+               t.completed_by_txt as canceledByTxt
+        from flow_instance i
+                 left join flow_form_data d on d.business_id = i.business_id
+                 left join flow_task_instance t on t.flow_instance_id = i.flow_instance_id and t.approve_result = 'C'
+    </sql>
+    <select id="selectFlowFormReport" resultType="cn.wilmar.flowable.domain.dto.FlowFormReportDto"
+            parameterType="cn.wilmar.flowable.domain.vo.FlowFormReportVo">
+        <include refid="selectFlowFormReportVo"/>
+        <where>
+            1=1
+            <if test="flowFormReportVo.status != null and !flowFormReportVo.status.isEmpty()">
+                and i.status in
+                <foreach collection="flowFormReportVo.status" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.businessId != null and flowFormReportVo.businessId != ''">
+                and i.business_id = #{flowFormReportVo.businessId}
+            </if>
+            <if test="flowFormReportVo.applicant != null and flowFormReportVo.applicant != ''">
+                and i.applicant = #{flowFormReportVo.applicant}
+            </if>
+            <if test="flowFormReportVo.applyDateFrom != null">
+                and i.create_time &gt;= #{flowFormReportVo.applyDateFrom}
+            </if>
+            <if test="flowFormReportVo.applyDateTo != null">
+                and i.create_time &lt;= #{flowFormReportVo.applyDateTo}
+            </if>
+            <if test="flowFormReportVo.completeDateFrom != null">
+                and i.completed_time &gt;= #{flowFormReportVo.completeDateFrom}
+            </if>
+            <if test="flowFormReportVo.completeDateTo != null">
+                and i.completed_time &lt;= #{flowFormReportVo.completeDateTo}
+            </if>
+            <if test="flowFormReportVo.bukrs != null and !flowFormReportVo.bukrs.isEmpty()">
+                and i.bukrs in
+                <foreach collection="flowFormReportVo.bukrs" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.salesOrg != null and !flowFormReportVo.salesOrg.isEmpty()">
+                and d.comm_data->'$.salesOrgId' in
+                <foreach collection="flowFormReportVo.salesOrg" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.formCode != null and !flowFormReportVo.formCode.isEmpty()">
+                and i.form_code in
+                <foreach collection="flowFormReportVo.formCode" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.businessType != null and !flowFormReportVo.businessType.isEmpty()">
+                and i.business_type in
+                <foreach collection="flowFormReportVo.businessType" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.flowDisplayName != null and !flowFormReportVo.flowDisplayName.isEmpty()">
+                and i.flow_display_name like concat('%',#{flowFormReportVo.flowDisplayName},'%')
+            </if>
+            <!-- NOCA:SQL注入漏洞(代码中有处理，不会SQL注入) -->
+            ${flowFormReportVo.params.reportDataScope}
+            order by i.create_time desc
+        </where>
+    </select>
+    <select id="countFlowFormReportInfo" resultType="java.lang.Integer"
+            parameterType="cn.wilmar.flowable.domain.vo.FlowFormReportVo">
+        select count(0) from flow_instance i
+        left join flow_form_data d on d.business_id = i.business_id
+        <where>
+            1=1
+            <if test="flowFormReportVo.status != null and !flowFormReportVo.status.isEmpty()">
+                and i.status in
+                <foreach collection="flowFormReportVo.status" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.businessId != null and flowFormReportVo.businessId != ''">
+                and i.business_id = #{flowFormReportVo.businessId}
+            </if>
+            <if test="flowFormReportVo.applicant != null and flowFormReportVo.applicant != ''">
+                and i.applicant = #{flowFormReportVo.applicant}
+            </if>
+            <if test="flowFormReportVo.applyDateFrom != null">
+                and i.create_time &gt;= #{flowFormReportVo.applyDateFrom}
+            </if>
+            <if test="flowFormReportVo.applyDateTo != null">
+                and i.create_time &lt;= #{flowFormReportVo.applyDateTo}
+            </if>
+            <if test="flowFormReportVo.completeDateFrom != null">
+                and i.completed_time &gt;= #{flowFormReportVo.completeDateFrom}
+            </if>
+            <if test="flowFormReportVo.completeDateTo != null">
+                and i.completed_time &lt;= #{flowFormReportVo.completeDateTo}
+            </if>
+            <if test="flowFormReportVo.bukrs != null and !flowFormReportVo.bukrs.isEmpty()">
+                and i.bukrs in
+                <foreach collection="flowFormReportVo.bukrs" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.salesOrg != null and !flowFormReportVo.salesOrg.isEmpty()">
+                and d.comm_data->'$.salesOrgId' in
+                <foreach collection="flowFormReportVo.salesOrg" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.formCode != null and !flowFormReportVo.formCode.isEmpty()">
+                and i.form_code in
+                <foreach collection="flowFormReportVo.formCode" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.businessType != null and !flowFormReportVo.businessType.isEmpty()">
+                and i.business_type in
+                <foreach collection="flowFormReportVo.businessType" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="flowFormReportVo.flowDisplayName != null and !flowFormReportVo.flowDisplayName.isEmpty()">
+                and i.flow_display_name like concat('%',#{flowFormReportVo.flowDisplayName},'%')
+            </if>
+            ${flowFormReportVo.params.reportDataScope}
+        </where>
+    </select>
+</mapper>

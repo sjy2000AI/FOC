@@ -3,8 +3,8 @@
     <div class="page-header">
       <el-breadcrumb separator="/">
         <el-breadcrumb-item
-                :to="{ path: '/work/performance/performance', query: { activeName: 'PerformanceMark' } }"
-        ><b>绩效指标管理</b></el-breadcrumb-item
+          :to="{ path: '/work/performance/performance', query: { activeName: 'PerformanceMark' } }"
+          ><b>绩效指标管理</b></el-breadcrumb-item
         >
         <el-breadcrumb-item><b>查看</b></el-breadcrumb-item>
       </el-breadcrumb>
@@ -12,22 +12,22 @@
 
     <el-card class="mt20 form-card">
       <el-form
-              :model="form"
-              :rules="formRules"
-              label-align="right"
-              label-width="120px"
-              ref="formRef"
-              class="form-container"
+        :model="form"
+        :rules="formRules"
+        label-align="right"
+        label-width="120px"
+        ref="formRef"
+        class="form-container"
       >
         <!-- 第一行：考核指标描述 -->
         <el-row :gutter="10" class="first-row">
           <el-col :xs="24" :sm="24" :md="18" :lg="10">
             <el-form-item prop="evaluationIndexDesc" class="no-label-item">
               <el-input
-                      v-model="form.evaluationIndexDesc"
-                      clearable
-                      :readonly="!(isEditing && billFlag !== '0')"
-                      style="width: 100%; margin-left: -110px"
+                v-model="form.evaluationIndexDesc"
+                clearable
+                :readonly="!(isEditing && billFlag !== '0')"
+                style="width: 100%; margin-left: -110px"
               />
             </el-form-item>
           </el-col>
@@ -41,37 +41,37 @@
           <el-col :lg="6">
             <el-form-item label="启用日期" prop="evaluationStartDate" class="compact-item">
               <el-date-picker
-                      v-model="form.evaluationStartDate"
-                      type="date"
-                      clearable
-                      :readonly="!(isEditing && billFlag === '2')"
-                      :editable="isEditing && billFlag === '2'"
-                      style="width: 100%"
-                      value-format="YYYY-MM-DD"
+                v-model="form.evaluationStartDate"
+                type="date"
+                clearable
+                :readonly="!(isEditing && billFlag === '2')"
+                :editable="isEditing && billFlag === '2'"
+                style="width: 100%"
+                value-format="YYYY-MM-DD"
               />
             </el-form-item>
           </el-col>
           <el-col :lg="6">
             <el-form-item label="失效日期" prop="evaluationEndDate" class="compact-item">
               <el-date-picker
-                      v-model="form.evaluationEndDate"
-                      type="date"
-                      clearable
-                      :readonly="!(isEditing && (billFlag === '2' || billFlag === '0'))"
-                      :editable="isEditing && (billFlag === '2' || billFlag === '0')"
-                      style="width: 100%"
-                      value-format="YYYY-MM-DD"
-                      :disabled-date="disableEndDate"
+                v-model="form.evaluationEndDate"
+                type="date"
+                clearable
+                :readonly="!(isEditing && (billFlag === '2' || billFlag === '0'))"
+                :editable="isEditing && (billFlag === '2' || billFlag === '0')"
+                style="width: 100%"
+                value-format="YYYY-MM-DD"
+                :disabled-date="disableEndDate"
               />
             </el-form-item>
           </el-col>
           <el-col :lg="6">
             <el-form-item label="版本号" prop="evaluationVersion" class="compact-item">
               <el-input
-                      v-model="form.evaluationVersion"
-                      clearable
-                      :readonly="!(isEditing && billFlag === '2')"
-                      style="width: 100%"
+                v-model="form.evaluationVersion"
+                clearable
+                :readonly="!(isEditing && billFlag === '2')"
+                style="width: 100%"
               />
             </el-form-item>
           </el-col>
@@ -86,34 +86,34 @@
             <el-col :lg="6">
               <el-form-item label="考核部门" prop="evaluationDeptId" class="compact-item">
                 <el-tree-select
-                        v-model="form.evaluationDeptId"
-                        :data="deptOptions"
-                        :props="{ value: 'id', label: 'label', children: 'children' }"
-                        value-key="id"
-                        check-strictly
-                        placeholder=" "
-                        clearable
-                        @change="handleDeptChange"
-                        :disabled="!(isEditing && billFlag === '2')"
-                        :style="{ backgroundColor: isEditing ? 'white' : '' }"
+                  v-model="form.evaluationDeptId"
+                  :data="deptOptions"
+                  :props="{ value: 'id', label: 'label', children: 'children' }"
+                  value-key="id"
+                  check-strictly
+                  placeholder=" "
+                  clearable
+                  @change="handleDeptChange"
+                  :disabled="!(isEditing && billFlag === '2')"
+                  :style="{ backgroundColor: isEditing ? 'white' : '' }"
                 />
               </el-form-item>
             </el-col>
             <el-col :lg="6">
               <el-form-item label="用工性质" prop="employmentNature" class="compact-item">
                 <el-select
-                        v-model="form.employmentNature"
-                        placeholder=" "
-                        clearable
-                        style="width: 100%"
-                        :disabled="!(isEditing && billFlag === '2')"
-                        :style="{ backgroundColor: isEditing ? 'white' : '' }"
+                  v-model="form.employmentNature"
+                  placeholder=" "
+                  clearable
+                  style="width: 100%"
+                  :disabled="!(isEditing && billFlag === '2')"
+                  :style="{ backgroundColor: isEditing ? 'white' : '' }"
                 >
                   <el-option
-                          v-for="dict in ev_nature"
-                          :key="dict.value"
-                          :label="dict.label"
-                          :value="dict.label"
+                    v-for="dict in ev_nature"
+                    :key="dict.value"
+                    :label="dict.label"
+                    :value="dict.label"
                   ></el-option>
                 </el-select>
               </el-form-item>
@@ -121,18 +121,18 @@
             <el-col :lg="6">
               <el-form-item label="参与考评岗位" prop="employmentPosition" class="compact-item">
                 <el-select
-                        v-model="form.employmentPosition"
-                        clearable
-                        placeholder=" "
-                        style="width: 100%"
-                        :disabled="!(isEditing && billFlag === '2')"
-                        :style="{ backgroundColor: isEditing ? 'white' : '' }"
+                  v-model="form.employmentPosition"
+                  clearable
+                  placeholder=" "
+                  style="width: 100%"
+                  :disabled="!(isEditing && billFlag === '2')"
+                  :style="{ backgroundColor: isEditing ? 'white' : '' }"
                 >
                   <el-option
-                          v-for="dict in ev_position"
-                          :key="dict.value"
-                          :label="dict.label"
-                          :value="dict.label"
+                    v-for="dict in ev_position"
+                    :key="dict.value"
+                    :label="dict.label"
+                    :value="dict.label"
                   ></el-option>
                 </el-select>
               </el-form-item>
@@ -140,18 +140,18 @@
             <el-col :lg="6">
               <el-form-item label="考核周期" prop="evaluationCycle" class="compact-item">
                 <el-select
-                        v-model="form.evaluationCycle"
-                        clearable
-                        placeholder=" "
-                        style="width: 100%"
-                        :disabled="!(isEditing && billFlag === '2')"
-                        :style="{ backgroundColor: isEditing ? 'white' : '' }"
+                  v-model="form.evaluationCycle"
+                  clearable
+                  placeholder=" "
+                  style="width: 100%"
+                  :disabled="!(isEditing && billFlag === '2')"
+                  :style="{ backgroundColor: isEditing ? 'white' : '' }"
                 >
                   <el-option
-                          v-for="dict in ev_cycle"
-                          :key="dict.value"
-                          :label="dict.label"
-                          :value="dict.label"
+                    v-for="dict in ev_cycle"
+                    :key="dict.value"
+                    :label="dict.label"
+                    :value="dict.label"
                   ></el-option>
                 </el-select>
               </el-form-item>
@@ -171,49 +171,49 @@
                   <div class="header-content">
                     <!-- 模块类型下拉选择器 -->
                     <el-select
-                            v-model="module.evaluationTypeDesc"
-                            placeholder=" "
-                            clearable
-                            style="width: 100%; margin-right: 10px"
-                            @change="
-                        handleTypeChange(module, $event);
+                      v-model="module.evaluationTypeDesc"
+                      placeholder=" "
+                      clearable
+                      style="width: 100%; margin-right: 10px"
+                      @change="
+                        handleTypeChange(module, $event)
                         module.evaluationTypeScore = undefined
                       "
-                            :disabled="!(isEditing && billFlag === '2')"
-                            :style="{ backgroundColor: isEditing ? 'white' : '' }"
+                      :disabled="!(isEditing && billFlag === '2')"
+                      :style="{ backgroundColor: isEditing ? 'white' : '' }"
                     >
                       <el-option
-                              v-for="item in evaluationTypeOptions"
-                              :key="item.value"
-                              :label="item.label"
-                              :value="item.value"
+                        v-for="item in evaluationTypeOptions"
+                        :key="item.value"
+                        :label="item.label"
+                        :value="item.value"
                       ></el-option>
                     </el-select>
 
                     <!-- 动态权重标签 -->
                     <span
-                            v-if="module.evaluationIndexDesc && module.evaluationIndexDesc !== '减分项'"
-                            style="margin-right: 11px; width: 20%; margin-left: 5px"
+                      v-if="module.evaluationIndexDesc && module.evaluationIndexDesc !== '减分项'"
+                      style="margin-right: 11px; width: 20%; margin-left: 5px"
                     >
                       {{ module.evaluationIndexName || '权重' }}
                     </span>
 
                     <!-- 权重输入框 -->
                     <el-input-number
-                            v-if="module.evaluationIndexDesc && module.evaluationIndexDesc !== '减分项'"
-                            v-model="module.evaluationTypeScore"
-                            style="width: 100%"
-                            :disabled="!(isEditing && billFlag === '2')"
+                      v-if="module.evaluationIndexDesc && module.evaluationIndexDesc !== '减分项'"
+                      v-model="module.evaluationTypeScore"
+                      style="width: 100%"
+                      :disabled="!(isEditing && billFlag === '2')"
                     />
                   </div>
 
                   <!-- 移除模块按钮：仅在编辑模式且模块数>1时显示 -->
                   <el-button
-                          v-if="performanceIndexInfoList.length > 1 && isEditing && billFlag === '2'"
-                          type="text"
-                          icon="Delete"
-                          @click="removeModule(moduleIndex)"
-                          style="color: #f56c6c"
+                    v-if="performanceIndexInfoList.length > 1 && isEditing && billFlag === '2'"
+                    type="text"
+                    icon="Delete"
+                    @click="removeModule(moduleIndex)"
+                    style="color: #f56c6c"
                   >
                     移除模块
                   </el-button>
@@ -224,30 +224,30 @@
               <div class="field-row first-row">
                 <div class="field-item wide-item">
                   <el-table
-                          :data="module.indicators"
-                          border
-                          style="width: 100%; margin-bottom: 10px"
+                    :data="module.indicators"
+                    border
+                    style="width: 100%; margin-bottom: 10px"
                   >
                     <el-table-column
-                            prop="evaluationIndexDesc"
-                            label="考核指标名称"
-                            min-width="140"
+                      prop="evaluationIndexDesc"
+                      label="考核指标名称"
+                      min-width="140"
                     >
                       <template #default="scope">
                         <el-select
-                                v-model="scope.row.evaluationIndexDesc"
-                                placeholder=" "
-                                clearable
-                                style="width: 100%"
-                                @change="scope.row.evaluationIndexScore = 0"
-                                :disabled="!(isEditing && billFlag === '2')"
-                                :style="{ backgroundColor: isEditing ? 'white' : '' }"
+                          v-model="scope.row.evaluationIndexDesc"
+                          placeholder=" "
+                          clearable
+                          style="width: 100%"
+                          @change="scope.row.evaluationIndexScore = 0"
+                          :disabled="!(isEditing && billFlag === '2')"
+                          :style="{ backgroundColor: isEditing ? 'white' : '' }"
                         >
                           <el-option
-                                  v-for="item in evaluationIndexOptions"
-                                  :key="item.value"
-                                  :label="item.label"
-                                  :value="item.value"
+                            v-for="item in evaluationIndexOptions"
+                            :key="item.value"
+                            :label="item.label"
+                            :value="item.value"
                           ></el-option>
                         </el-select>
                       </template>
@@ -255,31 +255,31 @@
                     <el-table-column prop="evaluationIndexScore" label="分值" min-width="100">
                       <template #default="scope">
                         <el-input-number
-                                v-model="scope.row.evaluationIndexScore"
-                                placeholder="分值"
-                                style="width: 100%"
-                                :disabled="!(isEditing && billFlag === '2')"
+                          v-model="scope.row.evaluationIndexScore"
+                          placeholder="分值"
+                          style="width: 100%"
+                          :disabled="!(isEditing && billFlag === '2')"
                         />
                       </template>
                     </el-table-column>
                     <!-- 操作列：仅在编辑模式显示操作按钮 -->
                     <el-table-column
-                            label="操作"
-                            min-width="80"
-                            v-if="isEditing && billFlag === '2'"
+                      label="操作"
+                      min-width="80"
+                      v-if="isEditing && billFlag === '2'"
                     >
                       <template #default="scope">
                         <el-button
-                                type="text"
-                                icon="Minus"
-                                @click="removeIndicator(moduleIndex, scope.$index)"
-                                style="color: #f56c6c"
+                          type="text"
+                          icon="Minus"
+                          @click="removeIndicator(moduleIndex, scope.$index)"
+                          style="color: #f56c6c"
                         />
                         <el-button
-                                type="text"
-                                icon="Plus"
-                                @click="addIndicator(moduleIndex)"
-                                style="color: #67c23a"
+                          type="text"
+                          icon="Plus"
+                          @click="addIndicator(moduleIndex)"
+                          style="color: #67c23a"
                         />
                       </template>
                     </el-table-column>
@@ -309,35 +309,35 @@
               <el-form-item class="button-item">
                 <!-- 编辑按钮：仅在非编辑状态且billFlag为2或0时显示 -->
                 <el-button
-                        v-if="!isEditing && (billFlag === '2' || billFlag === '0')"
-                        @click="handleEdit"
+                  v-if="!isEditing && (billFlag === '2' || billFlag === '0')"
+                  @click="handleEdit"
                 >
                   编辑
                 </el-button>
 
                 <!-- 暂存按钮：仅在编辑状态且billFlag为2时显示 -->
                 <el-button
-                        v-if="isEditing && billFlag === '2'"
-                        :loading="submitLoadingNow"
-                        @click="submitFormNow"
+                  v-if="isEditing && billFlag === '2'"
+                  :loading="submitLoadingNow"
+                  @click="submitFormNow"
                 >
                   暂存
                 </el-button>
 
                 <!-- 发布配置按钮：在编辑状态且billFlag为2或0时显示 -->
                 <el-button
-                        v-if="isEditing && (billFlag === '2' || billFlag === '0')"
-                        :loading="submitLoading"
-                        @click="submitForm"
+                  v-if="isEditing && (billFlag === '2' || billFlag === '0')"
+                  :loading="submitLoading"
+                  @click="submitForm"
                 >
                   发布配置
                 </el-button>
 
                 <!-- 取消发布按钮：仅在 编辑状态 + billFlag为0 + 启用日期≥当月第一天 时显示 -->
                 <el-button
-                        v-if="isEditing && billFlag === '0' && !isEnableDateBeforeCurrentMonthFirstDay"
-                        :loading="submitLoadingCancel"
-                        @click="cancelForm"
+                  v-if="isEditing && billFlag === '0' && !isEnableDateBeforeCurrentMonthFirstDay"
+                  :loading="submitLoadingCancel"
+                  @click="cancelForm"
                 >
                   取消发布
                 </el-button>
@@ -443,19 +443,19 @@ const isDateBefore = (date1, date2) => {
 // 【核心改造1】封装：根据deptId加载指标项（复用给初始化和部门变更）
 const loadIndexOptionsByDeptId = async (deptId) => {
   if (!deptId) {
-    evaluationIndexOptions.value = [];
-    return;
+    evaluationIndexOptions.value = []
+    return
   }
   try {
     // 携带deptId请求后端，获取该部门对应的指标项
-    const indexRes = await listDictType(deptId);
-    evaluationIndexOptions.value = indexRes.data.map(item => ({
+    const indexRes = await listDictType(deptId)
+    evaluationIndexOptions.value = indexRes.data.map((item) => ({
       label: item.evaluationIndexDesc,
       value: item.evaluationIndexDesc
-    }));
+    }))
   } catch (error) {
-    VXETable.modal.message({ content: '指标项加载失败，请重试', status: 'error' });
-    evaluationIndexOptions.value = [];
+    VXETable.modal.message({ content: '指标项加载失败，请重试', status: 'error' })
+    evaluationIndexOptions.value = []
   }
 }
 
@@ -466,7 +466,7 @@ const initForm = async () => {
   form.value = { ...response.data } // 此时form.evaluationDeptId已从详情接口获取
 
   // 【核心改造2】初始化时，调用封装方法加载该部门的指标项
-  await loadIndexOptionsByDeptId(form.value.evaluationDeptId);
+  await loadIndexOptionsByDeptId(form.value.evaluationDeptId)
 
   // 处理模块数据：将展平的performanceIndexInfoList分组为模块结构
   const flatList = form.value.performanceIndexInfoList || []
@@ -522,10 +522,7 @@ watch(
     }
     const currentMonthFirstDay = getCurrentMonthFirstDay()
     // 对比启用日期与当月第一天
-    isEnableDateBeforeCurrentMonthFirstDay.value = isDateBefore(
-      newStartDate,
-      currentMonthFirstDay
-    )
+    isEnableDateBeforeCurrentMonthFirstDay.value = isDateBefore(newStartDate, currentMonthFirstDay)
   },
   { immediate: true } // 初始化时立即执行一次
 )
@@ -729,14 +726,14 @@ const handleTypeChange = (module, selectedValue) => {
 // 考核部门选择变化时，加载对应部门的指标项（复用封装方法）
 const handleDeptChange = async (deptId) => {
   // 直接调用封装好的方法，无需重复写逻辑
-  await loadIndexOptionsByDeptId(deptId);
+  await loadIndexOptionsByDeptId(deptId)
   // 可选：部门变更后，清空已选的指标项（避免部门不匹配）
-  performanceIndexInfoList.value.forEach(module => {
-    module.indicators.forEach(indicator => {
-      indicator.evaluationIndexDesc = '';
-      indicator.evaluationIndexScore = 0;
-    });
-  });
+  performanceIndexInfoList.value.forEach((module) => {
+    module.indicators.forEach((indicator) => {
+      indicator.evaluationIndexDesc = ''
+      indicator.evaluationIndexScore = 0
+    })
+  })
 }
 
 // 查询部门下拉树

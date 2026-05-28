@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormBatchHeadMapper">
+
+    <resultMap id="DiffFormBatchHeadMap" type="cn.wilmar.acrc.api.domain.DiffFormBatchHead">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+            <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+            <result property="salesOrgTxt" column="sales_org_txt" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="buTxt" column="bu_txt" jdbcType="VARCHAR"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="custTxt" column="cust_txt" jdbcType="VARCHAR"/>
+            <result property="grp" column="grp" jdbcType="VARCHAR"/>
+            <result property="grpTxt" column="grp_txt" jdbcType="VARCHAR"/>
+            <result property="sys" column="sys" jdbcType="VARCHAR"/>
+            <result property="sysTxt" column="sys_txt" jdbcType="VARCHAR"/>
+            <result property="balanceAccountRule" column="balance_account_rule" jdbcType="VARCHAR"/>
+            <result property="balanceAccountRuleTxt" column="balance_account_rule_txt" jdbcType="VARCHAR"/>
+            <result property="balanceAmountType" column="balance_amount_type" jdbcType="VARCHAR"/>
+            <result property="balanceAmountTypeTxt" column="balance_amount_type_txt" jdbcType="VARCHAR"/>
+            <result property="isCompareAmount" column="is_compare_amount" jdbcType="VARCHAR"/>
+            <result property="latestRule" column="latest_rule" jdbcType="VARCHAR"/>
+            <result property="latestRuleTxt" column="latest_rule_txt" jdbcType="VARCHAR"/>
+            <result property="latestRuleFlag" column="latest_rule_flag" jdbcType="INTEGER"/>
+            <result property="latestRuleApprover" column="latest_rule_approver" jdbcType="VARCHAR"/>
+            <result property="latestRuleTime" column="latest_rule_time" jdbcType="TIMESTAMP"/>
+            <result property="kvgr3" column="kvgr3" jdbcType="VARCHAR"/>
+            <result property="zkhxldm" column="zkhxldm" jdbcType="VARCHAR"/>
+            <result property="bzirk" column="bzirk" jdbcType="VARCHAR"/>
+            <result property="virtualVkorg" column="virtual_vkorg" jdbcType="VARCHAR"/>
+            <result property="advance" column="advance" jdbcType="VARCHAR"/>
+            <result property="totalDiff" column="total_diff" jdbcType="DECIMAL"/>
+            <result property="totalDiffLow" column="total_diff_low" jdbcType="DECIMAL"/>
+            <result property="totalDiffLowNotail" column="total_diff_low_notail" jdbcType="DECIMAL"/>
+            <result property="totalDiffSotime" column="total_diff_sotime" jdbcType="DECIMAL"/>
+            <result property="totalDiffReturn" column="total_diff_return" jdbcType="DECIMAL"/>
+            <result property="totalDiffErrOrder" column="total_diff_err_order" jdbcType="DECIMAL"/>
+            <result property="totalDiffErrPrice" column="total_diff_err_price" jdbcType="DECIMAL"/>
+            <result property="totalDiffRealError" column="total_diff_real_error" jdbcType="DECIMAL"/>
+            <result property="totalMatchAmount" column="total_match_amount" jdbcType="DECIMAL"/>
+            <result property="totalSettlementTail" column="total_settlement_tail" jdbcType="DECIMAL"/>
+            <result property="rppiFlag" column="rppi_flag" jdbcType="INTEGER"/>
+            <result property="loanStatus" column="loan_status" jdbcType="INTEGER"/>
+            <result property="allTailFlag" column="all_tail_flag" jdbcType="INTEGER"/>
+            <result property="saleEmployees" column="sale_employees" jdbcType="VARCHAR"/>
+            <result property="backBatchFlag" column="back_batch_flag" jdbcType="INTEGER"/>
+            <result property="loanFlag" column="loan_flag" jdbcType="BOOLEAN"/>
+            <result property="resettlementFlag" column="resettlement_flag" jdbcType="BOOLEAN"/>
+            <result property="contractFee" column="contract_fee" jdbcType="BOOLEAN"/>
+            <result property="batchRgrCompleted" column="batch_rgr_completed" jdbcType="INTEGER"/>
+            <result property="billTotalBuckleAmount" column="bill_total_buckle_amount" jdbcType="DECIMAL"/>
+            <result property="billTotalBuckleBatch" column="bill_total_buckle_batch" jdbcType="DECIMAL"/>
+            <result property="yhsoFlag" column="yhso_flag" jdbcType="INTEGER"/>
+            <result property="billDiscountShare" column="bill_discount_share" jdbcType="BIGINT"/>
+            <result property="completeMrtlFlag" column="complete_mrtl_flag" jdbcType="INTEGER"/>
+            <result property="completeLoanFlag" column="complete_loan_flag" jdbcType="INTEGER"/>
+            <result property="completeBusiReasonFlag" column="complete_busi_reason_flag" jdbcType="INTEGER"/>
+            <result property="completeContractFlag" column="complete_contract_flag" jdbcType="INTEGER"/>
+            <result property="jobAutoMrtlFlag" column="job_auto_mrtl_flag" jdbcType="INTEGER"/>
+            <result property="bearModifyFlag" column="bear_modify_flag" jdbcType="INTEGER"/>
+            <result property="bearNoModifyFlag" column="bear_no_modify_flag" jdbcType="INTEGER"/>
+            <result property="attemptNum" column="attempt_num" jdbcType="INTEGER"/>
+            <result property="totalDiffLowNotailNks" column="total_diff_low_notail_nks" jdbcType="DECIMAL"/>
+            <result property="totalAmountKs" column="total_amount_ks" jdbcType="DECIMAL"/>
+            <result property="ksFlag" column="ks_flag" jdbcType="INTEGER"/>
+            <result property="loanIntegrityFlag" column="loan_integrity_flag" jdbcType="INTEGER"/>
+            <result property="totalBuckleAmountNoTax" column="total_buckle_amount_notax" jdbcType="DECIMAL"/>
+            <result property="completeWriteoffFlag" column="complete_writeoff_flag" jdbcType="INTEGER"/>
+            <result property="writeoffFlag" column="writeoff_flag" jdbcType="INTEGER"/>
+            <result property="settlementNo" column="settlement_no" jdbcType="VARCHAR"/>
+            <result property="ckFlag" column="ck_flag" jdbcType="INTEGER"/>
+            <result property="contractConfirmFlag" column="contract_confirm_flag" jdbcType="INTEGER"/>
+            <result property="deductionAmtFlag" column="deduction_amt_flag" jdbcType="INTEGER"/>
+            <result property="rrDataMtchFlag" column="rr_data_mtch_flag" jdbcType="INTEGER"/>
+            <result property="zkFlag" column="zk_flag" jdbcType="INTEGER"/>
+            <result property="modifyCkFlag" column="modify_ck_flag" jdbcType="INTEGER"/>
+            <result property="manualReimbFlag" column="manual_reimb_flag" jdbcType="INTEGER"/>
+            <result property="costCenter" column="cost_center" jdbcType="VARCHAR"/>
+            <result property="costCenterTxt" column="cost_center_txt" jdbcType="VARCHAR"/>
+            <result property="excessAmountFlag" column="excess_amount_flag" jdbcType="INTEGER"/>
+            <result property="contractAccrueFlag" column="contract_accrue_flag" jdbcType="INTEGER"/>
+            <result property="displayDiscount" column="display_discount" jdbcType="TINYINT"/>
+            <result property="approveFlag" column="approve_flag" jdbcType="TINYINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Diff_Form_Batch_Head_Column_List">
+        id,business_id,batch_no,
+        sales_org,sales_org_txt,bu,
+        bu_txt,cust,cust_txt,
+        grp,grp_txt,sys,
+        sys_txt,balance_account_rule,balance_account_rule_txt,
+        balance_amount_type,balance_amount_type_txt,is_compare_amount,
+        latest_rule,latest_rule_txt,latest_rule_flag,
+        latest_rule_approver,latest_rule_time,
+        kvgr3,zkhxldm,bzirk,virtual_vkorg,advance,
+        total_diff,total_diff_low,total_diff_low_notail,
+        total_diff_sotime,total_diff_return,total_diff_err_order,
+        total_diff_err_price,total_diff_real_error,
+        total_match_amount,total_settlement_tail,
+        rppi_flag,loan_status,all_tail_flag,
+        sale_employees,back_batch_flag,loan_flag,
+        resettlement_flag,contract_fee,batch_rgr_completed,
+        bill_total_buckle_amount,bill_total_buckle_batch,
+        yhso_flag,bill_discount_share,
+        complete_mrtl_flag,complete_loan_flag,
+        complete_busi_reason_flag,complete_contract_flag,
+        job_auto_mrtl_flag,bear_modify_flag,bear_no_modify_flag,
+        attempt_num,total_diff_low_notail_nks,total_amount_ks,ks_flag,
+        loan_integrity_flag,total_buckle_amount_notax,
+        complete_writeoff_flag,writeoff_flag,
+        settlement_no,ck_flag,contract_confirm_flag,
+        deduction_amt_flag,rr_data_mtch_flag,zk_flag,
+        modify_ck_flag,manual_reimb_flag,
+        cost_center,cost_center_txt,
+        excess_amount_flag,contract_accrue_flag,display_discount,
+        approve_flag,
+        create_by,create_time,update_by,update_time
+    </sql>
+</mapper>

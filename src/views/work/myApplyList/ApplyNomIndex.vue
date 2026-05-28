@@ -272,12 +272,12 @@
           <template #default="{ row }">
             <!-- 判断：如果是审核标准变更，则拼接内外版本标识 -->
             <span v-if="row.proposalType === '审核标准变更'">
-            {{ row.proposalType }}-{{ row.isInterVersion === 1 ? '内部' : '外部' }}
-          </span>
+              {{ row.proposalType }}-{{ row.isInterVersion === 1 ? '内部' : '外部' }}
+            </span>
             <!-- 其他情况，直接显示原始值 -->
             <span v-else>
-            {{ row.proposalType }}
-          </span>
+              {{ row.proposalType }}
+            </span>
           </template>
         </vxe-column>
 
@@ -576,6 +576,7 @@ import { useRouter } from 'vue-router'
 // 导入 Element Plus 必要组件
 import { ElDialog, ElInput, ElButton, ElMessage } from 'element-plus'
 import { Check, Clock } from '@element-plus/icons-vue'
+
 const { proxy } = getCurrentInstance()
 const tableRef = ref()
 const toolbarRef = ref()
@@ -666,8 +667,8 @@ const { queryParams, form, formRules } = toRefs(data)
 
 // 作废相关配置
 const deleteReasonModal = ref(false) // 作废弹窗显示状态
-let currentDeleteId = ref('') // 存储当前要作废的单条ID
-//可认领单据
+const currentDeleteId = ref('') // 存储当前要作废的单条ID
+// 可认领单据
 const urgentClaimableCount = ref('')
 /**
  * 核心方法
@@ -882,7 +883,7 @@ function getList() {
     loading.value = false
   })
   getCount().then((response) => {
-    urgentClaimableCount.value=response.data.urgentClaimableCount
+    urgentClaimableCount.value = response.data.urgentClaimableCount
   })
 }
 
@@ -956,8 +957,8 @@ function handleUpdate(row) {
     return
   }
   const targetRow = selectedRows[0]
-  const suggestionNumber = targetRow.suggestionNumber
-  const evaluatorResult = targetRow.evaluatorResult
+  const { suggestionNumber } = targetRow
+  const { evaluatorResult } = targetRow
 
   const hasInvalidResult = Array.isArray(evaluatorResult)
     ? evaluatorResult.some((result) => result !== 0)
@@ -970,8 +971,8 @@ function handleUpdate(row) {
   router.push({
     path: '/work/mysuggest/editApply',
     query: {
-      suggestionNumber: suggestionNumber,
-      evaluatorResult: evaluatorResult
+      suggestionNumber,
+      evaluatorResult
     }
   })
 }
@@ -986,9 +987,9 @@ function handleTiao(row) {
     return
   }
 
-  let suggestionNumber = row.suggestionNumber
-  const proposalType = row.proposalType
-  const sign = row.sign
+  let { suggestionNumber } = row
+  const { proposalType } = row
+  const { sign } = row
 
   console.log('sign', sign)
   if (sign === '1') {
@@ -999,7 +1000,7 @@ function handleTiao(row) {
       router.push({
         name: 'sysReApply', // 注意：此处需确保路由name是字符串（原代码少了引号，需补充）
         query: {
-          suggestionNumber: suggestionNumber // 编码后的安全参数
+          suggestionNumber // 编码后的安全参数
         }
       })
       return // 执行特殊跳转后，直接return，不执行后续逻辑
@@ -1030,7 +1031,7 @@ function handleTiao(row) {
     router.push({
       name: targetName, // 直接匹配路由name，而非拼接path
       query: {
-        suggestionNumber: suggestionNumber // 编码后的安全参数
+        suggestionNumber // 编码后的安全参数
       }
     })
   } catch (error) {
@@ -1059,7 +1060,7 @@ function handleCopy(row) {
     VXETable.modal.message({ content: '请选择一条数据进行参照发起', status: 'warning' })
     return
   }
-  const id = selectedRows[0].id
+  const { id } = selectedRows[0]
   router.push({
     path: '/work/mysuggest/createApply',
     query: {
@@ -1111,7 +1112,7 @@ function handleDelete() {
 
   // 2. 获取选中行数据，判断 evaluatorResult 是否为 1（已作废）
   const selectedRow = checkedRows.value[0]
-  let evaluatorResult = selectedRow.evaluatorResult
+  const { evaluatorResult } = selectedRow
 
   // 3. 统一处理：转为数字类型（兼容字符串"1"、数字1、数组[1]）
   let isAlreadyDeleted = false

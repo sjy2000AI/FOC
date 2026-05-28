@@ -23,334 +23,341 @@
         </div>
 
         <!-- 参照按钮：用 margin-left: auto 推到最右侧 -->
-        <el-button class="refer-btn" @click="openMyapplyModal = true;getMyapplyList()" :disabled="isViewOnly">
+        <el-button
+          class="refer-btn"
+          @click="
+            openMyapplyModal = true
+            getMyapplyList()
+          "
+          :disabled="isViewOnly"
+        >
           参照
         </el-button>
       </div>
 
-    <el-form
-      :model="form"
-      :rules="formRules"
-      ref="formRef"
-      label-width="120px"
-      class="form-content"
-    >
-      <!-- 基本信息区域 -->
-      <div class="form-section">
-        <h3 class="section-title">*基本信息内容</h3>
-        <el-row :gutter="20">
-          <el-col :span="6">
-            <el-form-item label="建议类型" prop="proposalType">
-              <el-select
-                v-model="form.proposalType"
-                placeholder="请选择建议类型 "
-                clearable
-                disabled
-                style="width: 100%"
-                :disabled="isViewOnly"
-              >
-                <el-option
-                  v-for="dict in suggest_type"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.label"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <!-- 涉及系统 -->
-          <el-col :span="12" v-if="form.proposalType === '系统优化建议'">
-            <el-form-item label="涉及系统" prop="systemRelated">
-              <el-checkbox-group v-model="form.systemRelated" @change="handleSystemChange">
-                <el-checkbox v-for="dict in sj_sys_name" :key="dict.label" :label="dict.label">
-                  {{ dict.label }}
-                </el-checkbox>
-              </el-checkbox-group>
-            </el-form-item>
-          </el-col>
-          <!-- 其它系统名称 -->
-          <el-col :span="6" v-if="form.proposalType === '系统优化建议' && showOtherSysInput">
-            <el-form-item label="其它系统名称" prop="exterSysname">
-              <el-input
-                v-model="form.exterSysname"
-                placeholder="若选择'其他'，请补充系统名称"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="20">
-          <el-col :span="6" v-if="form.proposalType !== '管理建议'">
-            <el-form-item label="变更类型" prop="changeType">
-              <el-select
-                v-model="form.changeType"
-                placeholder="请选择变更类型"
-                clearable
-                disabled
-                style="width: 100%"
-                :disabled="isViewOnly"
-              >
-                <el-option label="新增" value="0" />
-                <el-option label="修改" value="1" />
-                <el-option label="删除" value="2" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="业务板块" prop="demandCode">
-              <el-select
-                v-model="form.demandCode"
-                placeholder="请选择业务板块 "
-                clearable
-                style="width: 100%"
-              >
-                <el-option
-                  v-for="dict in demand_code"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.label"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </div>
+      <el-form
+        :model="form"
+        :rules="formRules"
+        ref="formRef"
+        label-width="120px"
+        class="form-content"
+      >
+        <!-- 基本信息区域 -->
+        <div class="form-section">
+          <h3 class="section-title">*基本信息内容</h3>
+          <el-row :gutter="20">
+            <el-col :span="6">
+              <el-form-item label="建议类型" prop="proposalType">
+                <el-select
+                  v-model="form.proposalType"
+                  placeholder="请选择建议类型 "
+                  clearable
+                  disabled
+                  style="width: 100%"
+                  :disabled="isViewOnly"
+                >
+                  <el-option
+                    v-for="dict in suggest_type"
+                    :key="dict.value"
+                    :label="dict.label"
+                    :value="dict.label"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <!-- 涉及系统 -->
+            <el-col :span="12" v-if="form.proposalType === '系统优化建议'">
+              <el-form-item label="涉及系统" prop="systemRelated">
+                <el-checkbox-group v-model="form.systemRelated" @change="handleSystemChange">
+                  <el-checkbox v-for="dict in sj_sys_name" :key="dict.label" :label="dict.label">
+                    {{ dict.label }}
+                  </el-checkbox>
+                </el-checkbox-group>
+              </el-form-item>
+            </el-col>
+            <!-- 其它系统名称 -->
+            <el-col :span="6" v-if="form.proposalType === '系统优化建议' && showOtherSysInput">
+              <el-form-item label="其它系统名称" prop="exterSysname">
+                <el-input
+                  v-model="form.exterSysname"
+                  placeholder="若选择'其他'，请补充系统名称"
+                  clearable
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="6" v-if="form.proposalType !== '管理建议'">
+              <el-form-item label="变更类型" prop="changeType">
+                <el-select
+                  v-model="form.changeType"
+                  placeholder="请选择变更类型"
+                  clearable
+                  disabled
+                  style="width: 100%"
+                  :disabled="isViewOnly"
+                >
+                  <el-option label="新增" value="0" />
+                  <el-option label="修改" value="1" />
+                  <el-option label="删除" value="2" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="业务板块" prop="demandCode">
+                <el-select
+                  v-model="form.demandCode"
+                  placeholder="请选择业务板块 "
+                  clearable
+                  style="width: 100%"
+                >
+                  <el-option
+                    v-for="dict in demand_code"
+                    :key="dict.value"
+                    :label="dict.label"
+                    :value="dict.label"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </div>
 
-      <!-- 建议内容区域 -->
-      <div class="form-section">
-        <h3 class="section-title">*建议内容</h3>
-        <el-row :gutter="20">
-          <el-col :span="13">
-            <el-form-item label="现状" prop="situationDesc">
-              <el-input
-                v-model="form.situationDesc"
-                disabled
-                placeholder="请描述场景、建议变更前的内容以及影响等信息"
-                type="textarea"
-                rows="5"
-                clearable
-                :disabled="isViewOnly"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="13">
-            <el-form-item label="建议方案" prop="proposal">
-              <el-input
-                v-model="form.proposal"
-                disabled
-                placeholder="请详细描述建议的方案"
-                type="textarea"
-                rows="5"
-                clearable
-                :disabled="isViewOnly"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <h3 class="section-title">参考内容</h3>
-        <el-row :gutter="20">
-          <el-col :span="24">
-            <el-form-item label="附件">
-              <el-button
-                type="primary"
-                icon="Connection"
-                @click="handlefile"
-                :disabled="isViewOnly"
-              >
-                查看附件
-              </el-button>
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="单据号" prop="documentNumber">
-              <el-input
-                v-model="form.documentNumber"
-                placeholder="多个单号，用“；”分开"
-                clearable
-                disabled
-                :disabled="isViewOnly"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </div>
+        <!-- 建议内容区域 -->
+        <div class="form-section">
+          <h3 class="section-title">*建议内容</h3>
+          <el-row :gutter="20">
+            <el-col :span="13">
+              <el-form-item label="现状" prop="situationDesc">
+                <el-input
+                  v-model="form.situationDesc"
+                  disabled
+                  placeholder="请描述场景、建议变更前的内容以及影响等信息"
+                  type="textarea"
+                  rows="5"
+                  clearable
+                  :disabled="isViewOnly"
+                />
+              </el-form-item>
+            </el-col>
+            <el-col :span="13">
+              <el-form-item label="建议方案" prop="proposal">
+                <el-input
+                  v-model="form.proposal"
+                  disabled
+                  placeholder="请详细描述建议的方案"
+                  type="textarea"
+                  rows="5"
+                  clearable
+                  :disabled="isViewOnly"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <h3 class="section-title">参考内容</h3>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="附件">
+                <el-button
+                  type="primary"
+                  icon="Connection"
+                  @click="handlefile"
+                  :disabled="isViewOnly"
+                >
+                  查看附件
+                </el-button>
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="单据号" prop="documentNumber">
+                <el-input
+                  v-model="form.documentNumber"
+                  placeholder="多个单号，用“；”分开"
+                  clearable
+                  disabled
+                  :disabled="isViewOnly"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </div>
 
-      <!-- 驳回原因展示模块 -->
-      <div class="form-section" v-if="form.rejectionReasonSecond">
-        <h3 class="section-title">第二节点驳回原因</h3>
-        <el-row :gutter="20">
-          <el-col :span="13">
-            <el-form-item label="驳回原因">
-              <el-input
-                      v-model="form.rejectionReasonSecond"
-                      type="textarea"
-                      rows="5"
-                      disabled
-                      placeholder="无驳回原因"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </div>
+        <!-- 驳回原因展示模块 -->
+        <div class="form-section" v-if="form.rejectionReasonSecond">
+          <h3 class="section-title">第二节点驳回原因</h3>
+          <el-row :gutter="20">
+            <el-col :span="13">
+              <el-form-item label="驳回原因">
+                <el-input
+                  v-model="form.rejectionReasonSecond"
+                  type="textarea"
+                  rows="5"
+                  disabled
+                  placeholder="无驳回原因"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </div>
 
-      <!-- 操作按钮区域 -->
-      <el-row style="justify-content: flex-end; margin-bottom: 20px">
-        <!-- 同意按钮：仅负责展开评审区域 -->
-        <el-button
-          type="success"
-          plain
-          @click="
-            showReviewSection = true;
-            showRejectSection = false
-          "
-          v-if="!isViewOnly && !hasCurrentUrl && !showReviewSection"
-        >
-          同意
-        </el-button>
-        <!-- 驳回按钮：仅负责展开驳回区域 -->
-        <el-button
-          type="danger"
-          plain
-          @click="
-            showRejectSection = true;
-            showReviewSection = false
-          "
-          v-if="!isViewOnly && !showRejectSection"
-        >
-          驳回
-        </el-button>
-      </el-row>
-
-      <!-- 标准变更评审内容区域（默认隐藏，点击同意后展开） -->
-      <div class="form-section review-section" v-if="showReviewSection">
-        <h3 class="section-title">*系统优化评审内容</h3>
-        <!-- 现状背景 -->
-        <el-row :gutter="22">
-          <el-col :span="24">
-            <el-form-item label="背景" prop="background">
-              <editor
-                v-model="form.background"
-                :min-height="192"
-                :width="700"
-                :disabled="isViewOnly"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <!-- 变更内容总结 -->
-        <el-row :gutter="20">
-          <el-col :span="24">
-            <el-form-item label="需求方案总结" prop="requireSummary">
-              <editor v-model="form.requireSummary" :min-height="192" :disabled="isViewOnly" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="20">
-          <el-col :span="6">
-            <el-form-item label="收益类型" prop="profitType">
-              <el-select
-                v-model="form.profitType"
-                placeholder="请选择收益类型"
-                clearable
-                style="width: 200px"
-              >
-                <el-option
-                  v-for="dict in profit_type"
-                  :key="dict.value"
-                  :label="dict.label === '效率提升' ? `${dict.label}` : dict.label"
-                  :value="dict.label"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="共享节约人天" prop="focDays">
-              <el-input v-model="form.focDays" clearable />
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="企业节约人天" prop="companyDays">
-              <el-input v-model="form.companyDays" clearable />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="20">
-          <el-col :span="12">
-            <el-form-item label="预期收益" prop="expectProfit">
-              <el-input
-                v-model="form.expectProfit"
-                type="textarea"
-                :rows="5"
-                :disabled="isViewOnly"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <!-- 确认提交按钮：仅负责执行表单提交逻辑 -->
-        <el-row style="justify-content: flex-end; margin-top: 10px">
-          <el-button
-            type="default"
-            plain
-            @click="showReviewSection = false"
-            style="margin-right: 10px"
-            v-if="!isViewOnly"
-          >
-            收起
-          </el-button>
+        <!-- 操作按钮区域 -->
+        <el-row style="justify-content: flex-end; margin-bottom: 20px">
+          <!-- 同意按钮：仅负责展开评审区域 -->
           <el-button
             type="success"
             plain
-            @click="submitRealForm"
-            :loading="submitLoading"
-            v-if="!isViewOnly"
+            @click="
+              showReviewSection = true
+              showRejectSection = false
+            "
+            v-if="!isViewOnly && !hasCurrentUrl && !showReviewSection"
           >
-            提交
+            同意
           </el-button>
-        </el-row>
-      </div>
-
-      <!-- 驳回原因填写区域（默认隐藏，点击驳回后展开） -->
-      <div class="form-section reject-section" v-if="showRejectSection">
-        <h3 class="section-title">*评估驳回原因</h3>
-        <el-row :gutter="20">
-          <el-col :span="24">
-            <el-form-item label="驳回原因" prop="rejectionReason">
-              <el-input
-                v-model="form.rejectionReason"
-                placeholder="请详细描述驳回的原因及依据"
-                type="textarea"
-                rows="6"
-                clearable
-                :disabled="isViewOnly"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <!-- 驳回操作按钮 -->
-        <el-row style="justify-content: flex-end; margin-top: 10px">
-          <el-button
-            type="default"
-            plain
-            @click="showRejectSection = false"
-            style="margin-right: 10px"
-            v-if="!isViewOnly"
-          >
-            收起
-          </el-button>
+          <!-- 驳回按钮：仅负责展开驳回区域 -->
           <el-button
             type="danger"
             plain
-            @click="submitRejectForm"
-            :loading="submitLoading"
-            v-if="!isViewOnly"
+            @click="
+              showRejectSection = true
+              showReviewSection = false
+            "
+            v-if="!isViewOnly && !showRejectSection"
           >
-            提交
+            驳回
           </el-button>
         </el-row>
-      </div>
-    </el-form>
+
+        <!-- 标准变更评审内容区域（默认隐藏，点击同意后展开） -->
+        <div class="form-section review-section" v-if="showReviewSection">
+          <h3 class="section-title">*系统优化评审内容</h3>
+          <!-- 现状背景 -->
+          <el-row :gutter="22">
+            <el-col :span="24">
+              <el-form-item label="背景" prop="background">
+                <editor
+                  v-model="form.background"
+                  :min-height="192"
+                  :width="700"
+                  :disabled="isViewOnly"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <!-- 变更内容总结 -->
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="需求方案总结" prop="requireSummary">
+                <editor v-model="form.requireSummary" :min-height="192" :disabled="isViewOnly" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="6">
+              <el-form-item label="收益类型" prop="profitType">
+                <el-select
+                  v-model="form.profitType"
+                  placeholder="请选择收益类型"
+                  clearable
+                  style="width: 200px"
+                >
+                  <el-option
+                    v-for="dict in profit_type"
+                    :key="dict.value"
+                    :label="dict.label === '效率提升' ? `${dict.label}` : dict.label"
+                    :value="dict.label"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="共享节约人天" prop="focDays">
+                <el-input v-model="form.focDays" clearable />
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="企业节约人天" prop="companyDays">
+                <el-input v-model="form.companyDays" clearable />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="12">
+              <el-form-item label="预期收益" prop="expectProfit">
+                <el-input
+                  v-model="form.expectProfit"
+                  type="textarea"
+                  :rows="5"
+                  :disabled="isViewOnly"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <!-- 确认提交按钮：仅负责执行表单提交逻辑 -->
+          <el-row style="justify-content: flex-end; margin-top: 10px">
+            <el-button
+              type="default"
+              plain
+              @click="showReviewSection = false"
+              style="margin-right: 10px"
+              v-if="!isViewOnly"
+            >
+              收起
+            </el-button>
+            <el-button
+              type="success"
+              plain
+              @click="submitRealForm"
+              :loading="submitLoading"
+              v-if="!isViewOnly"
+            >
+              提交
+            </el-button>
+          </el-row>
+        </div>
+
+        <!-- 驳回原因填写区域（默认隐藏，点击驳回后展开） -->
+        <div class="form-section reject-section" v-if="showRejectSection">
+          <h3 class="section-title">*评估驳回原因</h3>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="驳回原因" prop="rejectionReason">
+                <el-input
+                  v-model="form.rejectionReason"
+                  placeholder="请详细描述驳回的原因及依据"
+                  type="textarea"
+                  rows="6"
+                  clearable
+                  :disabled="isViewOnly"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <!-- 驳回操作按钮 -->
+          <el-row style="justify-content: flex-end; margin-top: 10px">
+            <el-button
+              type="default"
+              plain
+              @click="showRejectSection = false"
+              style="margin-right: 10px"
+              v-if="!isViewOnly"
+            >
+              收起
+            </el-button>
+            <el-button
+              type="danger"
+              plain
+              @click="submitRejectForm"
+              :loading="submitLoading"
+              v-if="!isViewOnly"
+            >
+              提交
+            </el-button>
+          </el-row>
+        </div>
+      </el-form>
     </div>
   </div>
 
@@ -451,8 +458,8 @@
       <span class="dialog-footer">
         <el-button
           @click="
-            openMyapplyModal = false;
-            selectedMyapply = null;
+            openMyapplyModal = false
+            selectedMyapply = null
             myapplySearchKey = ''
           "
           :disabled="isViewOnly"
@@ -610,7 +617,7 @@ const form = reactive({
   flowInstanceId: null,
   evaluator: null,
   evaluatorDate: null,
-  billFlag:null
+  billFlag: null
 })
 
 // 表单验证规则（新增：效率提升时，共享/企业节约人天二选一必填）
@@ -819,10 +826,10 @@ const initFromCopyData = async (suggestionNumber) => {
       focDays: originData.focDays || '',
       companyDays: originData.companyDays || '',
       jiraNo: originData.jiraNo || '',
-      rejectionReason: originData.rejectionReason || '',
+      rejectionReason: originData.rejectionReason || ''
     })
 
-    console.log("form",form)
+    console.log('form', form)
     // ========== 修复：替换错误的 Base64 解码逻辑 ==========
     form.background = safeDecodeBase64Uri(originData.background)
     form.requireSummary = safeDecodeBase64Uri(originData.requireSummary)
@@ -934,11 +941,11 @@ async function submitRealForm() {
 
         try {
           // 1. 调用 updateAction9（你原来的）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
             try {
-              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber);
+              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber)
               if (saveTurnoverRes.code === 200) {
                 VXETable.modal.message({ content: '流转节点保存成功', status: 'success' })
               } else {
@@ -954,7 +961,10 @@ async function submitRealForm() {
               })
             }
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -1039,11 +1049,11 @@ async function submitRejectForm() {
 
         try {
           // 1. 调用 updateAction9（你原来的）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
             try {
-              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber);
+              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber)
               if (saveTurnoverRes.code === 200) {
                 VXETable.modal.message({ content: '流转节点保存成功', status: 'success' })
               } else {
@@ -1059,7 +1069,10 @@ async function submitRejectForm() {
               })
             }
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({

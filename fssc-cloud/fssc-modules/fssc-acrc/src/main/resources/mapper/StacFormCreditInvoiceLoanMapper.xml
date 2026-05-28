@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormCreditInvoiceLoanMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacFormCreditInvoiceLoan">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="itemNum" column="item_num" jdbcType="INTEGER"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="busiReason" column="busi_reason" jdbcType="VARCHAR"/>
+            <result property="busiReasonTxt" column="busi_reason_txt" jdbcType="VARCHAR"/>
+            <result property="orderReason" column="order_reason" jdbcType="VARCHAR"/>
+            <result property="orderReasonTxt" column="order_reason_txt" jdbcType="VARCHAR"/>
+            <result property="priceAftDisc" column="price_aft_disc" jdbcType="DECIMAL"/>
+            <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+            <result property="deductPoint" column="deduct_point" jdbcType="DECIMAL"/>
+            <result property="orderType" column="order_type" jdbcType="VARCHAR"/>
+            <result property="contractTermsId" column="contract_terms_id" jdbcType="VARCHAR"/>
+            <result property="contractTermsSubId" column="contract_terms_sub_id" jdbcType="VARCHAR"/>
+            <result property="contractOrderId" column="contract_order_id" jdbcType="VARCHAR"/>
+            <result property="currency" column="currency" jdbcType="VARCHAR"/>
+            <result property="num" column="num" jdbcType="DECIMAL"/>
+            <result property="priceBefDisc" column="price_bef_disc" jdbcType="DECIMAL"/>
+            <result property="unitPriceAftDisc" column="unit_price_aft_disc" jdbcType="DECIMAL"/>
+            <result property="unitPriceBefDisc" column="unit_price_bef_disc" jdbcType="DECIMAL"/>
+            <result property="csCode" column="cs_code" jdbcType="VARCHAR"/>
+            <result property="csYear" column="cs_year" jdbcType="VARCHAR"/>
+            <result property="csType" column="cs_type" jdbcType="VARCHAR"/>
+            <result property="csText" column="cs_text" jdbcType="VARCHAR"/>
+            <result property="tax" column="tax" jdbcType="DECIMAL"/>
+            <result property="taxAmount" column="tax_amount" jdbcType="DECIMAL"/>
+            <result property="pretaxrevenue" column="pretaxrevenue" jdbcType="DECIMAL"/>
+            <result property="mrtlMidClss" column="mrtl_mid_clss" jdbcType="VARCHAR"/>
+            <result property="brand" column="brand" jdbcType="VARCHAR"/>
+            <result property="category" column="category" jdbcType="VARCHAR"/>
+            <result property="prodLine" column="prod_line" jdbcType="VARCHAR"/>
+            <result property="costType" column="cost_type" jdbcType="VARCHAR"/>
+            <result property="qzBelnr" column="qz_belnr" jdbcType="VARCHAR"/>
+            <result property="qzMsg" column="qz_msg" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,item_num,
+        mrtl,mrtl_txt,busi_reason,
+        busi_reason_txt,order_reason,order_reason_txt,
+        price_aft_disc,send_to,deduct_point,
+        order_type,contract_terms_id,contract_terms_sub_id,
+        contract_order_id,currency,num,
+        price_bef_disc,unit_price_aft_disc,unit_price_bef_disc,
+        cs_code,cs_year,cs_type,
+        cs_text,tax,tax_amount,
+        pretaxrevenue,mrtl_mid_clss,brand,
+        category,prod_line,cost_type,
+        qz_belnr,qz_msg,create_by,
+        create_time,update_by,update_time
+    </sql>
+    <update id="handleItemNum">
+        update stac_form_credit_invoice_loan t
+            JOIN (
+                SELECT id, ROW_NUMBER() OVER (PARTITION BY business_id ORDER BY id) AS rn
+                FROM stac_form_credit_invoice_loan
+                where business_id = #{businessId}
+            ) temp ON t.id = temp.id
+        set t.item_num = temp.rn
+    </update>
+</mapper>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.EpmpendingContractInfoMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.EpmpendingContractInfo" id="EpmpendingContractInfoResult">
+        <result property="id"    column="id"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="originContractCode"    column="origin_contract_code"    />
+        <result property="originContractUrl"    column="origin_contract_url"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectEpmpendingContractInfoVo">
+        select id, document_number, push_times, origin_contract_code, origin_contract_url, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_epmpending_contract_info
+    </sql>
+
+    <select id="selectEpmpendingContractInfoList" parameterType="cn.wilmar.work.domain.EpmpendingContractInfo" resultMap="EpmpendingContractInfoResult">
+        <include refid="selectEpmpendingContractInfoVo"/>
+        <where>  
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="pushTimes != null "> and push_times = #{pushTimes}</if>
+            <if test="originContractCode != null  and originContractCode != ''"> and origin_contract_code = #{originContractCode}</if>
+            <if test="originContractUrl != null  and originContractUrl != ''"> and origin_contract_url = #{originContractUrl}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectEpmpendingContractInfoById" parameterType="String" resultMap="EpmpendingContractInfoResult">
+        <include refid="selectEpmpendingContractInfoVo"/>
+        where id = #{id}
+    </select>
+    <select id="getFiles" resultType="cn.wilmar.work.domain.EpmpendingContractInfo">
+        select id,document_number as documentNumber,push_times as pushTimes,origin_contract_code as originContractCode,origin_contract_url as originContractUrl,create_time as createTime,create_by as createBy from work_epmpending_contract_info where document_number=#{documentNumber} and push_times=#{pushTimes}  and is_deleted = 0
+    </select>
+
+    <select id="checkName" resultType="java.lang.Integer">
+        SELECT count(1)
+        FROM work_epmpending_contract_info
+        WHERE document_number =#{documentNumber} AND push_times = #{pushTimes};
+    </select>
+
+    <insert id="insertEpmpendingContractInfo" parameterType="cn.wilmar.work.domain.EpmpendingContractInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into work_epmpending_contract_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">document_number,</if>
+            <if test="pushTimes != null">push_times,</if>
+            <if test="originContractCode != null">origin_contract_code,</if>
+            <if test="originContractUrl != null">origin_contract_url,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="pushTimes != null">#{pushTimes},</if>
+            <if test="originContractCode != null">#{originContractCode},</if>
+            <if test="originContractUrl != null">#{originContractUrl},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEpmpendingContractInfo" parameterType="cn.wilmar.work.domain.EpmpendingContractInfo">
+        update work_epmpending_contract_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="pushTimes != null">push_times = #{pushTimes},</if>
+            <if test="originContractCode != null">origin_contract_code = #{originContractCode},</if>
+            <if test="originContractUrl != null">origin_contract_url = #{originContractUrl},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEpmpendingContractInfoById" parameterType="String">
+        delete from work_epmpending_contract_info where id = #{id}
+    </delete>
+
+    <delete id="deleteEpmpendingContractInfoByIds" parameterType="String">
+        delete from work_epmpending_contract_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

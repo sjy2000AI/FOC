@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.MdmLoanInvoiceTypeMapper">
+
+    <resultMap id="MdmLoanInvoiceTypeMap" type="cn.wilmar.acrc.domain.MdmLoanInvoiceType">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="auarn" column="auarn" jdbcType="VARCHAR"/>
+            <result property="fkarv" column="fkarv" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Mdm_Loan_Invoice_Type_Column_List">
+        id,auarn,fkarv
+    </sql>
+</mapper>

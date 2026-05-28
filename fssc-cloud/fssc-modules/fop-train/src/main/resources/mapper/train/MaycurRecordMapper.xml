@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.MaycurRecordMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.MaycurRecord" id="MaycurRecordResult">
+        <result property="id"    column="id"    />
+        <result property="appcodes"    column="appcodes"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="total"    column="total"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="finalTime"    column="final_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectMaycurRecordVo">
+        select id, appcodes, start_time, end_time, total, create_time, final_time, create_by, update_time, update_by, remark, is_deleted from maycur_record
+    </sql>
+
+    <select id="selectMaycurRecordList" parameterType="cn.wilmar.train.domain.MaycurRecord" resultMap="MaycurRecordResult">
+        <include refid="selectMaycurRecordVo"/>
+        <where>  
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectMaycurRecordById" parameterType="Long" resultMap="MaycurRecordResult">
+        <include refid="selectMaycurRecordVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertMaycurRecord" parameterType="cn.wilmar.train.domain.MaycurRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into maycur_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="appcodes != null">appcodes,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="total != null">total,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="finalTime != null">final_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="appcodes != null">#{appcodes},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="total != null">#{total},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="finalTime != null">#{finalTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMaycurRecord" parameterType="cn.wilmar.train.domain.MaycurRecord">
+        update maycur_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="appcodes != null">appcodes = #{appcodes},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="total != null">total = #{total},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="finalTime != null">final_time = #{finalTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMaycurRecordById" parameterType="Long">
+        delete from maycur_record where id = #{id}
+    </delete>
+
+    <delete id="deleteMaycurRecordByIds" parameterType="String">
+        delete from maycur_record where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

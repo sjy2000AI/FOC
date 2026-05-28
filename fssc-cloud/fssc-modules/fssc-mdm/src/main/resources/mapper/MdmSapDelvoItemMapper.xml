@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapDelvoItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapDelvoItem">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+        <result property="posnr" column="posnr" jdbcType="VARCHAR"/>
+        <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+        <result property="lfimg" column="lfimg" jdbcType="DECIMAL"/>
+        <result property="vrkme" column="vrkme" jdbcType="VARCHAR"/>
+        <result property="lgort" column="lgort" jdbcType="VARCHAR"/>
+        <result property="charg" column="charg" jdbcType="VARCHAR"/>
+        <result property="werks" column="werks" jdbcType="VARCHAR"/>
+        <result property="updkz" column="updkz" jdbcType="VARCHAR"/>
+        <result property="lgortTxt" column="lgort_txt" jdbcType="VARCHAR"/>
+        <result property="werksTxt" column="werks_txt" jdbcType="VARCHAR"/>
+        <result property="dalei" column="dalei" jdbcType="VARCHAR"/>
+        <result property="xilei" column="xilei" jdbcType="VARCHAR"/>
+        <result property="xxlei" column="xxlei" jdbcType="VARCHAR"/>
+        <result property="matkl" column="matkl" jdbcType="VARCHAR"/>
+        <result property="pstyv" column="pstyv" jdbcType="VARCHAR"/>
+        <result property="vgtyp" column="vgtyp" jdbcType="VARCHAR"/>
+        <result property="kdmat" column="kdmat" jdbcType="VARCHAR"/>
+        <result property="arktx" column="arktx" jdbcType="VARCHAR"/>
+        <result property="ntgew" column="ntgew" jdbcType="DECIMAL"/>
+        <result property="brgew" column="brgew" jdbcType="DECIMAL"/>
+        <result property="gewei" column="gewei" jdbcType="VARCHAR"/>
+        <result property="umvkz" column="umvkz" jdbcType="VARCHAR"/>
+        <result property="umvkn" column="umvkn" jdbcType="VARCHAR"/>
+        <result property="uebto" column="uebto" jdbcType="VARCHAR"/>
+        <result property="untto" column="untto" jdbcType="VARCHAR"/>
+        <result property="uecha" column="uecha" jdbcType="VARCHAR"/>
+        <result property="ladgr" column="ladgr" jdbcType="VARCHAR"/>
+        <result property="tragr" column="tragr" jdbcType="VARCHAR"/>
+        <result property="mtart" column="mtart" jdbcType="VARCHAR"/>
+        <result property="xchpf" column="xchpf" jdbcType="VARCHAR"/>
+        <result property="vkbur" column="vkbur" jdbcType="VARCHAR"/>
+        <result property="spart" column="spart" jdbcType="VARCHAR"/>
+        <result property="spartTxt" column="spart_txt" jdbcType="VARCHAR"/>
+        <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+        <result property="vtwegTxt" column="vtweg_txt" jdbcType="VARCHAR"/>
+        <result property="kvgr3" column="kvgr3" jdbcType="VARCHAR"/>
+        <result property="vgbel" column="vgbel" jdbcType="VARCHAR"/>
+        <result property="vgpos" column="vgpos" jdbcType="VARCHAR"/>
+        <result property="bwart" column="bwart" jdbcType="VARCHAR"/>
+        <result property="sobkz" column="sobkz" jdbcType="VARCHAR"/>
+        <result property="zpiece" column="zpiece" jdbcType="VARCHAR"/>
+        <result property="ztaref" column="ztaref" jdbcType="VARCHAR"/>
+        <result property="ztare" column="ztare" jdbcType="DECIMAL"/>
+        <result property="bstkd" column="bstkd" jdbcType="VARCHAR"/>
+        <result property="auart" column="auart" jdbcType="VARCHAR"/>
+        <result property="lgortSto" column="lgort_sto" jdbcType="VARCHAR"/>
+        <result property="gbstk" column="gbstk" jdbcType="VARCHAR"/>
+        <result property="lfstk" column="lfstk" jdbcType="VARCHAR"/>
+        <result property="groes" column="groes" jdbcType="VARCHAR"/>
+        <result property="lgortSort2" column="lgort_sort2" jdbcType="VARCHAR"/>
+        <result property="hsdat" column="hsdat" jdbcType="DATE"/>
+        <result property="meins" column="meins" jdbcType="VARCHAR"/>
+        <result property="lgortStoAdr" column="lgort_sto_adr" jdbcType="VARCHAR"/>
+        <result property="yiji" column="yiji" jdbcType="VARCHAR"/>
+        <result property="erji" column="erji" jdbcType="VARCHAR"/>
+        <result property="mbdat" column="mbdat" jdbcType="DATE"/>
+        <result property="spart2" column="spart2" jdbcType="VARCHAR"/>
+        <result property="spart2Txt" column="spart2_txt" jdbcType="VARCHAR"/>
+        <result property="cfmatnr" column="cfmatnr" jdbcType="VARCHAR"/>
+        <result property="cfwerks" column="cfwerks" jdbcType="VARCHAR"/>
+        <result property="cflgort" column="cflgort" jdbcType="VARCHAR"/>
+        <result property="cfmtart" column="cfmtart" jdbcType="VARCHAR"/>
+        <result property="gbsta" column="gbsta" jdbcType="VARCHAR"/>
+        <result property="cfposnr" column="cfposnr" jdbcType="VARCHAR"/>
+        <result property="zkunb" column="zkunb" jdbcType="VARCHAR"/>
+        <result property="uepos" column="uepos" jdbcType="VARCHAR"/>
+        <result property="mbuhr" column="mbuhr" jdbcType="VARCHAR"/>
+        <result property="lfimgS" column="lfimg_s" jdbcType="VARCHAR"/>
+        <result property="lprio" column="lprio" jdbcType="VARCHAR"/>
+        <result property="art" column="art" jdbcType="VARCHAR"/>
+        <result property="qmflag" column="qmflag" jdbcType="VARCHAR"/>
+        <result property="lfart" column="lfart" jdbcType="VARCHAR"/>
+        <result property="delflg" column="delflg" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="isAllowDirectInvoice" column="is_allow_direct_invoice" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vbeln,posnr,matnr,
+        lfimg,vrkme,lgort,
+        charg,werks,updkz,
+        lgort_txt,werks_txt,dalei,
+        xilei,xxlei,matkl,
+        pstyv,vgtyp,kdmat,
+        arktx,ntgew,brgew,
+        gewei,umvkz,umvkn,
+        uebto,untto,uecha,
+        ladgr,tragr,mtart,
+        xchpf,vkbur,spart,
+        spart_txt,vtweg,vtweg_txt,
+        kvgr3,vgbel,vgpos,
+        bwart,sobkz,zpiece,
+        ztaref,ztare,bstkd,
+        auart,lgort_sto,gbstk,
+        lfstk,groes,lgort_sort2,
+        hsdat,meins,lgort_sto_adr,
+        yiji,erji,mbdat,
+        spart2,spart2_txt,cfmatnr,
+        cfwerks,cflgort,cfmtart,
+        gbsta,cfposnr,zkunb,
+        uepos,mbuhr,lfimg_s,
+        lprio,art,qmflag,lfart,delflg,
+        create_by,create_time,update_by,
+        update_time,is_allow_direct_invoice
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_delvo_item(
+        vbeln,posnr,matnr,
+        lfimg,vrkme,lgort,
+        charg,werks,updkz,
+        lgort_txt,werks_txt,dalei,
+        xilei,xxlei,matkl,
+        pstyv,vgtyp,kdmat,
+        arktx,ntgew,brgew,
+        gewei,umvkz,umvkn,
+        uebto,untto,uecha,
+        ladgr,tragr,mtart,
+        xchpf,vkbur,spart,
+        spart_txt,vtweg,vtweg_txt,
+        kvgr3,vgbel,vgpos,
+        bwart,sobkz,zpiece,
+        ztaref,ztare,bstkd,
+        auart,lgort_sto,gbstk,
+        lfstk,groes,lgort_sort2,
+        hsdat,meins,lgort_sto_adr,
+        yiji,erji,mbdat,
+        spart2,spart2_txt,cfmatnr,
+        cfwerks,cflgort,cfmtart,
+        gbsta,cfposnr,zkunb,
+        uepos,mbuhr,lfimg_s,
+        lprio,art,qmflag,lfart,delflg,
+        create_by,create_time,update_by,
+        update_time,is_allow_direct_invoice
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vbeln},#{item.posnr},#{item.matnr},
+            #{item.lfimg},#{item.vrkme},#{item.lgort},
+            #{item.charg},#{item.werks},#{item.updkz},
+            #{item.lgortTxt},#{item.werksTxt},#{item.dalei},
+            #{item.xilei},#{item.xxlei},#{item.matkl},
+            #{item.pstyv},#{item.vgtyp},#{item.kdmat},
+            #{item.arktx},#{item.ntgew},#{item.brgew},
+            #{item.gewei},#{item.umvkz},#{item.umvkn},
+            #{item.uebto},#{item.untto},#{item.uecha},
+            #{item.ladgr},#{item.tragr},#{item.mtart},
+            #{item.xchpf},#{item.vkbur},#{item.spart},
+            #{item.spartTxt},#{item.vtweg},#{item.vtwegTxt},
+            #{item.kvgr3},#{item.vgbel},#{item.vgpos},
+            #{item.bwart},#{item.sobkz},#{item.zpiece},
+            #{item.ztaref},#{item.ztare},#{item.bstkd},
+            #{item.auart},#{item.lgortSto},#{item.gbstk},
+            #{item.lfstk},#{item.groes},#{item.lgortSort2},
+            #{item.hsdat},#{item.meins},#{item.lgortStoAdr},
+            #{item.yiji},#{item.erji},#{item.mbdat},
+            #{item.spart2},#{item.spart2Txt},#{item.cfmatnr},
+            #{item.cfwerks},#{item.cflgort},#{item.cfmtart},
+            #{item.gbsta},#{item.cfposnr},#{item.zkunb},
+            #{item.uepos},#{item.mbuhr},#{item.lfimgS},
+            #{item.lprio},#{item.art},#{item.qmflag},#{item.lfart},#{item.delflg},
+            #{item.createBy},sysdate(),#{item.updateBy},
+            sysdate(),#{item.isAllowDirectInvoice}
+            )
+        </foreach>
+        on duplicate key
+        update
+        vbeln = values(vbeln),
+        posnr = values(posnr),
+        matnr = values(matnr),
+        lfimg = values(lfimg),
+        vrkme = values(vrkme),
+        lgort = values(lgort),
+        charg = values(charg),
+        werks = values(werks),
+        updkz = values(updkz),
+        lgort_txt = values(lgort_txt),
+        werks_txt = values(werks_txt),
+        dalei = values(dalei),
+        xilei = values(xilei),
+        xxlei = values(xxlei),
+        matkl = values(matkl),
+        pstyv = values(pstyv),
+        vgtyp = values(vgtyp),
+        kdmat = values(kdmat),
+        arktx = values(arktx),
+        ntgew = values(ntgew),
+        brgew = values(brgew),
+        gewei = values(gewei),
+        umvkz = values(umvkz),
+        umvkn = values(umvkn),
+        uebto = values(uebto),
+        untto = values(untto),
+        uecha = values(uecha),
+        ladgr = values(ladgr),
+        tragr = values(tragr),
+        mtart = values(mtart),
+        xchpf = values(xchpf),
+        vkbur = values(vkbur),
+        spart = values(spart),
+        spart_txt = values(spart_txt),
+        vtweg = values(vtweg),
+        vtweg_txt = values(vtweg_txt),
+        kvgr3 = values(kvgr3),
+        vgbel = values(vgbel),
+        vgpos = values(vgpos),
+        bwart = values(bwart),
+        sobkz = values(sobkz),
+        zpiece = values(zpiece),
+        ztaref = values(ztaref),
+        ztare = values(ztare),
+        bstkd = values(bstkd),
+        auart = values(auart),
+        lgort_sto = values(lgort_sto),
+        gbstk = values(gbstk),
+        lfstk = values(lfstk),
+        groes = values(groes),
+        lgort_sort2 = values(lgort_sort2),
+        hsdat = values(hsdat),
+        meins = values(meins),
+        lgort_sto_adr = values(lgort_sto_adr),
+        yiji = values(yiji),
+        erji = values(erji),
+        mbdat = values(mbdat),
+        spart2 = values(spart2),
+        spart2_txt = values(spart2_txt),
+        cfmatnr = values(cfmatnr),
+        cfwerks = values(cfwerks),
+        cflgort = values(cflgort),
+        cfmtart = values(cfmtart),
+        gbsta = values(gbsta),
+        cfposnr = values(cfposnr),
+        zkunb = values(zkunb),
+        uepos = values(uepos),
+        mbuhr = values(mbuhr),
+        lfimg_s = values(lfimg_s),
+        lprio = values(lprio),
+        art = values(art),
+        qmflag = values(qmflag),
+        lfart = values(lfart),
+        delflg = values(delflg),
+        update_by = values(update_by),
+        update_time = sysdate(),
+        is_allow_direct_invoice = values(is_allow_direct_invoice)
+    </insert>
+
+    <select id="selectSapDelvoItem" resultMap="BaseResultMap">
+        SELECT i.*
+        FROM mdm_sap_delvo_item i
+        WHERE not exists (
+        SELECT 1
+        FROM acrc_record_delvo r where i.vbeln = r.vbeln and i.posnr = r.posnr
+        )
+        AND exists (
+        SELECT 1
+        FROM mdm_sap_delvo_head h
+        WHERE i.vbeln = h.vbeln
+        AND h.delflg = 0 and h.account_flag = 1
+        )
+        AND i.spart IN
+        <foreach item="item" index="index" collection="spartList" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <update id="updateDelFlag" parameterType="com.ruoyi.system.api.domain.MdmSapDelvoHead">
+        <foreach collection="list" item="item" separator=";">
+            update mdm_sap_delvo_item
+            <set>
+                delflg= #{delFlag}
+            </set>
+            where vbeln = #{item.vbeln}
+        </foreach>
+    </update>
+
+</mapper>

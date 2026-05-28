@@ -44,7 +44,7 @@
             v-if="form.appealBusinessId"
             class="show-value business-id-link"
             @click="handleBusinessIdClick(form.appealBusinessId)"
-            :class="{ 'loading': businessIdLoading }"
+            :class="{ loading: businessIdLoading }"
           >
             {{ form.appealBusinessId }}
             <i v-if="businessIdLoading" class="el-icon-loading ml-1"></i>
@@ -90,9 +90,7 @@
         class="module-form"
       >
         <vxe-form-item field="isAppeal" :span="24">
-          <template #title>
-            <span class="red-star">*</span>申诉确认结果
-          </template>
+          <template #title> <span class="red-star">*</span>申诉确认结果 </template>
           <div class="radio-group appeal-confirm-group">
             <el-button
               class="appeal-btn success-btn"
@@ -112,9 +110,7 @@
         </vxe-form-item>
 
         <vxe-form-item field="reasonType" :span="6">
-          <template #title>
-            <span class="red-star">*</span>原因类型
-          </template>
+          <template #title> <span class="red-star">*</span>原因类型 </template>
           <vxe-select
             v-model="form.reasonType"
             placeholder="请下拉选择原因类型"
@@ -312,8 +308,8 @@ const businessIdLoading = ref(false)
 const appealFileVisible = ref(false)
 
 // 轮次和瑕疵责任节点相关响应式数据
-const flawPushTimesList = ref([]);
-const xcNodeDescOptions = ref([]);
+const flawPushTimesList = ref([])
+const xcNodeDescOptions = ref([])
 
 // 表单数据
 const data = reactive({
@@ -364,16 +360,15 @@ function processCurrentNodeId(value) {
 // 瑕疵责任节点名称转数字编码（提交时用）
 function convertNodeNameToCode(nodeNames) {
   const nodeMap = {
-    '一审': 1,
-    '二审': 2,
-    '退单': 3,
-    '客服': 4
-  };
-  if (Array.isArray(nodeNames)) {
-    return nodeNames.map(name => nodeMap[name] || name);
-  } else {
-    return nodeMap[nodeNames] || nodeNames;
+    一审: 1,
+    二审: 2,
+    退单: 3,
+    客服: 4
   }
+  if (Array.isArray(nodeNames)) {
+    return nodeNames.map((name) => nodeMap[name] || name)
+  }
+  return nodeMap[nodeNames] || nodeNames
 }
 
 // 瑕疵责任节点数字编码转名称（回显时用）
@@ -383,27 +378,26 @@ function convertNodeCodeToName(nodeCodes) {
     2: '二审',
     3: '退单',
     4: '客服'
-  };
-  if (Array.isArray(nodeCodes)) {
-    return nodeCodes.map(code => codeMap[code] || code);
-  } else {
-    return codeMap[nodeCodes] || nodeCodes;
   }
+  if (Array.isArray(nodeCodes)) {
+    return nodeCodes.map((code) => codeMap[code] || code)
+  }
+  return codeMap[nodeCodes] || nodeCodes
 }
 
 // 获取轮次列表方法
 async function fetchFlawPushTimes() {
   try {
-    const documentNumber = form.value.appealBusinessId || form.value.businessId;
+    const documentNumber = form.value.appealBusinessId || form.value.businessId
     if (!documentNumber) {
-      ElMessage.warning('未获取到业务单据号，无法加载轮次列表');
-      return;
+      ElMessage.warning('未获取到业务单据号，无法加载轮次列表')
+      return
     }
-    const response = await getflawPushTimes(documentNumber);
-    flawPushTimesList.value = response.data || [];
+    const response = await getflawPushTimes(documentNumber)
+    flawPushTimesList.value = response.data || []
   } catch (error) {
-    console.error('获取轮次列表失败:', error);
-    ElMessage.error('获取轮次列表失败，请稍后重试');
+    console.error('获取轮次列表失败:', error)
+    ElMessage.error('获取轮次列表失败，请稍后重试')
   }
 }
 
@@ -411,42 +405,38 @@ async function fetchFlawPushTimes() {
 async function handleFlawPushTimesChange(flawPushTimes) {
   try {
     if (!flawPushTimes) {
-      form.value.xcNodeNameDb = [];
-      xcNodeDescOptions.value = [];
-      return;
+      form.value.xcNodeNameDb = []
+      xcNodeDescOptions.value = []
+      return
     }
 
-    const documentNumber = form.value.appealBusinessId || form.value.businessId;
+    const documentNumber = form.value.appealBusinessId || form.value.businessId
     if (!documentNumber) {
-      ElMessage.warning('业务单据号未获取到，无法加载瑕疵责任节点');
-      return;
+      ElMessage.warning('业务单据号未获取到，无法加载瑕疵责任节点')
+      return
     }
 
-    const response = await getFlawNodeOptions(flawPushTimes, documentNumber);
+    const response = await getFlawNodeOptions(flawPushTimes, documentNumber)
 
     if (response.data && Array.isArray(response.data)) {
-      xcNodeDescOptions.value = response.data.map(item => ({
+      xcNodeDescOptions.value = response.data.map((item) => ({
         label: item.label || item,
         value: item.value || item
-      }));
+      }))
 
       if (Array.isArray(form.value.xcNodeNameDb)) {
-        const validOptions = xcNodeDescOptions.value.map(opt => opt.value);
-        form.value.xcNodeNameDb = form.value.xcNodeNameDb.filter(selected =>
+        const validOptions = xcNodeDescOptions.value.map((opt) => opt.value)
+        form.value.xcNodeNameDb = form.value.xcNodeNameDb.filter((selected) =>
           validOptions.includes(selected)
-        );
+        )
       }
     } else {
-      xcNodeDescOptions.value = [
-        { label: '暂无对应瑕疵责任节点', value: '' }
-      ];
+      xcNodeDescOptions.value = [{ label: '暂无对应瑕疵责任节点', value: '' }]
     }
   } catch (error) {
-    console.error('获取瑕疵责任节点失败:', error);
-    ElMessage.error('获取瑕疵责任节点失败，请稍后重试');
-    xcNodeDescOptions.value = [
-      { label: '加载失败，请重新选择轮次', value: '' }
-    ];
+    console.error('获取瑕疵责任节点失败:', error)
+    ElMessage.error('获取瑕疵责任节点失败，请稍后重试')
+    xcNodeDescOptions.value = [{ label: '加载失败，请重新选择轮次', value: '' }]
   }
 }
 
@@ -457,7 +447,7 @@ function loadData() {
       form.value = { ...response.data }
       // 先处理拼接字段，再转换数字编码为名称（回显）
       const nodeCodes = processCurrentNodeId(form.value.xcNodeName)
-      form.value.xcNodeNameDb = convertNodeCodeToName(nodeCodes);
+      form.value.xcNodeNameDb = convertNodeCodeToName(nodeCodes)
       form.value.isAppeal = form.value.isAppeal || ''
       form.value.reasonType = form.value.reasonType || ''
       form.value.addtion = form.value.addtion || ''
@@ -466,9 +456,9 @@ function loadData() {
       form.value.pushTimes = form.value.pushTimes || ''
 
       // 初始化轮次列表
-      fetchFlawPushTimes();
+      fetchFlawPushTimes()
       if (form.value.pushTimes) {
-        handleFlawPushTimesChange(form.value.pushTimes);
+        handleFlawPushTimesChange(form.value.pushTimes)
       }
     }
   })
@@ -481,7 +471,7 @@ function isAddtionRequired() {
 
 // 获取补充说明输入框的占位符
 function getAddtionPlaceholder() {
-  return isAddtionRequired() ? "请输入补充说明（必填）" : "请输入补充说明（选填）"
+  return isAddtionRequired() ? '请输入补充说明（必填）' : '请输入补充说明（选填）'
 }
 
 // 获取提交/暂存按钮的禁用状态
@@ -569,11 +559,11 @@ function submitFormDic() {
   }
 
   // 深拷贝表单数据，避免修改原数据
-  const submitFormData = { ...form.value };
+  const submitFormData = { ...form.value }
   // 转换瑕疵责任节点为数字编码
-  submitFormData.xcNodeNameDb = convertNodeNameToCode(submitFormData.xcNodeNameDb);
+  submitFormData.xcNodeNameDb = convertNodeNameToCode(submitFormData.xcNodeNameDb)
   // 赋值附件数据
-  submitFormData.focInfos = attachData;
+  submitFormData.focInfos = attachData
 
   updateFocCompanyDic(submitFormData)
     .then(() => {
@@ -628,11 +618,11 @@ function submitForm() {
   }
 
   // 深拷贝表单数据，避免修改原数据
-  const submitFormData = { ...form.value };
+  const submitFormData = { ...form.value }
   // 转换瑕疵责任节点为数字编码
-  submitFormData.xcNodeNameDb = convertNodeNameToCode(submitFormData.xcNodeNameDb);
+  submitFormData.xcNodeNameDb = convertNodeNameToCode(submitFormData.xcNodeNameDb)
   // 赋值附件数据
-  submitFormData.focInfos = attachData;
+  submitFormData.focInfos = attachData
 
   updateFocCompany(submitFormData)
     .then(() => {

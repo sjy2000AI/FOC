@@ -20,7 +20,7 @@ export function listAllFlawModuleVisible() {
 // 查询瑕疵模块显隐配置详细
 export function getFlawModuleVisible(id) {
   return request({
-    url: '/work/flawModuleVisible/' + id,
+    url: `/work/flawModuleVisible/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addFlawModuleVisible(data) {
   return request({
     url: '/work/flawModuleVisible',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateFlawModuleVisible(data) {
   return request({
     url: '/work/flawModuleVisible',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除瑕疵模块显隐配置
 export function delFlawModuleVisible(id) {
   return request({
-    url: '/work/flawModuleVisible/' + id,
+    url: `/work/flawModuleVisible/${id}`,
     method: 'delete'
   })
 }

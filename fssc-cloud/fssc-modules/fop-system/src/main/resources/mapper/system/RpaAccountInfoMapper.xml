@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.RpaAccountInfoMapper">
+
+    <resultMap type="cn.wilmar.system.domain.RpaAccountInfo" id="RpaAccountInfoResult">
+        <result property="id"    column="id"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="userName"    column="user_name"    />
+        <result property="userId"    column="user_id"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="systemId"    column="system_id"    />
+        <result property="systemAccount"    column="system_account"    />
+        <result property="systemAccountPassword"   column="system_account_password"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectRpaAccountInfoVo">
+        select ra.id, ra.user_code, ra.user_name, ra.user_id, ra.dept_id, ra.dept_name,ra.system_id, ra.system_account, AES_DECRYPT(ra.system_account_password, 'wilmar123') AS system_account_password, ra.create_by, ra.create_time, ra.update_by, ra.update_time, ra.remark, ra.version, ra.is_deleted from rpa_account_info ra
+    </sql>
+
+    <select id="selectRpaAccountInfoList" parameterType="cn.wilmar.system.domain.RpaAccountInfo" resultMap="RpaAccountInfoResult">
+        <include refid="selectRpaAccountInfoVo"/>
+        <where>
+            <if test="userName != null  and userName != ''"> and ra.user_name like concat('%', #{userName}, '%')</if>
+            <if test="systemId != null  and systemId != ''"> and ra.system_id like concat('%', #{systemId}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+
+    <select id="selectNoticeListBycode" parameterType="cn.wilmar.system.domain.RpaAccountInfo" resultMap="RpaAccountInfoResult">
+        <include refid="selectRpaAccountInfoVo"/>
+        where (ra.user_code =#{userCode} or  ra.create_by = #{createBy})
+            <if test="userName != null  and userName != ''"> and ra.user_name like concat('%', #{userName}, '%')</if>
+            <if test="systemId != null  and systemId != ''"> and ra.system_id like concat('%', #{systemId}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+    </select>
+
+    <select id="selectNoticeListBydept" parameterType="cn.wilmar.system.domain.RpaAccountInfo" resultMap="RpaAccountInfoResult">
+        <include refid="selectRpaAccountInfoVo"/>
+        where (ra.dept_name =#{deptName} or  ra.create_by = #{createBy})
+        <if test="userName != null  and userName != ''"> and ra.user_name like concat('%', #{userName}, '%')</if>
+        <if test="systemId != null  and systemId != ''"> and ra.system_id like concat('%', #{systemId}, '%')</if>
+        <if test="true"> and is_deleted = 0</if>
+    </select>
+
+    <select id="selectRpaAccountInfoById" parameterType="String" resultMap="RpaAccountInfoResult">
+        <include refid="selectRpaAccountInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertRpaAccountInfo" parameterType="cn.wilmar.system.domain.RpaAccountInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into rpa_account_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userCode != null">user_code,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="deptName != null">dept_name,</if>
+            <if test="systemId != null and systemId != ''">system_id,</if>
+            <if test="systemAccount != null and systemAccount != ''">system_account,</if>
+            <if test="systemAccountPassword != null and systemAccountPassword != ''">system_account_password,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userCode != null">#{userCode},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="systemId != null and systemId != ''">#{systemId},</if>
+            <if test="systemAccount != null and systemAccount != ''">#{systemAccount},</if>
+            <if test="systemAccountPassword != null and systemAccountPassword != ''">
+                AES_ENCRYPT(#{systemAccountPassword}, 'wilmar123'),
+            </if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+        </trim>
+    </insert>
+
+    <update id="updateRpaAccountInfo" parameterType="cn.wilmar.system.domain.RpaAccountInfo">
+        update rpa_account_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userCode != null">user_code = #{userCode},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="systemId != null and systemId != ''">system_id = #{systemId},</if>
+            <if test="systemAccount != null and systemAccount != ''">system_account = #{systemAccount},</if>
+            <if test="systemAccountPassword != null and systemAccountPassword != ''">system_account_password = AES_ENCRYPT(#{systemAccountPassword}, 'wilmar123'),</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteRpaAccountInfoById" parameterType="String">
+        delete from rpa_account_info where id = #{id}
+    </delete>
+
+    <delete id="deleteRpaAccountInfoByIds" parameterType="String">
+        delete from rpa_account_info where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapOrderReasonMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapOrderReason">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="augru" column="augru" jdbcType="VARCHAR"/>
+        <result property="bezei" column="bezei" jdbcType="VARCHAR"/>
+        <result property="yx" column="yx" jdbcType="TINYINT"/>
+        <result property="yxjd" column="yxjd" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,augru,bezei,
+        yx,yxjd,create_by,
+        create_time,update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_order_reason(
+        augru,bezei,
+        yx,yxjd,create_by,
+        create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.augru},#{item.bezei},
+            #{item.yx},#{item.yxjd},
+            #{item.createBy},sysdate(),#{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        augru = values(augru),
+        bezei = values(bezei),
+        yx = values(yx),
+        yxjd = values(yxjd),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

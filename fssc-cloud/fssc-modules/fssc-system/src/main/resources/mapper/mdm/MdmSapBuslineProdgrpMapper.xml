@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmSapBuslineProdgrpMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.domain.MdmSapBuslineProdgrp">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessLine" column="business_line" jdbcType="VARCHAR"/>
+        <result property="productGroup" column="product_group" jdbcType="CHAR"/>
+        <result property="deleteFlag" column="delete_flag" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="BaseSelectList">
+        select id,
+               business_line,
+               product_group,
+               delete_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_sap_busline_prodgrp
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_busline_prodgrp(
+        business_line,
+        product_group,
+        delete_flag,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        )values
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.businessLine},
+            #{item.productGroup},
+            #{item.deleteFlag},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        business_line=values(business_line),
+        product_group=values(product_group),
+        delete_flag=values(delete_flag),
+        update_by=values(update_by),
+        update_time=sysdate()
+    </insert>
+</mapper>

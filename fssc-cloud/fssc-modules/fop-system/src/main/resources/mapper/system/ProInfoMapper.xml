@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.ProInfoMapper">
+
+    <resultMap type="cn.wilmar.system.domain.ProInfo" id="ProInfoResult">
+        <result property="projectId"    column="project_id"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="projectCode"    column="project_code"    />
+        <result property="rpaName"    column="rpa_name"    />
+        <result property="department"    column="department"    />
+        <result property="business"    column="business"    />
+        <result property="useMachine"    column="use_machine"    />
+        <result property="batPath"    column="bat_path"    />
+        <result property="projectSystem"    column="project_system"    />
+        <result property="dealType"    column="deal_type"    />
+        <result property="formalFlg"    column="formal_flg"    />
+        <result property="outputPan"    column="output_pan"    />
+        <result property="transactionDtName"    column="transaction_dt_name"    />
+        <result property="transactionIdName"    column="transaction_id_name"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlg"    column="del_flg"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="fileUrl"    column="file_url"    />
+        <result property="projectDevolep"    column="project_devolep"    />
+        <result property="digitalEmployees"    column="digital_employees"    />
+        <result property="projectHighTime"    column="project_high_time"    />
+        <result property="classType"    column="class_type"    />
+        <result property="cycleTime"    column="cycle_time"    />
+        <result property="currentCycle"    column="current_cycle"    />
+        <result property="cycleTimePart"    column="cycle_time_part"    />
+        <result property="dayStartTime"    column="day_start_time"    />
+        <result property="workStartTime"    column="work_start_time"    />
+        <result property="workEndTime"    column="work_end_time"    />
+        <result property="nextRunTime"    column="next_run_time"    />
+        <result property="onlineTime"    column="online_time"    />
+        <result property="isFramework"    column="is_framework"    />
+        <result property="runBatch"    column="run_batch"    />
+    </resultMap>
+
+    <sql id="selectProInfoVo">
+        select project_id, project_name, project_code, rpa_name, department, business, use_machine, bat_path, project_system, deal_type, formal_flg, output_pan, transaction_dt_name, transaction_id_name, remark, del_flg, create_by, update_by, create_time, update_time, is_deleted, file_url,digital_employees, project_devolep,project_high_time, class_type, cycle_time, current_cycle, cycle_time_part, day_start_time, work_start_time, work_end_time, next_run_time,online_time,is_framework,run_batch from project_info
+    </sql>
+
+    <select id="selectProInfoList" parameterType="cn.wilmar.system.domain.ProInfo" resultMap="ProInfoResult">
+        <include refid="selectProInfoVo"/>
+        <where>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="projectCode != null  and projectCode != ''"> and project_code = #{projectCode}</if>
+            <if test="rpaName != null  and rpaName != ''"> and rpa_name like concat('%', #{rpaName}, '%')</if>
+            <if test="department != null  and department != ''"> and department like concat('%', #{department}, '%')</if>
+            <if test="business != null  and business != ''"> and business = #{business}</if>
+            <if test="useMachine != null  and useMachine != ''"> and use_machine = #{useMachine}</if>
+            <if test="batPath != null  and batPath != ''"> and bat_path = #{batPath}</if>
+            <if test="projectSystem != null  and projectSystem != ''"> and project_system = #{projectSystem}</if>
+            <if test="dealType != null "> and deal_type = #{dealType}</if>
+            <if test="formalFlg != null "> and formal_flg = #{formalFlg}</if>
+            <if test="outputPan != null  and outputPan != ''"> and output_pan = #{outputPan}</if>
+            <if test="transactionDtName != null  and transactionDtName != ''"> and transaction_dt_name like concat('%', #{transactionDtName}, '%')</if>
+            <if test="transactionIdName != null  and transactionIdName != ''"> and transaction_id_name like concat('%', #{transactionIdName}, '%')</if>
+            <if test="delFlg != null "> and del_flg = #{delFlg}</if>
+            <if test="fileUrl != null  and fileUrl != ''"> and file_url = #{fileUrl}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="projectDevolep"> and project_devolep like concat('%', #{projectDevolep}, '%')</if>
+            <if test="digitalEmployees"> and digital_employees like concat('%', #{digitalEmployees}, '%')</if>
+            <if test="projectHighTime != null  and projectHighTime != ''"> and project_high_time = #{projectHighTime}</if>
+            <if test="classType"> and class_type like concat('%', #{classType}, '%')</if>
+            <if test="cycleTime != null  and cycleTime != ''"> and cycle_time = #{cycleTime}</if>
+            <if test="currentCycle != null  and currentCycle != ''"> and current_cycle = #{currentCycle}</if>
+            <if test="cycleTimePart != null  and cycleTimePart != ''"> and cycle_time_part = #{cycleTimePart}</if>
+            <if test="dayStartTime != null  and dayStartTime != ''"> and day_start_time = #{dayStartTime}</if>
+            <if test="workStartTime != null  and workStartTime != ''"> and work_start_time = #{workStartTime}</if>
+            <if test="workEndTime != null  and workEndTime != ''"> and work_end_time = #{workEndTime}</if>
+            <if test="nextRunTime != null  and nextRunTime != ''"> and next_run_time = #{nextRunTime}</if>
+            <if test="onlineTime != null  and onlineTime != ''"> and online_time = #{onlineTime}</if>
+            <if test="isFramework != null  and isFramework != ''"> and is_framework = #{isFramework}</if>
+            <if test="runBatch != null "> and run_batch = #{runBatch}</if>
+        </where>
+    </select>
+
+    <select id="selectProInfoByProjectId" parameterType="String" resultMap="ProInfoResult">
+        <include refid="selectProInfoVo"/>
+        where project_id = #{projectId}
+    </select>
+    <select id="getFileDatas" resultType="cn.wilmar.system.domain.ProjectInfoFile">
+        select * from project_info_file where project_id = #{projectId} and is_deleted = 0
+    </select>
+    <select id="selectProInfoByProjectCode" resultType="java.lang.String">
+        select project_id from project_info where project_code = #{projectCode}
+    </select>
+
+    <select id="listSelectProInfo" resultType="map">
+        SELECT *
+        FROM ${transactionDtName}
+        WHERE ${transactionIdName} = #{transactionNumber}
+            and del_flg = 0
+    </select>
+
+    <insert id="insertProInfo" parameterType="cn.wilmar.system.domain.ProInfo">
+        insert into project_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">project_id,</if>
+            <if test="projectName != null and projectName != ''">project_name,</if>
+            <if test="projectCode != null and projectCode != ''">project_code,</if>
+            <if test="rpaName != null">rpa_name,</if>
+            <if test="department != null and department != ''">department,</if>
+            <if test="business != null">business,</if>
+            <if test="useMachine != null and useMachine != ''">use_machine,</if>
+            <if test="batPath != null">bat_path,</if>
+            <if test="projectSystem != null and projectSystem != ''">project_system,</if>
+            <if test="dealType != null">deal_type,</if>
+            <if test="formalFlg != null">formal_flg,</if>
+            <if test="outputPan != null">output_pan,</if>
+            <if test="transactionDtName != null">transaction_dt_name,</if>
+            <if test="transactionIdName != null">transaction_id_name,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlg != null">del_flg,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="fileUrl != null">file_url,</if>
+            <if test="projectDevolep != null and projectDevolep != ''">project_devolep,</if>
+            <if test="digitalEmployees != null and digitalEmployees != ''">digital_employees,</if>
+            <if test="projectHighTime != null  and projectHighTime != ''">project_high_time,</if>
+            <if test="classType != null and classType != ''">class_type,</if>
+            <if test="cycleTime != null  and cycleTime != ''">cycle_time,</if>
+            <if test="currentCycle != null  and currentCycle != ''">current_cycle,</if>
+            <if test="cycleTimePart != null  and cycleTimePart != ''">cycle_time_part,</if>
+            <if test="dayStartTime != null  ">day_start_time,</if>
+            <if test="workStartTime != null ">work_start_time,</if>
+            <if test="workEndTime != null ">work_end_time,</if>
+            <if test="nextRunTime != null ">next_run_time,</if>
+            <if test="onlineTime != null ">online_time,</if>
+            <if test="isFramework != null  and isFramework != ''">is_framework,</if>
+            <if test="runBatch != null">run_batch,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">#{projectId},</if>
+            <if test="projectName != null and projectName != ''">#{projectName},</if>
+            <if test="projectCode != null and projectCode != ''">#{projectCode},</if>
+            <if test="rpaName != null">#{rpaName},</if>
+            <if test="department != null and department != ''">#{department},</if>
+            <if test="business != null">#{business},</if>
+            <if test="useMachine != null and useMachine != ''">#{useMachine},</if>
+            <if test="batPath != null">#{batPath},</if>
+            <if test="projectSystem != null and projectSystem != ''">#{projectSystem},</if>
+            <if test="dealType != null">#{dealType},</if>
+            <if test="formalFlg != null">#{formalFlg},</if>
+            <if test="outputPan != null">#{outputPan},</if>
+            <if test="transactionDtName != null">#{transactionDtName},</if>
+            <if test="transactionIdName != null">#{transactionIdName},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlg != null">#{delFlg},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="fileUrl != null">#{fileUrl},</if>
+            <if test="projectDevolep != null and projectDevolep != ''">#{projectDevolep},</if>
+            <if test="digitalEmployees != null and digitalEmployees != ''">#{digitalEmployees},</if>
+            <if test="projectHighTime != null  and projectHighTime != ''">#{projectHighTime},</if>
+            <if test="classType != null and classType != ''">#{classType},</if>
+            <if test="cycleTime != null  and cycleTime != ''">#{cycleTime},</if>
+            <if test="currentCycle != null  and currentCycle != ''">#{currentCycle},</if>
+            <if test="cycleTimePart != null  and cycleTimePart != ''">#{cycleTimePart},</if>
+            <if test="dayStartTime != null ">#{dayStartTime},</if>
+            <if test="workStartTime != null ">#{workStartTime},</if>
+            <if test="workEndTime != null ">#{workEndTime},</if>
+            <if test="nextRunTime != null ">#{nextRunTime},</if>
+            <if test="onlineTime != null ">#{onlineTime},</if>
+            <if test="isFramework != null  and isFramework != ''">#{isFramework},</if>
+            <if test="runBatch != null">#{runBatch},</if>
+        </trim>
+    </insert>
+
+    <update id="updateProInfo" parameterType="cn.wilmar.system.domain.ProInfo">
+        update project_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectName != null and projectName != ''">project_name = #{projectName},</if>
+            <if test="projectCode != null and projectCode != ''">project_code = #{projectCode},</if>
+            <if test="rpaName != null">rpa_name = #{rpaName},</if>
+            <if test="department != null and department != ''">department = #{department},</if>
+            <if test="business != null">business = #{business},</if>
+            <if test="useMachine != null and useMachine != ''">use_machine = #{useMachine},</if>
+            <if test="batPath != null">bat_path = #{batPath},</if>
+            <if test="projectSystem != null and projectSystem != ''">project_system = #{projectSystem},</if>
+            <if test="dealType != null">deal_type = #{dealType},</if>
+            <if test="formalFlg != null">formal_flg = #{formalFlg},</if>
+            <if test="outputPan != null">output_pan = #{outputPan},</if>
+            <if test="transactionDtName != null">transaction_dt_name = #{transactionDtName},</if>
+            <if test="transactionIdName != null">transaction_id_name = #{transactionIdName},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlg != null">del_flg = #{delFlg},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="projectDevolep != null">project_devolep = #{projectDevolep},</if>
+            <if test="digitalEmployees != null">digital_employees = #{digitalEmployees},</if>
+            <if test="projectHighTime != null">project_high_time = #{projectHighTime},</if>
+            <if test="classType != null">class_type = #{classType},</if>
+            <if test="currentCycle != null">current_cycle = #{currentCycle},</if>
+            <if test="cycleTimePart != null">cycle_time_part = #{cycleTimePart},</if>
+            <if test="dayStartTime != null">day_start_time = #{dayStartTime},</if>
+            <if test="workStartTime != null">work_start_time = #{workStartTime},</if>
+            <if test="workEndTime != null">work_end_time = #{workEndTime},</if>
+            <if test="nextRunTime != null">next_run_time = #{nextRunTime},</if>
+            <if test="onlineTime != null">online_time = #{onlineTime},</if>
+            <if test="isFramework != null">is_framework = #{isFramework},</if>
+            <if test="runBatch != null">run_batch = #{runBatch},</if>
+        </trim>
+        where project_id = #{projectId}
+    </update>
+
+<!--    多表插入，插入关联的project_record表中 注：RPA暂未使用该方法，无需修改(∠・ω< )⌒★-->
+    <insert id="batchProjectRecord">
+        insert into project_record( project_record_id, project_id, project_name, run_machine, start_time, end_time, del_flg, create_by, update_by, create_time, update_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.projectRecordId}, #{item.projectId}, #{item.projectName}, #{item.runMachine}, #{item.startTime}, #{item.endTime}, #{item.delFlg}, #{item.createBy}, #{item.updateBy}, #{item.createTime}, #{item.updateTime})
+        </foreach>
+    </insert>
+
+    <insert id="addFile">
+        insert into project_info_file(
+            file_url,
+            project_id
+        )values(
+                   #{fileUrl},
+                   #{projectId}
+               )
+    </insert>
+
+    <!--    <delete id="deleteProInfoByProjectId" parameterType="Long">-->
+    <!--        delete from project_info where project_id = #{projectId}-->
+    <!--    </delete>-->
+
+    <update id="deleteProInfoByProjectId" parameterType="Long">
+        update project_info set is_deleted = 1 where project_id = #{projectId}
+    </update>
+
+    <!--物理删除-->
+    <!--    <delete id="deleteProInfoByProjectIds" parameterType="String">-->
+    <!--        delete from project_info where project_id in -->
+    <!--        <foreach item="projectId" collection="array" open="(" separator="," close=")">-->
+    <!--            #{projectId}-->
+    <!--        </foreach>-->
+    <!--    </delete>-->
+
+    <!--    逻辑删除-->
+    <update id="deleteProInfoByProjectIds" parameterType="String">
+        update project_info set is_deleted = 1 where project_id in
+        <foreach item="projectId" collection="array" open="(" separator="," close=")">
+            #{projectId}
+        </foreach>
+    </update>
+
+    <!--    <delete id="delFile">-->
+    <!--        delete from project_info_file where id = #{id}-->
+    <!--    </delete>-->
+
+    <update id="delFile">
+        update project_info_file set is_deleted = 1 where id = #{id}
+    </update>
+
+<!--    <update id="dynamicUpdate">-->
+<!--        UPDATE ${transactionDtName}-->
+<!--        SET ${columnName} = #{columnValue}-->
+<!--        WHERE ${transactionIdName} = #{transactionNumber}-->
+<!--          and del_flg = 0-->
+<!--    </update>-->
+
+</mapper>

@@ -1282,8 +1282,7 @@ function handleDelete(row) {
       getList()
       proxy.$modal.message({ content: '删除成功', status: 'success' })
     })
-      .catch(() => {
-      });
+    .catch(() => {})
 }
 
 // 导出按钮操作

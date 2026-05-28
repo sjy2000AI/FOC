@@ -23,7 +23,14 @@
         </div>
 
         <!-- 参照按钮：用 margin-left: auto 推到最右侧 -->
-        <el-button class="refer-btn" @click="openMyapplyModal = true;getMyapplyList()" :disabled="isViewOnly">
+        <el-button
+          class="refer-btn"
+          @click="
+            openMyapplyModal = true
+            getMyapplyList()
+          "
+          :disabled="isViewOnly"
+        >
           参照
         </el-button>
       </div>
@@ -267,7 +274,7 @@
             type="success"
             plain
             @click="
-              showReviewSection = true;
+              showReviewSection = true
               showRejectSection = false
             "
             v-if="!isViewOnly && !hasCurrentUrl && !showReviewSection"
@@ -279,7 +286,7 @@
             type="danger"
             plain
             @click="
-              showRejectSection = true;
+              showRejectSection = true
               showReviewSection = false
             "
             v-if="!isViewOnly && !showRejectSection"
@@ -392,7 +399,7 @@
     :disabled="isViewOnly"
   >
     <el-row>
-      <div style="margin-bottom: 16px; font-weight: bold; font-size: 14px;">当前附件</div>
+      <div style="margin-bottom: 16px; font-weight: bold; font-size: 14px">当前附件</div>
       <el-table
         :data="form.suggestions"
         style="width: 100%"
@@ -486,8 +493,8 @@
       <span class="dialog-footer">
         <el-button
           @click="
-            openMyapplyModal = false;
-            selectedMyapply = null;
+            openMyapplyModal = false
+            selectedMyapply = null
             myapplySearchKey = ''
           "
           :disabled="isViewOnly"
@@ -642,9 +649,9 @@ const form = reactive({
   rejectionReason: '', // 驳回原因
   createBy: null,
   flowInstanceId: null,
-  evaluator:null,
-  evaluatorDate:null,
-  billFlag:null
+  evaluator: null,
+  evaluatorDate: null,
+  billFlag: null
 })
 
 // 表单验证规则（新增驳回原因必填规则）
@@ -699,38 +706,40 @@ const flowTodoInfo = ref({
  * @returns {string} 解码后的字符串（兜底空值/错误）
  */
 const safeDecodeBase64Uri = (base64Str) => {
-  if (!base64Str) return '';
+  if (!base64Str) return ''
   try {
     // 补全 Base64 填充符，避免 atob 解码失败
-    const paddedBase64 = base64Str.padEnd((base64Str.length + 3) & ~3, '=');
+    const paddedBase64 = base64Str.padEnd((base64Str.length + 3) & ~3, '=')
     // Base64 解码
-    const decodedStr = window.atob(paddedBase64);
+    const decodedStr = window.atob(paddedBase64)
     // 标准 URI 解码（二进制转 UTF-8，避免非法字符）
     return decodeURIComponent(
-      Array.prototype.map.call(decodedStr, (c) => {
-        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-      }).join('')
-    );
+      Array.prototype.map
+        .call(decodedStr, (c) => {
+          return `%${`00${c.charCodeAt(0).toString(16)}`.slice(-2)}`
+        })
+        .join('')
+    )
   } catch (error) {
-    console.warn('Base64解码失败：', error, '原始数据：', base64Str);
-    return base64Str; // 兜底返回原始值，避免页面崩溃
+    console.warn('Base64解码失败：', error, '原始数据：', base64Str)
+    return base64Str // 兜底返回原始值，避免页面崩溃
   }
 }
-  /**
-   * 安全的 Base64+URI 编码函数（替代废弃的 unescape）
-   * @param {string} str - 待编码的字符串
-   * @returns {string} 编码后的 Base64 字符串（兜底空值/错误）
-   */
-  const safeEncodeBase64Uri = (str) => {
-    if (!str) return '';
-    try {
-      // 标准编码流程：UTF-8 → Base64
-      return window.btoa(unescape(encodeURIComponent(str)));
-    } catch (error) {
-      console.warn('Base64编码失败：', error, '原始数据：', str);
-      return '';
-    }
-  };
+/**
+ * 安全的 Base64+URI 编码函数（替代废弃的 unescape）
+ * @param {string} str - 待编码的字符串
+ * @returns {string} 编码后的 Base64 字符串（兜底空值/错误）
+ */
+const safeEncodeBase64Uri = (str) => {
+  if (!str) return ''
+  try {
+    // 标准编码流程：UTF-8 → Base64
+    return window.btoa(unescape(encodeURIComponent(str)))
+  } catch (error) {
+    console.warn('Base64编码失败：', error, '原始数据：', str)
+    return ''
+  }
+}
 // 页面初始化
 onMounted(async () => {
   await loadSuggestSelectOptions()
@@ -767,7 +776,6 @@ onMounted(async () => {
   )
 })
 
-
 function processCurrentNodeId(value) {
   if (Array.isArray(value)) {
     return value
@@ -794,7 +802,7 @@ const initFromCopyData = async (suggestionNumber) => {
     form.proposalType = originData.proposalType || ''
 
     await nextTick()
-    form.stdFileNames =processCurrentNodeId(originData.stdFileName)
+    form.stdFileNames = processCurrentNodeId(originData.stdFileName)
 
     Object.assign(form, {
       id: originData.id,
@@ -826,9 +834,9 @@ const initFromCopyData = async (suggestionNumber) => {
       proposalTypeCode: originData.proposalTypeCode
     })
 
-    form.background = safeDecodeBase64Uri(originData.background);
-    form.changeSummary = safeDecodeBase64Uri(originData.changeSummary);
-    form.relatedResult = safeDecodeBase64Uri(originData.relatedResult);
+    form.background = safeDecodeBase64Uri(originData.background)
+    form.changeSummary = safeDecodeBase64Uri(originData.changeSummary)
+    form.relatedResult = safeDecodeBase64Uri(originData.relatedResult)
     // 3. 调用待办查询接口（判断createBy和flowInstanceId是否存在）
     const { flowInstanceId } = form
     if (flowInstanceId) {
@@ -895,14 +903,14 @@ async function submitRealForm() {
       form.systemRelated = form.systemRelated.join(',')
     }
 
-    form.sign='0'
+    form.sign = '0'
     form.billFlag = 0
-    form.evaluator= nickName.value
-    form.evaluatorDate= formatCurrentTime()
+    form.evaluator = nickName.value
+    form.evaluatorDate = formatCurrentTime()
     // 修复：去掉 .value，直接访问 form 的属性，同时增加空值判断
-    form.background = safeEncodeBase64Uri(form.background);
-    form.changeSummary = safeEncodeBase64Uri(form.changeSummary);
-    form.relatedResult = safeEncodeBase64Uri(form.relatedResult);
+    form.background = safeEncodeBase64Uri(form.background)
+    form.changeSummary = safeEncodeBase64Uri(form.changeSummary)
+    form.relatedResult = safeEncodeBase64Uri(form.relatedResult)
 
     // 3. 执行表单更新提交请求
     submitLoading.value = true
@@ -931,11 +939,11 @@ async function submitRealForm() {
 
         try {
           // 1. 调用 updateAction9（你原来的）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
             try {
-              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber);
+              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber)
               if (saveTurnoverRes.code === 200) {
                 VXETable.modal.message({ content: '流转节点保存成功', status: 'success' })
               } else {
@@ -951,7 +959,10 @@ async function submitRealForm() {
               })
             }
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -968,7 +979,7 @@ async function submitRealForm() {
 
       // 6. 延迟跳转页面
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           window.location.href = currentUrl
         } else {
@@ -976,7 +987,7 @@ async function submitRealForm() {
         }
       }, 2000)
     } else {
-      ElMessage.error(`表单提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`表单提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('提交错误：', error)
@@ -1000,11 +1011,11 @@ async function submitRejectForm() {
     }
 
     form.billFlag = 1
-    form.evaluator= nickName.value
-    form.evaluatorDate= formatCurrentTime()
-    form.background = safeEncodeBase64Uri(form.background);
-    form.changeSummary = safeEncodeBase64Uri(form.changeSummary);
-    form.relatedResult = safeEncodeBase64Uri(form.relatedResult);
+    form.evaluator = nickName.value
+    form.evaluatorDate = formatCurrentTime()
+    form.background = safeEncodeBase64Uri(form.background)
+    form.changeSummary = safeEncodeBase64Uri(form.changeSummary)
+    form.relatedResult = safeEncodeBase64Uri(form.relatedResult)
     // 3. 执行驳回提交请求
     submitLoading.value = true
     const response = await updateMyapply(form)
@@ -1033,11 +1044,11 @@ async function submitRejectForm() {
 
         try {
           // 1. 调用 updateAction9（你原来的）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
             try {
-              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber);
+              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber)
               if (saveTurnoverRes.code === 200) {
                 VXETable.modal.message({ content: '流转节点保存成功', status: 'success' })
               } else {
@@ -1053,7 +1064,10 @@ async function submitRejectForm() {
               })
             }
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -1070,7 +1084,7 @@ async function submitRejectForm() {
 
       // 6. 延迟跳转页面
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           window.location.href = currentUrl
         } else {
@@ -1078,7 +1092,7 @@ async function submitRejectForm() {
         }
       }, 1500)
     } else {
-      ElMessage.error(`驳回提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`驳回提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('驳回提交错误：', error)
@@ -1112,7 +1126,7 @@ function confirmDelete() {
         form.deletedReason = ''
         router.push({ path: '/work/mysuggest/myapply' })
       } else {
-        ElMessage.error('作废失败：' + response.msg)
+        ElMessage.error(`作废失败：${response.msg}`)
       }
     })
     .catch((error) => {
@@ -1210,7 +1224,7 @@ const getMyapplyList = async () => {
     myapplyList.value = response.rows || []
     myapplyTotal.value = response.total || 0
   } catch (error) {
-    ElMessage.error('获取申请单列表失败：' + (error.message || '网络错误'))
+    ElMessage.error(`获取申请单列表失败：${error.message || '网络错误'}`)
     myapplyList.value = []
     myapplyTotal.value = 0
   } finally {
@@ -1252,7 +1266,7 @@ const handleMyapplyConfirm = () => {
     ? selected.systemRelated.split(',').filter((item) => item.trim() !== '')
     : []
   form.changeType = selected.changeType || ''
-  form.demandCode= selected.demandCode || ''
+  form.demandCode = selected.demandCode || ''
   form.exterSysname = selected.exterSysname || ''
   form.coursewareName = selected.coursewareName || ''
   form.isInterVersion = selected.isInterVersion != null ? String(selected.isInterVersion) : ''

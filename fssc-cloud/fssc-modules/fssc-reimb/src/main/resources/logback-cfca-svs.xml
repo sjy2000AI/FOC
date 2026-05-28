@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="30 seconds">
+
+    <contextName>CFCA-SVS</contextName>
+
+    <property name="logging_home" value="logs/fssc-reimb/svsLogs" /><!-- svs api log path -->
+    <property name="logging_backup" value="${logging_home}/backup"/><!-- svs api logbackup path -->
+
+    <!-- svs api normal log -->
+    <appender name="svsNormalAppender" class="cfca.ch.qos.logback.core.rolling.RollingFileAppender">
+    	<!-- API LOG OFF
+		<filter class="cfca.ch.qos.logback.classic.filter.LevelFilter">
+			<level>INFO</level>
+			<onMatch>DENY</onMatch>
+			<onMismatch>DENY</onMismatch>
+		</filter>
+		 -->
+		<file>${logging_home}/svs-normal.log</file>
+        <layout class="cfca.ch.qos.logback.classic.PatternLayout">
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n
+            </pattern>
+        </layout>
+        <rollingPolicy class="cfca.ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${logging_backup}/%d{yyyy-MM-dd}/svs-normal.%d{yyyyMMdd}.%i.log</fileNamePattern>
+            <maxFileSize>500MB</maxFileSize>
+            <maxHistory>10</maxHistory>
+        </rollingPolicy>
+    </appender>
+    
+    <!-- svs api error log -->
+    <appender name="svsErrorAppender" class="cfca.ch.qos.logback.core.rolling.RollingFileAppender">
+    	<!-- API LOG OFF
+    	<filter class="cfca.ch.qos.logback.classic.filter.LevelFilter">
+    		<level>INFO</level>
+			<onMatch>DENY</onMatch>
+			<onMismatch>DENY</onMismatch>
+		</filter>
+		 -->
+		<file>${logging_home}/svs-error.log</file>
+        <layout class="cfca.ch.qos.logback.classic.PatternLayout">
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n
+            </pattern>
+        </layout>
+        <rollingPolicy class="cfca.ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${logging_backup}/%d{yyyy-MM-dd}/svs-error.%d{yyyyMMdd}.%i.log</fileNamePattern>
+            <maxFileSize>500MB</maxFileSize>
+            <maxHistory>10</maxHistory>
+        </rollingPolicy>
+    </appender>
+    
+    <appender name="normalAsyncAppender" class="cfca.ch.qos.logback.classic.AsyncAppender">
+    	<appender-ref ref="svsNormalAppender"/>
+	</appender>
+	<appender name="errorAsyncAppender" class="cfca.ch.qos.logback.classic.AsyncAppender">
+    	<appender-ref ref="svsErrorAppender"/>
+	</appender>
+
+    <!-- svs normal api -->
+    <logger name="svs.systemLogger" level="info" additivity="false">
+        <appender-ref ref="normalAsyncAppender" />
+    </logger>
+    <!-- svs error api -->
+     <logger name="svs.errorLogger" level="info" additivity="false">
+        <appender-ref ref="errorAsyncAppender"/>
+    </logger>
+    
+</configuration>

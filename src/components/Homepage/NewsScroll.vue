@@ -1,26 +1,12 @@
 <template>
   <div class="news-scroll-section">
-    <div
-            class="news-scroll"
-            ref="scrollRef"
-            @mouseenter="stopScroll"
-            @mouseleave="startScroll"
-    >
+    <div class="news-scroll" ref="scrollRef" @mouseenter="stopScroll" @mouseleave="startScroll">
       <div class="news-track" ref="trackRef">
-        <div
-                class="news-card"
-                v-for="item in showList"
-                :key="item.id"
-                @click="handleClick(item)"
-        >
+        <div class="news-card" v-for="item in showList" :key="item.id" @click="handleClick(item)">
           <div class="news-card-inner">
             <!-- 新闻封面图（无图时用默认图） -->
             <div class="news-image">
-              <img
-                      :src="getDefaultImage(item.category)"
-                      :alt="item.title"
-                      loading="lazy"
-              />
+              <img :src="getDefaultImage(item.category)" :alt="item.title" loading="lazy" />
             </div>
             <!-- 新闻内容 -->
             <div class="news-content">
@@ -95,17 +81,17 @@ function handleClick(item) {
 // 时间格式化（适配你接口的 createdAt）
 function formatTime(timeStr) {
   if (!timeStr) return ''
-  return timeStr.slice(0, 10) + ' ' + timeStr.slice(11, 16)
+  return `${timeStr.slice(0, 10)} ${timeStr.slice(11, 16)}`
 }
 
 // 根据分类获取默认图（企业级分类图）
 function getDefaultImage(category) {
   const categoryMap = {
     Economy: 'https://picsum.photos/id/180/320/160', // 经济
-    Tech: 'https://picsum.photos/id/1/320/160',      // 科技
+    Tech: 'https://picsum.photos/id/1/320/160', // 科技
     Politics: 'https://picsum.photos/id/20/320/160', // 政治
     Business: 'https://picsum.photos/id/28/320/160', // 商业
-    Sports: 'https://picsum.photos/id/42/320/160',   // 体育
+    Sports: 'https://picsum.photos/id/42/320/160', // 体育
     Entertainment: 'https://picsum.photos/id/96/320/160' // 娱乐
   }
   return categoryMap[category] || 'https://picsum.photos/320/160'

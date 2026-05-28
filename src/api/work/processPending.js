@@ -20,7 +20,7 @@ export function listAllProcessPending() {
 // 查询流程异常待办详细
 export function getProcessPending(id) {
   return request({
-    url: '/work/processPending/' + id,
+    url: `/work/processPending/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addProcessPending(data) {
   return request({
     url: '/work/processPending',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateProcessPending(data) {
   return request({
     url: '/work/processPending',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除流程异常待办
 export function delProcessPending(id) {
   return request({
-    url: '/work/processPending/' + id,
+    url: `/work/processPending/${id}`,
     method: 'delete'
   })
 }

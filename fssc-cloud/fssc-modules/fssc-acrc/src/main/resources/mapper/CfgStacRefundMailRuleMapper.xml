@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.CfgStacRefundMailRuleMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.CfgStacRefundMailRule">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="ruleId" column="rule_id" jdbcType="VARCHAR"/>
+        <result property="ruleDesc" column="rule_desc" jdbcType="VARCHAR"/>
+        <result property="folderId" column="folder_id" jdbcType="VARCHAR"/>
+        <result property="folderTxt" column="folder_txt" jdbcType="VARCHAR"/>
+        <result property="attachFetchType" column="attach_fetch_type" jdbcType="VARCHAR"/>
+        <result property="bodyFetchType" column="body_fetch_type" jdbcType="VARCHAR"/>
+        <result property="fetchRangeId" column="fetch_range_id" jdbcType="VARCHAR"/>
+        <result property="aiPrompt" column="ai_prompt" jdbcType="VARCHAR"/>
+        <result property="aiPromptTxt" column="ai_prompt_txt" jdbcType="VARCHAR"/>
+        <result property="sapMatchType" column="sap_match_type" jdbcType="TINYINT"/>
+        <result property="sapMatchTypeTxt" column="sap_match_type_txt" jdbcType="VARCHAR"/>
+        <result property="deleteFlag" column="delete_flag" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <collection property="fields" ofType="cn.wilmar.acrc.domain.CfgStacRepayDetailFields" column="rule_id"
+                    select="selectFieldsByRuleId"/>
+    </resultMap>
+
+
+    <sql id="SelectRuleListResult">
+        select r.id,
+               r.rule_id,
+               r.rule_desc,
+               r.folder_id,
+               r.folder_txt,
+               r.attach_fetch_type,
+               r.body_fetch_type,
+               r.fetch_range_id,
+               r.ai_prompt,
+               r.ai_prompt_txt,
+               r.sap_match_type,
+               r.sap_match_type_txt,
+               f.config_id,
+               f.config_name,
+               f.config_content,
+               f.required,
+               r.create_by,
+               r.create_time,
+               r.update_by,
+               r.update_time
+        from cfg_stac_refund_mail_rule r
+                 left join cfg_stac_repay_detail_fields f on r.rule_id = f.rule_id and f.delete_flag = 0
+    </sql>
+    <select id="getRuleList" parameterType="cn.wilmar.acrc.domain.vo.CfgStacRefundMailRuleVO"
+            resultMap="BaseResultMap">
+        select * from cfg_stac_refund_mail_rule r
+        <where>
+            r.delete_flag = 0
+            <if test="cfgStacRefundMailRuleVo.ruleId!=null and !cfgStacRefundMailRuleVo.ruleId.isEmpty()">
+                and r.rule_id = #{cfgStacRefundMailRuleVo.ruleId}
+            </if>
+            <if test="cfgStacRefundMailRuleVo.ruleDesc!=null and !cfgStacRefundMailRuleVo.ruleDesc.isEmpty()">
+                and r.rule_desc like concat('%',#{cfgStacRefundMailRuleVo.ruleDesc},'%')
+            </if>
+            <if test="cfgStacRefundMailRuleVo.folderId!=null and !cfgStacRefundMailRuleVo.folderId.isEmpty()">
+                and r.folder_id = #{cfgStacRefundMailRuleVo.folderId}
+            </if>
+            <if test="cfgStacRefundMailRuleVo.attachFetchType!=null and !cfgStacRefundMailRuleVo.attachFetchType.isEmpty()">
+                and r.attach_fetch_type like concat('%',#{cfgStacRefundMailRuleVo.attachFetchType},'%')
+            </if>
+            <if test="cfgStacRefundMailRuleVo.bodyFetchType!=null and !cfgStacRefundMailRuleVo.bodyFetchType.isEmpty()">
+                and r.body_fetch_type like concat('%',#{cfgStacRefundMailRuleVo.bodyFetchType},'%')
+            </if>
+        </where>
+    </select>
+    <select id="selectFieldsByRuleId" resultType="cn.wilmar.acrc.domain.CfgStacRepayDetailFields">
+        select *
+        from cfg_stac_repay_detail_fields f
+        where f.delete_flag = 0
+          and f.rule_id = #{ruleId}
+    </select>
+</mapper>

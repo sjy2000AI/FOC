@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmVendorCompanyMapper">
+
+    <!-- MdmVendorCompany 结果映射 -->
+    <resultMap type="cn.wilmar.mdm.domain.MdmVendorCompany" id="MdmVendorCompanyResult">
+        <result property="id" column="id"/>
+        <result property="vendorCode" column="vendor_code"/>
+        <result property="createdDate" column="created_date"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="accountingBlocked" column="accounting_blocked"/>
+        <result property="deletionFlag" column="deletion_flag"/>
+        <result property="reconciliationAccount" column="reconciliation_account"/>
+        <result property="personnelNumber" column="personnel_number"/>
+        <result property="sortingKey" column="sorting_key"/>
+        <result property="paymentTermsCode" column="payment_terms_code"/>
+        <result property="doubleInvoiceCheckFlag" column="double_invoice_check_flag"/>
+        <result property="companyCode" column="company_code"/>
+        <result property="deletionBlocked" column="deletion_blocked"/>
+        <result property="delFlag" column="del_flag"/>
+        <!-- BaseEntity 字段 -->
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 基础列定义 -->
+    <sql id="BaseColumns">
+        id,
+        vendor_code,
+        created_date,
+        created_by,
+        accounting_blocked,
+        deletion_flag,
+        reconciliation_account,
+        personnel_number,
+        sorting_key,
+        payment_terms_code,
+        double_invoice_check_flag,
+        company_code,
+        deletion_blocked,
+        del_flag,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+    </sql>
+
+    <!-- 批量保存或更新 -->
+    <insert id="batchSaveOrUpdate">
+        INSERT INTO mdm_vendor_company (
+        vendor_code,
+        created_date,
+        created_by,
+        accounting_blocked,
+        deletion_flag,
+        reconciliation_account,
+        personnel_number,
+        sorting_key,
+        payment_terms_code,
+        double_invoice_check_flag,
+        company_code,
+        deletion_blocked,
+        del_flag,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.vendorCode},
+            #{item.createdDate},
+            #{item.createdBy},
+            #{item.accountingBlocked},
+            #{item.deletionFlag},
+            #{item.reconciliationAccount},
+            #{item.personnelNumber},
+            #{item.sortingKey},
+            #{item.paymentTermsCode},
+            #{item.doubleInvoiceCheckFlag},
+            #{item.companyCode},
+            #{item.deletionBlocked},
+            #{item.delFlag},
+            #{item.createBy},
+            #{item.createTime},
+            #{item.updateBy},
+            #{item.updateTime}
+            )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        created_date = VALUES(created_date),
+        created_by = VALUES(created_by),
+        accounting_blocked = VALUES(accounting_blocked),
+        deletion_flag = VALUES(deletion_flag),
+        reconciliation_account = VALUES(reconciliation_account),
+        personnel_number = VALUES(personnel_number),
+        sorting_key = VALUES(sorting_key),
+        payment_terms_code = VALUES(payment_terms_code),
+        double_invoice_check_flag = VALUES(double_invoice_check_flag),
+        deletion_blocked = VALUES(deletion_blocked),
+        del_flag = VALUES(del_flag),
+        update_by = VALUES(update_by),
+        update_time = VALUES(update_time)
+    </insert>
+</mapper>

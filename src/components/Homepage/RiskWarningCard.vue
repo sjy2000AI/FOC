@@ -11,7 +11,8 @@
           class="count"
           :class="{ clickable: enableCountClick }"
           @click="handleCountClick(item, index)"
-        >{{ item.count }}单</span>
+          >{{ item.count }}单</span
+        >
       </div>
     </div>
   </div>

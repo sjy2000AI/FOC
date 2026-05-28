@@ -20,7 +20,7 @@ export function listAllUploadInfo() {
 // 查询上传附件模板详细
 export function getUploadInfo(id) {
   return request({
-    url: '/work/uploadInfo/' + id,
+    url: `/work/uploadInfo/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addUploadInfo(data) {
   return request({
     url: '/work/uploadInfo',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateUploadInfo(data) {
   return request({
     url: '/work/uploadInfo',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除上传附件模板
 export function delUploadInfo(id) {
   return request({
-    url: '/work/uploadInfo/' + id,
+    url: `/work/uploadInfo/${id}`,
     method: 'delete'
   })
 }
@@ -69,7 +69,7 @@ export function filedownload(data) {
   })
 }
 
-//获取瑕疵模板
+// 获取瑕疵模板
 export function getUploadFileByType(type) {
   return request({
     url: `/work/uploadInfo/type/${type}`,

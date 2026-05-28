@@ -10,7 +10,7 @@ import useTagsViewStore from '@//store/modules/tagsView'
 const router = useRouter()
 
 onMounted(async () => {
-  await router.replace({ path: '/work/home',name: 'Home' })
+  await router.replace({ path: '/work/home', name: 'Home' })
   // await router.replace({ path: '/work/home',name: 'AuditorLeaderHome' })
   await nextTick(() => {
     const tagsViewStore = useTagsViewStore()

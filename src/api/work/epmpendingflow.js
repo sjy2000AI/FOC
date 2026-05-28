@@ -77,7 +77,6 @@ export function updateRemark(body) {
   })
 }
 
-
 // 根据单据号查询EPM作业待办详细
 export function getEpmpendingflowByDocumentNumber(documentNumber, pushTimes) {
   return request({
@@ -86,18 +85,18 @@ export function getEpmpendingflowByDocumentNumber(documentNumber, pushTimes) {
   })
 }
 
-//作业代办获取已完成单量等
+// 作业代办获取已完成单量等
 export function getCount() {
   return request({
     url: '/work/EpmpendingFlow/getCount',
-    method: 'get',
-  });
+    method: 'get'
+  })
 }
 
-//瑕疵待办获取瑕疵单
+// 瑕疵待办获取瑕疵单
 export function getDocumentXc() {
   return request({
     url: '/work/EpmpendingFlow/getDocumentXc',
-    method: 'get',
-  });
+    method: 'get'
+  })
 }

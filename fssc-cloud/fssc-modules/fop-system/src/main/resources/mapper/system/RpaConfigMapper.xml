@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.RpaConfigMapper">
+    
+    <resultMap type="cn.wilmar.system.domain.RpaConfig" id="RpaConfigResult">
+        <result property="configId"    column="config_id"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="configType"    column="config_type"    />
+        <result property="configName"    column="config_name"    />
+        <result property="configValue"    column="config_value"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlg"    column="del_flg"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="projectOwnerName"    column="project_owner_name"    />
+        <result property="projectDept"    column="project_dept"    />
+    </resultMap>
+
+    <sql id="selectRpaConfigVo">
+        select config_id, project_id, project_name, config_type, config_name, config_value, remark, del_flg, create_by, update_by, create_time, update_time, project_owner_name ,project_dept from rpa_config
+    </sql>
+
+    <select id="selectRpaConfigList" parameterType="cn.wilmar.system.domain.RpaConfig" resultMap="RpaConfigResult">
+        <include refid="selectRpaConfigVo"/>
+        <where>  
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="configType != null "> and config_type = #{configType}</if>
+            <if test="configName != null  and configName != ''"> and config_name like concat('%', #{configName}, '%')</if>
+            <if test="projectOwnerName != null  and projectOwnerName != ''"> and project_owner_name = #{projectOwnerName}</if>
+            <if test="true"> and del_flg = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectRpaConfigByConfigId" parameterType="String" resultMap="RpaConfigResult">
+        <include refid="selectRpaConfigVo"/>
+        where config_id = #{configId}
+    </select>
+
+    <select id="selectRpaConfigBydept" parameterType="cn.wilmar.system.domain.RpaConfig" resultMap="RpaConfigResult">
+        <include refid="selectRpaConfigVo"/>
+        where (project_dept =#{projectDept} or  create_by = #{createBy})
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="configType != null "> and config_type = #{configType}</if>
+            <if test="configName != null  and configName != ''"> and config_name like concat('%', #{configName}, '%')</if>
+            <if test="projectOwnerName != null  and projectOwnerName != ''"> and project_owner_name = #{projectOwnerName}</if>
+            <if test="true"> and del_flg = 0</if>
+    </select>
+
+    <select id="selectRpaConfigByname" parameterType="cn.wilmar.system.domain.RpaConfig" resultMap="RpaConfigResult">
+        <include refid="selectRpaConfigVo"/>
+        where (project_owner_name =#{projectOwnerName} or  create_by = #{createBy})
+        <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+        <if test="configType != null "> and config_type = #{configType}</if>
+        <if test="configName != null  and configName != ''"> and config_name like concat('%', #{configName}, '%')</if>
+        <if test="projectOwnerName != null  and projectOwnerName != ''"> and project_owner_name = #{projectOwnerName}</if>
+        <if test="true"> and del_flg = 0</if>
+    </select>
+        
+    <insert id="insertRpaConfig" parameterType="cn.wilmar.system.domain.RpaConfig" useGeneratedKeys="true" keyProperty="configId">
+        insert into rpa_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">project_id,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="configType != null">config_type,</if>
+            <if test="configName != null">config_name,</if>
+            <if test="configValue != null">config_value,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlg != null">del_flg,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="projectOwnerName != null">project_owner_name,</if>
+            <if test="projectDept != null">project_dept,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">#{projectId},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="configType != null">#{configType},</if>
+            <if test="configName != null">#{configName},</if>
+            <if test="configValue != null">#{configValue},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlg != null">#{delFlg},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="projectOwnerName != null">#{projectOwnerName},</if>
+            <if test="projectDept != null">#{projectDept},</if>
+         </trim>
+    </insert>
+
+    <update id="updateRpaConfig" parameterType="cn.wilmar.system.domain.RpaConfig">
+        update rpa_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="configType != null">config_type = #{configType},</if>
+            <if test="configName != null">config_name = #{configName},</if>
+            <if test="configValue != null">config_value = #{configValue},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlg != null">del_flg = #{delFlg},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="projectOwnerName != null">project_owner_name = #{projectOwnerName},</if>
+            <if test="projectDept != null">project_dept = #{projectDept},</if>
+        </trim>
+        where config_id = #{configId}
+    </update>
+
+    <delete id="deleteRpaConfigByConfigId" parameterType="String">
+        delete from rpa_config where config_id = #{configId}
+    </delete>
+
+    <delete id="deleteRpaConfigByConfigIds" parameterType="String">
+        update rpa_config set del_flg = '1' where config_id in
+        <foreach item="configId" collection="array" open="(" separator="," close=")">
+            #{configId}
+        </foreach>
+    </delete>
+</mapper>

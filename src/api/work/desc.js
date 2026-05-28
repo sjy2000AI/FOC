@@ -11,10 +11,10 @@ export function listDesc(query) {
 
 // 查询岗位描述列表
 export function permitli() {
-    return request({
-        url: '/work/desc/permitli',
-        method: 'get',
-    })
+  return request({
+    url: '/work/desc/permitli',
+    method: 'get'
+  })
 }
 // 获取全量
 export function listAllDesc() {

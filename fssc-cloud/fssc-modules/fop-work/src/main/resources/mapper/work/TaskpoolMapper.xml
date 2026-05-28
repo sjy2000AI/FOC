@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.TaskpoolMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.Taskpool" id="TaskpoolResult">
+        <result property="id"    column="id"    />
+        <result property="documentLevel"    column="document_level"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="documentTypeDesc"    column="document_type_desc"    />
+        <result property="peocessTypeDesc"    column="peocess_type_desc"    />
+        <result property="businessTypeDesc"    column="business_type_desc"    />
+        <result property="costTypeDesc"    column="cost_type_desc"    />
+        <result property="reason"    column="reason"    />
+        <result property="submitterDesc"    column="submitter_desc"    />
+        <result property="applyDate"    column="apply_date"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="ownerName"    column="owner_name"    />
+        <result property="currentNodeId"    column="current_node_id"    />
+        <result property="currentNodeIdDesc"    column="current_node_id_desc"    />
+        <result property="firstOwner"    column="first_owner"    />
+        <result property="secondOwner"    column="second_owner"    />
+        <result property="refuseOwner"    column="refuse_owner"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="billFlagDesc"    column="bill_flag_desc"    />
+        <result property="documentSpilitId"    column="document_spilit_id"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="isCvm1"    column="is_cvm1"    />
+        <result property="isCvm2"    column="is_cvm2"    />
+        <result property="documentRuleEngine"    column="document_rule_engine"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="taskDate"    column="task_date"    />
+    </resultMap>
+
+    <sql id="selectTaskpoolVo">
+        select id, document_level, document_number, push_times, document_type_desc, peocess_type_desc, business_type_desc, cost_type_desc, reason, submitter_desc, apply_date, create_time, owner_id, current_node_id, first_owner, second_owner, refuse_owner, bill_flag, document_spilit_id, is_deleted, is_cvm1, is_cvm2, bill_flag_desc, current_node_id_desc, owner_name, document_rule_engine, update_time,task_date from work_taskpool
+    </sql>
+
+    <select id="selectTaskpoolList" parameterType="cn.wilmar.work.domain.Taskpool" resultMap="TaskpoolResult">
+        <include refid="selectTaskpoolVo"/>
+        <where>  
+            <if test="documentLevel != null "> and document_level = #{documentLevel}</if>
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="pushTimes != null "> and push_times = #{pushTimes}</if>
+            <if test="documentTypeDesc != null  and documentTypeDesc != ''"> and document_type_desc = #{documentTypeDesc}</if>
+            <if test="peocessTypeDesc != null  and peocessTypeDesc != ''"> and peocess_type_desc = #{peocessTypeDesc}</if>
+            <if test="businessTypeDesc != null  and businessTypeDesc != ''"> and business_type_desc = #{businessTypeDesc}</if>
+            <if test="costTypeDesc != null  and costTypeDesc != ''"> and cost_type_desc = #{costTypeDesc}</if>
+            <if test="reason != null  and reason != ''"> and reason = #{reason}</if>
+            <if test="submitterDesc != null  and submitterDesc != ''"> and submitter_desc = #{submitterDesc}</if>
+            <if test="applyDate != null "> and apply_date = #{applyDate}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+            <if test="taskDate != null "> and task_date = #{taskDate}</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="ownerName != null  and ownerName != ''"> and owner_name = #{ownerName}</if>
+            <if test="currentNodeId != null  and currentNodeId != ''"> and current_node_id = #{currentNodeId}</if>
+            <if test="currentNodeIdDesc != null  and currentNodeIdDesc != ''"> and current_node_id_desc = #{currentNodeIdDesc}</if>
+            <if test="firstOwner != null  and firstOwner != ''"> and first_owner = #{firstOwner}</if>
+            <if test="secondOwner != null  and secondOwner != ''"> and second_owner = #{secondOwner}</if>
+            <if test="refuseOwner != null  and refuseOwner != ''"> and refuse_owner = #{refuseOwner}</if>
+            <if test="billFlag != null  and billFlag != ''"> and bill_flag = #{billFlag}</if>
+            <if test="billFlagDesc != null  and billFlagDesc != ''"> and bill_flag_desc = #{billFlagDesc}</if>
+            <if test="documentSpilitId != null  and documentSpilitId != ''"> and document_spilit_id = #{documentSpilitId}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="isCvm1 != null "> and is_cvm1 = #{isCvm1}</if>
+            <if test="isCvm2 != null "> and is_cvm2 = #{isCvm2}</if>
+            <if test="documentRuleEngine != null  and documentRuleEngine != ''"> and document_rule_engine = #{documentRuleEngine}</if>
+        </where>
+    </select>
+    
+    <select id="selectTaskpoolById" parameterType="String" resultMap="TaskpoolResult">
+        <include refid="selectTaskpoolVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTaskpool" parameterType="cn.wilmar.work.domain.Taskpool">
+        insert into work_taskpool
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="documentLevel != null">document_level,</if>
+            <if test="documentNumber != null">document_number,</if>
+            <if test="pushTimes != null">push_times,</if>
+            <if test="documentTypeDesc != null">document_type_desc,</if>
+            <if test="peocessTypeDesc != null">peocess_type_desc,</if>
+            <if test="businessTypeDesc != null">business_type_desc,</if>
+            <if test="costTypeDesc != null">cost_type_desc,</if>
+            <if test="reason != null">reason,</if>
+            <if test="submitterDesc != null">submitter_desc,</if>
+            <if test="applyDate != null">apply_date,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="taskDate != null">task_date,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="ownerName != null">owner_name,</if>
+            <if test="currentNodeId != null and currentNodeId != ''">current_node_id,</if>
+            <if test="currentNodeIdDesc != null and currentNodeIdDesc != ''">current_node_id_desc,</if>
+            <if test="firstOwner != null">first_owner,</if>
+            <if test="secondOwner != null">second_owner,</if>
+            <if test="refuseOwner != null">refuse_owner,</if>
+            <if test="billFlag != null and billFlag != ''">bill_flag,</if>
+            <if test="billFlagDesc != null and billFlagDesc != ''">bill_flag_desc,</if>
+            <if test="documentSpilitId != null">document_spilit_id,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="isCvm1 != null">is_cvm1,</if>
+            <if test="isCvm2 != null">is_cvm2,</if>
+            <if test="documentRuleEngine != null">document_rule_engine,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="documentLevel != null">#{documentLevel},</if>
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="pushTimes != null">#{pushTimes},</if>
+            <if test="documentTypeDesc != null">#{documentTypeDesc},</if>
+            <if test="peocessTypeDesc != null">#{peocessTypeDesc},</if>
+            <if test="businessTypeDesc != null">#{businessTypeDesc},</if>
+            <if test="costTypeDesc != null">#{costTypeDesc},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="submitterDesc != null">#{submitterDesc},</if>
+            <if test="applyDate != null">#{applyDate},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="taskDate != null">#{taskDate},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="ownerName != null">#{ownerName},</if>
+            <if test="currentNodeId != null and currentNodeId != ''">#{currentNodeId},</if>
+            <if test="currentNodeIdDesc != null and currentNodeIdDesc != ''">#{currentNodeIdDesc},</if>
+            <if test="firstOwner != null">#{firstOwner},</if>
+            <if test="secondOwner != null">#{secondOwner},</if>
+            <if test="refuseOwner != null">#{refuseOwner},</if>
+            <if test="billFlag != null and billFlag != ''">#{billFlag},</if>
+            <if test="billFlagDesc != null and billFlagDesc != ''">#{billFlagDesc},</if>
+            <if test="documentSpilitId != null">#{documentSpilitId},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="isCvm1 != null">#{isCvm1},</if>
+            <if test="isCvm2 != null">#{isCvm2},</if>
+            <if test="documentRuleEngine != null">#{documentRuleEngine},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTaskpool" parameterType="cn.wilmar.work.domain.Taskpool">
+        update work_taskpool
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentLevel != null">document_level = #{documentLevel},</if>
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="pushTimes != null">push_times = #{pushTimes},</if>
+            <if test="documentTypeDesc != null">document_type_desc = #{documentTypeDesc},</if>
+            <if test="peocessTypeDesc != null">peocess_type_desc = #{peocessTypeDesc},</if>
+            <if test="businessTypeDesc != null">business_type_desc = #{businessTypeDesc},</if>
+            <if test="costTypeDesc != null">cost_type_desc = #{costTypeDesc},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="submitterDesc != null">submitter_desc = #{submitterDesc},</if>
+            <if test="applyDate != null">apply_date = #{applyDate},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="taskDate != null">task_date = #{taskDate},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="ownerName != null">owner_name = #{ownerName},</if>
+            <if test="currentNodeId != null and currentNodeId != ''">current_node_id = #{currentNodeId},</if>
+            <if test="currentNodeIdDesc != null and currentNodeIdDesc != ''">current_node_id_desc = #{currentNodeIdDesc},</if>
+            <if test="firstOwner != null">first_owner = #{firstOwner},</if>
+            <if test="secondOwner != null">second_owner = #{secondOwner},</if>
+            <if test="refuseOwner != null">refuse_owner = #{refuseOwner},</if>
+            <if test="billFlag != null and billFlag != ''">bill_flag = #{billFlag},</if>
+            <if test="billFlagDesc != null and billFlagDesc != ''">bill_flag_desc = #{billFlagDesc},</if>
+            <if test="documentSpilitId != null">document_spilit_id = #{documentSpilitId},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="isCvm1 != null">is_cvm1 = #{isCvm1},</if>
+            <if test="isCvm2 != null">is_cvm2 = #{isCvm2},</if>
+            <if test="documentRuleEngine != null">document_rule_engine = #{documentRuleEngine},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTaskpoolById" parameterType="String">
+        delete from work_taskpool where id = #{id}
+    </delete>
+
+    <delete id="deleteTaskpoolByIds" parameterType="String">
+        delete from work_taskpool where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PerformanceConfigMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PerformanceConfig" id="PerformanceConfigResult">
+        <result property="id"    column="id"    />
+        <result property="evaluationConfigCode"    column="evaluation_config_code"    />
+        <result property="evaluationConfigDesc"    column="evaluation_config_desc"    />
+        <result property="evaluationIndexName"    column="evaluation_index_name"    />
+        <result property="evaluationPosition"    column="evaluation_position"    />
+        <result property="evaluationIndexCode"    column="evaluation_index_code"    />
+        <result property="evaluationIndexDesc"    column="evaluation_index_desc"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectPerformanceConfigVo">
+        select id, evaluation_config_code, evaluation_config_desc, evaluation_index_name, evaluation_position, evaluation_index_code, evaluation_index_desc, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_performance_config
+    </sql>
+
+    <select id="selectPerformanceConfigList" parameterType="cn.wilmar.work.domain.PerformanceConfig" resultMap="PerformanceConfigResult">
+        <include refid="selectPerformanceConfigVo"/>
+        <where>  
+            <if test="evaluationConfigCode != null  and evaluationConfigCode != ''"> and evaluation_config_code = #{evaluationConfigCode}</if>
+            <if test="evaluationConfigDesc != null  and evaluationConfigDesc != ''"> and evaluation_config_desc = #{evaluationConfigDesc}</if>
+            <if test="evaluationIndexName != null  and evaluationIndexName != ''"> and evaluation_index_name = #{evaluationIndexName}</if>
+            <if test="evaluationPosition != null  and evaluationPosition != ''"> and evaluation_position = #{evaluationPosition}</if>
+            <if test="evaluationIndexCode != null  and evaluationIndexCode != ''"> and evaluation_index_code = #{evaluationIndexCode}</if>
+            <if test="evaluationIndexDesc != null  and evaluationIndexDesc != ''"> and evaluation_index_desc = #{evaluationIndexDesc}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectPerformanceConfigById" parameterType="String" resultMap="PerformanceConfigResult">
+        <include refid="selectPerformanceConfigVo"/>
+        where id = #{id}
+    </select>
+
+
+    <select id="selectDictDataByPost" parameterType="String" resultMap="PerformanceConfigResult">
+        <include refid="selectPerformanceConfigVo"/>
+        where evaluation_config_desc = '考核指标' and evaluation_position = #{myPost} and is_deleted='0'
+    </select>
+
+    <select id="selectTitle" resultMap="PerformanceConfigResult">
+        <include refid="selectPerformanceConfigVo"/>
+        where evaluation_config_desc = '考核模块' and is_deleted='0'
+    </select>
+
+
+
+    <insert id="insertPerformanceConfig" parameterType="cn.wilmar.work.domain.PerformanceConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into work_performance_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="evaluationConfigCode != null">evaluation_config_code,</if>
+            <if test="evaluationConfigDesc != null">evaluation_config_desc,</if>
+            <if test="evaluationIndexName != null">evaluation_index_name,</if>
+            <if test="evaluationPosition != null">evaluation_position,</if>
+            <if test="evaluationIndexCode != null">evaluation_index_code,</if>
+            <if test="evaluationIndexDesc != null">evaluation_index_desc,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="evaluationConfigCode != null">#{evaluationConfigCode},</if>
+            <if test="evaluationConfigDesc != null">#{evaluationConfigDesc},</if>
+            <if test="evaluationIndexName != null">#{evaluationIndexName},</if>
+            <if test="evaluationPosition != null">#{evaluationPosition},</if>
+            <if test="evaluationIndexCode != null">#{evaluationIndexCode},</if>
+            <if test="evaluationIndexDesc != null">#{evaluationIndexDesc},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePerformanceConfig" parameterType="cn.wilmar.work.domain.PerformanceConfig">
+        update work_performance_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="evaluationConfigCode != null">evaluation_config_code = #{evaluationConfigCode},</if>
+            <if test="evaluationConfigDesc != null">evaluation_config_desc = #{evaluationConfigDesc},</if>
+            <if test="evaluationIndexName != null">evaluation_index_name = #{evaluationIndexName},</if>
+            <if test="evaluationPosition != null">evaluation_position = #{evaluationPosition},</if>
+            <if test="evaluationIndexCode != null">evaluation_index_code = #{evaluationIndexCode},</if>
+            <if test="evaluationIndexDesc != null">evaluation_index_desc = #{evaluationIndexDesc},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePerformanceConfigById" parameterType="String">
+        delete from work_performance_config where id = #{id}
+    </delete>
+
+    <delete id="deletePerformanceConfigByIds" parameterType="String">
+        delete from work_performance_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

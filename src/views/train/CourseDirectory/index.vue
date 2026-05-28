@@ -162,7 +162,7 @@ onMounted(() => {
 
   routerToGaodun().then((response) => {
     innerSSOUrl.value = response.msg
-    console.log('gaodun url:'+innerSSOUrl.value)
+    console.log(`gaodun url:${innerSSOUrl.value}`)
   })
 })
 </script>

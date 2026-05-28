@@ -9,7 +9,7 @@
       @submit="handleQuery"
       @reset="resetQuery"
     >
-      <vxe-form-item title="姓名" field="name"  :item-render="{}">
+      <vxe-form-item title="姓名" field="name" :item-render="{}">
         <template #default="{ data }">
           <vxe-input
             v-model="data.name"
@@ -22,20 +22,20 @@
       </vxe-form-item>
       <vxe-form-item title="开始日期" field="beginDatetime" :item-render="{}">
         <vxe-input
-                v-model="queryParams.beginDatetime"
-                placeholder="日期选择"
-                type="date"
-                clearable
-                style="width: 200px"
+          v-model="queryParams.beginDatetime"
+          placeholder="日期选择"
+          type="date"
+          clearable
+          style="width: 200px"
         ></vxe-input>
       </vxe-form-item>
       <vxe-form-item title="结束日期" field="endDatetime" :item-render="{}">
         <vxe-input
-                v-model="queryParams.endDatetime"
-                placeholder="日期选择"
-                type="date"
-                clearable
-                style="width: 200px"
+          v-model="queryParams.endDatetime"
+          placeholder="日期选择"
+          type="date"
+          clearable
+          style="width: 200px"
         ></vxe-input>
       </vxe-form-item>
       <vxe-form-item>
@@ -513,10 +513,7 @@
 </template>
 
 <script setup name="Checktime">
-import {
-  listMyChecktime,
-  getDataDate
-} from '@//api/train/checktime'
+import { listMyChecktime, getDataDate } from '@//api/train/checktime'
 import VXETable from 'vxe-table'
 import XEUtils from 'xe-utils'
 import draggable from 'vuedraggable'
@@ -605,11 +602,11 @@ onMounted(() => {
 })
 const getDatas = () => {
   getDataDate(data.queryParams.beginDatetime, data.queryParams.endDatetime).then((r) => {
-      proxy.$modal.notifySuccess('请求成功，30s后自动刷新')
+    proxy.$modal.notifySuccess('请求成功，30s后自动刷新')
   })
-    setTimeout(() => {
-        getList()
-    }, 30000)
+  setTimeout(() => {
+    getList()
+  }, 30000)
 }
 nextTick(() => {
   // 将表格和工具栏进行关联
@@ -865,24 +862,24 @@ function submitFileForm() {
 }
 
 function resetOrderByParam() {
-    queryParams.value.dateTimeSort = ''
+  queryParams.value.dateTimeSort = ''
 }
 
 function sortChange({ column, field, order }) {
-    resetOrderByParam()
-    console.log(column, 'column')
-    console.log(field, 'field')
-    console.log(order, 'order')
-    if (field === 'dateTime') {
-        if (order === 'asc') {
-            queryParams.value.dateTimeSort = 'asc'
-        } else if (order === 'desc') {
-            queryParams.value.dateTimeSort = 'desc'
-        } else {
-            queryParams.value.dateTimeSort = ''
-        }
+  resetOrderByParam()
+  console.log(column, 'column')
+  console.log(field, 'field')
+  console.log(order, 'order')
+  if (field === 'dateTime') {
+    if (order === 'asc') {
+      queryParams.value.dateTimeSort = 'asc'
+    } else if (order === 'desc') {
+      queryParams.value.dateTimeSort = 'desc'
+    } else {
+      queryParams.value.dateTimeSort = ''
     }
-    getList()
+  }
+  getList()
 }
 getList()
 </script>

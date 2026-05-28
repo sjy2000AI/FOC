@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainOfflineIssueSubMapper">
+
+    <resultMap type="cn.wilmar.train.domain.TrainOfflineIssueSub" id="TrainOfflineIssueSubResult">
+        <result property="id"    column="id"    />
+        <result property="trainId"    column="train_id"    />
+        <result property="subState"    column="sub_state"    />
+        <result property="role"    column="role"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="attendName"    column="attend_name"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectTrainOfflineIssueSubVo">
+        select id, train_id, sub_state, role, user_code,attend_name, create_by, create_time, update_by, update_time, remark, is_deleted from train_offline_issue_sub
+    </sql>
+
+    <select id="selectTrainOfflineIssueSubList" parameterType="cn.wilmar.train.domain.TrainOfflineIssueSub" resultMap="TrainOfflineIssueSubResult">
+        SELECT
+        tosis.*,
+        toi.*
+        FROM
+        train_offline_issue_sub tosis
+        LEFT JOIN
+        train_offline_issue toi ON tosis.train_id = toi.train_id
+        <where>
+            <if test="trainId != null  and trainId != ''"> and tosis.train_id = #{trainId}</if>
+            <if test="subState != null  and subState != ''"> and tosis.sub_state = #{subState}</if>
+            <if test="role != null  and role != ''"> and tosis.role = #{role}</if>
+            <if test="subject != null  and subject != ''"> and toi.subject like concat('%',#{subject},'%')</if>
+            <if test="params.beginDatetime != null and params.beginDatetime != '' and params.endDatetime != null and params.endDatetime != ''"> and toi.train_date between #{params.beginDatetime} and #{params.endDatetime}</if>
+            <if test="lecturer != null  and lecturer != ''"> and toi.lecturer like concat('%',#{lecturer},'%')</if>
+            <if test="trainCompany != null  and trainCompany != ''"> and toi.train_company like concat('%',#{trainCompany},'%')</if>
+            <if test="trainDept != null  and trainDept != ''"> and toi.train_dept like concat('%',#{trainDept},'%')</if>
+            <if test="true"> and tosis.is_deleted = 0</if>
+            <if test="trainDateSort != null  and trainDateSort != ''">
+                order by  toi.train_date ${trainDateSort}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectNoticeListByUser" resultType="cn.wilmar.train.domain.TrainOfflineIssueSub" resultMap="TrainOfflineIssueSubResult">
+        SELECT
+        tosis.*,
+        toi.*
+        FROM
+        train_offline_issue_sub tosis
+        LEFT JOIN
+        train_offline_issue toi ON tosis.train_id = toi.train_id
+        where tosis.user_code = #{userCode}
+        <if test="trainId != null  and trainId != ''"> and tosis.train_id = #{trainId}</if>
+        <if test="subState != null  and subState != ''"> and tosis.sub_state = #{subState}</if>
+        <if test="role != null  and role != ''"> and tosis.role = #{role}</if>
+        <if test="params.beginDatetime != null and params.beginDatetime != '' and params.endDatetime != null and params.endDatetime != ''"> and toi.train_date between #{params.beginDatetime} and #{params.endDatetime}</if>
+        <if test="subject != null  and subject != ''"> and toi.subject like concat('%',#{subject},'%')</if>
+        <if test="lecturer != null  and lecturer != ''"> and toi.lecturer like concat('%',#{lecturer},'%')</if>
+        <if test="trainCompany != null  and trainCompany != ''"> and toi.train_company like concat('%',#{trainCompany},'%')</if>
+        <if test="trainDept != null  and trainDept != ''"> and toi.train_dept like concat('%',#{trainDept},'%')</if>
+        <if test="true"> and tosis.is_deleted = 0</if>
+        <if test="trainDateSort != null  and trainDateSort != ''">
+            order by  toi.train_date ${trainDateSort}
+        </if>
+    </select>
+
+    <select id="selectTrainOfflineIssueSubById" parameterType="String" resultMap="TrainOfflineIssueSubResult">
+        SELECT
+        tosis.*,
+        toi.*
+        FROM
+        train_offline_issue_sub tosis
+        LEFT JOIN
+        train_offline_issue toi ON tosis.train_id = toi.train_id
+        where tosis.id = #{id}
+        <if test="true"> and tosis.is_deleted = 0</if>
+    </select>
+
+    <insert id="insertTrainOfflineIssueSub" parameterType="cn.wilmar.train.domain.TrainOfflineIssueSub" useGeneratedKeys="true" keyProperty="id">
+        insert into train_offline_issue_sub
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="trainId != null">train_id,</if>
+            <if test="subState != null">sub_state,</if>
+            <if test="role != null">role,</if>
+            <if test="userCode != null">user_code,</if>
+            <if test="attendName != null">attend_name,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="trainId != null">#{trainId},</if>
+            <if test="subState != null">#{subState},</if>
+            <if test="role != null">#{role},</if>
+            <if test="userCode != null">#{userCode},</if>
+            <if test="attendName != null">#{attendName},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTrainOfflineIssueSub" parameterType="cn.wilmar.train.domain.TrainOfflineIssueSub">
+        update train_offline_issue_sub
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="trainId != null">train_id = #{trainId},</if>
+            <if test="subState != null">sub_state = #{subState},</if>
+            <if test="role != null">role = #{role},</if>
+            <if test="userCode != null">user_code = #{userCode},</if>
+            <if test="attendName != null">attend_name = #{attendName},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTrainOfflineIssueSubById" parameterType="Long">
+        delete from train_offline_issue_sub where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainOfflineIssueSubByIds" parameterType="String">
+        delete from train_offline_issue_sub where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

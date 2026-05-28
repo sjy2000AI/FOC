@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormLoanMapper">
+
+    <resultMap id="DiffFormLoanMap" type="cn.wilmar.acrc.domain.DiffFormLoan">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="itemNum" column="item_num" jdbcType="INTEGER"/>
+            <result property="procId" column="proc_id" jdbcType="BIGINT"/>
+            <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+            <result property="groupNo" column="group_no" jdbcType="INTEGER"/>
+            <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+            <result property="salesOrgTxt" column="sales_org_txt" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+            <result property="vtwegTxt" column="vtweg_txt" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="kkberTxt" column="kkber_txt" jdbcType="VARCHAR"/>
+            <result property="prodLine" column="prod_line" jdbcType="VARCHAR"/>
+            <result property="prodLineTxt" column="prod_line_txt" jdbcType="VARCHAR"/>
+            <result property="salesOrder" column="sales_order" jdbcType="VARCHAR"/>
+            <result property="salesOrderItem" column="sales_order_item" jdbcType="VARCHAR"/>
+            <result property="sysInvoice" column="sys_invoice" jdbcType="VARCHAR"/>
+            <result property="invoiceItem" column="invoice_item" jdbcType="VARCHAR"/>
+            <result property="invoiceAmount" column="invoice_amount" jdbcType="DECIMAL"/>
+            <result property="deductPoint" column="deduct_point" jdbcType="DECIMAL"/>
+            <result property="discountAmount" column="discount_amount" jdbcType="DECIMAL"/>
+            <result property="orderReason" column="order_reason" jdbcType="VARCHAR"/>
+            <result property="orderReasonTxt" column="order_reason_txt" jdbcType="VARCHAR"/>
+            <result property="diffAmount" column="diff_amount" jdbcType="DECIMAL"/>
+            <result property="orderType" column="order_type" jdbcType="VARCHAR"/>
+            <result property="priceBefDisc" column="price_bef_disc" jdbcType="DECIMAL"/>
+            <result property="priceAftDisc" column="price_aft_disc" jdbcType="DECIMAL"/>
+            <result property="salesUnit" column="sales_unit" jdbcType="VARCHAR"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="custTxt" column="cust_txt" jdbcType="VARCHAR"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="currency" column="currency" jdbcType="VARCHAR"/>
+            <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+            <result property="csCode" column="cs_code" jdbcType="VARCHAR"/>
+            <result property="csText" column="cs_text" jdbcType="VARCHAR"/>
+            <result property="csType" column="cs_type" jdbcType="VARCHAR"/>
+            <result property="shipType" column="ship_type" jdbcType="VARCHAR"/>
+            <result property="shipCond" column="ship_cond" jdbcType="VARCHAR"/>
+            <result property="priceGrp" column="price_grp" jdbcType="VARCHAR"/>
+            <result property="plant" column="plant" jdbcType="VARCHAR"/>
+            <result property="shipPoint" column="ship_point" jdbcType="VARCHAR"/>
+            <result property="incoterms1" column="incoterms1" jdbcType="VARCHAR"/>
+            <result property="yhsoVbeln" column="yhso_vbeln" jdbcType="VARCHAR"/>
+            <result property="yhsoIntId" column="yhso_int_id" jdbcType="VARCHAR"/>
+            <result property="yhsoItmNumber" column="yhso_itm_number" jdbcType="VARCHAR"/>
+            <result property="yhsoMessage" column="yhso_message" jdbcType="VARCHAR"/>
+            <result property="vbelnDate" column="vbeln_date" jdbcType="DATE"/>
+            <result property="vf01Invoice" column="vf01_invoice" jdbcType="VARCHAR"/>
+            <result property="vf01InvoiceStatus" column="vf01_invoice_status" jdbcType="VARCHAR"/>
+            <result property="vf01InvoiceMsg" column="vf01_invoice_msg" jdbcType="VARCHAR"/>
+            <result property="budat" column="budat" jdbcType="DATE"/>
+            <result property="yhsoFlag" column="yhso_flag" jdbcType="TINYINT"/>
+            <result property="yhinvoiceFlag" column="yhinvoice_flag" jdbcType="TINYINT"/>
+            <result property="writeBackFlag" column="write_back_flag" jdbcType="TINYINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Diff_Form_Loan_Column_List">
+        id,business_id,item_num,
+        proc_id,batch_no,group_no,sales_org,
+        sales_org_txt,bu,vtweg,
+        vtweg_txt,kkber,kkber_txt,
+        prod_line,prod_line_txt,
+        sales_order,sales_order_item,
+        sys_invoice,invoice_item,invoice_amount,
+        deduct_point,discount_amount,order_reason,
+        order_reason_txt,diff_amount,order_type,
+        price_bef_disc,price_aft_disc,sales_unit,
+        cust,cust_txt,mrtl,
+        mrtl_txt,currency,send_to,
+        cs_code,cs_text,cs_type,ship_type,
+        ship_cond,price_grp,plant,
+        ship_point,incoterms1,yhso_vbeln,yhso_int_id,
+        yhso_itm_number,yhso_message,vbeln_date,
+        vf01_invoice,vf01_invoice_status,vf01_invoice_msg,
+        budat,yhso_flag,yhinvoice_flag,write_back_flag,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+    <update id="updateSoData" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index" separator=";">
+            update diff_form_loan
+            set yhso_vbeln=#{item.yhsoVbeln},
+            <if test="item.yhsoVbeln != null and item.yhsoVbeln != ''">
+                vbeln_date=sysdate(),
+            </if>
+                yhso_message=#{item.yhsoMessage}
+
+            where business_id=#{item.businessId} and item_num=#{item.itemNum}
+        </foreach>
+    </update>
+    <update id="updateInvoiceData" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index" separator=";">
+            update diff_form_loan
+            set vf01_invoice=#{item.docNumber},
+                vf01_invoice_status=#{item.status},
+                vf01_invoice_msg=#{item.message},
+                budat=sysdate()
+            where business_id=#{item.intId} and yhso_vbeln=#{item.noteExt1}
+        </foreach>
+    </update>
+</mapper>

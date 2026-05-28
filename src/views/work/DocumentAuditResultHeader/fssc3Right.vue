@@ -317,7 +317,10 @@ function normalizeBizOrderNosFromBatchRes(res) {
     return raw.map((x) => String(x).trim()).filter(Boolean)
   }
   if (raw != null && typeof raw === 'string') {
-    return raw.split(',').map((s) => s.trim()).filter(Boolean)
+    return raw
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
   }
   return []
 }
@@ -332,7 +335,10 @@ async function onClickPass() {
     const res = await getInvoiceStatus()
     const statusStr = (res.msg || '').trim()
     const trimmedStatuses = statusStr
-      ? statusStr.split(',').map((s) => s.trim()).filter((s) => s !== '')
+      ? statusStr
+          .split(',')
+          .map((s) => s.trim())
+          .filter((s) => s !== '')
       : []
     if (trimmedStatuses.length === 0) {
       proxy.$modal.notifyWarning('暂无开票数据，无法通过')
@@ -369,10 +375,12 @@ async function onClickBack() {
     const res = await getInvoiceStatus()
     const statusStr = (res.msg || '').trim()
     const trimmedStatuses = statusStr
-      ? statusStr.split(',').map((s) => s.trim()).filter((s) => s !== '')
+      ? statusStr
+          .split(',')
+          .map((s) => s.trim())
+          .filter((s) => s !== '')
       : []
-    const allStatusIs2 =
-      trimmedStatuses.length > 0 && trimmedStatuses.every((s) => s === '2')
+    const allStatusIs2 = trimmedStatuses.length > 0 && trimmedStatuses.every((s) => s === '2')
 
     if (allStatusIs2) {
       proxy.$modal.notifyWarning('已全部开票无法驳回')

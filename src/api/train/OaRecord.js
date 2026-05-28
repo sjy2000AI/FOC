@@ -68,4 +68,3 @@ export function delOaRecord(id) {
     method: 'delete'
   })
 }
-

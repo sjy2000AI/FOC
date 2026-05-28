@@ -644,7 +644,12 @@
         label-width="90px"
       >
         <el-form-item label="培训范围" prop="trainLevel">
-          <el-select v-model="publishTrainForm.trainLevel" placeholder="请选择" clearable style="width: 100%">
+          <el-select
+            v-model="publishTrainForm.trainLevel"
+            placeholder="请选择"
+            clearable
+            style="width: 100%"
+          >
             <el-option
               v-for="dict in train_level"
               :key="dict.value"
@@ -659,7 +664,9 @@
       </el-form>
       <template #footer>
         <el-button @click="publishTrainOpen = false" :disabled="publishLoading">取消</el-button>
-        <el-button type="primary" @click="submitPublishTrain" :loading="publishLoading">确定</el-button>
+        <el-button type="primary" @click="submitPublishTrain" :loading="publishLoading"
+          >确定</el-button
+        >
       </template>
     </el-dialog>
 
@@ -866,7 +873,7 @@ import XEUtils from 'xe-utils'
 import draggable from 'vuedraggable'
 import * as echarts from 'echarts'
 import { addOfflinereleaseNew } from '@/api/train/Offlinerelease'
-import { getFirstDocumentTypeByProcessNumber } from '@/api/work/flawpendingInfo'
+import { getFirstDocumentTypeByProcessNumber, getFlawpendingList } from '@/api/work/flawpendingInfo'
 
 import { getlayout, saveLayoutDept, saveLayoutPersonal } from '@//api/system/layout'
 import {
@@ -881,7 +888,6 @@ import {
 } from 'vue'
 import { getDept, listDept } from '@//api/system/dept'
 import { getToken } from '@//utils/auth'
-import { getFlawpendingList } from '@//api/work/flawpendingInfo'
 
 const { proxy } = getCurrentInstance()
 const tableRef = ref()
@@ -1215,8 +1221,10 @@ function parseMaybeDate(v) {
 function pickTopRowForNotice(rows) {
   const copy = [...rows]
   copy.sort((a, b) => {
-    const aQa = a?.isQualityAccident === '1' || a?.isQualityAccident === 1 || a?.isQualityAccident === true
-    const bQa = b?.isQualityAccident === '1' || b?.isQualityAccident === 1 || b?.isQualityAccident === true
+    const aQa =
+      a?.isQualityAccident === '1' || a?.isQualityAccident === 1 || a?.isQualityAccident === true
+    const bQa =
+      b?.isQualityAccident === '1' || b?.isQualityAccident === 1 || b?.isQualityAccident === true
     if (aQa !== bQa) return aQa ? -1 : 1
 
     const aHigh = a?.documentRisk === '高'
@@ -1317,7 +1325,10 @@ async function submitPublishTrain() {
       loopIssueMidType: top.loopIssueMidType,
       loopIssueMinorType: top.loopIssueMinorType,
       // 后端字段类型是 Boolean：这里按 flawpending 的 0/1 做布尔映射
-      isQualityAccident: top.isQualityAccident === '1' || top.isQualityAccident === 1 || top.isQualityAccident === true,
+      isQualityAccident:
+        top.isQualityAccident === '1' ||
+        top.isQualityAccident === 1 ||
+        top.isQualityAccident === true,
       estFinishDate: top.estFinishDate,
       // 传入选中集合（若后端需要建立关联/回写可使用）
       sourceIds: checked.map((r) => r.id),

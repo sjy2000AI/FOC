@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapMaterialHeadMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapMaterialHead">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="zmatQm002" column="zmat_qm002" jdbcType="VARCHAR"/>
+        <result property="mstav" column="mstav" jdbcType="VARCHAR"/>
+        <result property="tbtxt" column="tbtxt" jdbcType="VARCHAR"/>
+        <result property="zpinp" column="zpinp" jdbcType="VARCHAR"/>
+        <result property="zpinz" column="zpinz" jdbcType="VARCHAR"/>
+        <result property="zpinl" column="zpinl" jdbcType="VARCHAR"/>
+        <result property="zdzqd" column="zdzqd" jdbcType="VARCHAR"/>
+        <result property="zgsx" column="zgsx" jdbcType="VARCHAR"/>
+        <result property="zzjylx" column="zzjylx" jdbcType="VARCHAR"/>
+        <result property="zqperiod" column="zqperiod" jdbcType="VARCHAR"/>
+        <result property="zqrkz" column="zqrkz" jdbcType="VARCHAR"/>
+        <result property="zwunit" column="zwunit" jdbcType="VARCHAR"/>
+        <result property="zsunit" column="zsunit" jdbcType="VARCHAR"/>
+        <result property="zbunit" column="zbunit" jdbcType="VARCHAR"/>
+        <result property="pptxt" column="pptxt" jdbcType="VARCHAR"/>
+        <result property="yiji" column="yiji" jdbcType="VARCHAR"/>
+        <result property="yijit" column="yijit" jdbcType="VARCHAR"/>
+        <result property="erji" column="erji" jdbcType="VARCHAR"/>
+        <result property="erjit" column="erjit" jdbcType="VARCHAR"/>
+        <result property="mstae" column="mstae" jdbcType="VARCHAR"/>
+        <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+        <result property="ersda" column="ersda" jdbcType="DATE"/>
+        <result property="ernam" column="ernam" jdbcType="VARCHAR"/>
+        <result property="lvorm" column="lvorm" jdbcType="VARCHAR"/>
+        <result property="mtart" column="mtart" jdbcType="VARCHAR"/>
+        <result property="mtbez" column="mtbez" jdbcType="VARCHAR"/>
+        <result property="mbrsh" column="mbrsh" jdbcType="VARCHAR"/>
+        <result property="mtposMara" column="mtpos_mara" jdbcType="VARCHAR"/>
+        <result property="matkl" column="matkl" jdbcType="VARCHAR"/>
+        <result property="bismt" column="bismt" jdbcType="VARCHAR"/>
+        <result property="meins" column="meins" jdbcType="VARCHAR"/>
+        <result property="bstme" column="bstme" jdbcType="VARCHAR"/>
+        <result property="groes" column="groes" jdbcType="VARCHAR"/>
+        <result property="wrkst" column="wrkst" jdbcType="VARCHAR"/>
+        <result property="normt" column="normt" jdbcType="VARCHAR"/>
+        <result property="brgew" column="brgew" jdbcType="DECIMAL"/>
+        <result property="ntgew" column="ntgew" jdbcType="DECIMAL"/>
+        <result property="gewei" column="gewei" jdbcType="VARCHAR"/>
+        <result property="volum" column="volum" jdbcType="DECIMAL"/>
+        <result property="voleh" column="voleh" jdbcType="VARCHAR"/>
+        <result property="behvo" column="behvo" jdbcType="VARCHAR"/>
+        <result property="raube" column="raube" jdbcType="VARCHAR"/>
+        <result property="tempb" column="tempb" jdbcType="VARCHAR"/>
+        <result property="disst" column="disst" jdbcType="VARCHAR"/>
+        <result property="tragr" column="tragr" jdbcType="VARCHAR"/>
+        <result property="stoff" column="stoff" jdbcType="VARCHAR"/>
+        <result property="spart" column="spart" jdbcType="VARCHAR"/>
+        <result property="laeng" column="laeng" jdbcType="DECIMAL"/>
+        <result property="breit" column="breit" jdbcType="DECIMAL"/>
+        <result property="hoehe" column="hoehe" jdbcType="DECIMAL"/>
+        <result property="meabm" column="meabm" jdbcType="VARCHAR"/>
+        <result property="dalei" column="dalei" jdbcType="VARCHAR"/>
+        <result property="datxt" column="datxt" jdbcType="VARCHAR"/>
+        <result property="xilei" column="xilei" jdbcType="VARCHAR"/>
+        <result property="xicht" column="xicht" jdbcType="VARCHAR"/>
+        <result property="xxlei" column="xxlei" jdbcType="VARCHAR"/>
+        <result property="xxtxt" column="xxtxt" jdbcType="VARCHAR"/>
+        <result property="xxlei2" column="xxlei2" jdbcType="VARCHAR"/>
+        <result property="xxtxt2" column="xxtxt2" jdbcType="VARCHAR"/>
+        <result property="pinpa" column="pinpa" jdbcType="VARCHAR"/>
+        <result property="guig" column="guig" jdbcType="VARCHAR"/>
+        <result property="zhonl" column="zhonl" jdbcType="VARCHAR"/>
+        <result property="mhdrz" column="mhdrz" jdbcType="VARCHAR"/>
+        <result property="mhdhb" column="mhdhb" jdbcType="VARCHAR"/>
+        <result property="iprkz" column="iprkz" jdbcType="VARCHAR"/>
+        <result property="taxkm" column="taxkm" jdbcType="VARCHAR"/>
+        <result property="zbzlx" column="zbzlx" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,zmat_qm002,mstav,
+        tbtxt,zpinp,zpinz,
+        zpinl,zdzqd,zgsx,
+        zzjylx,zqperiod,zqrkz,
+        zwunit,zsunit,zbunit,
+        pptxt,yiji,yijit,
+        erji,erjit,mstae,
+        matnr,ersda,ernam,
+        lvorm,mtart,mtbez,
+        mbrsh,mtpos_mara,matkl,
+        bismt,meins,bstme,
+        groes,wrkst,normt,
+        brgew,ntgew,gewei,
+        volum,voleh,behvo,
+        raube,tempb,disst,
+        tragr,stoff,spart,
+        laeng,breit,hoehe,
+        meabm,dalei,datxt,
+        xilei,xicht,xxlei,
+        xxtxt,xxlei2,xxtxt2,
+        pinpa,guig,zhonl,
+        mhdrz,mhdhb,iprkz,
+        taxkm,zbzlx,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_material_head(
+        zmat_qm002,mstav,
+        tbtxt,zpinp,zpinz,
+        zpinl,zdzqd,zgsx,
+        zzjylx,zqperiod,zqrkz,
+        zwunit,zsunit,zbunit,
+        pptxt,yiji,yijit,
+        erji,erjit,mstae,
+        matnr,ersda,ernam,
+        lvorm,mtart,mtbez,
+        mbrsh,mtpos_mara,matkl,
+        bismt,meins,bstme,
+        groes,wrkst,normt,
+        brgew,ntgew,gewei,
+        volum,voleh,behvo,
+        raube,tempb,disst,
+        tragr,stoff,spart,
+        laeng,breit,hoehe,
+        meabm,dalei,datxt,
+        xilei,xicht,xxlei,
+        xxtxt,xxlei2,xxtxt2,
+        pinpa,guig,zhonl,
+        mhdrz,mhdhb,iprkz,
+        taxkm,zbzlx,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.zmatQm002},
+            #{item.mstav},
+            #{item.tbtxt},
+            #{item.zpinp},
+            #{item.zpinz},
+            #{item.zpinl},
+            #{item.zdzqd},
+            #{item.zgsx},
+            #{item.zzjylx},
+            #{item.zqperiod},
+            #{item.zqrkz},
+            #{item.zwunit},
+            #{item.zsunit},
+            #{item.zbunit},
+            #{item.pptxt},
+            #{item.yiji},
+            #{item.yijit},
+            #{item.erji},
+            #{item.erjit},
+            #{item.mstae},
+            #{item.matnr},
+            #{item.ersda},
+            #{item.ernam},
+            #{item.lvorm},
+            #{item.mtart},
+            #{item.mtbez},
+            #{item.mbrsh},
+            #{item.mtposMara},
+            #{item.matkl},
+            #{item.bismt},
+            #{item.meins},
+            #{item.bstme},
+            #{item.groes},
+            #{item.wrkst},
+            #{item.normt},
+            #{item.brgew},
+            #{item.ntgew},
+            #{item.gewei},
+            #{item.volum},
+            #{item.voleh},
+            #{item.behvo},
+            #{item.raube},
+            #{item.tempb},
+            #{item.disst},
+            #{item.tragr},
+            #{item.stoff},
+            #{item.spart},
+            #{item.laeng},
+            #{item.breit},
+            #{item.hoehe},
+            #{item.meabm},
+            #{item.dalei},
+            #{item.datxt},
+            #{item.xilei},
+            #{item.xicht},
+            #{item.xxlei},
+            #{item.xxtxt},
+            #{item.xxlei2},
+            #{item.xxtxt2},
+            #{item.pinpa},
+            #{item.guig},
+            #{item.zhonl},
+            #{item.mhdrz},
+            #{item.mhdhb},
+            #{item.iprkz},
+            #{item.taxkm},
+            #{item.zbzlx},
+            #{item.createBy},sysdate(),#{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        zmat_qm002 = values(zmat_qm002),
+        mstav = values(mstav),
+        tbtxt = values(tbtxt),
+        zpinp = values(zpinp),
+        zpinz = values(zpinz),
+        zpinl = values(zpinl),
+        zdzqd = values(zdzqd),
+        zgsx = values(zgsx),
+        zzjylx = values(zzjylx),
+        zqperiod = values(zqperiod),
+        zqrkz = values(zqrkz),
+        zwunit = values(zwunit),
+        zsunit = values(zsunit),
+        zbunit = values(zbunit),
+        pptxt = values(pptxt),
+        yiji = values(yiji),
+        yijit = values(yijit),
+        erji = values(erji),
+        erjit = values(erjit),
+        mstae = values(mstae),
+        matnr = values(matnr),
+        ersda = values(ersda),
+        ernam = values(ernam),
+        lvorm = values(lvorm),
+        mtart = values(mtart),
+        mtbez = values(mtbez),
+        mbrsh = values(mbrsh),
+        mtpos_mara = values(mtpos_mara),
+        matkl = values(matkl),
+        bismt = values(bismt),
+        meins = values(meins),
+        bstme = values(bstme),
+        groes = values(groes),
+        wrkst = values(wrkst),
+        normt = values(normt),
+        brgew = values(brgew),
+        ntgew = values(ntgew),
+        gewei = values(gewei),
+        volum = values(volum),
+        voleh = values(voleh),
+        behvo = values(behvo),
+        raube = values(raube),
+        tempb = values(tempb),
+        disst = values(disst),
+        tragr = values(tragr),
+        stoff = values(stoff),
+        spart = values(spart),
+        laeng = values(laeng),
+        breit = values(breit),
+        hoehe = values(hoehe),
+        meabm = values(meabm),
+        dalei = values(dalei),
+        datxt = values(datxt),
+        xilei = values(xilei),
+        xicht = values(xicht),
+        xxlei = values(xxlei),
+        xxtxt = values(xxtxt),
+        xxlei2 = values(xxlei2),
+        xxtxt2 = values(xxtxt2),
+        pinpa = values(pinpa),
+        guig = values(guig),
+        zhonl = values(zhonl),
+        mhdrz = values(mhdrz),
+        mhdhb = values(mhdhb),
+        iprkz = values(iprkz),
+        taxkm = values(taxkm),
+        zbzlx = values(zbzlx),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+    <select id="getMaterialBigClassBySpart" resultType="com.ruoyi.system.api.domain.MdmSapMaterialHead">
+        select distinct t.dalei, t.xilei, b.big_class_txt as datxt, m.mid_class_txt as xicht
+        from mdm_sap_material_head t 
+        inner join mdm_material_big_class b on b.big_class = t.dalei 
+        inner join mdm_material_mid_class m on m.mid_class = t.xilei and m.big_class = t.dalei
+        where t.spart = #{spart}
+        and b.delete_flag = 0
+        and m.delete_flag = 0
+        order by t.dalei, t.xilei
+    </select>
+</mapper>

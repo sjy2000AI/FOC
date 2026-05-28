@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffCfgMrtlMapMapper">
+
+    <resultMap id="CfgMrtMapResultMap" type="cn.wilmar.acrc.domain.DiffCfgMrtlMap">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="groupId" column="group_id" jdbcType="INTEGER"/>
+            <result property="groupItem" column="group_item" jdbcType="INTEGER"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="xxlei2" column="xxlei2" jdbcType="VARCHAR"/>
+            <result property="xxtxt2" column="xxtxt2" jdbcType="VARCHAR"/>
+            <result property="midClss" column="mid_clss" jdbcType="VARCHAR"/>
+            <result property="brand" column="brand" jdbcType="VARCHAR"/>
+            <result property="statusFlag" column="status_flag" jdbcType="TINYINT"/>
+            <result property="coefficient" column="coefficient" jdbcType="DECIMAL"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Cfg_Mrt_Map_Column_List">
+        id,group_id,group_item,
+        vkorg,bu,kunnr,
+        mrtl,mrtl_txt,
+        xxlei2,xxtxt2,
+        mid_clss,brand,status_flag,
+        coefficient,business_id,create_by,
+        create_time,update_by,update_time
+    </sql>
+</mapper>

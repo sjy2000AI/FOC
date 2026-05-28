@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherDimensionGroupMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherDimensionGroup" id="VoucherDimensionGroupResult">
+        <result property="id" column="id"/>
+        <result property="groupName" column="group_name"/>
+        <result property="accountingSys" column="accounting_sys"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <collection property="voucherDimensionList" column="id" select="cn.wilmar.voucher.mapper.VoucherDimensionMapper.selectByGroupId"/>
+    </resultMap>
+
+    <sql id="selectVoucherDimensionGroupVo">
+        SELECT id, group_name, accounting_sys, create_by, update_by, create_time, update_time
+        FROM voucher_dimension_group
+    </sql>
+
+    <select id="selectByCondition" resultMap="VoucherDimensionGroupResult">
+        <include refid="selectVoucherDimensionGroupVo"/>
+        <where>
+            <if test="id != null">
+                AND id = #{id}
+            </if>
+            <if test="groupName != null">
+                AND group_name like concat('%', #{groupName}, '%')
+            </if>
+            <if test="accountingSys != null">
+                AND accounting_sys = #{accountingSys}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -20,7 +20,7 @@ export function listAllMonitorRecord() {
 // 查询项目监控日志详细
 export function getMonitorRecord(id) {
   return request({
-    url: '/fop-system/monitorRecord/' + id,
+    url: `/fop-system/monitorRecord/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addMonitorRecord(data) {
   return request({
     url: '/fop-system/monitorRecord',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateMonitorRecord(data) {
   return request({
     url: '/fop-system/monitorRecord',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除项目监控日志
 export function delMonitorRecord(id) {
   return request({
-    url: '/fop-system/monitorRecord/' + id,
+    url: `/fop-system/monitorRecord/${id}`,
     method: 'delete'
   })
 }

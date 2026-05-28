@@ -902,25 +902,25 @@ function submitFileForm() {
 const tableHeight = ref(500)
 const calculateFirstSectionHeight = () => {
   // 获取当前窗口的高度
-  const windowHeight = window.innerHeight;
+  const windowHeight = window.innerHeight
   // 偏移量，即需要减去的像素值
-  const offset = 250;
-  //转换为字符串，并添加单位 'px'，将
-  tableHeight.value = `${windowHeight - offset}px`;
-  //打印高度
-  console.log(tableHeight.value);
+  const offset = 250
+  // 转换为字符串，并添加单位 'px'，将
+  tableHeight.value = `${windowHeight - offset}px`
+  // 打印高度
+  console.log(tableHeight.value)
 }
 
 onMounted(() => {
   // 调用 calculateFirstSectionHeight 函数来计算并更新第一部分的 高
-  calculateFirstSectionHeight();
+  calculateFirstSectionHeight()
   // 使用 window.addEventListener 监听窗口大小变化事件，在窗口大小发生变化时自动重新计算和更新第一部分的高度。
-  window.addEventListener('resize', calculateFirstSectionHeight);
+  window.addEventListener('resize', calculateFirstSectionHeight)
 })
 
 onBeforeUnmount(() => {
   // 取消监听窗口大小变化事件，以避免出现内存泄漏。
-  window.removeEventListener('resize', calculateFirstSectionHeight);
+  window.removeEventListener('resize', calculateFirstSectionHeight)
 })
 
 getList()

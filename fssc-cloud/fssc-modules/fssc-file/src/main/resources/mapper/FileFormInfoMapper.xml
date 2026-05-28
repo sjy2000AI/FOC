@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.file.mapper.FileFormInfoMapper">
+
+    <resultMap id="FileFormInfoResult" type="cn.wilmar.file.api.domain.FileFormInfo">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="fileUrl" column="file_url" jdbcType="VARCHAR"/>
+        <result property="fileName" column="file_name" jdbcType="VARCHAR"/>
+        <result property="fileSize" column="file_size" jdbcType="BIGINT"/>
+        <result property="fileType" column="file_type" jdbcType="VARCHAR"/>
+        <result property="fileSource" column="file_source" jdbcType="VARCHAR"/>
+        <result property="fileKey" column="file_key" jdbcType="VARCHAR"/>
+        <result property="fileBussType" column="file_buss_type" jdbcType="VARCHAR"/>
+        <result property="fileGroup" column="file_group" jdbcType="VARCHAR"/>
+        <result property="fileUploadFlag" column="file_upload_flag" jdbcType="VARCHAR"/>
+        <result property="ipAddress" column="ip_address" jdbcType="VARCHAR"/>
+        <result property="delFlag" column="del_flag" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="FileFormInfoSelectList">
+        select id,
+               business_id,
+               file_url,
+               file_name,
+               file_size,
+               file_type,
+               file_source,
+               file_key,
+               file_buss_type,
+               file_group,
+               file_upload_flag,
+               ip_address,
+               del_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from file_form_info
+    </sql>
+</mapper>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormConfirmationHeadMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormConfirmationHead">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="deadline" column="deadline" jdbcType="TIMESTAMP"/>
+            <result property="custAddress" column="cust_address" jdbcType="VARCHAR"/>
+            <result property="custTel" column="cust_tel" jdbcType="VARCHAR"/>
+            <result property="custEmail" column="cust_email" jdbcType="VARCHAR"/>
+            <result property="address" column="address" jdbcType="VARCHAR"/>
+            <result property="tel" column="tel" jdbcType="VARCHAR"/>
+            <result property="receiver" column="receiver" jdbcType="VARCHAR"/>
+            <result property="confirmationResult" column="confirmation_result" jdbcType="VARCHAR"/>
+            <result property="diffReason" column="diff_reason" jdbcType="VARCHAR"/>
+            <result property="explanations" column="explanations" jdbcType="VARCHAR"/>
+            <result property="sendStatus" column="send_status" jdbcType="TINYINT"/>
+            <result property="sendDate" column="send_date" jdbcType="TIMESTAMP"/>
+            <result property="digSealCustFlag" column="dig_seal_cust_flag" jdbcType="TINYINT"/>
+            <result property="signedFlag" column="signed_flag" jdbcType="TINYINT"/>
+            <result property="custCreditCode" column="cust_credit_code" jdbcType="VARCHAR"/>
+            <result property="creditCode" column="credit_code" jdbcType="VARCHAR"/>
+            <result property="accountsReceivable" column="accounts_receivable" jdbcType="DECIMAL"/>
+            <result property="unearnedRevenue" column="unearned_revenue" jdbcType="DECIMAL"/>
+            <result property="otherReceivables" column="other_receivables" jdbcType="DECIMAL"/>
+            <result property="otherPayables" column="other_payables" jdbcType="DECIMAL"/>
+            <result property="reimbursableExpenses" column="reimbursable_expenses" jdbcType="DECIMAL"/>
+            <result property="earnestMoney" column="earnest_money" jdbcType="DECIMAL"/>
+            <result property="securityDeposit" column="security_deposit" jdbcType="DECIMAL"/>
+            <result property="depositAmt" column="deposit_amt" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,deadline,
+        cust_address,cust_tel,cust_email,
+        address,tel,receiver,
+        confirmation_result,diff_reason,explanations,
+        send_status,send_date,dig_seal_cust_flag,
+        signed_flag,cust_credit_code,credit_code,
+        accounts_receivable,unearned_revenue,other_receivables,
+        other_payables,reimbursable_expenses,earnest_money,
+        security_deposit,deposit_amt,create_by,
+        create_time,update_by,update_time
+    </sql>
+
+    <select id="queryConfirmationReport" resultType="cn.wilmar.acrc.domain.dto.ConfirmationReportDTO"
+            parameterType="cn.wilmar.acrc.domain.vo.ConfirmationReportVO">
+        select
+            c.bukrs,
+            c.bukrs_txt,
+            c.customer as kunnr,
+            c.customer_txt as kunnrTxt,
+            c.grp_desc as konzs,
+            c.sys_code as kdgrp,
+            c.sys_txt as kdgrpTxt,
+            h.deadline as deadLine,
+            h.confirmation_result,
+            c.business_id,
+            c.business_type,
+            c.business_type_txt
+            from comm_ccp_head c
+            inner join acrc_form_confirmation_head h on c.business_id = h.business_id
+        <where>
+            1=1
+            <if test="confirmationReportVO.bukrs != null and !confirmationReportVO.bukrs.isEmpty()">
+                and c.bukrs in
+                <foreach collection="confirmationReportVO.bukrs" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="confirmationReportVO.kunnr != null and !confirmationReportVO.kunnr.isEmpty()">
+                and c.customer in
+                <foreach collection="confirmationReportVO.kunnr" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="confirmationReportVO.konzs != null and !confirmationReportVO.konzs.isEmpty()">
+                and c.grp_desc in
+                <foreach collection="confirmationReportVO.konzs" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="confirmationReportVO.kdgrp != null and !confirmationReportVO.kdgrp.isEmpty()">
+                and c.sys_code in
+                <foreach collection="confirmationReportVO.kdgrp" item="item" separator="," open="(" close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="confirmationReportVO.deadLine != null and confirmationReportVO.deadLine != ''">
+                and h.deadline = #{confirmationReportVO.deadLine}
+            </if>
+        </where>
+    </select>
+
+</mapper>

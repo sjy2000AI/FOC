@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.diff.mapper.MdmKmisPsMapper">
+
+    <resultMap id="MdmKmisPsResultMap" type="cn.wilmar.diff.api.domain.MdmKmisPs">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="batchId" column="batch_id" jdbcType="VARCHAR"/>
+            <result property="rowNum" column="row_num" jdbcType="INTEGER"/>
+            <result property="sTimeStamp" column="s_time_stamp" jdbcType="TIMESTAMP"/>
+            <result property="applicant" column="applicant" jdbcType="VARCHAR"/>
+            <result property="appNo" column="app_no" jdbcType="VARCHAR"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="kdgrp" column="kdgrp" jdbcType="VARCHAR"/>
+            <result property="ktext" column="ktext" jdbcType="VARCHAR"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="custTxt" column="cust_txt" jdbcType="VARCHAR"/>
+            <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+            <result property="sendToTxt" column="send_to_txt" jdbcType="VARCHAR"/>
+            <result property="startDate" column="start_date" jdbcType="DATE"/>
+            <result property="endDate" column="end_date" jdbcType="DATE"/>
+            <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+            <result property="maktx" column="maktx" jdbcType="VARCHAR"/>
+            <result property="psLimit" column="ps_limit" jdbcType="DECIMAL"/>
+            <result property="kaBasicBox" column="ka_basic_box" jdbcType="DECIMAL"/>
+            <result property="kaBasicBottle" column="ka_basic_bottle" jdbcType="DECIMAL"/>
+            <result property="kaSpecialBox" column="ka_special_box" jdbcType="DECIMAL"/>
+            <result property="kaSpecialBottle" column="ka_special_bottle" jdbcType="DECIMAL"/>
+            <result property="y601" column="y601" jdbcType="DECIMAL"/>
+            <result property="kd18" column="kd18" jdbcType="DECIMAL"/>
+            <result property="premium" column="premium" jdbcType="DECIMAL"/>
+            <result property="prdlineId" column="prdline_id" jdbcType="VARCHAR"/>
+            <result property="prdlineTxt" column="prdline_txt" jdbcType="VARCHAR"/>
+            <result property="middleClassId" column="middle_class_id" jdbcType="VARCHAR"/>
+            <result property="middleClassTxt" column="middle_class_txt" jdbcType="VARCHAR"/>
+            <result property="littleClassId" column="little_class_id" jdbcType="VARCHAR"/>
+            <result property="littleClassTxt" column="little_class_txt" jdbcType="VARCHAR"/>
+            <result property="miniSellUnit" column="mini_sell_unit" jdbcType="DECIMAL"/>
+            <result property="bargainAmount" column="bargain_amount" jdbcType="DECIMAL"/>
+            <result property="proGroup" column="pro_group" jdbcType="VARCHAR"/>
+            <result property="bSubmit" column="b_submit" jdbcType="VARCHAR"/>
+            <result property="applicationDate" column="application_date" jdbcType="TIMESTAMP"/>
+            <result property="operationType" column="operation_type" jdbcType="VARCHAR"/>
+            <result property="pmStrength" column="pm_strength" jdbcType="DECIMAL"/>
+            <result property="isLimitQuantity" column="is_limit_quantity" jdbcType="VARCHAR"/>
+            <result property="logId" column="log_id" jdbcType="BIGINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Mdm_Kmis_Ps_Column_List">
+        id,batch_id,row_num,
+        s_time_stamp,applicant,app_no,
+        vkorg,kdgrp,ktext,
+        cust,cust_txt,send_to,
+        send_to_txt,start_date,end_date,
+        matnr,maktx,ps_limit,
+        ka_basic_box,ka_basic_bottle,ka_special_box,
+        ka_special_bottle,y601,kd18,
+        premium,prdline_id,prdline_txt,
+        middle_class_id,middle_class_txt,little_class_id,
+        little_class_txt,mini_sell_unit,bargain_amount,
+        pro_group,b_submit,application_date,
+        operation_type,pm_strength,is_limit_quantity,
+        log_id,create_by,create_time,
+        update_by,update_time
+    </sql>
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        insert into mdm_kmis_ps (
+        batch_id, row_num, s_time_stamp, applicant, app_no, vkorg,
+        kdgrp, ktext, cust, cust_txt, send_to, send_to_txt, start_date,
+        end_date, matnr, maktx, ps_limit, ka_basic_box, ka_basic_bottle,
+        ka_special_box, ka_special_bottle, y601, kd18, premium, prdline_id, prdline_txt,
+        middle_class_id, middle_class_txt, little_class_id, little_class_txt,
+        mini_sell_unit, bargain_amount, pro_group, b_submit, application_date,
+        operation_type, pm_strength, is_limit_quantity, log_id, create_by, update_by
+        ) values
+        <foreach collection="list" item="item" separator=','>
+            (#{item.batchId},#{item.rowNum},#{item.sTimeStamp},#{item.applicant},#{item.appNo},#{item.vkorg},
+            #{item.kdgrp},#{item.ktext},#{item.cust},#{item.custTxt},#{item.sendTo},#{item.sendToTxt},#{item.startDate},
+            #{item.endDate},#{item.matnr},#{item.maktx},#{item.psLimit},#{item.kaBasicBox},#{item.kaBasicBottle},
+            #{item.kaSpecialBox}, #{item.kaSpecialBottle},
+            #{item.y601},#{item.kd18},#{item.premium},#{item.prdlineId},#{item.prdlineTxt},
+            #{item.middleClassId},#{item.middleClassTxt},#{item.littleClassId},#{item.littleClassTxt},
+            #{item.miniSellUnit},#{item.bargainAmount},#{item.proGroup},#{item.bSubmit},#{item.applicationDate},
+            #{item.operationType},#{item.pmStrength},#{item.isLimitQuantity},#{item.logId},#{item.createBy},#{item.updateBy})
+        </foreach>
+        on duplicate key update
+        start_date = VALUES(start_date),
+        end_date = VALUES(end_date),
+        ps_limit = VALUES(ps_limit),
+        ka_basic_box = VALUES(ka_basic_box),
+        ka_basic_bottle = VALUES(ka_basic_bottle),
+        ka_special_box = VALUES(ka_special_box),
+        ka_special_bottle = VALUES(ka_special_bottle),
+        y601 = VALUES(y601),
+        kd18 = VALUES(kd18),
+        premium = VALUES(premium),
+        pm_strength = VALUES(pm_strength),
+        log_id = VALUES(log_id)
+    </insert>
+</mapper>

@@ -20,7 +20,7 @@ export function listAllFlawpendingInput() {
 // 查询瑕疵导入详细
 export function getFlawpendingInput(id) {
   return request({
-    url: '/work/FlawpendingInput/' + id,
+    url: `/work/FlawpendingInput/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addFlawpendingInput(data) {
   return request({
     url: '/work/FlawpendingInput',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,7 +39,7 @@ export function updateFlawpendingInput(data) {
   return request({
     url: '/work/FlawpendingInput',
     method: 'put',
-    data: data
+    data
   })
 }
 

@@ -23,7 +23,14 @@
         </div>
 
         <!-- 参照按钮：用 margin-left: auto 推到最右侧 -->
-        <el-button class="refer-btn" @click="openMyapplyModal = true;getMyapplyList()" :disabled="isViewOnly">
+        <el-button
+          class="refer-btn"
+          @click="
+            openMyapplyModal = true
+            getMyapplyList()
+          "
+          :disabled="isViewOnly"
+        >
           参照
         </el-button>
       </div>
@@ -162,13 +169,25 @@
         </div>
 
         <!-- 标准变更评审内容区域（仅查看模式且有值时展示） -->
-        <div class="form-section review-section" v-if="isViewOnly && (form.background || form.requireSummary || form.profitType || form.focDays || form.companyDays || form.expectProfit || form.jiraNo)">
+        <div
+          class="form-section review-section"
+          v-if="
+            isViewOnly &&
+            (form.background ||
+              form.requireSummary ||
+              form.profitType ||
+              form.focDays ||
+              form.companyDays ||
+              form.expectProfit ||
+              form.jiraNo)
+          "
+        >
           <h3 class="section-title">*系统优化评审内容</h3>
           <!-- 现状背景 -->
           <el-row :gutter="22" v-if="form.background">
             <el-col :span="24">
               <el-form-item label="背景" prop="background">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.background"></div>
                 </el-card>
               </el-form-item>
@@ -178,7 +197,7 @@
           <el-row :gutter="20" v-if="form.requireSummary">
             <el-col :span="24">
               <el-form-item label="需求方案总结" prop="requireSummary">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.requireSummary"></div>
                 </el-card>
               </el-form-item>
@@ -188,42 +207,43 @@
             <el-col :span="6" v-if="form.profitType">
               <el-form-item label="收益类型" prop="profitType">
                 <el-select
-                        v-model="form.profitType"
-                        placeholder="请选择收益类型"
-                        clearable
-                        disabled                  style="width: 200px;"
+                  v-model="form.profitType"
+                  placeholder="请选择收益类型"
+                  clearable
+                  disabled
+                  style="width: 200px"
                 >
                   <el-option
-                          v-for="dict in profit_type"
-                          :key="dict.value"
-                          :label="dict.label"
-                          :value="dict.label"
+                    v-for="dict in profit_type"
+                    :key="dict.value"
+                    :label="dict.label"
+                    :value="dict.label"
                   ></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="6" v-if="form.focDays">
               <el-form-item label="共享节约人天" prop="focDays">
-                <el-input v-model="form.focDays" clearable disabled/>
+                <el-input v-model="form.focDays" clearable disabled />
               </el-form-item>
             </el-col>
             <el-col :span="6" v-if="form.companyDays">
               <el-form-item label="企业节约人天" prop="companyDays">
-                <el-input v-model="form.companyDays" clearable disabled/>
+                <el-input v-model="form.companyDays" clearable disabled />
               </el-form-item>
             </el-col>
           </el-row>
           <el-row :gutter="20" v-if="form.expectProfit">
             <el-col :span="12">
               <el-form-item label="预期收益" prop="expectProfit">
-                <el-input v-model="form.expectProfit" type="textarea" :rows="5" disabled/>
+                <el-input v-model="form.expectProfit" type="textarea" :rows="5" disabled />
               </el-form-item>
             </el-col>
           </el-row>
           <el-row :gutter="20" v-if="form.jiraNo">
             <el-col :span="12">
               <el-form-item label="jira 单号" prop="jiraNo">
-                <el-input v-model="form.jiraNo" style="width: 200px;" disabled/>
+                <el-input v-model="form.jiraNo" style="width: 200px" disabled />
               </el-form-item>
             </el-col>
           </el-row>
@@ -246,7 +266,7 @@
             type="danger"
             plain
             @click="
-              showRejectSection = true;
+              showRejectSection = true
               showReviewSection = false
             "
             v-if="!isViewOnly && !showRejectSection"
@@ -404,8 +424,8 @@
       <span class="dialog-footer">
         <el-button
           @click="
-            openMyapplyModal = false;
-            selectedMyapply = null;
+            openMyapplyModal = false
+            selectedMyapply = null
             myapplySearchKey = ''
           "
           :disabled="isViewOnly"
@@ -559,7 +579,7 @@ const form = reactive({
   rejectionReason: '', // 驳回原因
   createBy: null,
   flowInstanceId: null,
-  billFlag:null
+  billFlag: null
 })
 
 /**
@@ -568,23 +588,25 @@ const form = reactive({
  * @returns {string} 解码后的字符串（兜底空值/错误）
  */
 const safeDecodeBase64Uri = (base64Str) => {
-  if (!base64Str) return '';
+  if (!base64Str) return ''
   try {
     // 补全 Base64 填充符，避免 atob 解码失败
-    const paddedBase64 = base64Str.padEnd((base64Str.length + 3) & ~3, '=');
+    const paddedBase64 = base64Str.padEnd((base64Str.length + 3) & ~3, '=')
     // Base64 解码
-    const decodedStr = window.atob(paddedBase64);
+    const decodedStr = window.atob(paddedBase64)
     // 标准 URI 解码（二进制转 UTF-8，避免非法字符）
     return decodeURIComponent(
-            Array.prototype.map.call(decodedStr, (c) => {
-              return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-            }).join('')
-    );
+      Array.prototype.map
+        .call(decodedStr, (c) => {
+          return `%${`00${c.charCodeAt(0).toString(16)}`.slice(-2)}`
+        })
+        .join('')
+    )
   } catch (error) {
-    console.warn('Base64 解码失败：', error, '原始数据：', base64Str);
-    return base64Str; // 兜底返回原始值，避免页面崩溃
+    console.warn('Base64 解码失败：', error, '原始数据：', base64Str)
+    return base64Str // 兜底返回原始值，避免页面崩溃
   }
-};
+}
 
 // 表单验证规则（移除评审相关字段验证）
 const formRules = ref({
@@ -715,7 +737,7 @@ const initFromCopyData = async (suggestionNumber) => {
       companyDays: originData.companyDays || '',
       expectProfit: originData.expectProfit || '',
       jiraNo: originData.jiraNo || '',
-      rejectionReason: originData.rejectionReason || '',
+      rejectionReason: originData.rejectionReason || ''
     })
 
     // 3. 调用待办查询接口（判断createBy和flowInstanceId是否存在）
@@ -813,11 +835,11 @@ async function submitRealForm() {
 
         try {
           // 1. 调用 updateAction9（你原来的）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
             try {
-              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber);
+              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber)
               if (saveTurnoverRes.code === 200) {
                 VXETable.modal.message({ content: '流转节点保存成功', status: 'success' })
               } else {
@@ -833,7 +855,10 @@ async function submitRealForm() {
               })
             }
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -911,11 +936,11 @@ async function submitRejectForm() {
 
         try {
           // 1. 调用 updateAction9（你原来的）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
             try {
-              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber);
+              const saveTurnoverRes = await saveOrUpdateTurnoverNode(form.suggestionNumber)
               if (saveTurnoverRes.code === 200) {
                 VXETable.modal.message({ content: '流转节点保存成功', status: 'success' })
               } else {
@@ -930,9 +955,11 @@ async function submitRejectForm() {
                 status: 'error'
               })
             }
-
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({

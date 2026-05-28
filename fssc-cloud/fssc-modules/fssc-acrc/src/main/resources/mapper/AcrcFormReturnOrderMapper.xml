@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormReturnOrderMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormReturnOrder">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="sSoldToCode" column="s_sold_to_code" jdbcType="VARCHAR"/>
+            <result property="sSoldToName" column="s_sold_to_name" jdbcType="VARCHAR"/>
+            <result property="sShipToCode" column="s_ship_to_code" jdbcType="VARCHAR"/>
+            <result property="sShipToName" column="s_ship_to_name" jdbcType="VARCHAR"/>
+            <result property="sCompanyCode" column="s_company_code" jdbcType="VARCHAR"/>
+            <result property="sCompanyName" column="s_company_name" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationCode" column="s_sales_organization_code" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationName" column="s_sales_organization_name" jdbcType="VARCHAR"/>
+            <result property="collectionAccount" column="collection_account" jdbcType="VARCHAR"/>
+            <result property="pDataMd5" column="p_data_md5" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerId" column="purchase_retailer_id" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerName" column="purchase_retailer_name" jdbcType="VARCHAR"/>
+            <result property="transState" column="trans_state" jdbcType="VARCHAR"/>
+            <result property="pDeleteFlag" column="p_delete_flag" jdbcType="TINYINT"/>
+            <result property="versionNo" column="version_no" jdbcType="VARCHAR"/>
+            <result property="pSysNo" column="p_sys_no" jdbcType="VARCHAR"/>
+            <result property="collectionDate" column="collection_date" jdbcType="TIMESTAMP"/>
+            <result property="rtvOrderNo" column="rtv_order_no" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeNo" column="purchase_business_type_no" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeName" column="purchase_business_type_name" jdbcType="VARCHAR"/>
+            <result property="regionCode" column="region_code" jdbcType="VARCHAR"/>
+            <result property="regionName" column="region_name" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreCode" column="purchase_store_code" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreName" column="purchase_store_name" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreGln" column="purchase_store_gln" jdbcType="VARCHAR"/>
+            <result property="logisticsMode" column="logistics_mode" jdbcType="VARCHAR"/>
+            <result property="sellerCode" column="seller_code" jdbcType="VARCHAR"/>
+            <result property="sellerName" column="seller_name" jdbcType="VARCHAR"/>
+            <result property="returnNoticeNo" column="return_notice_no" jdbcType="VARCHAR"/>
+            <result property="rtvDate" column="rtv_date" jdbcType="TIMESTAMP"/>
+            <result property="rtvQty" column="rtv_qty" jdbcType="DECIMAL"/>
+            <result property="rtvAmt" column="rtv_amt" jdbcType="DECIMAL"/>
+            <result property="rtvAmtWithOutTax" column="rtv_amt_with_out_tax" jdbcType="DECIMAL"/>
+            <result property="rtvStatus" column="rtv_status" jdbcType="VARCHAR"/>
+            <result property="deliveryDate" column="delivery_date" jdbcType="TIMESTAMP"/>
+            <result property="rtvCancelDate" column="rtv_cancel_date" jdbcType="TIMESTAMP"/>
+            <result property="receiveNo" column="receive_no" jdbcType="VARCHAR"/>
+            <result property="poNo" column="po_no" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="statementNo" column="statement_no" jdbcType="VARCHAR"/>
+            <result property="statementStatus" column="statement_status" jdbcType="VARCHAR"/>
+            <result property="settlementCode" column="settlement_code" jdbcType="VARCHAR"/>
+            <result property="rtvMode" column="rtv_mode" jdbcType="VARCHAR"/>
+            <result property="rtvReasonType" column="rtv_reason_type" jdbcType="VARCHAR"/>
+            <result property="rtvReason" column="rtv_reason" jdbcType="VARCHAR"/>
+            <result property="purContractNo" column="pur_contract_no" jdbcType="VARCHAR"/>
+            <result property="approveDate" column="approve_date" jdbcType="TIMESTAMP"/>
+            <result property="returner" column="returner" jdbcType="VARCHAR"/>
+            <result property="rtvType" column="rtv_type" jdbcType="VARCHAR"/>
+            <result property="poCategory" column="po_category" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,s_sold_to_code,
+        s_sold_to_name,s_ship_to_code,s_ship_to_name,
+        s_company_code,s_company_name,s_sales_organization_code,
+        s_sales_organization_name,collection_account,p_data_md5,
+        purchase_retailer_id,purchase_retailer_name,trans_state,
+        p_delete_flag,version_no,p_sys_no,
+        collection_date,rtv_order_no,purchase_business_type_no,
+        purchase_business_type_name,region_code,region_name,
+        purchase_store_code,purchase_store_name,purchase_store_gln,
+        logistics_mode,seller_code,seller_name,
+        return_notice_no,rtv_date,rtv_qty,
+        rtv_amt,rtv_amt_with_out_tax,rtv_status,
+        delivery_date,rtv_cancel_date,receive_no,
+        po_no,remark,statement_no,
+        statement_status,settlement_code,rtv_mode,
+        rtv_reason_type,rtv_reason,pur_contract_no,
+        approve_date,returner,rtv_type,
+        po_category,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_return_order(
+        p_business_id,s_sold_to_code,
+        s_sold_to_name,s_ship_to_code,s_ship_to_name,
+        s_company_code,s_company_name,s_sales_organization_code,
+        s_sales_organization_name,collection_account,p_data_md5,
+        purchase_retailer_id,purchase_retailer_name,trans_state,
+        p_delete_flag,version_no,p_sys_no,
+        collection_date,rtv_order_no,purchase_business_type_no,
+        purchase_business_type_name,region_code,region_name,
+        purchase_store_code,purchase_store_name,purchase_store_gln,
+        logistics_mode,seller_code,seller_name,
+        return_notice_no,rtv_date,rtv_qty,
+        rtv_amt,rtv_amt_with_out_tax,rtv_status,
+        delivery_date,rtv_cancel_date,receive_no,
+        po_no,remark,statement_no,
+        statement_status,settlement_code,rtv_mode,
+        rtv_reason_type,rtv_reason,pur_contract_no,
+        approve_date,returner,rtv_type,
+        po_category,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.sSoldToCode},
+            #{item.sSoldToName},
+            #{item.sShipToCode},
+            #{item.sShipToName},
+            #{item.sCompanyCode},
+            #{item.sCompanyName},
+            #{item.sSalesOrganizationCode},
+            #{item.sSalesOrganizationName},
+            #{item.collectionAccount},
+            #{item.pDataMd5},
+            #{item.purchaseRetailerId},
+            #{item.purchaseRetailerName},
+            #{item.transState},
+            #{item.pDeleteFlag},
+            #{item.versionNo},
+            #{item.pSysNo},
+            #{item.collectionDate},
+            #{item.rtvOrderNo},
+            #{item.purchaseBusinessTypeNo},
+            #{item.purchaseBusinessTypeName},
+            #{item.regionCode},
+            #{item.regionName},
+            #{item.purchaseStoreCode},
+            #{item.purchaseStoreName},
+            #{item.purchaseStoreGln},
+            #{item.logisticsMode},
+            #{item.sellerCode},
+            #{item.sellerName},
+            #{item.returnNoticeNo},
+            #{item.rtvDate},
+            #{item.rtvQty},
+            #{item.rtvAmt},
+            #{item.rtvAmtWithOutTax},
+            #{item.rtvStatus},
+            #{item.deliveryDate},
+            #{item.rtvCancelDate},
+            #{item.receiveNo},
+            #{item.poNo},
+            #{item.remark},
+            #{item.statementNo},
+            #{item.statementStatus},
+            #{item.settlementCode},
+            #{item.rtvMode},
+            #{item.rtvReasonType},
+            #{item.rtvReason},
+            #{item.purContractNo},
+            #{item.approveDate},
+            #{item.returner},
+            #{item.rtvType},
+            #{item.poCategory},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        s_sold_to_code = values(s_sold_to_code),
+        s_sold_to_name = values(s_sold_to_name),
+        s_ship_to_code = values(s_ship_to_code),
+        s_ship_to_name = values(s_ship_to_name),
+        s_company_code = values(s_company_code),
+        s_company_name = values(s_company_name),
+        s_sales_organization_code = values(s_sales_organization_code),
+        s_sales_organization_name = values(s_sales_organization_name),
+        collection_account = values(collection_account),
+        p_data_md5 = values(p_data_md5),
+        purchase_retailer_id = values(purchase_retailer_id),
+        purchase_retailer_name = values(purchase_retailer_name),
+        trans_state = values(trans_state),
+        p_delete_flag = values(p_delete_flag),
+        version_no = values(version_no),
+        p_sys_no = values(p_sys_no),
+        collection_date = values(collection_date),
+        rtv_order_no = values(rtv_order_no),
+        purchase_business_type_no = values(purchase_business_type_no),
+        purchase_business_type_name = values(purchase_business_type_name),
+        region_code = values(region_code),
+        region_name = values(region_name),
+        purchase_store_code = values(purchase_store_code),
+        purchase_store_name = values(purchase_store_name),
+        purchase_store_gln = values(purchase_store_gln),
+        logistics_mode = values(logistics_mode),
+        seller_code = values(seller_code),
+        seller_name = values(seller_name),
+        return_notice_no = values(return_notice_no),
+        rtv_date = values(rtv_date),
+        rtv_qty = values(rtv_qty),
+        rtv_amt = values(rtv_amt),
+        rtv_amt_with_out_tax = values(rtv_amt_with_out_tax),
+        rtv_status = values(rtv_status),
+        delivery_date = values(delivery_date),
+        rtv_cancel_date = values(rtv_cancel_date),
+        receive_no = values(receive_no),
+        po_no = values(po_no),
+        remark = values(remark),
+        statement_no = values(statement_no),
+        statement_status = values(statement_status),
+        settlement_code = values(settlement_code),
+        rtv_mode = values(rtv_mode),
+        rtv_reason_type = values(rtv_reason_type),
+        rtv_reason = values(rtv_reason),
+        pur_contract_no = values(pur_contract_no),
+        approve_date = values(approve_date),
+        returner = values(returner),
+        rtv_type = values(rtv_type),
+        po_category = values(po_category),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

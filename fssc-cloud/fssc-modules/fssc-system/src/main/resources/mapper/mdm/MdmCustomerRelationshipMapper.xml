@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmCustomerRelationshipMapper">
+
+    <resultMap id="CustomerRelationShipResult" type="com.ruoyi.system.api.domain.MdmCustomerRelationship">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="zykunnr" column="zykunnr" jdbcType="VARCHAR"/>
+            <result property="vkorg" column="vkorg" jdbcType="CHAR"/>
+            <result property="vtweg" column="vtweg" jdbcType="CHAR"/>
+            <result property="zywx" column="zywx" jdbcType="VARCHAR"/>
+            <result property="zekunnr" column="zekunnr" jdbcType="VARCHAR"/>
+            <result property="zloevm" column="zloevm" jdbcType="TINYINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustomerRelationShipSelectList">
+        select
+            id,zykunnr,vkorg,
+            vtweg,zywx,zekunnr,
+            zloevm,create_by,create_time,
+            update_by,update_time
+        from mdm_customer_relationship
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_relationship(
+            zykunnr,vkorg,
+            vtweg,zywx,zekunnr,
+            zloevm,create_by,create_time,
+            update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+        (
+            #{item.zykunnr},#{item.vkorg},
+            #{item.vtweg},#{item.zywx},#{item.zekunnr},
+            #{item.zloevm},#{item.createBy},sysdate(),
+            #{item.updateBy},sysdate()
+        )
+        </foreach>
+        on duplicate key
+        update
+            zykunnr = values(zykunnr),
+            vkorg = values(vkorg),
+            vtweg = values(vtweg),
+            zywx = values(zywx),
+            zekunnr = values(zekunnr),
+            zloevm = values(zloevm),
+            update_by = values(update_by),
+            update_time = sysdate()
+    </insert>
+</mapper>

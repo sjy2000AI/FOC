@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapAccountItemMapper">
+
+    <resultMap type="cn.wilmar.mdm.api.domain.MdmSapAccountItem" id="MdmSapAccountItemResult">
+        <result property="id" column="id"/>
+        <result property="subjectCode" column="subject_code"/>
+        <result property="companyCode" column="company_code"/>
+        <result property="isFreeze" column="is_freeze"/>
+        <result property="isDelete" column="is_delete"/>
+        <result property="isFreeze2" column="is_freeze2"/>
+        <result property="isDelete2" column="is_delete2"/>
+        <result property="subjectText" column="subject_text"/>
+        <result property="isTally" column="is_tally"/>
+        <result property="currencyCode" column="currency_code"/>
+        <result property="isOnlyManageCurrency" column="is_only_manage_currency"/>
+        <result property="isAutoPost" column="is_auto_post"/>
+        <result property="deleteFlag" column="delete_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectMdmSapAccountItemVo">
+        select id, subject_code, company_code, is_freeze, is_delete, is_freeze2, is_delete2, subject_text, is_tally, currency_code, is_only_manage_currency, is_auto_post, delete_flag, create_by, create_time, update_by, update_time
+        from mdm_sap_account_item
+    </sql>
+
+    <select id="selectMdmSapAccountItemList" parameterType="cn.wilmar.mdm.api.domain.MdmSapAccountItem" resultMap="MdmSapAccountItemResult">
+        <include refid="selectMdmSapAccountItemVo"/>
+        <where>
+            <if test="subjectCode != null and subjectCode != ''">
+                and subject_code = #{subjectCode}
+            </if>
+            <if test="companyCode != null and companyCode != ''">
+                and company_code = #{companyCode}
+            </if>
+            <if test="isFreeze != null and isFreeze != ''">
+                and is_freeze = #{isFreeze}
+            </if>
+            <if test="isDelete != null and isDelete != ''">
+                and is_delete = #{isDelete}
+            </if>
+            <if test="isFreeze2 != null and isFreeze2 != ''">
+                and is_freeze2 = #{isFreeze2}
+            </if>
+            <if test="isDelete2 != null and isDelete2 != ''">
+                and is_delete2 = #{isDelete2}
+            </if>
+            <if test="subjectText != null and subjectText != ''">
+                and subject_text = #{subjectText}
+            </if>
+            <if test="isTally != null and isTally != ''">
+                and is_tally = #{isTally}
+            </if>
+            <if test="currencyCode != null and currencyCode != ''">
+                and currency_code = #{currencyCode}
+            </if>
+            <if test="isOnlyManageCurrency != null and isOnlyManageCurrency != ''">
+                and is_only_manage_currency = #{isOnlyManageCurrency}
+            </if>
+            <if test="isAutoPost != null and isAutoPost != ''">
+                and is_auto_post = #{isAutoPost}
+            </if>
+            <if test="deleteFlag != null">
+                and delete_flag = #{deleteFlag}
+            </if>
+        </where>
+    </select>
+
+    <!-- 批量保存或更新总账科目信息 -->
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        INSERT INTO mdm_sap_account_item (
+        subject_code,
+        company_code,
+        is_freeze,
+        is_delete,
+        is_freeze2,
+        is_delete2,
+        subject_text,
+        is_tally,
+        currency_code,
+        is_only_manage_currency,
+        is_auto_post,
+        delete_flag,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.subjectCode},
+            #{item.companyCode},
+            #{item.isFreeze},
+            #{item.isDelete},
+            #{item.isFreeze2},
+            #{item.isDelete2},
+            #{item.subjectText},
+            #{item.isTally},
+            #{item.currencyCode},
+            #{item.isOnlyManageCurrency},
+            #{item.isAutoPost},
+            #{item.deleteFlag},
+            #{item.createBy},
+            NOW(),
+            #{item.updateBy},
+            NOW()
+            )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        is_freeze = VALUES(is_freeze),
+        is_delete = VALUES(is_delete),
+        is_freeze2 = VALUES(is_freeze2),
+        is_delete2 = VALUES(is_delete2),
+        subject_text = VALUES(subject_text),
+        is_tally = VALUES(is_tally),
+        currency_code = VALUES(currency_code),
+        is_only_manage_currency = VALUES(is_only_manage_currency),
+        is_auto_post = VALUES(is_auto_post),
+        delete_flag = VALUES(delete_flag),
+        update_by = VALUES(update_by),
+        update_time = NOW()
+    </insert>
+</mapper>

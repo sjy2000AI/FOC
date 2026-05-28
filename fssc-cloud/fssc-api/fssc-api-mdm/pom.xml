@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>cn.wilmar</groupId>
+        <artifactId>fssc-api</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>fssc-api-mdm</artifactId>
+
+    <description>
+        fssc-api-mdm主数据管理系统接口
+    </description>
+    <dependencies>
+        <!-- fssc Common Core-->
+        <dependency>
+            <groupId>cn.wilmar</groupId>
+            <artifactId>fssc-common-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.wilmar</groupId>
+            <artifactId>fssc-api-system</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

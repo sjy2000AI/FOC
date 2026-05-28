@@ -816,10 +816,7 @@ const getFlags = () => {
 const New = () => {
   if (!validateDateRange()) return
   updateFlag.value = true
-  getMyProc(
-    data.queryParams.beginDatetime,
-    data.queryParams.endDatetime,
-  ).then((r) => {
+  getMyProc(data.queryParams.beginDatetime, data.queryParams.endDatetime).then((r) => {
     VXETable.modal.message({ content: '更新成功', status: 'success' })
     updateFlag.value = false
   })
@@ -1156,7 +1153,7 @@ function handleDelete(row) {
     .catch(() => {})
 }
 
-//校验函数，开始时间和结束时间都必须填写
+// 校验函数，开始时间和结束时间都必须填写
 function validateDateRange() {
   const { beginDatetime, endDatetime } = data.queryParams
   if (!beginDatetime || !endDatetime) {

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormHkInvoiceMapper">
+
+    <resultMap id="hkfpResultMap" type="cn.wilmar.acrc.domain.StacFormHkInvoice">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="grp" column="grp" jdbcType="VARCHAR"/>
+            <result property="gsdm" column="gsdm" jdbcType="VARCHAR"/>
+            <result property="gsmc" column="gsmc" jdbcType="VARCHAR"/>
+            <result property="mdmc" column="mdmc" jdbcType="VARCHAR"/>
+            <result property="sudf" column="sudf" jdbcType="VARCHAR"/>
+            <result property="sodf" column="sodf" jdbcType="VARCHAR"/>
+            <result property="djbh" column="djbh" jdbcType="VARCHAR"/>
+            <result property="fkrq" column="fkrq" jdbcType="TIMESTAMP"/>
+            <result property="fkzje" column="fkzje" jdbcType="DECIMAL"/>
+            <result property="fph" column="fph" jdbcType="VARCHAR"/>
+            <result property="fprq" column="fprq" jdbcType="TIMESTAMP"/>
+            <result property="fpje" column="fpje" jdbcType="DECIMAL"/>
+            <result property="bz" column="bz" jdbcType="VARCHAR"/>
+            <result property="zqzh" column="zqzh" jdbcType="VARCHAR"/>
+            <result property="jhfkr" column="jhfkr" jdbcType="TIMESTAMP"/>
+            <result property="fkbh" column="fkbh" jdbcType="VARCHAR"/>
+            <result property="sapno" column="sapno" jdbcType="VARCHAR"/>
+            <result property="uuid" column="uuid" jdbcType="VARCHAR"/>
+            <result property="sapWrbtrvat" column="sap_wrbtrvat" jdbcType="DECIMAL"/>
+            <result property="dele" column="dele" jdbcType="VARCHAR"/>
+            <result property="gxbj" column="gxbj" jdbcType="VARCHAR"/>
+            <result property="scbj" column="scbj" jdbcType="VARCHAR"/>
+            <result property="gysbh" column="gysbh" jdbcType="VARCHAR"/>
+            <result property="cspch" column="cspch" jdbcType="VARCHAR"/>
+            <result property="portal" column="portal" jdbcType="VARCHAR"/>
+            <result property="delUser" column="del_user" jdbcType="VARCHAR"/>
+            <result property="delUsernm" column="del_usernm" jdbcType="VARCHAR"/>
+            <result property="delat" column="delat" jdbcType="TIMESTAMP"/>
+            <result property="delPortal" column="del_portal" jdbcType="VARCHAR"/>
+            <result property="delReason" column="del_reason" jdbcType="VARCHAR"/>
+            <result property="porUser" column="por_user" jdbcType="VARCHAR"/>
+            <result property="porUsernm" column="por_usernm" jdbcType="VARCHAR"/>
+            <result property="porDatetime" column="por_datetime" jdbcType="TIMESTAMP"/>
+            <result property="createtime" column="createtime" jdbcType="TIMESTAMP"/>
+            <result property="sourceSysId" column="source_sys_id" jdbcType="VARCHAR"/>
+            <result property="cgddh" column="cgddh" jdbcType="VARCHAR"/>
+            <result property="fkzt" column="fkzt" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="hkfp_Column_List">
+        id,grp,gsdm,
+        gsmc,mdmc,sudf,
+        sodf,djbh,fkrq,
+        fkzje,fph,fprq,
+        fpje,bz,zqzh,
+        jhfkr,fkbh,sapno,
+        uuid,sap_wrbtrvat,dele,
+        gxbj,scbj,gysbh,
+        cspch,portal,del_user,
+        del_usernm,delat,del_portal,
+        del_reason,por_user,por_usernm,
+        por_datetime,createtime,source_sys_id,
+        cgddh,fkzt,remark
+    </sql>
+    <update id="updateBatch" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            update stac_form_hk_invoice
+            <set>
+                grp = #{item.grp},
+                gsdm = #{item.gsdm},
+                gsmc = #{item.gsmc},
+                mdmc = #{item.mdmc},
+                sudf = #{item.sudf},
+                sodf = #{item.sodf},
+                djbh = #{item.djbh},
+                fkrq = #{item.fkrq},
+                fkzje = #{item.fkzje},
+                fph = #{item.fph},
+                fprq = #{item.fprq},
+                fpje = #{item.fpje},
+                bz = #{item.bz},
+                zqzh = #{item.zqzh},
+                jhfkr = #{item.jhfkr},
+                fkbh = #{item.fkbh},
+                sapno = #{item.sapno},
+                dele = #{item.dele},
+                gxbj = #{item.gxbj},
+                scbj = #{item.scbj},
+                gysbh = #{item.gysbh},
+                cspch = #{item.cspch},
+                createtime= #{item.createtime},
+                source_sys_id = #{item.sourceSysId},
+                cgddh = #{item.cgddh},
+                fkzt = #{item.fkzt},
+                remark = #{item.remark}
+            </set>
+            where uuid = #{item.uuid}
+        </foreach>
+    </update>
+
+    <update id="updateInvoiceBatch" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            update stac_form_hk_invoice
+            <set>
+                fph = #{item.fph},
+                fprq = #{item.fprq},
+                fpje = #{item.fpje}
+            </set>
+            where id = #{item.id}
+        </foreach>
+    </update>
+
+    <select id="queryHkInvoiceForStac" resultMap="hkfpResultMap">
+        select id,grp,gsdm,
+               gsmc,mdmc,sudf,
+               sodf,djbh,fkrq,
+               fkzje,fph,fprq,
+               fpje,bz,zqzh,
+               jhfkr,fkbh,sapno,
+               uuid,sap_wrbtrvat,dele,
+               gxbj,scbj,gysbh,
+               cspch,portal,del_user,
+               del_usernm,delat,del_portal,
+               del_reason,por_user,por_usernm,
+               por_datetime,createtime,source_sys_id,
+               cgddh,fkzt,remark
+        from stac_form_hk_invoice t
+        where t.gsdm = #{vkorg} and t.sudf = #{kunnr}  and t.sap_wrbtrvat = 1 and t.del_portal='N'
+        AND NOT EXISTS (SELECT 1 FROM stac_form_pay_detail P WHERE P.sl_id=T.UUID AND P.data_source='I')
+    </select>
+
+</mapper>

@@ -20,7 +20,7 @@ export function listAllModuleconfig() {
 // 查询模块上线时间配置详细
 export function getModuleconfig(id) {
   return request({
-    url: '/work/moduleconfig/' + id,
+    url: `/work/moduleconfig/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addModuleconfig(data) {
   return request({
     url: '/work/moduleconfig',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateModuleconfig(data) {
   return request({
     url: '/work/moduleconfig',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除模块上线时间配置
 export function delModuleconfig(id) {
   return request({
-    url: '/work/moduleconfig/' + id,
+    url: `/work/moduleconfig/${id}`,
     method: 'delete'
   })
 }

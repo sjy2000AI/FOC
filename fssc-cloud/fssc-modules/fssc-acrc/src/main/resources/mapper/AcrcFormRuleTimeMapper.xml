@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormRuleTimeMapper">
+
+    <resultMap id="RuleTimeResultMap" type="cn.wilmar.acrc.api.domain.AcrcFormRuleTime">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="category" column="category" jdbcType="TINYINT"/>
+        <result property="weeks" column="weeks" jdbcType="VARCHAR"/>
+        <result property="days" column="days" jdbcType="VARCHAR"/>
+        <result property="times" column="times" jdbcType="VARCHAR"/>
+        <result property="timeType" column="time_type" jdbcType="BIT"/>
+        <result property="ruleStatus" column="rule_status" jdbcType="VARCHAR"/>
+        <result property="settlementPeriod" column="settlement_period" jdbcType="VARCHAR"/>
+        <result property="evenWeeks" column="even_weeks" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Rule_Time_Column_List">
+        id,business_id,group_id,
+        category,weeks,days,
+        times,time_type,
+        rule_status,settlement_period,create_by,
+        even_weeks,create_time,update_by,
+        update_time
+    </sql>
+
+
+</mapper>

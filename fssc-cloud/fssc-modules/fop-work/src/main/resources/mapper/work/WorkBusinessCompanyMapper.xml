@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.WorkBusinessCompanyMapper">
+
+    <resultMap type="cn.wilmar.work.domain.WorkBusinessCompany" id="WorkBusinessCompanyResult">
+        <result property="id"    column="id"    />
+        <result property="businessId"    column="business_id"    />
+        <result property="createAt"    column="create_at"    />
+        <result property="appealBusinessId"    column="appeal_business_id"    />
+        <result property="rejectByTxt"    column="reject_by_txt"    />
+        <result property="rejectTypeTxt"    column="reject_type_txt"    />
+        <result property="rejectSubTypeTxt"    column="reject_sub_type_txt"    />
+        <result property="approveComments"    column="approve_comments"    />
+        <result property="companyTxt"    column="company_txt"    />
+        <result property="applicantTxt"    column="applicant_txt"    />
+        <result property="approvers"    column="approvers"    />
+        <result property="createByContact"    column="create_by_contact"    />
+        <result property="appealTypeTxt"    column="appeal_type_txt"    />
+        <result property="appealReason"    column="appeal_reason"    />
+        <result property="isAppeal"    column="is_appeal"    />
+        <result property="reasonType"    column="reason_type"    />
+        <result property="reasonTypeTxt"    column="reason_type_txt"    />
+        <result property="addtion"    column="addtion"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="xcNodeName"    column="xc_node_name"    />
+        <result property="taskInstanceId"    column="task_instance_id"    />
+        <result property="billFlag" column="bill_flag"/>
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="approvers" column="approvers" />
+        <result property="taskInstanceId" column="task_instance_id" />
+        <result property="reasonTypeTxt" column="reason_type_txt" />
+        <result property="billFlag" column="bill_flag" />
+    </resultMap>
+
+    <sql id="selectWorkBusinessCompanyVo">
+        select id, business_id, create_at, appeal_business_id, reject_by_txt, reject_type_txt, reject_sub_type_txt, approve_comments, company_txt, applicant_txt, create_by_contact, appeal_type_txt, appeal_reason, is_appeal, reason_type, addtion, push_times, xc_node_name, create_by, create_time, update_by, update_time, remark, version, is_deleted,approvers,reason_type_txt,task_instance_id,bill_flag from work_business_company
+    </sql>
+
+    <select id="selectWorkBusinessCompanyList" parameterType="cn.wilmar.work.domain.WorkBusinessCompany" resultMap="WorkBusinessCompanyResult">
+        <include refid="selectWorkBusinessCompanyVo"/>
+        <where>
+            <if test="businessId != null  and businessId != ''"> and business_id = #{businessId}</if>
+            <if test="approvers != null  and approvers != ''"> and approvers = #{approvers}</if>
+            <if test="appealBusinessId != null  and appealBusinessId != ''"> and appeal_business_id = #{appealBusinessId}</if>
+            <if test="rejectByTxt != null  and rejectByTxt != ''"> and reject_by_txt = #{rejectByTxt}</if>
+            <if test="true"> and bill_flag = 1</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <select id="selectWorkBusinessCompanyById" parameterType="String" resultMap="WorkBusinessCompanyResult">
+        <include refid="selectWorkBusinessCompanyVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertWorkBusinessCompany" parameterType="cn.wilmar.work.domain.WorkBusinessCompany" useGeneratedKeys="true" keyProperty="id">
+        insert into work_business_company
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="businessId != null">business_id,</if>
+            <if test="createAt != null">create_at,</if>
+            <if test="appealBusinessId != null">appeal_business_id,</if>
+            <if test="rejectByTxt != null">reject_by_txt,</if>
+            <if test="rejectTypeTxt != null">reject_type_txt,</if>
+            <if test="rejectSubTypeTxt != null">reject_sub_type_txt,</if>
+            <if test="approveComments != null">approve_comments,</if>
+            <if test="companyTxt != null">company_txt,</if>
+            <if test="applicantTxt != null">applicant_txt,</if>
+            <if test="createByContact != null">create_by_contact,</if>
+            <if test="appealTypeTxt != null">appeal_type_txt,</if>
+            <if test="appealReason != null">appeal_reason,</if>
+            <if test="isAppeal != null">is_appeal,</if>
+            <if test="reasonType != null">reason_type,</if>
+            <if test="addtion != null">addtion,</if>
+            <if test="pushTimes != null">push_times,</if>
+            <if test="xcNodeName != null">xc_node_name,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="approvers != null">approvers,</if>
+            <if test="taskInstanceId != null">task_instance_id,</if>
+            <if test="reasonTypeTxt != null">reason_type_txt,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="businessId != null">#{businessId},</if>
+            <if test="createAt != null">#{createAt},</if>
+            <if test="appealBusinessId != null">#{appealBusinessId},</if>
+            <if test="rejectByTxt != null">#{rejectByTxt},</if>
+            <if test="rejectTypeTxt != null">#{rejectTypeTxt},</if>
+            <if test="rejectSubTypeTxt != null">#{rejectSubTypeTxt},</if>
+            <if test="approveComments != null">#{approveComments},</if>
+            <if test="companyTxt != null">#{companyTxt},</if>
+            <if test="applicantTxt != null">#{applicantTxt},</if>
+            <if test="createByContact != null">#{createByContact},</if>
+            <if test="appealTypeTxt != null">#{appealTypeTxt},</if>
+            <if test="appealReason != null">#{appealReason},</if>
+            <if test="isAppeal != null">#{isAppeal},</if>
+            <if test="reasonType != null">#{reasonType},</if>
+            <if test="addtion != null">#{addtion},</if>
+            <if test="pushTimes != null">#{pushTimes},</if>
+            <if test="xcNodeName != null">#{xcNodeName},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="approvers != null">#{approvers},</if>
+            <if test="taskInstanceId != null">#{taskInstanceId},</if>
+            <if test="reasonTypeTxt != null">#{reasonTypeTxt},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+        </trim>
+    </insert>
+
+    <update id="updateWorkBusinessCompany" parameterType="cn.wilmar.work.domain.WorkBusinessCompany">
+        update work_business_company
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="businessId != null">business_id = #{businessId},</if>
+            <if test="createAt != null">create_at = #{createAt},</if>
+            <if test="appealBusinessId != null">appeal_business_id = #{appealBusinessId},</if>
+            <if test="rejectByTxt != null">reject_by_txt = #{rejectByTxt},</if>
+            <if test="rejectTypeTxt != null">reject_type_txt = #{rejectTypeTxt},</if>
+            <if test="rejectSubTypeTxt != null">reject_sub_type_txt = #{rejectSubTypeTxt},</if>
+            <if test="approveComments != null">approve_comments = #{approveComments},</if>
+            <if test="companyTxt != null">company_txt = #{companyTxt},</if>
+            <if test="applicantTxt != null">applicant_txt = #{applicantTxt},</if>
+            <if test="createByContact != null">create_by_contact = #{createByContact},</if>
+            <if test="appealTypeTxt != null">appeal_type_txt = #{appealTypeTxt},</if>
+            <if test="appealReason != null">appeal_reason = #{appealReason},</if>
+            <if test="isAppeal != null">is_appeal = #{isAppeal},</if>
+            <if test="reasonType != null">reason_type = #{reasonType},</if>
+            <if test="addtion != null">addtion = #{addtion},</if>
+            <if test="pushTimes != null">push_times = #{pushTimes},</if>
+            <if test="xcNodeName != null">xc_node_name = #{xcNodeName},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="approvers != null">approvers = #{approvers},</if>
+            <if test="taskInstanceId != null">task_instance_id = #{taskInstanceId},</if>
+            <if test="reasonTypeTxt != null">reason_type_txt = #{reasonTypeTxt},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWorkBusinessCompanyById" parameterType="String">
+        delete from work_business_company where id = #{id}
+    </delete>
+
+    <delete id="deleteWorkBusinessCompanyByIds" parameterType="String">
+        delete from work_business_company where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="delFile">
+        update work_bussiness_info_foc set is_deleted ='1' where id = #{id}
+    </delete>
+
+    <insert id="addFile">
+        insert into work_bussiness_info_foc(
+            document_number,
+            origin_attachment_url,
+            origin_attachment_name,
+            origin_attachment_key,
+            origin_attachment_create_at,
+            origin_attachment_create_by,
+            origin_attachment_create_by_txt,
+            create_time,
+            create_by
+        )values(
+                   #{documentNumber},
+                   #{originAttachmentUrl},
+                   #{originAttachmentName},
+                   #{originAttachmentKey},
+                   #{originAttachmentCreateAt},
+                   #{originAttachmentCreateBy},
+                   #{originAttachmentCreateByTxt},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+
+    <select id="getInfos" resultType="cn.wilmar.work.domain.FocCompanyInfo">
+        select * from work_bussiness_info_foc where document_number = #{businessId} and is_deleted='0'
+    </select>
+
+    <select id="getComInfos" resultType="cn.wilmar.work.domain.CompanyInfo">
+        select * from work_bussiness_info where document_number = #{businessId} and is_deleted='0'
+    </select>
+
+    <select id="callDocumentXcCommitSchemaNw" statementType="CALLABLE" resultType="java.util.Map">
+        CALL getDocument_XC_commit_schema_NW(
+            #{param1, mode=IN, jdbcType=VARCHAR},
+            #{appealBusinessId, mode=IN, jdbcType=VARCHAR},
+            #{operatorNick, mode=IN, jdbcType=VARCHAR},
+            #{node, mode=IN, jdbcType=VARCHAR},
+            #{pushTimes, mode=IN, jdbcType=VARCHAR},
+            #{param6, mode=IN, jdbcType=VARCHAR},
+            #{param7, mode=IN, jdbcType=VARCHAR},
+            #{param8, mode=IN, jdbcType=VARCHAR},
+            #{param9, mode=IN, jdbcType=VARCHAR},
+            #{problemType, mode=IN, jdbcType=VARCHAR},
+            #{addtion, mode=IN, jdbcType=VARCHAR},
+            #{reasonTypeTxt, mode=IN, jdbcType=VARCHAR},
+            #{rejectSubTypeTxt, mode=IN, jdbcType=VARCHAR},
+            #{approveComments, mode=IN, jdbcType=VARCHAR},
+            #{businessId, mode=IN, jdbcType=VARCHAR}
+            )
+    </select>
+
+    <select id="getDocumentXCNodeList" parameterType="map" resultType="string">
+      <![CDATA[{ CALL getDocument_XC_nodelist_NW(#{documentNumber}, #{flawPushTimes}) }]]>
+    </select>
+</mapper>

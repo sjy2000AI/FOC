@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.ProjectInfoMonitorRecordMapper">
+    
+    <resultMap type="cn.wilmar.system.domain.ProjectInfoMonitorRecord" id="ProjectInfoMonitorRecordResult">
+        <result property="id"    column="id"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="checkList"    column="check_list"    />
+        <result property="isCheckMail"    column="is_check_mail"    />
+        <result property="isServiceLog"    column="is_service_log"    />
+        <result property="isBussinessFileModify"    column="is_bussiness_file_modify"    />
+        <result property="isCheckMailCurrent"    column="is_check_mail_current"    />
+        <result property="isServiceLogCurrent"    column="is_service_log_current"    />
+        <result property="isDispatchRunCurrent"    column="is_dispatch_run_current"    />
+        <result property="isBussinessFileModifyCurrent"    column="is_bussiness_file_modify_current"    />
+        <result property="status"    column="status"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectProjectInfoMonitorRecordVo">
+        select id, project_name, owner_id, check_list, is_check_mail, is_service_log, is_bussiness_file_modify, is_check_mail_current, is_service_log_current, is_dispatch_run_current, is_bussiness_file_modify_current, status, is_deleted, create_by, update_by, create_time, update_time, remark from project_info_monitor_record
+    </sql>
+
+    <select id="selectProjectInfoMonitorRecordList" parameterType="cn.wilmar.system.domain.ProjectInfoMonitorRecord" resultMap="ProjectInfoMonitorRecordResult">
+        <include refid="selectProjectInfoMonitorRecordVo"/>
+        <where>  
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''">and create_time between #{beginDatetime} and #{endDatetime}</if>
+<!--            <if test="createTime != null "> and create_time = #{createTime}</if>-->
+            <if test="true"> and is_deleted = 0</if>
+            <if test="dateTimeSort != null  and dateTimeSort != ''">
+                order by create_time ${dateTimeSort}
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectProjectInfoMonitorRecordById" parameterType="String" resultMap="ProjectInfoMonitorRecordResult">
+        <include refid="selectProjectInfoMonitorRecordVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertProjectInfoMonitorRecord" parameterType="cn.wilmar.system.domain.ProjectInfoMonitorRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into project_info_monitor_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="projectName != null">project_name,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="checkList != null">check_list,</if>
+            <if test="isCheckMail != null">is_check_mail,</if>
+            <if test="isServiceLog != null">is_service_log,</if>
+            <if test="isBussinessFileModify != null">is_bussiness_file_modify,</if>
+            <if test="isCheckMailCurrent != null">is_check_mail_current,</if>
+            <if test="isServiceLogCurrent != null">is_service_log_current,</if>
+            <if test="isDispatchRunCurrent != null">is_dispatch_run_current,</if>
+            <if test="isBussinessFileModifyCurrent != null">is_bussiness_file_modify_current,</if>
+            <if test="status != null">status,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="projectName != null">#{projectName},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="checkList != null">#{checkList},</if>
+            <if test="isCheckMail != null">#{isCheckMail},</if>
+            <if test="isServiceLog != null">#{isServiceLog},</if>
+            <if test="isBussinessFileModify != null">#{isBussinessFileModify},</if>
+            <if test="isCheckMailCurrent != null">#{isCheckMailCurrent},</if>
+            <if test="isServiceLogCurrent != null">#{isServiceLogCurrent},</if>
+            <if test="isDispatchRunCurrent != null">#{isDispatchRunCurrent},</if>
+            <if test="isBussinessFileModifyCurrent != null">#{isBussinessFileModifyCurrent},</if>
+            <if test="status != null">#{status},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProjectInfoMonitorRecord" parameterType="cn.wilmar.system.domain.ProjectInfoMonitorRecord">
+        update project_info_monitor_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="checkList != null">check_list = #{checkList},</if>
+            <if test="isCheckMail != null">is_check_mail = #{isCheckMail},</if>
+            <if test="isServiceLog != null">is_service_log = #{isServiceLog},</if>
+            <if test="isBussinessFileModify != null">is_bussiness_file_modify = #{isBussinessFileModify},</if>
+            <if test="isCheckMailCurrent != null">is_check_mail_current = #{isCheckMailCurrent},</if>
+            <if test="isServiceLogCurrent != null">is_service_log_current = #{isServiceLogCurrent},</if>
+            <if test="isDispatchRunCurrent != null">is_dispatch_run_current = #{isDispatchRunCurrent},</if>
+            <if test="isBussinessFileModifyCurrent != null">is_bussiness_file_modify_current = #{isBussinessFileModifyCurrent},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProjectInfoMonitorRecordById" parameterType="String">
+        delete from project_info_monitor_record where id = #{id}
+    </delete>
+
+    <delete id="deleteProjectInfoMonitorRecordByIds" parameterType="String">
+        delete from project_info_monitor_record where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

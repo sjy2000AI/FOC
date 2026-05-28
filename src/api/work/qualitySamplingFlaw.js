@@ -20,7 +20,7 @@ export function listAllQualitySamplingFlaw() {
 // 查询抽检瑕疵生成详细
 export function getQualitySamplingFlaw(id) {
   return request({
-    url: '/work/qualitySamplingFlaw/' + id,
+    url: `/work/qualitySamplingFlaw/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addQualitySamplingFlaw(data) {
   return request({
     url: '/work/qualitySamplingFlaw',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateQualitySamplingFlaw(data) {
   return request({
     url: '/work/qualitySamplingFlaw',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除抽检瑕疵生成
 export function delQualitySamplingFlaw(id) {
   return request({
-    url: '/work/qualitySamplingFlaw/' + id,
+    url: `/work/qualitySamplingFlaw/${id}`,
     method: 'delete'
   })
 }

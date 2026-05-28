@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmSapInvoiceItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapInvoiceItem">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="invoice" column="invoice" jdbcType="VARCHAR"/>
+            <result property="posnr" column="posnr" jdbcType="VARCHAR"/>
+            <result property="fkimg" column="fkimg" jdbcType="DECIMAL"/>
+            <result property="vrkme" column="vrkme" jdbcType="VARCHAR"/>
+            <result property="meins" column="meins" jdbcType="VARCHAR"/>
+            <result property="umvkz" column="umvkz" jdbcType="VARCHAR"/>
+            <result property="umvkn" column="umvkn" jdbcType="VARCHAR"/>
+            <result property="ntgew" column="ntgew" jdbcType="DECIMAL"/>
+            <result property="brgew" column="brgew" jdbcType="DECIMAL"/>
+            <result property="gewei" column="gewei" jdbcType="VARCHAR"/>
+            <result property="kzwi1" column="kzwi1" jdbcType="DECIMAL"/>
+            <result property="kzwi2" column="kzwi2" jdbcType="DECIMAL"/>
+            <result property="vgbel" column="vgbel" jdbcType="VARCHAR"/>
+            <result property="vgpos" column="vgpos" jdbcType="VARCHAR"/>
+            <result property="aubel" column="aubel" jdbcType="VARCHAR"/>
+            <result property="aupos" column="aupos" jdbcType="VARCHAR"/>
+            <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+            <result property="arktx" column="arktx" jdbcType="VARCHAR"/>
+            <result property="werks" column="werks" jdbcType="VARCHAR"/>
+            <result property="werksTxt" column="werks_txt" jdbcType="VARCHAR"/>
+            <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+            <result property="bstkd" column="bstkd" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,invoice,posnr,fkimg,
+        vrkme,meins,umvkz,
+        umvkn,ntgew,brgew,
+        gewei,kzwi1,kzwi2,
+        vgbel,vgpos,aubel,
+        aupos,matnr,arktx,
+        werks,werks_txt,vbeln,
+        bstkd,create_by,create_time,
+        update_by,update_time
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_invoice_item(
+        invoice,posnr,fkimg,
+        vrkme,meins,umvkz,
+        umvkn,ntgew,brgew,
+        gewei,kzwi1,kzwi2,
+        vgbel,vgpos,aubel,
+        aupos,matnr,arktx,
+        werks,werks_txt,vbeln,
+        bstkd,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.invoice}, #{item.posnr}, #{item.fkimg},
+            #{item.vrkme}, #{item.meins}, #{item.umvkz},
+            #{item.umvkn}, #{item.ntgew}, #{item.brgew},
+            #{item.gewei}, #{item.kzwi1}, #{item.kzwi2},
+            #{item.vgbel}, #{item.vgpos}, #{item.aubel},
+            #{item.aupos}, #{item.matnr}, #{item.arktx},
+            #{item.werks}, #{item.werksTxt}, #{item.vbeln},
+            #{item.bstkd}, #{item.createBy},sysdate(),
+             #{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        invoice = values(invoice),
+        posnr = values(posnr),
+        fkimg = values(fkimg),
+        vrkme = values(vrkme),
+        meins = values(meins),
+        umvkz = values(umvkz),
+        umvkn = values(umvkn),
+        ntgew = values(ntgew),
+        brgew = values(brgew),
+        gewei = values(gewei),
+        kzwi1 = values(kzwi1),
+        kzwi2 = values(kzwi2),
+        vgbel = values(vgbel),
+        vgpos = values(vgpos),
+        aubel = values(aubel),
+        aupos = values(aupos),
+        matnr = values(matnr),
+        arktx = values(arktx),
+        werks = values(werks),
+        werks_txt = values(werks_txt),
+        vbeln = values(vbeln),
+        bstkd = values(bstkd),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <select id="batchQuery" resultType="com.ruoyi.system.api.domain.MdmSapInvoiceItem">
+        select * from mdm_sap_invoice_item
+        where (invoice, posnr) in
+        <foreach collection="list" item="item" separator="," open="(" close=")">
+            (#{item.invoice}, #{item.posnr})
+        </foreach>
+    </select>
+</mapper>

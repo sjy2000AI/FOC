@@ -20,7 +20,7 @@ export function listAllDailyMonitor() {
 // 查询日检查项清单详细
 export function getDailyMonitor(projectId) {
   return request({
-    url: '/fop-system/dailyMonitor/' + projectId,
+    url: `/fop-system/dailyMonitor/${projectId}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addDailyMonitor(data) {
   return request({
     url: '/fop-system/dailyMonitor',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateDailyMonitor(data) {
   return request({
     url: '/fop-system/dailyMonitor',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除日检查项清单
 export function delDailyMonitor(projectId) {
   return request({
-    url: '/fop-system/dailyMonitor/' + projectId,
+    url: `/fop-system/dailyMonitor/${projectId}`,
     method: 'delete'
   })
 }

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.WithheldAmountDirConfigMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.WithheldAmountDirConfig">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="grp" column="grp" jdbcType="VARCHAR"/>
+        <result property="systemCode" column="system_code" jdbcType="VARCHAR"/>
+        <result property="systemTxt" column="system_txt" jdbcType="VARCHAR"/>
+        <result property="customerCode" column="customer_code" jdbcType="VARCHAR"/>
+        <result property="customerTxt" column="customer_txt" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, grp, system_code, system_txt, customer_code, customer_txt,
+        create_by, create_time, update_by, update_time
+    </sql>
+
+    <!--
+        通配符匹配逻辑：配置记录中 null 或空字符串字段表示通配（不限制该维度），非空字段必须与入参完全一致。
+        入参非空时：匹配配置中该字段等于入参、为 null 或为空字符串的记录
+        入参为空（null/""）时：只匹配配置中该字段为 null 或空字符串的记录
+    -->
+    <select id="existsWildcardMatch" resultType="int">
+        SELECT COUNT(1)
+        FROM withheld_amount_dir_config
+        WHERE
+        <choose>
+            <when test="grp != null and grp != ''">
+                (grp = #{grp} OR grp IS NULL OR grp = '')
+            </when>
+            <otherwise>
+                (grp IS NULL OR grp = '')
+            </otherwise>
+        </choose>
+        AND
+        <choose>
+            <when test="systemCode != null and systemCode != ''">
+                (system_code = #{systemCode} OR system_code IS NULL OR system_code = '')
+            </when>
+            <otherwise>
+                (system_code IS NULL OR system_code = '')
+            </otherwise>
+        </choose>
+        AND
+        <choose>
+            <when test="customerCode != null and customerCode != ''">
+                (customer_code = #{customerCode} OR customer_code IS NULL OR customer_code = '')
+            </when>
+            <otherwise>
+                (customer_code IS NULL OR customer_code = '')
+            </otherwise>
+        </choose>
+        LIMIT 1
+    </select>
+
+</mapper>

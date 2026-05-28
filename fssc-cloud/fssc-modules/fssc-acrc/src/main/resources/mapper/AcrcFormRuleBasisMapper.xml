@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormRuleBasisMapper">
+
+    <resultMap id="BasisRuleResultMap" type="cn.wilmar.acrc.api.domain.AcrcFormRuleBasis">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="procType" column="proc_type" jdbcType="VARCHAR"/>
+        <result property="procTypeTxt" column="proc_type_txt" jdbcType="VARCHAR"/>
+        <result property="businessType" column="business_type" jdbcType="VARCHAR"/>
+        <result property="businessTypeTxt" column="business_type_txt" jdbcType="VARCHAR"/>
+        <result property="applicant" column="applicant" jdbcType="VARCHAR"/>
+        <result property="applicantTxt" column="applicant_txt" jdbcType="VARCHAR"/>
+        <result property="applicantLevel" column="applicant_level" jdbcType="VARCHAR"/>
+        <result property="applicantBukrs" column="applicant_bukrs" jdbcType="VARCHAR"/>
+        <result property="applicantBukrsTxt" column="applicant_bukrs_txt" jdbcType="VARCHAR"/>
+        <result property="applicantDepartment" column="applicant_department" jdbcType="VARCHAR"/>
+        <result property="applicantDepartmentTxt" column="applicant_department_txt" jdbcType="VARCHAR"/>
+        <result property="applicantTelNum" column="applicant_tel_num" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+        <result property="bukrsTxt" column="bukrs_txt" jdbcType="VARCHAR"/>
+        <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+        <result property="salesOrgTxt" column="sales_org_txt" jdbcType="VARCHAR"/>
+        <result property="bu" column="bu" jdbcType="VARCHAR"/>
+        <result property="buTxt" column="bu_txt" jdbcType="VARCHAR"/>
+        <result property="customer" column="customer" jdbcType="VARCHAR"/>
+        <result property="customerTxt" column="customer_txt" jdbcType="VARCHAR"/>
+        <result property="grpDesc" column="grp_desc" jdbcType="VARCHAR"/>
+        <result property="sysCode" column="sys_code" jdbcType="VARCHAR"/>
+        <result property="sysTxt" column="sys_txt" jdbcType="VARCHAR"/>
+        <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+        <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+        <result property="spart" column="spart" jdbcType="VARCHAR"/>
+        <result property="preInvoice" column="pre_invoice" jdbcType="TINYINT"/>
+        <result property="balanceAccountSource" column="balance_account_source" jdbcType="VARCHAR"/>
+        <result property="siteAccount" column="site_account" jdbcType="VARCHAR"/>
+        <result property="email" column="email" jdbcType="VARCHAR"/>
+        <result property="communicateTools" column="communicate_tools" jdbcType="VARCHAR"/>
+        <result property="balanceAccountType" column="balance_account_type" jdbcType="VARCHAR"/>
+        <result property="acctRemarks" column="acct_remarks" jdbcType="VARCHAR"/>
+        <result property="businessReasons" column="business_reasons" jdbcType="VARCHAR"/>
+        <result property="balanceCompareNumberType" column="balance_compare_number_type" jdbcType="VARCHAR"/>
+        <result property="balanceCompareAmountType" column="balance_compare_amount_type" jdbcType="VARCHAR"/>
+        <result property="pgiDay" column="pgi_day" jdbcType="VARCHAR"/>
+        <result property="ticketTolerance" column="ticket_Tolerance" jdbcType="TINYINT"/>
+        <result property="ticketToleranceL" column="ticket_tolerance_l" jdbcType="DECIMAL"/>
+        <result property="ticketToleranceH" column="ticket_tolerance_h" jdbcType="DECIMAL"/>
+        <result property="ticketToleranceType" column="ticket_tolerance_type" jdbcType="VARCHAR"/>
+        <result property="ticketToleranceCondition" column="ticket_tolerance_condition" jdbcType="VARCHAR"/>
+        <result property="invoiceType" column="invoice_type" jdbcType="VARCHAR"/>
+        <result property="invoiceMethod" column="invoice_method" jdbcType="VARCHAR"/>
+        <result property="manualInvoiceRequirement" column="manual_invoice_requirement" jdbcType="VARCHAR"/>
+        <result property="manualModifyInvoice" column="manual_modify_invoice" jdbcType="TINYINT"/>
+        <result property="singleInvoiceMerge" column="single_invoice_merge" jdbcType="VARCHAR"/>
+        <result property="itemsInvoiceMerge" column="items_invoice_merge" jdbcType="VARCHAR"/>
+        <result property="singleInvoiceSplit" column="single_invoice_split" jdbcType="VARCHAR"/>
+        <result property="invoiceLimit" column="invoice_limit" jdbcType="DECIMAL"/>
+        <result property="limitNum" column="limit_num" jdbcType="DECIMAL"/>
+        <result property="limitUnit" column="limit_unit" jdbcType="VARCHAR"/>
+        <result property="invoiceRemark" column="invoice_remark" jdbcType="VARCHAR"/>
+        <result property="billRemarks" column="bill_remarks" jdbcType="VARCHAR"/>
+        <result property="invoiceRemarkTxt" column="invoice_remark_txt" jdbcType="VARCHAR"/>
+        <result property="separInvoice" column="separ_invoice" jdbcType="TINYINT"/>
+        <result property="separInvoiceRemark" column="separ_invoice_remark" jdbcType="VARCHAR"/>
+        <result property="displayDiscountLine" column="display_discount_line" jdbcType="TINYINT"/>
+        <result property="isTicketSubmitAttachment" column="is_ticket_submit_attachment" jdbcType="TINYINT"/>
+        <result property="ticketAttachmentRequirement" column="ticket_attachment_requirement" jdbcType="VARCHAR"/>
+        <result property="ticketAttachmentType" column="ticket_attachment_type" jdbcType="VARCHAR"/>
+        <result property="ticketAttachmentId" column="ticket_attachment_id" jdbcType="VARCHAR"/>
+        <result property="ticketAttachmentNum" column="ticket_attachment_num" jdbcType="SMALLINT"/>
+        <result property="ticketAttachmentFeedback" column="ticket_attachment_feedback" jdbcType="TINYINT"/>
+        <result property="isNeedTicketRecording" column="is_need_ticket_recording" jdbcType="TINYINT"/>
+        <result property="ticketRecordingRemark" column="ticket_recording_remark" jdbcType="VARCHAR"/>
+        <result property="ruleStatus" column="rule_status" jdbcType="VARCHAR"/>
+        <result property="modifySeparInvoice" column="modify_separ_invoice" jdbcType="TINYINT"/>
+        <result property="fsscAppr" column="fssc_appr" jdbcType="TINYINT"/>
+        <result property="remarks" column="remarks" jdbcType="VARCHAR"/>
+        <result property="stacRemarks" column="stac_remarks" jdbcType="VARCHAR"/>
+        <result property="billDiscountShare" column="bill_discount_share" jdbcType="VARCHAR"/>
+        <result property="haveBillDiscount" column="have_bill_discount" jdbcType="TINYINT"/>
+        <result property="usedBusId" column="used_bus_id" jdbcType="VARCHAR"/>
+        <result property="pytRuleId" column="pyt_rule_id" jdbcType="VARCHAR"/>
+        <result property="rptCreateTime" column="rpt_create_time" jdbcType="TIMESTAMP"/>
+        <result property="orderChannel" column="order_channel" jdbcType="VARCHAR"/>
+        <result property="acctInfoShare" column="acct_info_share" jdbcType="TINYINT"/>
+        <result property="displayDiscount" column="display_discount" jdbcType="TINYINT"/>
+        <result property="costCenter" column="cost_center" jdbcType="VARCHAR"/>
+        <result property="costCenterTxt" column="cost_center_txt" jdbcType="VARCHAR"/>
+        <result property="saleDepartment" column="sale_department" jdbcType="VARCHAR"/>
+        <result property="saleDepartmentTxt" column="sale_department_txt" jdbcType="VARCHAR"/>
+
+        <result property="existCreditInvoice" column="exist_credit_invoice" jdbcType="TINYINT"/>
+        <result property="sellerApplyCreditInvoice" column="seller_apply_credit_invoice" jdbcType="TINYINT"/>
+        <result property="creditInvoiceMrtlRequest" column="credit_invoice_mrtl_request" jdbcType="BIGINT"/>
+
+        <result property="quantityTolerance" column="quantity_tolerance" jdbcType="TINYINT"/>
+        <result property="quantityToleranceL" column="quantity_tolerance_l" jdbcType="DECIMAL"/>
+        <result property="quantityToleranceH" column="quantity_tolerance_h" jdbcType="DECIMAL"/>
+
+        <result property="existAccountDeduction" column="exist_account_deduction" jdbcType="TINYINT"/>
+        <result property="ruleNeedApprove" column="rule_need_approve" jdbcType="TINYINT"/>
+        <result property="modifyAcctRule" column="modify_acct_rule" jdbcType="TINYINT"/>
+
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <resultMap id="OrgBuCustomerVOResultMap" type="cn.wilmar.acrc.domain.vo.OrgBuCustomerVO">
+        <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+        <result property="salesOrgTxt" column="sales_org_txt" jdbcType="VARCHAR"/>
+        <result property="bu" column="bu" jdbcType="VARCHAR"/>
+        <result property="buTxt" column="bu_txt" jdbcType="VARCHAR"/>
+        <result property="customer" column="customer" jdbcType="VARCHAR"/>
+        <result property="customerTxt" column="customer_txt" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="BasisRuleResult_Column_List">
+        id,business_id,
+        proc_type,proc_type_txt,
+        business_type,business_type_txt,applicant,
+        applicant_txt,applicant_level,applicant_bukrs,
+        applicant_bukrs_txt,applicant_department,applicant_department_txt,
+        applicant_tel_num,
+        bukrs,bukrs_txt,sales_org,sales_org_txt,
+        bu,bu_txt,customer,
+        customer_txt,grp_desc,sys_code,
+        sys_txt,kkber,vtweg,
+        spart,pre_invoice,balance_account_source,
+        site_account,email,communicate_tools,
+        balance_account_type,acct_remarks,business_reasons,balance_compare_number_type,
+        balance_compare_amount_type,pgi_day,ticket_Tolerance,
+        ticket_tolerance_l,ticket_tolerance_h,ticket_tolerance_type,
+        ticket_tolerance_condition,invoice_type,invoice_method,
+        manual_invoice_requirement,
+        manual_modify_invoice,
+        single_invoice_merge,items_invoice_merge,single_invoice_split,
+        invoice_limit,limit_num,limit_unit,
+        invoice_remark,bill_remarks,invoice_remark_txt,separ_invoice,
+        separ_invoice_remark,display_discount_line,is_ticket_submit_attachment,
+        ticket_attachment_requirement,ticket_attachment_type,ticket_attachment_id,ticket_attachment_num,
+        ticket_attachment_feedback,is_need_ticket_recording,ticket_recording_remark,
+        rule_status,modify_separ_invoice,fssc_appr,
+        remarks,stac_remarks,bill_discount_share,have_bill_discount,
+        used_bus_id,pyt_rule_id,rpt_create_time,order_channel,
+        acct_info_share,display_discount,
+        exist_credit_invoice, seller_apply_credit_invoice, credit_invoice_mrtl_request,
+        quantity_tolerance,quantity_tolerance_l,quantity_tolerance_h,
+        exist_account_deduction,
+        rule_need_approve,modify_acct_rule,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+
+    <update id="updateBatchCustBaseById">
+        <foreach collection="list" item="s" separator=";">
+            update
+            acrc_form_rule_basis
+            set
+            customer_txt = #{s.customerTxt},
+            grp_desc = #{s.grpDesc},
+            sys_code = #{s.sysCode},
+            sys_txt = #{s.sysTxt},
+            invoice_type = #{s.invoiceType},
+            update_time = #{s.updateTime}
+            where
+            id = #{id}
+        </foreach>
+    </update>
+
+    <update id="updateBatchCustBaseByKey">
+        <foreach collection="list" item="s" separator=";">
+            update
+            acrc_form_rule_basis
+            set
+            <if test="s.customerTxt != null and s.customerTxt != ''">customer_txt = #{s.customerTxt},</if>
+            <if test="s.grpDesc != null and s.grpDesc != ''">grp_desc = #{s.grpDesc},</if>
+            sys_code = #{s.sysCode},
+            sys_txt = #{s.sysTxt},
+            <if test="s.invoiceType != null and s.invoiceType != ''">invoice_type = #{s.invoiceType},</if>
+            update_time = #{s.updateTime}
+            where
+            sales_org = #{s.salesOrg} and
+            bu = #{s.bu} and
+            customer = #{s.customer}
+        </foreach>
+    </update>
+
+    <select id="queryBusIdByRuleKey" parameterType="java.util.List" resultMap="BasisRuleResultMap">
+        select business_id
+        from acrc_form_rule_basis
+        where
+        (
+        <foreach collection="list" item="item" separator="OR">
+            (sales_org = #{item.salesOrg} AND bu = #{item.bu} AND customer = #{item.customer})
+        </foreach>
+        )
+        and rule_status = 'A'
+    </select>
+    <select id="queryRuleKey" parameterType="java.util.List" resultMap="BasisRuleResultMap">
+        SELECT business_id, sales_org, bu, customer
+        FROM acrc_form_rule_basis
+        WHERE (
+        <foreach collection="list" item="item" separator="OR">
+            (sales_org = #{item.salesOrg} AND bu = #{item.bu} AND customer = #{item.customer})
+        </foreach>
+        )
+        AND rule_status = 'A'
+    </select>
+
+    <select id="querySalesOrg" resultMap="BasisRuleResultMap">
+        SELECT DISTINCT t1.bukrs, t1.bukrs_txt, t1.sales_org, t1.sales_org_txt
+        FROM acrc_form_rule_contacts t2
+                 LEFT JOIN acrc_form_rule_basis t1 ON t1.business_id = t2.business_id
+        WHERE t2.contacts_emp_id = #{contactsEmpId}
+          AND t2.contacts_type = '1'
+          AND t1.rule_status = 'A'
+    </select>
+
+    <select id="getSaleOrgSysData" resultType="cn.wilmar.acrc.api.domain.AcrcFormRuleBasis">
+        select DISTINCT sales_org, sys_code from acrc_form_rule_basis where rule_status = 'A'
+    </select>
+
+    <select id="queryDirectOrgBuCustomerVO" resultMap="OrgBuCustomerVOResultMap">
+        SELECT DISTINCT t1.sales_org, t1.sales_org_txt, t1.bu, t1.bu_txt, t1.customer, t1.customer_txt
+        FROM acrc_form_rule_basis t1
+        WHERE t1.balance_account_type = '2'
+          AND t1.rule_status = 'A'
+    </select>
+</mapper>

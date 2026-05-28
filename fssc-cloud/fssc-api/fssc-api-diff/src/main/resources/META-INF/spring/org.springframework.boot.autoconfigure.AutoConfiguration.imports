@@ -1,0 +1,5 @@
+cn.wilmar.diff.api.factory.RemoteTallyFallbackFactory
+cn.wilmar.diff.api.factory.RemoteMatchFallbackFactory
+cn.wilmar.diff.api.factory.RemoteMrtlMapFallbackFactory
+cn.wilmar.diff.api.factory.RemoteSpreadFallbackFactory
+cn.wilmar.diff.api.factory.RemoteLoanItemFallbackFactory

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PositionUserMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PositionUser" id="PositionUserResult">
+        <result property="id"    column="id"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectPositionUserVo">
+        select id, user_code, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_position_user
+    </sql>
+
+    <select id="selectPositionUserList" parameterType="cn.wilmar.work.domain.PositionUser" resultMap="PositionUserResult">
+        <include refid="selectPositionUserVo"/>
+        <where>  
+            <if test="userCode != null  and userCode != ''"> and user_code like concat ('%', #{userCode}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectPositionUserById" parameterType="String" resultMap="PositionUserResult">
+        <include refid="selectPositionUserVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertPositionUser" parameterType="cn.wilmar.work.domain.PositionUser" useGeneratedKeys="true" keyProperty="id">
+        insert into work_position_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userCode != null">user_code,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userCode != null">#{userCode},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePositionUser" parameterType="cn.wilmar.work.domain.PositionUser">
+        update work_position_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userCode != null">user_code = #{userCode},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePositionUserById" parameterType="String">
+        delete from work_position_user where id = #{id}
+    </delete>
+
+    <delete id="deletePositionUserByIds" parameterType="String">
+        UPDATE work_position_user
+        SET is_deleted = 1
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="checkUserExists" resultType="java.lang.Integer">
+        SELECT EXISTS(
+            SELECT 1
+            FROM work_position_user
+            WHERE user_code = #{userCode}
+              AND is_deleted = 0
+        )
+    </select>
+
+    <select id="selectPositionUser" resultType="java.lang.String">
+        SELECT DISTINCT
+            wp.user_code
+        FROM
+            work_position_permit wp
+        INNER JOIN
+            work_position_desc wd
+            ON wp.post_desc = wd.post_desc
+        WHERE
+            wp.is_deleted = 0
+            AND wd.is_cfca = 1
+            AND wd.is_deleted = 0;
+    </select>
+
+    <select id="selectPositionUserNew" resultType="java.lang.String">
+        select user_code from work_position_user where is_deleted =0
+    </select>
+
+    <insert id="batchInsert">
+        INSERT INTO work_position_user
+        (user_code, create_by)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.userCode},#{item.createBy})
+        </foreach>
+    </insert>
+
+    <update id="batchDeleteByUserCodes">
+        UPDATE work_position_user
+        SET is_deleted = 1
+        WHERE user_code IN
+        <foreach collection="userCodes" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+    </update>
+</mapper>

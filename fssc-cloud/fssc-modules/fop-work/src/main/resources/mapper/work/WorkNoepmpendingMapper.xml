@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.WorkNoepmpendingMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.WorkNoepmpending" id="WorkNoepmpendingResult">
+        <result property="id"    column="id"    />
+        <result property="billno"    column="billno"    />
+        <result property="pendingday"    column="pendingday"    />
+        <result property="level"    column="level"    />
+        <result property="flowtype"    column="flowtype"    />
+        <result property="businesstype"    column="businesstype"    />
+        <result property="compayid"    column="compayid"    />
+        <result property="biller"    column="biller"    />
+        <result property="applydate"    column="applydate"    />
+        <result property="taskdate"    column="taskdate"    />
+        <result property="taskname"    column="taskname"    />
+        <result property="remark"    column="remark"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="tasktype"    column="tasktype"    />
+        <result property="ownerid"    column="ownerid"    />
+        <result property="ownerflag"    column="ownerflag"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="project"    column="project"    />
+        <result property="pstartime"    column="pstartime"    />
+        <result property="pendtime"    column="pendtime"    />
+        <result property="payee"    column="payee"    />
+        <result property="standard"    column="standard"    />
+        <result property="pendingType"    column="pending_type"    />
+    </resultMap>
+
+    <sql id="selectWorkNoepmpendingVo">
+        select id, billno, pendingday, level, flowtype, businesstype, compayid, biller, applydate, taskdate, taskname, remark, create_time, create_by, update_by, update_time, tasktype, ownerid, ownerflag, is_deleted, project, pstartime, pendtime, payee, standard, pending_type from work_noepmpending
+    </sql>
+
+    <select id="selectWorkNoepmpendingList" parameterType="cn.wilmar.work.domain.WorkNoepmpending" resultMap="WorkNoepmpendingResult">
+        <include refid="selectWorkNoepmpendingVo"/>
+        <where>
+            <if test="billno != null "> and billno like concat('%', #{billno}, '%')</if>
+            <if test="pendingday != null "> and pendingday = #{pendingday}</if>
+            <if test="level != null  and level != ''"> and level = #{level}</if>
+            <if test="flowtype != null  and flowtype != ''"> and flowtype like concat('%', #{flowtype}, '%')</if>
+            <if test="businesstype != null  and businesstype != ''"> and businesstype like concat('%', #{businesstype}, '%')</if>
+            <if test="compayid != null  and compayid != ''"> and compayid like concat('%', #{compayid}, '%')</if>
+            <if test="biller != null  and biller != ''"> and biller like concat('%', #{biller}, '%')</if>
+            <if test="applydate != null "> and applydate = #{applydate}</if>
+            <if test="taskdate != null "> and taskdate = #{taskdate}</if>
+            <if test="taskname != null  and taskname != ''"> and taskname like concat('%', #{taskname}, '%')</if>
+            <if test="tasktype != null  and tasktype != ''"> and tasktype = #{tasktype}</if>
+            <if test="ownerid != null  and ownerid != ''"> and ownerid = #{ownerid}</if>
+            <if test="ownerflag != null  and ownerflag != ''"> and ownerflag = #{ownerflag}</if>
+            <if test="project != null  and project != ''"> and project = #{project}</if>
+            <if test="pstartime != null "> and pstartime = #{pstartime}</if>
+            <if test="pendtime != null "> and pendtime = #{pendtime}</if>
+            <if test="payee != null  and payee != ''"> and payee like concat('%', #{payee}, '%')</if>
+            <if test="standard != null  and standard != ''"> and standard like concat('%', #{standard}, '%')</if>
+            <if test="pendingType != null  and pendingType != ''"> and pending_type = #{pendingType}</if>
+        </where>
+    </select>
+    
+    <select id="selectWorkNoepmpendingById" parameterType="Long" resultMap="WorkNoepmpendingResult">
+        <include refid="selectWorkNoepmpendingVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertWorkNoepmpending" parameterType="cn.wilmar.work.domain.WorkNoepmpending" useGeneratedKeys="true" keyProperty="id">
+        insert into work_noepmpending
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="billno != null">billno,</if>
+            <if test="pendingday != null">pendingday,</if>
+            <if test="level != null">level,</if>
+            <if test="flowtype != null">flowtype,</if>
+            <if test="businesstype != null">businesstype,</if>
+            <if test="compayid != null">compayid,</if>
+            <if test="biller != null">biller,</if>
+            <if test="applydate != null">applydate,</if>
+            <if test="taskdate != null">taskdate,</if>
+            <if test="taskname != null">taskname,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="tasktype != null">tasktype,</if>
+            <if test="ownerid != null">ownerid,</if>
+            <if test="ownerflag != null and ownerflag != ''">ownerflag,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="project != null">project,</if>
+            <if test="pstartime != null">pstartime,</if>
+            <if test="pendtime != null">pendtime,</if>
+            <if test="payee != null">payee,</if>
+            <if test="standard != null">standard,</if>
+            <if test="pendingType != null">pending_type,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="billno != null">#{billno},</if>
+            <if test="pendingday != null">#{pendingday},</if>
+            <if test="level != null">#{level},</if>
+            <if test="flowtype != null">#{flowtype},</if>
+            <if test="businesstype != null">#{businesstype},</if>
+            <if test="compayid != null">#{compayid},</if>
+            <if test="biller != null">#{biller},</if>
+            <if test="applydate != null">#{applydate},</if>
+            <if test="taskdate != null">#{taskdate},</if>
+            <if test="taskname != null">#{taskname},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="tasktype != null">#{tasktype},</if>
+            <if test="ownerid != null">#{ownerid},</if>
+            <if test="ownerflag != null and ownerflag != ''">#{ownerflag},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="project != null">#{project},</if>
+            <if test="pstartime != null">#{pstartime},</if>
+            <if test="pendtime != null">#{pendtime},</if>
+            <if test="payee != null">#{payee},</if>
+            <if test="standard != null">#{standard},</if>
+            <if test="pendingType != null">#{pendingType},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWorkNoepmpending" parameterType="cn.wilmar.work.domain.WorkNoepmpending">
+        update work_noepmpending
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="billno != null">billno = #{billno},</if>
+            <if test="pendingday != null">pendingday = #{pendingday},</if>
+            <if test="level != null">level = #{level},</if>
+            <if test="flowtype != null">flowtype = #{flowtype},</if>
+            <if test="businesstype != null">businesstype = #{businesstype},</if>
+            <if test="compayid != null">compayid = #{compayid},</if>
+            <if test="biller != null">biller = #{biller},</if>
+            <if test="applydate != null">applydate = #{applydate},</if>
+            <if test="taskdate != null">taskdate = #{taskdate},</if>
+            <if test="taskname != null">taskname = #{taskname},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="tasktype != null">tasktype = #{tasktype},</if>
+            <if test="ownerid != null">ownerid = #{ownerid},</if>
+            <if test="ownerflag != null and ownerflag != ''">ownerflag = #{ownerflag},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="project != null">project = #{project},</if>
+            <if test="pstartime != null">pstartime = #{pstartime},</if>
+            <if test="pendtime != null">pendtime = #{pendtime},</if>
+            <if test="payee != null">payee = #{payee},</if>
+            <if test="standard != null">standard = #{standard},</if>
+            <if test="pendingType != null">pending_type = #{pendingType},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWorkNoepmpendingById" parameterType="Long">
+        delete from work_noepmpending where id = #{id}
+    </delete>
+
+    <delete id="deleteWorkNoepmpendingByIds" parameterType="String">
+        delete from work_noepmpending where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

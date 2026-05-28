@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormSettlementReceiptReturnMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormSettlementReceiptReturn">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="pBusinessLineId" column="p_business_line_id" jdbcType="VARCHAR"/>
+            <result property="sSoldToCode" column="s_sold_to_code" jdbcType="VARCHAR"/>
+            <result property="sSoldToName" column="s_sold_to_name" jdbcType="VARCHAR"/>
+            <result property="sShipToCode" column="s_ship_to_code" jdbcType="VARCHAR"/>
+            <result property="sShipToName" column="s_ship_to_name" jdbcType="VARCHAR"/>
+            <result property="sCompanyCode" column="s_company_code" jdbcType="VARCHAR"/>
+            <result property="sCompanyName" column="s_company_name" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationCode" column="s_sales_organization_code" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationName" column="s_sales_organization_name" jdbcType="VARCHAR"/>
+            <result property="lineNo" column="line_no" jdbcType="VARCHAR"/>
+            <result property="regionCode" column="region_code" jdbcType="VARCHAR"/>
+            <result property="regionName" column="region_name" jdbcType="VARCHAR"/>
+            <result property="lastSettlementDate" column="last_settlement_date" jdbcType="TIMESTAMP"/>
+            <result property="settlementDate" column="settlement_date" jdbcType="TIMESTAMP"/>
+            <result property="settlementSubNo" column="settlement_sub_no" jdbcType="VARCHAR"/>
+            <result property="pDataLineMd5" column="p_data_line_md5" jdbcType="VARCHAR"/>
+            <result property="pDeleteFlag" column="p_delete_flag" jdbcType="TINYINT"/>
+            <result property="documentType" column="document_type" jdbcType="VARCHAR"/>
+            <result property="documentTypeName" column="document_type_name" jdbcType="VARCHAR"/>
+            <result property="documentNo" column="document_no" jdbcType="VARCHAR"/>
+            <result property="manualDocumentNo" column="manual_document_no" jdbcType="VARCHAR"/>
+            <result property="refPoNo" column="ref_po_no" jdbcType="VARCHAR"/>
+            <result property="deliveryDocNo" column="delivery_doc_no" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreCode" column="purchase_store_code" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreGln" column="purchase_store_gln" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreName" column="purchase_store_name" jdbcType="VARCHAR"/>
+            <result property="logisticsMode" column="logistics_mode" jdbcType="VARCHAR"/>
+            <result property="totalQty" column="total_qty" jdbcType="DECIMAL"/>
+            <result property="poDate" column="po_date" jdbcType="TIMESTAMP"/>
+            <result property="documentDate" column="document_date" jdbcType="TIMESTAMP"/>
+            <result property="deductAmt" column="deduct_amt" jdbcType="DECIMAL"/>
+            <result property="deductAmtWithoutTax" column="deduct_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="totalAmtWithoutTax" column="total_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="taxAmt" column="tax_amt" jdbcType="DECIMAL"/>
+            <result property="totalAmtWithTax" column="total_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="salesAmtWithTax" column="sales_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="salesAmtWithoutTax" column="sales_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="disRate" column="dis_rate" jdbcType="DECIMAL"/>
+            <result property="taxRate" column="tax_rate" jdbcType="DECIMAL"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="settlementDueDate" column="settlement_due_date" jdbcType="TIMESTAMP"/>
+            <result property="settlementAmtWithTax" column="settlement_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="settlementAmtWithoutTax" column="settlement_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="sellerCode" column="seller_code" jdbcType="VARCHAR"/>
+            <result property="sellerName" column="seller_name" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,p_business_line_id,
+        s_sold_to_code,s_sold_to_name,s_ship_to_code,
+        s_ship_to_name,s_company_code,s_company_name,
+        s_sales_organization_code,s_sales_organization_name,line_no,
+        region_code,region_name,last_settlement_date,
+        settlement_date,settlement_sub_no,p_data_line_md5,
+        p_delete_flag,document_type,document_type_name,
+        document_no,manual_document_no,ref_po_no,
+        delivery_doc_no,purchase_store_code,purchase_store_gln,
+        purchase_store_name,logistics_mode,total_qty,
+        po_date,document_date,deduct_amt,
+        deduct_amt_without_tax,total_amt_without_tax,tax_amt,
+        total_amt_with_tax,sales_amt_with_tax,sales_amt_without_tax,
+        dis_rate,tax_rate,remark,
+        settlement_due_date,settlement_amt_with_tax,settlement_amt_without_tax,
+        seller_code,seller_name,create_by,
+        create_time,update_by,update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_settlement_receipt_return(
+        p_business_id,p_business_line_id,
+        s_sold_to_code,s_sold_to_name,s_ship_to_code,
+        s_ship_to_name,s_company_code,s_company_name,
+        s_sales_organization_code,s_sales_organization_name,line_no,
+        region_code,region_name,last_settlement_date,
+        settlement_date,settlement_sub_no,p_data_line_md5,
+        p_delete_flag,document_type,document_type_name,
+        document_no,manual_document_no,ref_po_no,
+        delivery_doc_no,purchase_store_code,purchase_store_gln,
+        purchase_store_name,logistics_mode,total_qty,
+        po_date,document_date,deduct_amt,
+        deduct_amt_without_tax,total_amt_without_tax,tax_amt,
+        total_amt_with_tax,sales_amt_with_tax,sales_amt_without_tax,
+        dis_rate,tax_rate,remark,
+        settlement_due_date,settlement_amt_with_tax,settlement_amt_without_tax,
+        seller_code,seller_name,create_by,
+        create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.pBusinessLineId},
+            #{item.sSoldToCode},
+            #{item.sSoldToName},
+            #{item.sShipToCode},
+            #{item.sShipToName},
+            #{item.sCompanyCode},
+            #{item.sCompanyName},
+            #{item.sSalesOrganizationCode},
+            #{item.sSalesOrganizationName},
+            #{item.lineNo},
+            #{item.regionCode},
+            #{item.regionName},
+            #{item.lastSettlementDate},
+            #{item.settlementDate},
+            #{item.settlementSubNo},
+            #{item.pDataLineMd5},
+            #{item.pDeleteFlag},
+            #{item.documentType},
+            #{item.documentTypeName},
+            #{item.documentNo},
+            #{item.manualDocumentNo},
+            #{item.refPoNo},
+            #{item.deliveryDocNo},
+            #{item.purchaseStoreCode},
+            #{item.purchaseStoreGln},
+            #{item.purchaseStoreName},
+            #{item.logisticsMode},
+            #{item.totalQty},
+            #{item.poDate},
+            #{item.documentDate},
+            #{item.deductAmt},
+            #{item.deductAmtWithoutTax},
+            #{item.totalAmtWithoutTax},
+            #{item.taxAmt},
+            #{item.totalAmtWithTax},
+            #{item.salesAmtWithTax},
+            #{item.salesAmtWithoutTax},
+            #{item.disRate},
+            #{item.taxRate},
+            #{item.remark},
+            #{item.settlementDueDate},
+            #{item.settlementAmtWithTax},
+            #{item.settlementAmtWithoutTax},
+            #{item.sellerCode},
+            #{item.sellerName},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        p_business_line_id = values(p_business_line_id),
+        s_sold_to_code = values(s_sold_to_code),
+        s_sold_to_name = values(s_sold_to_name),
+        s_ship_to_code = values(s_ship_to_code),
+        s_ship_to_name = values(s_ship_to_name),
+        s_company_code = values(s_company_code),
+        s_company_name = values(s_company_name),
+        s_sales_organization_code = values(s_sales_organization_code),
+        s_sales_organization_name = values(s_sales_organization_name),
+        line_no = values(line_no),
+        region_code = values(region_code),
+        region_name = values(region_name),
+        last_settlement_date = values(last_settlement_date),
+        settlement_date = values(settlement_date),
+        settlement_sub_no = values(settlement_sub_no),
+        p_data_line_md5 = values(p_data_line_md5),
+        p_delete_flag = values(p_delete_flag),
+        document_type = values(document_type),
+        document_type_name = values(document_type_name),
+        document_no = values(document_no),
+        manual_document_no = values(manual_document_no),
+        ref_po_no = values(ref_po_no),
+        delivery_doc_no = values(delivery_doc_no),
+        purchase_store_code = values(purchase_store_code),
+        purchase_store_gln = values(purchase_store_gln),
+        purchase_store_name = values(purchase_store_name),
+        logistics_mode = values(logistics_mode),
+        total_qty = values(total_qty),
+        po_date = values(po_date),
+        document_date = values(document_date),
+        deduct_amt = values(deduct_amt),
+        deduct_amt_without_tax = values(deduct_amt_without_tax),
+        total_amt_without_tax = values(total_amt_without_tax),
+        tax_amt = values(tax_amt),
+        total_amt_with_tax = values(total_amt_with_tax),
+        sales_amt_with_tax = values(sales_amt_with_tax),
+        sales_amt_without_tax = values(sales_amt_without_tax),
+        dis_rate = values(dis_rate),
+        tax_rate = values(tax_rate),
+        remark = values(remark),
+        settlement_due_date = values(settlement_due_date),
+        settlement_amt_with_tax = values(settlement_amt_with_tax),
+        settlement_amt_without_tax = values(settlement_amt_without_tax),
+        seller_code = values(seller_code),
+        seller_name = values(seller_name),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

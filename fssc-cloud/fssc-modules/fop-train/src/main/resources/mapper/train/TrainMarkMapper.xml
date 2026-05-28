@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainMarkMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.TrainMark" id="TrainMarkResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="mydept"    column="mydept"    />
+        <result property="myteam"    column="myteam"    />
+        <result property="datetime"    column="datetime"    />
+        <result property="type"    column="type"    />
+        <result property="mark"    column="mark"    />
+        <result property="bigType"    column="big_type"    />
+        <result property="smallType"    column="small_type"    />
+        <result property="detail"    column="detail"    />
+        <result property="person"    column="person"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <resultMap type="java.util.HashMap" id="reslus">
+        <result property="new_mark"    column="new_mark"    />
+        <result property="old_mark"    column="old_mark"    />
+        <result property="total_mark"    column="total_mark"    />
+    </resultMap>
+
+    <sql id="selectTrainMarkVo">
+        select tm.id, tm.user_id, tm.dept_id, tm.user_name, tm.mydept, tm.myteam, tm.datetime, tm.type, tm.mark, tm.big_type, tm.small_type, tm.detail, tm.person, tm.create_by, tm.create_time, tm.update_by, tm.update_time, tm.remark, tm.is_deleted, tm.version
+        from train_mark tm
+    </sql>
+
+    <select id="getMark" parameterType="String" resultMap="reslus">
+        SELECT
+            SUM(CASE WHEN `type` = '1' THEN mark ELSE 0 END) AS new_mark,
+            SUM(CASE WHEN `type` = '2' THEN mark ELSE 0 END) AS old_mark,
+            (SUM(CASE WHEN `type` = '1' THEN mark ELSE 0 END) - SUM(CASE WHEN `type` = '2' THEN mark ELSE 0 END)) AS total_mark
+        FROM
+             train_mark
+        WHERE
+            user_name = #{nickName} and is_deleted='0';
+    </select>
+
+    <select id="selectTrainMarkList" parameterType="cn.wilmar.train.domain.TrainMark" resultMap="TrainMarkResult">
+       select * FROM (
+        <include refid="selectTrainMarkVo"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = tm.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = tm.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = tm.user_id
+        where tm.is_deleted='0'
+            <if test="trainMark.userName != null  and trainMark.userName != ''"> and tm.user_name like concat('%', #{trainMark.userName}, '%')</if>
+            <if test="trainMark.params.beginDatetime != null and trainMark.params.beginDatetime != '' and trainMark.params.endDatetime != null and trainMark.params.endDatetime != ''"> and tm.datetime between #{trainMark.params.beginDatetime} and #{trainMark.params.endDatetime}</if>
+            <if test="trainMark.type != null  and trainMark.type != ''"> and tm.type = #{trainMark.type}</if>
+            <if test="trainMark.bigType != null  and trainMark.bigType != ''"> and tm.big_type = #{trainMark.bigType}</if>
+            <if test="trainMark.smallType != null  and trainMark.smallType != ''"> and tm.small_type = #{trainMark.smallType}</if>
+            <if test="trainMark.deptList != null  and trainMark.deptList.size() > 0">
+                and tm.dept_id IN
+                <foreach collection="trainMark.deptList" item="dept_id" separator="," open="(" close=")">
+                    #{dept_id}
+                </foreach>
+            </if>
+        ${trainMark.params.fopDataScope}
+        ) AS t group by t.id
+        <if test="trainMark.datetimeSort != null  and trainMark.datetimeSort != ''">
+            order by tm.datetime
+            <choose>
+                <!-- 仅允许 asc/desc 排序方向（不区分大小写） -->
+                <when test="trainMark.datetimeSort == 'asc' or trainMark.datetimeSort == 'ASC'">asc</when>
+                <when test="trainMark.datetimeSort == 'desc' or trainMark.datetimeSort == 'DESC'">desc</when>
+                <!-- 非法值默认按升序排序 -->
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+    </select>
+    
+    <select id="selectTrainMarkById" parameterType="String" resultMap="TrainMarkResult">
+        <include refid="selectTrainMarkVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTrainMark" parameterType="cn.wilmar.train.domain.TrainMark" useGeneratedKeys="true" keyProperty="id">
+        insert into train_mark
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="mydept != null">mydept,</if>
+            <if test="myteam != null">myteam,</if>
+            <if test="datetime != null">datetime,</if>
+            <if test="type != null">type,</if>
+            <if test="mark != null">mark,</if>
+            <if test="bigType != null">big_type,</if>
+            <if test="smallType != null">small_type,</if>
+            <if test="detail != null">detail,</if>
+            <if test="person != null">person,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="mydept != null">#{mydept},</if>
+            <if test="myteam != null">#{myteam},</if>
+            <if test="datetime != null">#{datetime},</if>
+            <if test="type != null">#{type},</if>
+            <if test="mark != null">#{mark},</if>
+            <if test="bigType != null">#{bigType},</if>
+            <if test="smallType != null">#{smallType},</if>
+            <if test="detail != null">#{detail},</if>
+            <if test="person != null">#{person},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTrainMark" parameterType="cn.wilmar.train.domain.TrainMark">
+        update train_mark
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="mydept != null">mydept = #{mydept},</if>
+            <if test="myteam != null">myteam = #{myteam},</if>
+            <if test="datetime != null">datetime = #{datetime},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="mark != null">mark = #{mark},</if>
+            <if test="bigType != null">big_type = #{bigType},</if>
+            <if test="smallType != null">small_type = #{smallType},</if>
+            <if test="detail != null">detail = #{detail},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="person != null">person = #{person},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTrainMarkById" parameterType="Long">
+        delete from train_mark where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainMarkByIds" parameterType="String">
+        delete from train_mark where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

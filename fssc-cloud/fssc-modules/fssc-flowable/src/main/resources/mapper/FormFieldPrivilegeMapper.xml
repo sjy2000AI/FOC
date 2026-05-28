@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.flowable.mapper.FormFieldPrivilegeMapper">
+
+    <resultMap id="FormFieldPrivilegeResultMap" type="cn.wilmar.flowable.domain.FormFieldPrivilege">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="formId" column="form_id" jdbcType="INTEGER"/>
+        <result property="flowDefId" column="flow_def_id" jdbcType="VARCHAR"/>
+        <result property="taskNodeId" column="task_node_id" jdbcType="VARCHAR"/>
+        <result property="taskNodeName" column="task_node_name" jdbcType="VARCHAR"/>
+        <result property="formConfig" column="form_config" jdbcType="OTHER"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="FormFieldPrivilegeSelectList">
+        select id,
+               form_id,
+               flow_def_id,
+               task_node_id,
+               task_node_name,
+               form_config,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from form_field_privilege
+    </sql>
+</mapper>

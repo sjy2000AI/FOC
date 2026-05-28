@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentAuditResultHeaderMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumentAuditResultHeader" id="DocumentAuditResultHeaderResult">
+        <result property="id"    column="id"    />
+        <result property="documentId"    column="document_id"    />
+        <result property="companyCode"    column="company_code"    />
+        <result property="department"    column="department"    />
+        <result property="businessType"    column="business_type"    />
+        <result property="costCenter"    column="cost_center"    />
+        <result property="createAt"    column="create_at"    />
+        <result property="businessId"    column="business_id"    />
+        <result property="createByAudit"    column="create_by_audit"    />
+        <result property="applicant"    column="applicant"    />
+        <result property="applicantLevel"    column="applicant_level"    />
+        <result property="createByContact"    column="create_by_contact"    />
+        <result property="verificationAmount"    column="verification_amount"    />
+        <result property="documentDesc"    column="document_desc"    />
+        <result property="paymentAmount"    column="payment_amount"    />
+        <result property="currency"    column="currency"    />
+        <result property="attachmentPages"    column="attachment_pages"    />
+        <result property="invoiceAmount"    column="invoice_amount"    />
+        <result property="deductionAmount"    column="deduction_amount"    />
+        <result property="suspenseAmount"    column="suspense_amount"    />
+        <result property="paymentMethod"    column="payment_method"    />
+        <result property="expectPayDate"    column="expect_pay_date"    />
+        <result property="reservedDeposit"    column="reserved_deposit"    />
+        <result property="depositDueDate"    column="deposit_due_date"    />
+        <result property="deductGsAmount"    column="deduct_gs_amount"    />
+        <result property="contractNo"    column="contract_no"    />
+        <result property="businessIdOa"    column="business_id_oa"    />
+        <result property="businessLine"    column="business_line"    />
+        <result property="overDue"    column="over_due"    />
+        <result property="advLimit"    column="adv_limit"    />
+        <result property="createByEmail"    column="create_by_email"    />
+        <result property="reconYear"    column="recon_year"    />
+        <result property="reconMonth"    column="recon_month"    />
+        <result property="amount"    column="amount"    />
+        <result property="payComNum"    column="pay_com_num"    />
+        <result property="vendorTxt"    column="vendor_txt"    />
+        <result property="bank"    column="bank"    />
+        <result property="cnaps"    column="cnaps"    />
+        <result property="accountName"    column="account_name"    />
+        <result property="account"    column="account"    />
+        <result property="accountGroup"    column="account_group"    />
+        <result property="bankComments"    column="bank_comments"    />
+        <result property="actvApplyNo"    column="actv_apply_no"    />
+        <result property="actvRectAmount"    column="actv_rect_amount"    />
+        <result property="actvBudgetAmount"    column="actv_budget_amount"    />
+        <result property="rectApplyNo"    column="rect_apply_no"    />
+        <result property="reimbAmount"    column="reimb_amount"    />
+        <result property="hasComplianceInvoice"    column="has_compliance_invoice"    />
+        <result property="virtualInvoiceTaxAmount"    column="virtual_invoice_tax_amount"    />
+        <result property="actvSummary"    column="actv_summary"    />
+        <result property="resourceRepFlag"    column="resource_rep_flag"    />
+        <result property="paymentTxt"    column="payment_txt"    />
+        <result property="propPlanApplyNo"    column="prop_plan_apply_no"    />
+        <result property="prepayAmount"    column="prepay_amount"    />
+        <result property="prepayReimbAmount"    column="prepay_reimb_amount"    />
+        <result property="verAmount"    column="ver_amount"    />
+        <result property="personalIncomeTaxAmount"    column="personal_income_tax_amount"    />
+        <result property="isContractExpe"    column="is_contract_expe"    />
+        <result property="deductAmount"    column="deduct_amount"    />
+        <result property="payAmount"    column="pay_amount"    />
+        <result property="expenseType"    column="expense_type"    />
+        <result property="applyPayAmt"    column="apply_pay_amt"    />
+        <result property="alreadyAmt"    column="already_amt"    />
+        <result property="currentPayAmt"    column="current_pay_amt"    />
+        <result property="isUsedFw"    column="is_used_fw"    />
+        <result property="salesCategoryId"    column="sales_category_id"    />
+        <result property="checkAmount"    column="check_amount"    />
+        <result property="canpayAmount"    column="canpay_amount"    />
+        <result property="woPrepayAmount"    column="wo_prepay_amount"    />
+        <result property="undtkAmountA"    column="undtk_amount_a"    />
+        <result property="undtkAmountB"    column="undtk_amount_b"    />
+        <result property="undtkTaxAmountA"    column="undtk_tax_amount_a"    />
+        <result property="budgetCost"    column="budget_cost"    />
+        <result property="year"    column="year"    />
+        <result property="month"    column="month"    />
+        <result property="thisMInssueAmount"    column="this_m_inssue_amount"    />
+        <result property="kmisPrePayNo"    column="kmis_pre_pay_no"    />
+        <result property="kschl"    column="kschl"    />
+        <result property="vendor"    column="vendor"    />
+        <result property="expectPayAmount"    column="expect_pay_amount"    />
+        <result property="outstandAmount"    column="outstand_amount"    />
+        <result property="poPropertyTxt"    column="po_property_txt"    />
+        <result property="tradePropertyTxt"    column="trade_property_txt"    />
+        <result property="costType"    column="cost_type"    />
+        <result property="invoiceVendorContact"    column="invoice_vendor_contact"    />
+        <result property="acctdate"    column="acctdate"    />
+        <result property="payTotalAmount"    column="pay_total_amount"    />
+        <result property="laborSysId"    column="labor_sys_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectDocumentAuditResultHeaderVo">
+        select id, document_id, company_code, department, business_type, cost_center, create_at, business_id, create_by_audit, applicant, applicant_level, create_by_contact, verification_amount, document_desc, payment_amount, currency, attachment_pages, invoice_amount, deduction_amount, suspense_amount, payment_method, expect_pay_date, reserved_deposit, deposit_due_date, deduct_gs_amount, contract_no, business_id_oa, business_line, over_due, adv_limit, create_by_email, recon_year, recon_month, amount, pay_com_num, vendor_txt, bank, cnaps, account_name, account, account_group, bank_comments, actv_apply_no, actv_rect_amount, actv_budget_amount, rect_apply_no, reimb_amount, has_compliance_invoice, virtual_invoice_tax_amount, actv_summary, resource_rep_flag, payment_txt, prop_plan_apply_no, prepay_amount, prepay_reimb_amount, ver_amount, personal_income_tax_amount, is_contract_expe, deduct_amount, pay_amount, expense_type, apply_pay_amt, already_amt, current_pay_amt, is_used_fw, sales_category_id, check_amount, canpay_amount, wo_prepay_amount, undtk_amount_a, undtk_amount_b, undtk_tax_amount_a, budget_cost, year, month, this_m_inssue_amount, kmis_pre_pay_no, kschl, vendor, expect_pay_amount, outstand_amount, po_property_txt, trade_property_txt, cost_type, invoice_vendor_contact, acctdate, pay_total_amount, labor_sys_id, create_by, create_time, update_by, update_time, remark, is_deleted from work_document_audit_result_header
+    </sql>
+
+    <select id="selectDocumentAuditResultHeaderList" parameterType="cn.wilmar.work.domain.DocumentAuditResultHeader" resultMap="DocumentAuditResultHeaderResult">
+        <include refid="selectDocumentAuditResultHeaderVo"/>
+        <where>  
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="companyCode != null  and companyCode != ''"> and company_code = #{companyCode}</if>
+            <if test="department != null  and department != ''"> and department = #{department}</if>
+            <if test="businessType != null  and businessType != ''"> and business_type = #{businessType}</if>
+            <if test="costCenter != null  and costCenter != ''"> and cost_center = #{costCenter}</if>
+            <if test="createAt != null "> and create_at = #{createAt}</if>
+            <if test="businessId != null  and businessId != ''"> and business_id = #{businessId}</if>
+            <if test="createByAudit != null  and createByAudit != ''"> and create_by_audit = #{createByAudit}</if>
+            <if test="applicant != null  and applicant != ''"> and applicant = #{applicant}</if>
+            <if test="applicantLevel != null  and applicantLevel != ''"> and applicant_level = #{applicantLevel}</if>
+            <if test="createByContact != null  and createByContact != ''"> and create_by_contact = #{createByContact}</if>
+            <if test="verificationAmount != null "> and verification_amount = #{verificationAmount}</if>
+            <if test="documentDesc != null  and documentDesc != ''"> and document_desc = #{documentDesc}</if>
+            <if test="paymentAmount != null "> and payment_amount = #{paymentAmount}</if>
+            <if test="currency != null  and currency != ''"> and currency = #{currency}</if>
+            <if test="attachmentPages != null  and attachmentPages != ''"> and attachment_pages = #{attachmentPages}</if>
+            <if test="invoiceAmount != null "> and invoice_amount = #{invoiceAmount}</if>
+            <if test="deductionAmount != null "> and deduction_amount = #{deductionAmount}</if>
+            <if test="suspenseAmount != null "> and suspense_amount = #{suspenseAmount}</if>
+            <if test="paymentMethod != null  and paymentMethod != ''"> and payment_method = #{paymentMethod}</if>
+            <if test="expectPayDate != null "> and expect_pay_date = #{expectPayDate}</if>
+            <if test="reservedDeposit != null "> and reserved_deposit = #{reservedDeposit}</if>
+            <if test="depositDueDate != null "> and deposit_due_date = #{depositDueDate}</if>
+            <if test="deductGsAmount != null "> and deduct_gs_amount = #{deductGsAmount}</if>
+            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
+            <if test="businessIdOa != null  and businessIdOa != ''"> and business_id_oa = #{businessIdOa}</if>
+            <if test="businessLine != null  and businessLine != ''"> and business_line = #{businessLine}</if>
+            <if test="overDue != null  and overDue != ''"> and over_due = #{overDue}</if>
+            <if test="advLimit != null "> and adv_limit = #{advLimit}</if>
+            <if test="createByEmail != null  and createByEmail != ''"> and create_by_email = #{createByEmail}</if>
+            <if test="reconYear != null  and reconYear != ''"> and recon_year = #{reconYear}</if>
+            <if test="reconMonth != null  and reconMonth != ''"> and recon_month = #{reconMonth}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="payComNum != null "> and pay_com_num = #{payComNum}</if>
+            <if test="vendorTxt != null  and vendorTxt != ''"> and vendor_txt = #{vendorTxt}</if>
+            <if test="bank != null  and bank != ''"> and bank = #{bank}</if>
+            <if test="cnaps != null  and cnaps != ''"> and cnaps = #{cnaps}</if>
+            <if test="accountName != null  and accountName != ''"> and account_name like concat('%', #{accountName}, '%')</if>
+            <if test="account != null  and account != ''"> and account = #{account}</if>
+            <if test="accountGroup != null  and accountGroup != ''"> and account_group = #{accountGroup}</if>
+            <if test="bankComments != null  and bankComments != ''"> and bank_comments = #{bankComments}</if>
+            <if test="actvApplyNo != null  and actvApplyNo != ''"> and actv_apply_no = #{actvApplyNo}</if>
+            <if test="actvRectAmount != null "> and actv_rect_amount = #{actvRectAmount}</if>
+            <if test="actvBudgetAmount != null "> and actv_budget_amount = #{actvBudgetAmount}</if>
+            <if test="rectApplyNo != null  and rectApplyNo != ''"> and rect_apply_no = #{rectApplyNo}</if>
+            <if test="reimbAmount != null "> and reimb_amount = #{reimbAmount}</if>
+            <if test="hasComplianceInvoice != null  and hasComplianceInvoice != ''"> and has_compliance_invoice = #{hasComplianceInvoice}</if>
+            <if test="virtualInvoiceTaxAmount != null "> and virtual_invoice_tax_amount = #{virtualInvoiceTaxAmount}</if>
+            <if test="actvSummary != null  and actvSummary != ''"> and actv_summary = #{actvSummary}</if>
+            <if test="resourceRepFlag != null  and resourceRepFlag != ''"> and resource_rep_flag = #{resourceRepFlag}</if>
+            <if test="paymentTxt != null  and paymentTxt != ''"> and payment_txt = #{paymentTxt}</if>
+            <if test="propPlanApplyNo != null  and propPlanApplyNo != ''"> and prop_plan_apply_no = #{propPlanApplyNo}</if>
+            <if test="prepayAmount != null "> and prepay_amount = #{prepayAmount}</if>
+            <if test="prepayReimbAmount != null "> and prepay_reimb_amount = #{prepayReimbAmount}</if>
+            <if test="verAmount != null "> and ver_amount = #{verAmount}</if>
+            <if test="personalIncomeTaxAmount != null "> and personal_income_tax_amount = #{personalIncomeTaxAmount}</if>
+            <if test="isContractExpe != null  and isContractExpe != ''"> and is_contract_expe = #{isContractExpe}</if>
+            <if test="deductAmount != null "> and deduct_amount = #{deductAmount}</if>
+            <if test="payAmount != null "> and pay_amount = #{payAmount}</if>
+            <if test="expenseType != null  and expenseType != ''"> and expense_type = #{expenseType}</if>
+            <if test="applyPayAmt != null "> and apply_pay_amt = #{applyPayAmt}</if>
+            <if test="alreadyAmt != null "> and already_amt = #{alreadyAmt}</if>
+            <if test="currentPayAmt != null "> and current_pay_amt = #{currentPayAmt}</if>
+            <if test="isUsedFw != null  and isUsedFw != ''"> and is_used_fw = #{isUsedFw}</if>
+            <if test="salesCategoryId != null  and salesCategoryId != ''"> and sales_category_id = #{salesCategoryId}</if>
+            <if test="checkAmount != null "> and check_amount = #{checkAmount}</if>
+            <if test="canpayAmount != null "> and canpay_amount = #{canpayAmount}</if>
+            <if test="woPrepayAmount != null "> and wo_prepay_amount = #{woPrepayAmount}</if>
+            <if test="undtkAmountA != null "> and undtk_amount_a = #{undtkAmountA}</if>
+            <if test="undtkAmountB != null "> and undtk_amount_b = #{undtkAmountB}</if>
+            <if test="undtkTaxAmountA != null "> and undtk_tax_amount_a = #{undtkTaxAmountA}</if>
+            <if test="budgetCost != null  and budgetCost != ''"> and budget_cost = #{budgetCost}</if>
+            <if test="year != null  and year != ''"> and year = #{year}</if>
+            <if test="month != null  and month != ''"> and month = #{month}</if>
+            <if test="thisMInssueAmount != null "> and this_m_inssue_amount = #{thisMInssueAmount}</if>
+            <if test="kmisPrePayNo != null  and kmisPrePayNo != ''"> and kmis_pre_pay_no = #{kmisPrePayNo}</if>
+            <if test="kschl != null  and kschl != ''"> and kschl = #{kschl}</if>
+            <if test="vendor != null  and vendor != ''"> and vendor = #{vendor}</if>
+            <if test="expectPayAmount != null "> and expect_pay_amount = #{expectPayAmount}</if>
+            <if test="outstandAmount != null "> and outstand_amount = #{outstandAmount}</if>
+            <if test="poPropertyTxt != null  and poPropertyTxt != ''"> and po_property_txt = #{poPropertyTxt}</if>
+            <if test="tradePropertyTxt != null  and tradePropertyTxt != ''"> and trade_property_txt = #{tradePropertyTxt}</if>
+            <if test="costType != null  and costType != ''"> and cost_type = #{costType}</if>
+            <if test="invoiceVendorContact != null  and invoiceVendorContact != ''"> and invoice_vendor_contact = #{invoiceVendorContact}</if>
+            <if test="acctdate != null "> and acctdate = #{acctdate}</if>
+            <if test="payTotalAmount != null "> and pay_total_amount = #{payTotalAmount}</if>
+            <if test="laborSysId != null  and laborSysId != ''"> and labor_sys_id = #{laborSysId}</if>
+            <if test="true"> and is_deleted = 0</if>
+            </where>
+    </select>
+    
+    <select id="selectDocumentAuditResultHeaderById" parameterType="String" resultMap="DocumentAuditResultHeaderResult">
+        <include refid="selectDocumentAuditResultHeaderVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectDocumentAuditResultHeaderCount" resultType="java.lang.Long">
+        select count(0) from work_document_audit_result_header
+        <where>
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="companyCode != null  and companyCode != ''"> and company_code = #{companyCode}</if>
+            <if test="department != null  and department != ''"> and department = #{department}</if>
+            <if test="businessType != null  and businessType != ''"> and business_type = #{businessType}</if>
+            <if test="costCenter != null  and costCenter != ''"> and cost_center = #{costCenter}</if>
+            <if test="createAt != null "> and create_at = #{createAt}</if>
+            <if test="businessId != null  and businessId != ''"> and business_id = #{businessId}</if>
+            <if test="createByAudit != null  and createByAudit != ''"> and create_by_audit = #{createByAudit}</if>
+            <if test="applicant != null  and applicant != ''"> and applicant = #{applicant}</if>
+            <if test="applicantLevel != null  and applicantLevel != ''"> and applicant_level = #{applicantLevel}</if>
+            <if test="createByContact != null  and createByContact != ''"> and create_by_contact = #{createByContact}</if>
+            <if test="verificationAmount != null "> and verification_amount = #{verificationAmount}</if>
+            <if test="documentDesc != null  and documentDesc != ''"> and document_desc = #{documentDesc}</if>
+            <if test="paymentAmount != null "> and payment_amount = #{paymentAmount}</if>
+            <if test="currency != null  and currency != ''"> and currency = #{currency}</if>
+            <if test="attachmentPages != null  and attachmentPages != ''"> and attachment_pages = #{attachmentPages}</if>
+            <if test="invoiceAmount != null "> and invoice_amount = #{invoiceAmount}</if>
+            <if test="deductionAmount != null "> and deduction_amount = #{deductionAmount}</if>
+            <if test="suspenseAmount != null "> and suspense_amount = #{suspenseAmount}</if>
+            <if test="paymentMethod != null  and paymentMethod != ''"> and payment_method = #{paymentMethod}</if>
+            <if test="expectPayDate != null "> and expect_pay_date = #{expectPayDate}</if>
+            <if test="reservedDeposit != null "> and reserved_deposit = #{reservedDeposit}</if>
+            <if test="depositDueDate != null "> and deposit_due_date = #{depositDueDate}</if>
+            <if test="deductGsAmount != null "> and deduct_gs_amount = #{deductGsAmount}</if>
+            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
+            <if test="businessIdOa != null  and businessIdOa != ''"> and business_id_oa = #{businessIdOa}</if>
+            <if test="businessLine != null  and businessLine != ''"> and business_line = #{businessLine}</if>
+            <if test="overDue != null  and overDue != ''"> and over_due = #{overDue}</if>
+            <if test="advLimit != null "> and adv_limit = #{advLimit}</if>
+            <if test="createByEmail != null  and createByEmail != ''"> and create_by_email = #{createByEmail}</if>
+            <if test="reconYear != null  and reconYear != ''"> and recon_year = #{reconYear}</if>
+            <if test="reconMonth != null  and reconMonth != ''"> and recon_month = #{reconMonth}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="payComNum != null "> and pay_com_num = #{payComNum}</if>
+            <if test="vendorTxt != null  and vendorTxt != ''"> and vendor_txt = #{vendorTxt}</if>
+            <if test="bank != null  and bank != ''"> and bank = #{bank}</if>
+            <if test="cnaps != null  and cnaps != ''"> and cnaps = #{cnaps}</if>
+            <if test="accountName != null  and accountName != ''"> and account_name like concat('%', #{accountName}, '%')</if>
+            <if test="account != null  and account != ''"> and account = #{account}</if>
+            <if test="accountGroup != null  and accountGroup != ''"> and account_group = #{accountGroup}</if>
+            <if test="bankComments != null  and bankComments != ''"> and bank_comments = #{bankComments}</if>
+            <if test="actvApplyNo != null  and actvApplyNo != ''"> and actv_apply_no = #{actvApplyNo}</if>
+            <if test="actvRectAmount != null "> and actv_rect_amount = #{actvRectAmount}</if>
+            <if test="actvBudgetAmount != null "> and actv_budget_amount = #{actvBudgetAmount}</if>
+            <if test="rectApplyNo != null  and rectApplyNo != ''"> and rect_apply_no = #{rectApplyNo}</if>
+            <if test="reimbAmount != null "> and reimb_amount = #{reimbAmount}</if>
+            <if test="hasComplianceInvoice != null  and hasComplianceInvoice != ''"> and has_compliance_invoice = #{hasComplianceInvoice}</if>
+            <if test="virtualInvoiceTaxAmount != null "> and virtual_invoice_tax_amount = #{virtualInvoiceTaxAmount}</if>
+            <if test="actvSummary != null  and actvSummary != ''"> and actv_summary = #{actvSummary}</if>
+            <if test="resourceRepFlag != null  and resourceRepFlag != ''"> and resource_rep_flag = #{resourceRepFlag}</if>
+            <if test="paymentTxt != null  and paymentTxt != ''"> and payment_txt = #{paymentTxt}</if>
+            <if test="propPlanApplyNo != null  and propPlanApplyNo != ''"> and prop_plan_apply_no = #{propPlanApplyNo}</if>
+            <if test="prepayAmount != null "> and prepay_amount = #{prepayAmount}</if>
+            <if test="prepayReimbAmount != null "> and prepay_reimb_amount = #{prepayReimbAmount}</if>
+            <if test="verAmount != null "> and ver_amount = #{verAmount}</if>
+            <if test="personalIncomeTaxAmount != null "> and personal_income_tax_amount = #{personalIncomeTaxAmount}</if>
+            <if test="isContractExpe != null  and isContractExpe != ''"> and is_contract_expe = #{isContractExpe}</if>
+            <if test="deductAmount != null "> and deduct_amount = #{deductAmount}</if>
+            <if test="payAmount != null "> and pay_amount = #{payAmount}</if>
+            <if test="expenseType != null  and expenseType != ''"> and expense_type = #{expenseType}</if>
+            <if test="applyPayAmt != null "> and apply_pay_amt = #{applyPayAmt}</if>
+            <if test="alreadyAmt != null "> and already_amt = #{alreadyAmt}</if>
+            <if test="currentPayAmt != null "> and current_pay_amt = #{currentPayAmt}</if>
+            <if test="isUsedFw != null  and isUsedFw != ''"> and is_used_fw = #{isUsedFw}</if>
+            <if test="salesCategoryId != null  and salesCategoryId != ''"> and sales_category_id = #{salesCategoryId}</if>
+            <if test="checkAmount != null "> and check_amount = #{checkAmount}</if>
+            <if test="canpayAmount != null "> and canpay_amount = #{canpayAmount}</if>
+            <if test="woPrepayAmount != null "> and wo_prepay_amount = #{woPrepayAmount}</if>
+            <if test="undtkAmountA != null "> and undtk_amount_a = #{undtkAmountA}</if>
+            <if test="undtkAmountB != null "> and undtk_amount_b = #{undtkAmountB}</if>
+            <if test="undtkTaxAmountA != null "> and undtk_tax_amount_a = #{undtkTaxAmountA}</if>
+            <if test="budgetCost != null  and budgetCost != ''"> and budget_cost = #{budgetCost}</if>
+            <if test="year != null  and year != ''"> and year = #{year}</if>
+            <if test="month != null  and month != ''"> and month = #{month}</if>
+            <if test="thisMInssueAmount != null "> and this_m_inssue_amount = #{thisMInssueAmount}</if>
+            <if test="kmisPrePayNo != null  and kmisPrePayNo != ''"> and kmis_pre_pay_no = #{kmisPrePayNo}</if>
+            <if test="kschl != null  and kschl != ''"> and kschl = #{kschl}</if>
+            <if test="vendor != null  and vendor != ''"> and vendor = #{vendor}</if>
+            <if test="expectPayAmount != null "> and expect_pay_amount = #{expectPayAmount}</if>
+            <if test="outstandAmount != null "> and outstand_amount = #{outstandAmount}</if>
+            <if test="poPropertyTxt != null  and poPropertyTxt != ''"> and po_property_txt = #{poPropertyTxt}</if>
+            <if test="tradePropertyTxt != null  and tradePropertyTxt != ''"> and trade_property_txt = #{tradePropertyTxt}</if>
+            <if test="costType != null  and costType != ''"> and cost_type = #{costType}</if>
+            <if test="invoiceVendorContact != null  and invoiceVendorContact != ''"> and invoice_vendor_contact = #{invoiceVendorContact}</if>
+            <if test="acctdate != null "> and acctdate = #{acctdate}</if>
+            <if test="payTotalAmount != null "> and pay_total_amount = #{payTotalAmount}</if>
+            <if test="laborSysId != null  and laborSysId != ''"> and labor_sys_id = #{laborSysId}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <insert id="insertDocumentAuditResultHeader" parameterType="cn.wilmar.work.domain.DocumentAuditResultHeader" useGeneratedKeys="true" keyProperty="id">
+        insert into work_document_audit_result_header
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentId != null">document_id,</if>
+            <if test="companyCode != null">company_code,</if>
+            <if test="department != null">department,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="costCenter != null">cost_center,</if>
+            <if test="createAt != null">create_at,</if>
+            <if test="businessId != null">business_id,</if>
+            <if test="createByAudit != null">create_by_audit,</if>
+            <if test="applicant != null">applicant,</if>
+            <if test="applicantLevel != null">applicant_level,</if>
+            <if test="createByContact != null">create_by_contact,</if>
+            <if test="verificationAmount != null">verification_amount,</if>
+            <if test="documentDesc != null">document_desc,</if>
+            <if test="paymentAmount != null">payment_amount,</if>
+            <if test="currency != null">currency,</if>
+            <if test="attachmentPages != null">attachment_pages,</if>
+            <if test="invoiceAmount != null">invoice_amount,</if>
+            <if test="deductionAmount != null">deduction_amount,</if>
+            <if test="suspenseAmount != null">suspense_amount,</if>
+            <if test="paymentMethod != null">payment_method,</if>
+            <if test="expectPayDate != null">expect_pay_date,</if>
+            <if test="reservedDeposit != null">reserved_deposit,</if>
+            <if test="depositDueDate != null">deposit_due_date,</if>
+            <if test="deductGsAmount != null">deduct_gs_amount,</if>
+            <if test="contractNo != null">contract_no,</if>
+            <if test="businessIdOa != null">business_id_oa,</if>
+            <if test="businessLine != null">business_line,</if>
+            <if test="overDue != null">over_due,</if>
+            <if test="advLimit != null">adv_limit,</if>
+            <if test="createByEmail != null">create_by_email,</if>
+            <if test="reconYear != null">recon_year,</if>
+            <if test="reconMonth != null">recon_month,</if>
+            <if test="amount != null">amount,</if>
+            <if test="payComNum != null">pay_com_num,</if>
+            <if test="vendorTxt != null">vendor_txt,</if>
+            <if test="bank != null">bank,</if>
+            <if test="cnaps != null">cnaps,</if>
+            <if test="accountName != null">account_name,</if>
+            <if test="account != null">account,</if>
+            <if test="accountGroup != null">account_group,</if>
+            <if test="bankComments != null">bank_comments,</if>
+            <if test="actvApplyNo != null">actv_apply_no,</if>
+            <if test="actvRectAmount != null">actv_rect_amount,</if>
+            <if test="actvBudgetAmount != null">actv_budget_amount,</if>
+            <if test="rectApplyNo != null">rect_apply_no,</if>
+            <if test="reimbAmount != null">reimb_amount,</if>
+            <if test="hasComplianceInvoice != null">has_compliance_invoice,</if>
+            <if test="virtualInvoiceTaxAmount != null">virtual_invoice_tax_amount,</if>
+            <if test="actvSummary != null">actv_summary,</if>
+            <if test="resourceRepFlag != null">resource_rep_flag,</if>
+            <if test="paymentTxt != null">payment_txt,</if>
+            <if test="propPlanApplyNo != null">prop_plan_apply_no,</if>
+            <if test="prepayAmount != null">prepay_amount,</if>
+            <if test="prepayReimbAmount != null">prepay_reimb_amount,</if>
+            <if test="verAmount != null">ver_amount,</if>
+            <if test="personalIncomeTaxAmount != null">personal_income_tax_amount,</if>
+            <if test="isContractExpe != null">is_contract_expe,</if>
+            <if test="deductAmount != null">deduct_amount,</if>
+            <if test="payAmount != null">pay_amount,</if>
+            <if test="expenseType != null">expense_type,</if>
+            <if test="applyPayAmt != null">apply_pay_amt,</if>
+            <if test="alreadyAmt != null">already_amt,</if>
+            <if test="currentPayAmt != null">current_pay_amt,</if>
+            <if test="isUsedFw != null">is_used_fw,</if>
+            <if test="salesCategoryId != null">sales_category_id,</if>
+            <if test="checkAmount != null">check_amount,</if>
+            <if test="canpayAmount != null">canpay_amount,</if>
+            <if test="woPrepayAmount != null">wo_prepay_amount,</if>
+            <if test="undtkAmountA != null">undtk_amount_a,</if>
+            <if test="undtkAmountB != null">undtk_amount_b,</if>
+            <if test="undtkTaxAmountA != null">undtk_tax_amount_a,</if>
+            <if test="budgetCost != null">budget_cost,</if>
+            <if test="year != null">year,</if>
+            <if test="month != null">month,</if>
+            <if test="thisMInssueAmount != null">this_m_inssue_amount,</if>
+            <if test="kmisPrePayNo != null">kmis_pre_pay_no,</if>
+            <if test="kschl != null">kschl,</if>
+            <if test="vendor != null">vendor,</if>
+            <if test="expectPayAmount != null">expect_pay_amount,</if>
+            <if test="outstandAmount != null">outstand_amount,</if>
+            <if test="poPropertyTxt != null">po_property_txt,</if>
+            <if test="tradePropertyTxt != null">trade_property_txt,</if>
+            <if test="costType != null">cost_type,</if>
+            <if test="invoiceVendorContact != null">invoice_vendor_contact,</if>
+            <if test="acctdate != null">acctdate,</if>
+            <if test="payTotalAmount != null">pay_total_amount,</if>
+            <if test="laborSysId != null">labor_sys_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentId != null">#{documentId},</if>
+            <if test="companyCode != null">#{companyCode},</if>
+            <if test="department != null">#{department},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="costCenter != null">#{costCenter},</if>
+            <if test="createAt != null">#{createAt},</if>
+            <if test="businessId != null">#{businessId},</if>
+            <if test="createByAudit != null">#{createByAudit},</if>
+            <if test="applicant != null">#{applicant},</if>
+            <if test="applicantLevel != null">#{applicantLevel},</if>
+            <if test="createByContact != null">#{createByContact},</if>
+            <if test="verificationAmount != null">#{verificationAmount},</if>
+            <if test="documentDesc != null">#{documentDesc},</if>
+            <if test="paymentAmount != null">#{paymentAmount},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="attachmentPages != null">#{attachmentPages},</if>
+            <if test="invoiceAmount != null">#{invoiceAmount},</if>
+            <if test="deductionAmount != null">#{deductionAmount},</if>
+            <if test="suspenseAmount != null">#{suspenseAmount},</if>
+            <if test="paymentMethod != null">#{paymentMethod},</if>
+            <if test="expectPayDate != null">#{expectPayDate},</if>
+            <if test="reservedDeposit != null">#{reservedDeposit},</if>
+            <if test="depositDueDate != null">#{depositDueDate},</if>
+            <if test="deductGsAmount != null">#{deductGsAmount},</if>
+            <if test="contractNo != null">#{contractNo},</if>
+            <if test="businessIdOa != null">#{businessIdOa},</if>
+            <if test="businessLine != null">#{businessLine},</if>
+            <if test="overDue != null">#{overDue},</if>
+            <if test="advLimit != null">#{advLimit},</if>
+            <if test="createByEmail != null">#{createByEmail},</if>
+            <if test="reconYear != null">#{reconYear},</if>
+            <if test="reconMonth != null">#{reconMonth},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="payComNum != null">#{payComNum},</if>
+            <if test="vendorTxt != null">#{vendorTxt},</if>
+            <if test="bank != null">#{bank},</if>
+            <if test="cnaps != null">#{cnaps},</if>
+            <if test="accountName != null">#{accountName},</if>
+            <if test="account != null">#{account},</if>
+            <if test="accountGroup != null">#{accountGroup},</if>
+            <if test="bankComments != null">#{bankComments},</if>
+            <if test="actvApplyNo != null">#{actvApplyNo},</if>
+            <if test="actvRectAmount != null">#{actvRectAmount},</if>
+            <if test="actvBudgetAmount != null">#{actvBudgetAmount},</if>
+            <if test="rectApplyNo != null">#{rectApplyNo},</if>
+            <if test="reimbAmount != null">#{reimbAmount},</if>
+            <if test="hasComplianceInvoice != null">#{hasComplianceInvoice},</if>
+            <if test="virtualInvoiceTaxAmount != null">#{virtualInvoiceTaxAmount},</if>
+            <if test="actvSummary != null">#{actvSummary},</if>
+            <if test="resourceRepFlag != null">#{resourceRepFlag},</if>
+            <if test="paymentTxt != null">#{paymentTxt},</if>
+            <if test="propPlanApplyNo != null">#{propPlanApplyNo},</if>
+            <if test="prepayAmount != null">#{prepayAmount},</if>
+            <if test="prepayReimbAmount != null">#{prepayReimbAmount},</if>
+            <if test="verAmount != null">#{verAmount},</if>
+            <if test="personalIncomeTaxAmount != null">#{personalIncomeTaxAmount},</if>
+            <if test="isContractExpe != null">#{isContractExpe},</if>
+            <if test="deductAmount != null">#{deductAmount},</if>
+            <if test="payAmount != null">#{payAmount},</if>
+            <if test="expenseType != null">#{expenseType},</if>
+            <if test="applyPayAmt != null">#{applyPayAmt},</if>
+            <if test="alreadyAmt != null">#{alreadyAmt},</if>
+            <if test="currentPayAmt != null">#{currentPayAmt},</if>
+            <if test="isUsedFw != null">#{isUsedFw},</if>
+            <if test="salesCategoryId != null">#{salesCategoryId},</if>
+            <if test="checkAmount != null">#{checkAmount},</if>
+            <if test="canpayAmount != null">#{canpayAmount},</if>
+            <if test="woPrepayAmount != null">#{woPrepayAmount},</if>
+            <if test="undtkAmountA != null">#{undtkAmountA},</if>
+            <if test="undtkAmountB != null">#{undtkAmountB},</if>
+            <if test="undtkTaxAmountA != null">#{undtkTaxAmountA},</if>
+            <if test="budgetCost != null">#{budgetCost},</if>
+            <if test="year != null">#{year},</if>
+            <if test="month != null">#{month},</if>
+            <if test="thisMInssueAmount != null">#{thisMInssueAmount},</if>
+            <if test="kmisPrePayNo != null">#{kmisPrePayNo},</if>
+            <if test="kschl != null">#{kschl},</if>
+            <if test="vendor != null">#{vendor},</if>
+            <if test="expectPayAmount != null">#{expectPayAmount},</if>
+            <if test="outstandAmount != null">#{outstandAmount},</if>
+            <if test="poPropertyTxt != null">#{poPropertyTxt},</if>
+            <if test="tradePropertyTxt != null">#{tradePropertyTxt},</if>
+            <if test="costType != null">#{costType},</if>
+            <if test="invoiceVendorContact != null">#{invoiceVendorContact},</if>
+            <if test="acctdate != null">#{acctdate},</if>
+            <if test="payTotalAmount != null">#{payTotalAmount},</if>
+            <if test="laborSysId != null">#{laborSysId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumentAuditResultHeader" parameterType="cn.wilmar.work.domain.DocumentAuditResultHeader">
+        update work_document_audit_result_header
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentId != null">document_id = #{documentId},</if>
+            <if test="companyCode != null">company_code = #{companyCode},</if>
+            <if test="department != null">department = #{department},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="costCenter != null">cost_center = #{costCenter},</if>
+            <if test="createAt != null">create_at = #{createAt},</if>
+            <if test="businessId != null">business_id = #{businessId},</if>
+            <if test="createByAudit != null">create_by_audit = #{createByAudit},</if>
+            <if test="applicant != null">applicant = #{applicant},</if>
+            <if test="applicantLevel != null">applicant_level = #{applicantLevel},</if>
+            <if test="createByContact != null">create_by_contact = #{createByContact},</if>
+            <if test="verificationAmount != null">verification_amount = #{verificationAmount},</if>
+            <if test="documentDesc != null">document_desc = #{documentDesc},</if>
+            <if test="paymentAmount != null">payment_amount = #{paymentAmount},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="attachmentPages != null">attachment_pages = #{attachmentPages},</if>
+            <if test="invoiceAmount != null">invoice_amount = #{invoiceAmount},</if>
+            <if test="deductionAmount != null">deduction_amount = #{deductionAmount},</if>
+            <if test="suspenseAmount != null">suspense_amount = #{suspenseAmount},</if>
+            <if test="paymentMethod != null">payment_method = #{paymentMethod},</if>
+            <if test="expectPayDate != null">expect_pay_date = #{expectPayDate},</if>
+            <if test="reservedDeposit != null">reserved_deposit = #{reservedDeposit},</if>
+            <if test="depositDueDate != null">deposit_due_date = #{depositDueDate},</if>
+            <if test="deductGsAmount != null">deduct_gs_amount = #{deductGsAmount},</if>
+            <if test="contractNo != null">contract_no = #{contractNo},</if>
+            <if test="businessIdOa != null">business_id_oa = #{businessIdOa},</if>
+            <if test="businessLine != null">business_line = #{businessLine},</if>
+            <if test="overDue != null">over_due = #{overDue},</if>
+            <if test="advLimit != null">adv_limit = #{advLimit},</if>
+            <if test="createByEmail != null">create_by_email = #{createByEmail},</if>
+            <if test="reconYear != null">recon_year = #{reconYear},</if>
+            <if test="reconMonth != null">recon_month = #{reconMonth},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="payComNum != null">pay_com_num = #{payComNum},</if>
+            <if test="vendorTxt != null">vendor_txt = #{vendorTxt},</if>
+            <if test="bank != null">bank = #{bank},</if>
+            <if test="cnaps != null">cnaps = #{cnaps},</if>
+            <if test="accountName != null">account_name = #{accountName},</if>
+            <if test="account != null">account = #{account},</if>
+            <if test="accountGroup != null">account_group = #{accountGroup},</if>
+            <if test="bankComments != null">bank_comments = #{bankComments},</if>
+            <if test="actvApplyNo != null">actv_apply_no = #{actvApplyNo},</if>
+            <if test="actvRectAmount != null">actv_rect_amount = #{actvRectAmount},</if>
+            <if test="actvBudgetAmount != null">actv_budget_amount = #{actvBudgetAmount},</if>
+            <if test="rectApplyNo != null">rect_apply_no = #{rectApplyNo},</if>
+            <if test="reimbAmount != null">reimb_amount = #{reimbAmount},</if>
+            <if test="hasComplianceInvoice != null">has_compliance_invoice = #{hasComplianceInvoice},</if>
+            <if test="virtualInvoiceTaxAmount != null">virtual_invoice_tax_amount = #{virtualInvoiceTaxAmount},</if>
+            <if test="actvSummary != null">actv_summary = #{actvSummary},</if>
+            <if test="resourceRepFlag != null">resource_rep_flag = #{resourceRepFlag},</if>
+            <if test="paymentTxt != null">payment_txt = #{paymentTxt},</if>
+            <if test="propPlanApplyNo != null">prop_plan_apply_no = #{propPlanApplyNo},</if>
+            <if test="prepayAmount != null">prepay_amount = #{prepayAmount},</if>
+            <if test="prepayReimbAmount != null">prepay_reimb_amount = #{prepayReimbAmount},</if>
+            <if test="verAmount != null">ver_amount = #{verAmount},</if>
+            <if test="personalIncomeTaxAmount != null">personal_income_tax_amount = #{personalIncomeTaxAmount},</if>
+            <if test="isContractExpe != null">is_contract_expe = #{isContractExpe},</if>
+            <if test="deductAmount != null">deduct_amount = #{deductAmount},</if>
+            <if test="payAmount != null">pay_amount = #{payAmount},</if>
+            <if test="expenseType != null">expense_type = #{expenseType},</if>
+            <if test="applyPayAmt != null">apply_pay_amt = #{applyPayAmt},</if>
+            <if test="alreadyAmt != null">already_amt = #{alreadyAmt},</if>
+            <if test="currentPayAmt != null">current_pay_amt = #{currentPayAmt},</if>
+            <if test="isUsedFw != null">is_used_fw = #{isUsedFw},</if>
+            <if test="salesCategoryId != null">sales_category_id = #{salesCategoryId},</if>
+            <if test="checkAmount != null">check_amount = #{checkAmount},</if>
+            <if test="canpayAmount != null">canpay_amount = #{canpayAmount},</if>
+            <if test="woPrepayAmount != null">wo_prepay_amount = #{woPrepayAmount},</if>
+            <if test="undtkAmountA != null">undtk_amount_a = #{undtkAmountA},</if>
+            <if test="undtkAmountB != null">undtk_amount_b = #{undtkAmountB},</if>
+            <if test="undtkTaxAmountA != null">undtk_tax_amount_a = #{undtkTaxAmountA},</if>
+            <if test="budgetCost != null">budget_cost = #{budgetCost},</if>
+            <if test="year != null">year = #{year},</if>
+            <if test="month != null">month = #{month},</if>
+            <if test="thisMInssueAmount != null">this_m_inssue_amount = #{thisMInssueAmount},</if>
+            <if test="kmisPrePayNo != null">kmis_pre_pay_no = #{kmisPrePayNo},</if>
+            <if test="kschl != null">kschl = #{kschl},</if>
+            <if test="vendor != null">vendor = #{vendor},</if>
+            <if test="expectPayAmount != null">expect_pay_amount = #{expectPayAmount},</if>
+            <if test="outstandAmount != null">outstand_amount = #{outstandAmount},</if>
+            <if test="poPropertyTxt != null">po_property_txt = #{poPropertyTxt},</if>
+            <if test="tradePropertyTxt != null">trade_property_txt = #{tradePropertyTxt},</if>
+            <if test="costType != null">cost_type = #{costType},</if>
+            <if test="invoiceVendorContact != null">invoice_vendor_contact = #{invoiceVendorContact},</if>
+            <if test="acctdate != null">acctdate = #{acctdate},</if>
+            <if test="payTotalAmount != null">pay_total_amount = #{payTotalAmount},</if>
+            <if test="laborSysId != null">labor_sys_id = #{laborSysId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumentAuditResultHeaderById" parameterType="String">
+        delete from work_document_audit_result_header where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumentAuditResultHeaderByIds" parameterType="String">
+        delete from work_document_audit_result_header where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

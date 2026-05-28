@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherTemplateFieldSetMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherTemplateFieldSet" id="VoucherTemplateFieldSetResult">
+        <result property="id" column="id"/>
+        <result property="fieldId" column="field_id"/>
+        <result property="fieldName" column="field_name"/>
+        <result property="fieldDataLength" column="field_data_length"/>
+        <result property="fieldUiType" column="field_ui_type"/>
+        <result property="fieldDataSource" column="field_data_source"/>
+        <result property="fieldDataSourceType" column="field_data_source_type"/>
+        <result property="fieldPosition" column="field_position"/>
+        <result property="sapFieldId" column="sap_field_id"/>
+        <result property="sapFieldLength" column="sap_field_length"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectVoucherTemplateFieldSetVo">
+        select id, field_id, field_name, field_data_length, field_ui_type, field_data_source, field_data_source_type,field_position, sap_field_id, sap_field_length, create_by, update_by, create_time, update_time
+        from voucher_template_field_set
+    </sql>
+
+    <select id="selectListByCondition" parameterType="cn.wilmar.voucher.domain.VoucherTemplateFieldSet" resultMap="VoucherTemplateFieldSetResult">
+        <include refid="selectVoucherTemplateFieldSetVo"/>
+        <where>
+            <if test="fieldId != null and fieldId != ''">
+                AND field_id = #{fieldId}
+            </if>
+            <if test="fieldName != null and fieldName != ''">
+                AND field_name like concat('%', #{fieldName}, '%')
+            </if>
+            <if test="fieldDataLength != null">
+                AND field_data_length = #{fieldDataLength}
+            </if>
+            <if test="fieldUiType != null and fieldUiType != ''">
+                AND field_ui_type = #{fieldUiType}
+            </if>
+            <if test="fieldDataSource != null and fieldDataSource != ''">
+                AND field_data_source = #{fieldDataSource}
+            </if>
+            <if test="fieldPosition != null">
+                AND field_position = #{fieldPosition}
+            </if>
+        </where>
+        ORDER BY create_time ASC
+    </select>
+</mapper>

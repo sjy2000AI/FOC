@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormDiscountFeeMapper">
+
+    <resultMap id="DiscountFeeMap" type="cn.wilmar.acrc.domain.AcrcFormDiscountFee">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="grp" column="grp" jdbcType="VARCHAR"/>
+        <result property="gsdm" column="gsdm" jdbcType="VARCHAR"/>
+        <result property="gsmc" column="gsmc" jdbcType="VARCHAR"/>
+        <result property="mdmc" column="mdmc" jdbcType="VARCHAR"/>
+        <result property="sudf" column="sudf" jdbcType="VARCHAR"/>
+        <result property="sodf" column="sodf" jdbcType="VARCHAR"/>
+        <result property="djbh" column="djbh" jdbcType="VARCHAR"/>
+        <result property="fydh" column="fydh" jdbcType="VARCHAR"/>
+        <result property="fymc" column="fymc" jdbcType="VARCHAR"/>
+        <result property="sl" column="sl" jdbcType="VARCHAR"/>
+        <result property="kd" column="kd" jdbcType="VARCHAR"/>
+        <result property="zqws" column="zqws" jdbcType="DECIMAL"/>
+        <result property="zhws" column="zhws" jdbcType="DECIMAL"/>
+        <result property="zqhs" column="zqhs" jdbcType="DECIMAL"/>
+        <result property="zhhs" column="zhhs" jdbcType="DECIMAL"/>
+        <result property="zqzh" column="zqzh" jdbcType="VARCHAR"/>
+        <result property="bz" column="bz" jdbcType="VARCHAR"/>
+        <result property="gxbj" column="gxbj" jdbcType="VARCHAR"/>
+        <result property="uuid" column="uuid" jdbcType="VARCHAR"/>
+        <result property="dele" column="dele" jdbcType="VARCHAR"/>
+        <result property="scbj" column="scbj" jdbcType="VARCHAR"/>
+        <result property="cspch" column="cspch" jdbcType="VARCHAR"/>
+        <result property="uploadBy" column="upload_by" jdbcType="VARCHAR"/>
+        <result property="uploadByTxt" column="upload_by_txt" jdbcType="VARCHAR"/>
+        <result property="uploadTime" column="upload_time" jdbcType="TIMESTAMP"/>
+        <result property="sourceSysId" column="source_sys_id" jdbcType="VARCHAR"/>
+        <result property="isAcct" column="is_acct" jdbcType="TINYINT"/>
+        <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+        <result property="maktx" column="maktx" jdbcType="VARCHAR"/>
+        <result property="productLine" column="product_line" jdbcType="VARCHAR"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="voucherType" column="voucher_type" jdbcType="VARCHAR"/>
+        <result property="sysCode" column="sys_code" jdbcType="VARCHAR"/>
+        <result property="sysTxt" column="sys_txt" jdbcType="VARCHAR"/>
+        <result property="bu" column="bu" jdbcType="VARCHAR"/>
+        <result property="buTxt" column="bu_txt" jdbcType="VARCHAR"/>
+        <result property="contractStartDate" column="contract_start_date" jdbcType="DATE"/>
+        <result property="contractEndDate" column="contract_end_date" jdbcType="DATE"/>
+    </resultMap>
+
+    <sql id="Discount_Fee_List">
+        id,grp,gsdm,
+        gsmc,mdmc,sudf,
+        sodf,djbh,fydh,
+        fymc,sl,kd,
+        zqws,zhws,zqhs,
+        zhhs,zqzh,bz,
+        gxbj,uuid,dele,
+        scbj,cspch,upload_by,
+        upload_by_txt,upload_time,source_sys_id,
+        is_acct,matnr,maktx,
+        product_line,batch_no,create_by,create_time,
+        update_by,update_time,voucher_type,
+        sys_code,sys_txt,bu,
+        bu_txt,contract_start_date,contract_end_date
+    </sql>
+
+    <update id="updateBatch" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            update acrc_form_discount_fee
+            <set>
+                grp= #{item.grp},
+                gsdm= #{item.gsdm},
+                gsmc= #{item.gsmc},
+                mdmc= #{item.mdmc},
+                sudf= #{item.sudf},
+                sodf= #{item.sodf},
+                djbh= #{item.djbh},
+                fydh= #{item.fydh},
+                fymc= #{item.fymc},
+                sl= #{item.sl},
+                kd= #{item.kd},
+                zqws= #{item.zqws},
+                zhws= #{item.zhws},
+                zqhs= #{item.zqhs},
+                zhhs= #{item.zhhs},
+                zqzh= #{item.zqzh},
+                bz= #{item.bz},
+                gxbj= #{item.gxbj},
+                dele= #{item.dele},
+                scbj= #{item.scbj},
+                cspch= #{item.cspch},
+                upload_by= #{item.uploadBy},
+                upload_by_txt= #{item.uploadByTxt},
+                upload_time= #{item.uploadTime},
+                source_sys_id= #{item.sourceSysId},
+                matnr= #{item.matnr},
+                maktx= #{item.maktx},
+                product_line= #{item.productLine},
+                batch_no = #{item.batchNo},
+                voucher_type = #{item.voucherType},
+                sys_code = #{item.sysCode},
+                sys_txt = #{item.sysTxt},
+                bu = #{item.bu},
+                bu_txt = #{item.buTxt},
+                contract_start_date = #{item.contractStartDate},
+                contract_end_date = #{item.contractEndDate},
+                update_time= sysdate()
+            </set>
+            where uuid = #{item.uuid}
+        </foreach>
+    </update>
+
+    <update id="updateAcctFlag" parameterType="cn.wilmar.acrc.api.domain.AcrcFormMarketData">
+        <foreach collection="list" item="item" separator=";">
+            update acrc_form_discount_fee
+            <set>
+                is_acct= #{isAcct}
+            </set>
+            where uuid = #{item.slNo}
+        </foreach>
+    </update>
+
+    <select id="getMergeDetailByBatchNo" resultMap="DiscountFeeMap">
+        SELECT i.*
+        FROM acrc_form_discount_fee i
+        inner join diff_form_bill_merge_detail dt on i.uuid = dt.uuid
+        where dt.batch_no = #{batchNo}
+    </select>
+
+</mapper>

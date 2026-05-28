@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumenSpilitTurnoverMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumenSpilitTurnover" id="DocumenSpilitTurnoverResult">
+        <result property="id"    column="id"    />
+        <result property="recordId"    column="record_id"    />
+        <result property="event"    column="event"    />
+        <result property="functionModue"    column="function_modue"    />
+        <result property="changeType"    column="change_type"    />
+        <result property="changeName"    column="change_name"    />
+        <result property="oldValue"    column="old_value"    />
+        <result property="newValue"    column="new_value"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createName"    column="create_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectDocumenSpilitTurnoverVo">
+        select id, record_id, event, function_modue, change_type, change_name, old_value, new_value, create_time, create_by, create_name, update_time, update_by, remark, is_deleted from work_documen_spilit_turnover
+    </sql>
+
+    <select id="selectDocumenSpilitTurnoverList" parameterType="cn.wilmar.work.domain.DocumenSpilitTurnover" resultMap="DocumenSpilitTurnoverResult">
+        <include refid="selectDocumenSpilitTurnoverVo"/>
+        <where>  
+            <if test="changeName != null  and changeName != ''"> and change_name like concat('%', #{changeName}, '%')</if>
+            <if test="createTimeStart != null"> and create_time &gt;= #{createTimeStart}</if>
+            <if test="createTimeEnd != null"> and create_time &lt;= #{createTimeEnd}</if>
+<!--            <if test="createTime != null "> and create_time = #{createTime}</if>-->
+            <if test="createName != null  and createName != ''"> and create_name like concat('%', #{createName}, '%')</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectDocumenSpilitTurnoverById" parameterType="Long" resultMap="DocumenSpilitTurnoverResult">
+        <include refid="selectDocumenSpilitTurnoverVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDocumenSpilitTurnover" parameterType="cn.wilmar.work.domain.DocumenSpilitTurnover" useGeneratedKeys="true" keyProperty="id">
+        insert into work_documen_spilit_turnover
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="recordId != null">record_id,</if>
+            <if test="event != null">event,</if>
+            <if test="functionModue != null">function_modue,</if>
+            <if test="changeType != null">change_type,</if>
+            <if test="changeName != null">change_name,</if>
+            <if test="oldValue != null">old_value,</if>
+            <if test="newValue != null">new_value,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createName != null">create_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="recordId != null">#{recordId},</if>
+            <if test="event != null">#{event},</if>
+            <if test="functionModue != null">#{functionModue},</if>
+            <if test="changeType != null">#{changeType},</if>
+            <if test="changeName != null">#{changeName},</if>
+            <if test="oldValue != null">#{oldValue},</if>
+            <if test="newValue != null">#{newValue},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createName != null">#{createName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumenSpilitTurnover" parameterType="cn.wilmar.work.domain.DocumenSpilitTurnover">
+        update work_documen_spilit_turnover
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="recordId != null">record_id = #{recordId},</if>
+            <if test="event != null">event = #{event},</if>
+            <if test="functionModue != null">function = #{functionModue},</if>
+            <if test="changeType != null">change_type = #{changeType},</if>
+            <if test="changeName != null">change_name = #{changeName},</if>
+            <if test="oldValue != null">old_value = #{oldValue},</if>
+            <if test="newValue != null">new_value = #{newValue},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createName != null">create_name = #{createName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumenSpilitTurnoverById" parameterType="Long">
+        delete from work_documen_spilit_turnover where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumenSpilitTurnoverByIds" parameterType="String">
+        delete from work_documen_spilit_turnover where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

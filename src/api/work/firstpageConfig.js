@@ -32,7 +32,7 @@ export function getUserHomeData(data) {
   return request({
     url: '/work/firstpageConfig/getHomeData',
     method: 'post',
-    data: data
+    data
   })
 }
 

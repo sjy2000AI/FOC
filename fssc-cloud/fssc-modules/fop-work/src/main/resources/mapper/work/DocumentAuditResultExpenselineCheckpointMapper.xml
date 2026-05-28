@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentAuditResultExpenselineCheckpointMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumentAuditResultExpenselineCheckpoint" id="DocumentAuditResultExpenselineCheckpointResult">
+        <result property="id"    column="id"    />
+        <result property="documentId"    column="document_id"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="itemNo"    column="item_no"    />
+        <result property="checkResult"    column="check_result"    />
+        <result property="checkPoint"    column="check_point"    />
+        <result property="checkProject"    column="check_project"    />
+        <result property="errMsg"    column="err_msg"    />
+        <result property="passComm"    column="pass_comm"    />
+        <result property="backBigType"    column="back_big_type"    />
+        <result property="backSmallType"    column="back_small_type"    />
+        <result property="backComm"    column="back_comm"    />
+        <result property="busStanComm"    column="bus_stan_comm"    />
+        <result property="isPass"    column="is_pass"    />
+        <result property="buttonStatus"    column="button_status"    />
+        <result property="runstepsdata"    column="runstepsdata"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+
+    </resultMap>
+
+    <sql id="selectDocumentAuditResultExpenselineCheckpointVo">
+        select id,
+               document_id,
+               push_times,
+               item_no,
+               check_result,
+               check_point,
+               check_project,
+               err_msg,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark,
+               is_deleted,
+               pass_comm,
+               back_big_type,
+               back_small_type,
+               back_comm,
+               bus_stan_comm,
+               is_pass,
+               button_status,
+               runstepsdata
+        from work_document_audit_result_expenseline_checkpoint
+    </sql>
+
+    <select id="selectDocumentAuditResultExpenselineCheckpointList" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenselineCheckpoint" resultMap="DocumentAuditResultExpenselineCheckpointResult">
+        <include refid="selectDocumentAuditResultExpenselineCheckpointVo"/>
+        <where>  
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="itemNo != null  and itemNo != ''"> and item_no = #{itemNo}</if>
+            <if test="pushTimes != null"> and push_times = #{pushTimes}</if>
+            <if test="checkResult != null "> and check_result = #{checkResult}</if>
+            <if test="checkPoint != null  and checkPoint != ''"> and check_point = #{checkPoint}</if>
+            <if test="checkProject != null  and checkProject != ''"> and check_project = #{checkProject}</if>
+            <if test="errMsg != null  and errMsg != ''"> and err_msg = #{errMsg}</if>
+            <if test="passComm != null  and passComm != ''"> and pass_comm = #{passComm}</if>
+            <if test="backBigType != null  and backBigType != ''"> and back_big_type = #{backBigType}</if>
+            <if test="backSmallType != null  and backSmallType != ''"> and back_small_type = #{backSmallType}</if>
+            <if test="backComm != null  and backComm != ''"> and back_comm = #{backComm}</if>
+            <if test="busStanComm != null  and busStanComm != ''"> and bus_stan_comm = #{busStanComm}</if>
+            <if test="isPass != null "> and is_pass = #{isPass}</if>
+            <if test="true"> and check_result is not null</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        order by check_result asc, is_pass asc, sort_key_one asc, expense_sort_key asc, sort_key_two asc
+    </select>
+
+    <select id="selectDocumentAuditResultExpenselineCheckpointListAll" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenselineCheckpoint" resultMap="DocumentAuditResultExpenselineCheckpointResult">
+        <include refid="selectDocumentAuditResultExpenselineCheckpointVo"/>
+        <where>
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="itemNo != null  and itemNo != ''"> and item_no = #{itemNo}</if>
+            <if test="pushTimes != null"> and push_times = #{pushTimes}</if>
+            <if test="checkResult != null "> and check_result = #{checkResult}</if>
+            <if test="checkPoint != null  and checkPoint != ''"> and check_point = #{checkPoint}</if>
+            <if test="checkProject != null  and checkProject != ''"> and check_project = #{checkProject}</if>
+            <if test="errMsg != null  and errMsg != ''"> and err_msg = #{errMsg}</if>
+            <if test="passComm != null  and passComm != ''"> and pass_comm = #{passComm}</if>
+            <if test="backBigType != null  and backBigType != ''"> and back_big_type = #{backBigType}</if>
+            <if test="backSmallType != null  and backSmallType != ''"> and back_small_type = #{backSmallType}</if>
+            <if test="backComm != null  and backComm != ''"> and back_comm = #{backComm}</if>
+            <if test="busStanComm != null  and busStanComm != ''"> and bus_stan_comm = #{busStanComm}</if>
+            <if test="isPass != null "> and is_pass = #{isPass}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        order by check_result asc, is_pass asc, sort_key_one asc, expense_sort_key asc, sort_key_two asc
+    </select>
+
+    <select id="selectDocumentAuditResultExpenselineCheckpointById" parameterType="String" resultMap="DocumentAuditResultExpenselineCheckpointResult">
+        <include refid="selectDocumentAuditResultExpenselineCheckpointVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectNoPassList" resultType="cn.wilmar.work.domain.DocumentAuditResultExpenselineCheckpoint">
+        SELECT id,document_id,push_times,item_no,check_result,check_point,check_project,err_msg,is_deleted,pass_comm,back_big_type,back_small_type,back_comm,bus_stan_comm,is_pass,version,button_status,create_by,create_time,update_by,update_time
+        FROM work_document_audit_result_expenseline_checkpoint
+        WHERE is_deleted='0' AND isnull(is_pass) AND document_id=#{documnetNumber};
+    </select>
+
+    <select id="selectDocumentAuditResultExpenselineCheckpointListAllCount" resultType="java.lang.Long">
+        select count(0) from work_document_audit_result_expenseline_checkpoint
+        <where>
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="itemNo != null  and itemNo != ''"> and item_no = #{itemNo}</if>
+            <if test="pushTimes != null"> and push_times = #{pushTimes}</if>
+            <if test="checkResult != null "> and check_result = #{checkResult}</if>
+            <if test="checkPoint != null  and checkPoint != ''"> and check_point = #{checkPoint}</if>
+            <if test="checkProject != null  and checkProject != ''"> and check_project = #{checkProject}</if>
+            <if test="errMsg != null  and errMsg != ''"> and err_msg = #{errMsg}</if>
+            <if test="passComm != null  and passComm != ''"> and pass_comm = #{passComm}</if>
+            <if test="backBigType != null  and backBigType != ''"> and back_big_type = #{backBigType}</if>
+            <if test="backSmallType != null  and backSmallType != ''"> and back_small_type = #{backSmallType}</if>
+            <if test="backComm != null  and backComm != ''"> and back_comm = #{backComm}</if>
+            <if test="busStanComm != null  and busStanComm != ''"> and bus_stan_comm = #{busStanComm}</if>
+            <if test="isPass != null "> and is_pass = #{isPass}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <insert id="insertDocumentAuditResultExpenselineCheckpoint" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenselineCheckpoint" useGeneratedKeys="true" keyProperty="id">
+        insert into work_document_audit_result_expenseline_checkpoint
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentId != null">document_id,</if>
+            <if test="pushTimes != null">push_times,</if>
+            <if test="itemNo != null">item_no,</if>
+            <if test="checkResult != null">check_result,</if>
+            <if test="checkPoint != null">check_point,</if>
+            <if test="checkProject != null">check_project,</if>
+            <if test="errMsg != null">err_msg,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="passComm != null">pass_comm,</if>
+            <if test="backBigType != null">back_big_type,</if>
+            <if test="backSmallType != null">back_small_type,</if>
+            <if test="backComm != null">back_comm,</if>
+            <if test="busStanComm != null">bus_stan_comm,</if>
+            <if test="isPass != null">is_pass,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentId != null">#{documentId},</if>
+            <if test="pushTimes != null">#{pushTimes},</if>
+            <if test="itemNo != null">#{itemNo},</if>
+            <if test="checkResult != null">#{checkResult},</if>
+            <if test="checkPoint != null">#{checkPoint},</if>
+            <if test="checkProject != null">#{checkProject},</if>
+            <if test="errMsg != null">#{errMsg},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="passComm != null">#{passComm},</if>
+            <if test="backBigType != null">#{backBigType},</if>
+            <if test="backSmallType != null">#{backSmallType},</if>
+            <if test="backComm != null">#{backComm},</if>
+            <if test="busStanComm != null">#{busStanComm},</if>
+            <if test="isPass != null">#{isPass},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumentAuditResultExpenselineCheckpoint" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenselineCheckpoint">
+        update work_document_audit_result_expenseline_checkpoint
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentId != null">document_id = #{documentId},</if>
+            <if test="pushTimes != null">push_times = #{pushTimes},</if>
+            <if test="itemNo != null">item_no = #{itemNo},</if>
+            <if test="checkResult != null">check_result = #{checkResult},</if>
+            <if test="checkPoint != null">check_point = #{checkPoint},</if>
+            <if test="checkProject != null">check_project = #{checkProject},</if>
+            <if test="errMsg != null">err_msg = #{errMsg},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="passComm != null">pass_comm = #{passComm},</if>
+            <if test="backBigType != null">back_big_type = #{backBigType},</if>
+            <if test="backSmallType != null">back_small_type = #{backSmallType},</if>
+            <if test="backComm != null">back_comm = #{backComm},</if>
+            <if test="busStanComm != null">bus_stan_comm = #{busStanComm},</if>
+            <if test="isPass != null">is_pass = #{isPass},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="resetCommNodeOneTwo">
+        update work_document_audit_result_expenseline_checkpoint
+        set is_pass = check_result, pass_comm = null, back_big_type = null, back_small_type = null, back_comm = null, bus_stan_comm = null
+        where document_id = #{documentNumber} and push_times = #{pushTimes}
+    </update>
+
+    <delete id="deleteDocumentAuditResultExpenselineCheckpointById" parameterType="String">
+        delete from work_document_audit_result_expenseline_checkpoint where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumentAuditResultExpenselineCheckpointByIds" parameterType="String">
+        delete from work_document_audit_result_expenseline_checkpoint where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

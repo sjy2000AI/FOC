@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmCustomerTypeRelationMapper">
+
+    <resultMap id="CustomerTypeRelationResultMap" type="cn.wilmar.mdm.domain.MdmCustomerTypeRelation">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="kvgr3" column="kvgr3" jdbcType="VARCHAR"/>
+        <result property="zywx" column="zywx" jdbcType="VARCHAR"/>
+        <result property="zkhxldm" column="zkhxldm" jdbcType="CHAR"/>
+        <result property="zkhdldm" column="zkhdldm" jdbcType="VARCHAR"/>
+        <result property="del" column="del" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustomerTypeRelationSelectList">
+        select id,
+               kvgr3,
+               zywx,
+               zkhxldm,
+               zkhdldm,
+               del,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_customer_type_relation
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_type_relation(
+        kvgr3,
+        zywx,
+        zkhxldm,
+        zkhdldm,
+        del,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        )values
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.kvgr3},
+            #{item.zywx},
+            #{item.zkhxldm},
+            #{item.zkhdldm},
+            #{item.del},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        kvgr3 = values(kvgr3),
+        zywx = values(zywx),
+        zkhxldm = values(zkhxldm),
+        zkhdldm = values(zkhdldm),
+        del = values(del),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

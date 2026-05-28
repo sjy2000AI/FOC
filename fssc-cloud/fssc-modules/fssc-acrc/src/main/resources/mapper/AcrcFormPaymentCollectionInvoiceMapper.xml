@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormPaymentCollectionInvoiceMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormPaymentCollectionInvoice">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="vatNum" column="vat_num" jdbcType="VARCHAR"/>
+            <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+            <result property="vatAmount" column="vat_amount" jdbcType="DECIMAL"/>
+            <result property="partStac" column="part_stac" jdbcType="TINYINT"/>
+            <result property="clearAmount" column="clear_amount" jdbcType="DECIMAL"/>
+            <result property="vatDate" column="vat_date" jdbcType="DATE"/>
+            <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="stacBusinessId" column="stac_business_id" jdbcType="VARCHAR"/>
+            <result property="hasLimitAmount" column="has_limit_amount" jdbcType="TINYINT"/>
+            <result property="subProcBusid" column="sub_proc_busid" jdbcType="VARCHAR"/>
+            <result property="toeccLinenum" column="toecc_linenum" jdbcType="VARCHAR"/>
+            <result property="shareAmount" column="share_amount" jdbcType="DECIMAL"/>
+            <result property="toeccMsg" column="toecc_msg" jdbcType="VARCHAR"/>
+            <result property="toeccTypeJz" column="toecc_type_jz" jdbcType="VARCHAR"/>
+            <result property="toeccMsgJz" column="toecc_msg_jz" jdbcType="VARCHAR"/>
+            <result property="belnrQz" column="belnr_qz" jdbcType="VARCHAR"/>
+            <result property="gjahrQz" column="gjahr_qz" jdbcType="VARCHAR"/>
+            <result property="belnrZq" column="belnr_zq" jdbcType="VARCHAR"/>
+            <result property="gjahrZq" column="gjahr_zq" jdbcType="VARCHAR"/>
+            <result property="sid" column="sid" jdbcType="VARCHAR"/>
+            <result property="vbelnDate" column="vbeln_date" jdbcType="TIMESTAMP"/>
+            <result property="sapVatAmount" column="sap_vat_amount" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,vat_num,doc_no,vat_amount,part_stac,
+        clear_amount,vat_date,sales_org,kkber,cust,bu,stac_business_id,has_limit_amount,
+        sub_proc_busid,toecc_linenum,share_amount,
+        toecc_type,toecc_msg,toecc_type_jz,toecc_msg_jz,belnr_qz,gjahr_qz,belnr_zq,gjahr_zq,
+        sid,vbeln_date,sap_vat_amount,
+        create_by,create_time,update_by,update_time
+    </sql>
+</mapper>

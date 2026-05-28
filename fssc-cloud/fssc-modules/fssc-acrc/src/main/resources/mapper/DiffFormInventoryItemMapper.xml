@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormInventoryItemMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.DiffFormInventoryItem">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="poNo" column="po_no" jdbcType="VARCHAR"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="diffType" column="diff_type" jdbcType="VARCHAR"/>
+            <result property="salesUnit" column="sales_unit" jdbcType="VARCHAR"/>
+            <result property="diffQuan" column="diff_quan" jdbcType="DECIMAL"/>
+            <result property="causeRemarks" column="cause_remarks" jdbcType="VARCHAR"/>
+            <result property="parentItemId" column="parent_item_id" jdbcType="BIGINT"/>
+            <result property="ocType" column="oc_type" jdbcType="VARCHAR"/>
+            <result property="sysInvoice" column="sys_invoice" jdbcType="VARCHAR"/>
+            <result property="invoiceItem" column="invoice_item" jdbcType="VARCHAR"/>
+            <result property="salesOrder" column="sales_order" jdbcType="VARCHAR"/>
+            <result property="salesOrderItem" column="sales_order_item" jdbcType="VARCHAR"/>
+            <result property="delvNo" column="delv_no" jdbcType="VARCHAR"/>
+            <result property="delvNoItem" column="delv_no_item" jdbcType="VARCHAR"/>
+            <result property="sapStatus" column="sap_status" jdbcType="VARCHAR"/>
+            <result property="sapMsg" column="sap_msg" jdbcType="VARCHAR"/>
+            <result property="sapDelvNo" column="sap_delv_no" jdbcType="VARCHAR"/>
+            <result property="sapSalesOrder" column="sap_sales_order" jdbcType="VARCHAR"/>
+            <result property="sapSysInvoice" column="sap_sys_invoice" jdbcType="VARCHAR"/>
+            <result property="unitPrice" column="unit_price" jdbcType="DECIMAL"/>
+            <result property="virtualNo" column="virtual_no" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,po_no,
+        mrtl,mrtl_txt,diff_type,
+        sales_unit,diff_quan,
+        cause_remarks,parent_item_id,oc_type,
+        sys_invoice,invoice_item,
+        sales_order,sales_order_item,delv_no,
+        delv_no_item,sap_status,sap_msg,
+        sap_delv_no,sap_sales_order,sap_sys_invoice,
+        unit_price,virtual_no,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into diff_form_inventory_item(
+        id,
+        business_id,po_no,
+        mrtl,mrtl_txt,diff_type,
+        sales_unit,diff_quan,
+        cause_remarks,parent_item_id,oc_type,
+        sys_invoice,invoice_item,
+        sales_order,sales_order_item,delv_no,
+        delv_no_item,sap_status,sap_msg,
+        sap_delv_no,sap_sales_order,sap_sys_invoice,
+        unit_price,virtual_no,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.id},
+            #{item.businessId},
+            #{item.poNo},
+            #{item.mrtl},
+            #{item.mrtlTxt},
+            #{item.diffType},
+            #{item.salesUnit},
+            #{item.diffQuan},
+            #{item.causeRemarks},
+            #{item.parentItemId},
+            #{item.ocType},
+            #{item.sysInvoice},
+            #{item.invoiceItem},
+            #{item.salesOrder},
+            #{item.salesOrderItem},
+            #{item.delvNo},
+            #{item.delvNoItem},
+            #{item.sapStatus},
+            #{item.sapMsg},
+            #{item.sapDelvNo},
+            #{item.sapSalesOrder},
+            #{item.sapSysInvoice},
+            #{item.unitPrice},
+            #{item.virtualNo},
+            #{item.createBy},sysdate(),#{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        business_id = values(business_id),
+        po_no = values(po_no),
+        mrtl = values(mrtl),
+        mrtl_txt = values(mrtl_txt),
+        diff_type = values(diff_type),
+        sales_unit = values(sales_unit),
+        diff_quan = values(diff_quan),
+        cause_remarks = values(cause_remarks),
+        parent_item_id = values(parent_item_id),
+        oc_type = values(oc_type),
+        sys_invoice = values(sys_invoice),
+        invoice_item = values(invoice_item),
+        sales_order = values(sales_order),
+        sales_order_item = values(sales_order_item),
+        delv_no = values(delv_no),
+        delv_no_item = values(delv_no_item),
+        sap_status = values(sap_status),
+        sap_msg = values(sap_msg),
+        sap_delv_no = values(sap_delv_no),
+        sap_sales_order = values(sap_sales_order),
+        sap_sys_invoice = values(sap_sys_invoice),
+        unit_price = values(unit_price),
+        virtual_no = values(virtual_no),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <update id="updateSapResult" parameterType="cn.wilmar.acrc.domain.DiffFormInventoryItem">
+        <foreach collection="list" item="item" separator=";">
+            update diff_form_inventory_item
+            <set>
+                sap_status = #{item.sapStatus},
+                sap_msg = #{item.sapMsg},
+                sap_delv_no = #{item.sapDelvNo},
+                sap_sales_order = #{item.sapSalesOrder},
+                sap_sys_invoice = #{item.sapSysInvoice},
+            </set>
+            where id = #{item.id}
+        </foreach>
+    </update>
+
+    <select id="queryItemByHead" resultType="cn.wilmar.acrc.domain.DiffFormInventoryItem">
+        select i.*
+        from diff_form_inventory_item i
+        join comm_ccp_head h on i.business_id = h.business_id
+        where h.sales_org = #{salesOrg} and h.customer = #{customer} and h.bu = #{bu}
+    </select>
+    <select id="searchNoWriteBackGroupNo" resultType="java.lang.Integer">
+        select distinct s.group_no
+        from diff_form_inventory_item i
+        join acrc_form_sap_data s on i.parent_item_id = s.id
+        where i.business_id in
+        <foreach collection="businessIdList" item="item" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+        and i.sap_sys_invoice is null
+    </select>
+
+</mapper>

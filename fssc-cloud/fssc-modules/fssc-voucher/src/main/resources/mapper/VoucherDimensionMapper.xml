@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherDimensionMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherDimension" id="VoucherDimensionResult">
+        <result property="id" column="id"/>
+        <result property="groupId" column="group_id"/>
+        <result property="dimensionCode" column="dimension_code"/>
+        <result property="dimensionName" column="dimension_name"/>
+        <result property="enabled" column="enabled"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <collection property="voucherDimensionAttrList" column="id" select="cn.wilmar.voucher.mapper.VoucherDimensionAttrMapper.selectByDimensionId"/>
+    </resultMap>
+
+    <sql id="selectVoucherDimensionVo">
+        SELECT id, group_id, dimension_code, dimension_name, enabled, create_by, update_by, create_time, update_time
+        FROM voucher_dimension
+    </sql>
+
+    <select id="selectByGroupId" resultType="long" resultMap="VoucherDimensionResult">
+        <include refid="selectVoucherDimensionVo"/>
+        WHERE group_id = #{groupId}
+    </select>
+
+    <select id="selectByCondition" resultMap="VoucherDimensionResult">
+        <include refid="selectVoucherDimensionVo"/>
+        <where>
+            <if test="id != null">
+                AND id = #{id}
+            </if>
+            <if test="groupId != null">
+                AND group_id = #{groupId}
+            </if>
+            <if test="dimensionCode != null">
+                AND dimension_code = #{dimensionCode}
+            </if>
+            <if test="dimensionName != null">
+                AND dimension_name like CONCAT('%',#{dimensionName},'%')
+            </if>
+            <if test="enabled != null">
+                AND enabled = #{enabled}
+            </if>
+        </where>
+    </select>
+</mapper>

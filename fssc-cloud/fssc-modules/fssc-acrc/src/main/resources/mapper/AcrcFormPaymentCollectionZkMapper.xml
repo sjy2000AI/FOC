@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormPaymentCollectionZkMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormPaymentCollectionZk">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="deductionName" column="deduction_name" jdbcType="VARCHAR"/>
+            <result property="deductionAmount" column="deduction_amount" jdbcType="DECIMAL"/>
+            <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+            <result property="deductionNo" column="deduction_no" jdbcType="VARCHAR"/>
+            <result property="deductionRemark" column="deduction_remark" jdbcType="VARCHAR"/>
+            <result property="storeName" column="store_name" jdbcType="VARCHAR"/>
+            <result property="deductionInterval" column="deduction_interval" jdbcType="VARCHAR"/>
+            <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="stacBusinessId" column="stac_business_id" jdbcType="VARCHAR"/>
+            <result property="subProcBusid" column="sub_proc_busid" jdbcType="VARCHAR"/>
+            <result property="zkBusinessId" column="zk_business_id" jdbcType="VARCHAR"/>
+            <result property="stacCust" column="stac_cust" jdbcType="VARCHAR"/>
+            <result property="belnrZk" column="belnr_zk" jdbcType="VARCHAR"/>
+            <result property="gjahrZk" column="gjahr_zk" jdbcType="VARCHAR"/>
+            <result property="belnrQz" column="belnr_qz" jdbcType="VARCHAR"/>
+            <result property="gjahrQz" column="gjahr_qz" jdbcType="VARCHAR"/>
+            <result property="docType" column="doc_type" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,deduction_name,deduction_amount,doc_no,deduction_no,
+        deduction_remark,store_name,deduction_interval,sales_org,kkber,
+        cust,bu,stac_business_id,sub_proc_busid,zk_business_id,
+        stac_cust,belnr_zk,gjahr_zk,belnr_qz,gjahr_qz,doc_type,
+        create_by,create_time,update_by,update_time
+    </sql>
+</mapper>

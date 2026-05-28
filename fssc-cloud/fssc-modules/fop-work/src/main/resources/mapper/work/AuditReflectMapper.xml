@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.AuditReflectMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.AuditReflect" id="AuditReflectResult">
+        <result property="id"    column="id"    />
+        <result property="reflectGroup"    column="reflect_group"    />
+        <result property="reflectField"    column="reflect_field"    />
+        <result property="reflectDesc"    column="reflect_desc"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectAuditReflectVo">
+        select id,
+               reflect_group,
+               reflect_field,
+               reflect_desc,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark,
+               version,
+               is_deleted
+        from work_audit_reflect
+    </sql>
+
+    <select id="selectAuditReflectList" parameterType="cn.wilmar.work.domain.AuditReflect" resultMap="AuditReflectResult">
+        <include refid="selectAuditReflectVo"/>
+        <where>  
+            <if test="reflectGroup != null  and reflectGroup != ''"> and reflect_group = #{reflectGroup}</if>
+            <if test="reflectField != null  and reflectField != ''"> and reflect_field = #{reflectField}</if>
+            <if test="reflectDesc != null  and reflectDesc != ''"> and reflect_desc = #{reflectDesc}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        order by create_time desc
+    </select>
+    
+    <select id="selectAuditReflectById" parameterType="String" resultMap="AuditReflectResult">
+        <include refid="selectAuditReflectVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectAuditReflectCount" resultType="java.lang.Long">
+        select count(0) from work_audit_reflect
+        <where>
+            <if test="reflectGroup != null  and reflectGroup != ''"> and reflect_group = #{reflectGroup}</if>
+            <if test="reflectField != null  and reflectField != ''"> and reflect_field = #{reflectField}</if>
+            <if test="reflectDesc != null  and reflectDesc != ''"> and reflect_desc = #{reflectDesc}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <insert id="insertAuditReflect" parameterType="cn.wilmar.work.domain.AuditReflect" useGeneratedKeys="true" keyProperty="id">
+        insert into work_audit_reflect
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reflectGroup != null">reflect_group,</if>
+            <if test="reflectField != null">reflect_field,</if>
+            <if test="reflectDesc != null">reflect_desc,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reflectGroup != null">#{reflectGroup},</if>
+            <if test="reflectField != null">#{reflectField},</if>
+            <if test="reflectDesc != null">#{reflectDesc},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAuditReflect" parameterType="cn.wilmar.work.domain.AuditReflect">
+        update work_audit_reflect
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reflectGroup != null">reflect_group = #{reflectGroup},</if>
+            <if test="reflectField != null">reflect_field = #{reflectField},</if>
+            <if test="reflectDesc != null">reflect_desc = #{reflectDesc},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAuditReflectById" parameterType="String">
+        delete from work_audit_reflect where id = #{id}
+    </delete>
+
+    <delete id="deleteAuditReflectByIds" parameterType="String">
+        delete from work_audit_reflect where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

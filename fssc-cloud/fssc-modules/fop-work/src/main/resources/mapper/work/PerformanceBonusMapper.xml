@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PerformanceBonusMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PerformanceBonus" id="PerformanceBonusResult">
+        <result property="id"    column="id"    />
+        <result property="batchId"    column="batch_id"    />
+        <result property="bonusCycle"    column="bonus_cycle"    />
+        <result property="evaluationTeam"    column="evaluation_team"    />
+        <result property="employmentNature"    column="employment_nature"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="monthBonusTotal"    column="month_bonus_total"    />
+        <result property="monthBonus"    column="month_bonus"    />
+        <result property="monthWorkDays"    column="month_work_days"    />
+        <result property="documentExamNoDays"    column="document_exam_no_days"    />
+        <result property="documentExamNoTimes"    column="document_exam_no_times"    />
+        <result property="monthDocumentStandCount"    column="month_document_stand_count"    />
+        <result property="monthDocumentErrorCount"    column="month_document_error_count"    />
+        <result property="monthDocumentAvaibleCount"    column="month_document_avaible_count"    />
+        <result property="errorPercent"    column="error_percent"    />
+        <result property="taskpoolDocumentPrice"    column="taskpool_document_price"    />
+        <result property="errorPercentParam"    column="error_percent_param"    />
+        <result property="qualityAccidentTimes"    column="quality_accident_times"    />
+        <result property="qualityAccidentDate"    column="quality_accident_date"    />
+        <result property="qualityAccidentParam"    column="quality_accident_param"    />
+        <result property="qualityAccidentDateBonus"    column="quality_accident_date_bonus"    />
+        <result property="qualityAccidentBonus"    column="quality_accident_bonus"    />
+        <result property="monthBonusTotalMail"    column="month_bonus_total_mail"    />
+        <result property="monthBonusStandMail"    column="month_bonus_stand_mail"    />
+        <result property="workDaysMail"    column="work_days_mail"    />
+        <result property="workCountMail"    column="work_count_mail"    />
+        <result property="monthAuditDeductionAmount"    column="month_audit_deduction_amount"    />
+        <result property="monthAccidentDeductionAmount"    column="month_accident_deduction_amount"    />
+        <result property="monthDeductionAmount"    column="month_deduction_amount"    />
+        <result property="evaluationPosition"    column="evaluation_position"    />
+        <result property="evaluationLevelMonth"    column="evaluation_level_month"    />
+        <result property="monthEvaluationParam"    column="month_evaluation_param"    />
+        <result property="monthEvaluationBonus"    column="month_evaluation_bonus"    />
+        <result property="monthInternshipSubsidyAmount"    column="month_internship_subsidy_amount"    />
+        <result property="monthInternshipWorkAmount"    column="month_internship_work_amount"    />
+        <result property="dayInternshipSubsidyAmount"    column="day_internship_subsidy_amount"    />
+        <result property="dayInternshipSubsidyNonAmount"    column="day_internship_subsidy_non_amount"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectPerformanceBonusVo">
+        select id, batch_id, dept, bonus_cycle, evaluation_team, employment_nature, owner_id, user_name, month_bonus_total, month_bonus, month_work_days, document_exam_no_days, document_exam_no_times, month_document_stand_count, month_document_error_count, month_document_avaible_count, error_percent, taskpool_document_price, error_percent_param, quality_accident_times, quality_accident_date, quality_accident_param, quality_accident_date_bonus, quality_accident_bonus, month_bonus_total_mail, month_bonus_stand_mail, work_days_mail, work_count_mail, month_audit_deduction_amount, month_accident_deduction_amount, month_deduction_amount, evaluation_position, evaluation_level_month, month_evaluation_param, month_evaluation_bonus, month_internship_subsidy_amount, month_internship_work_amount, day_internship_subsidy_amount, day_internship_subsidy_non_amount, bill_flag, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_performance_bonus
+    </sql>
+
+    <select id="selectPerformanceBonusList" parameterType="cn.wilmar.work.domain.PerformanceBonus" resultMap="PerformanceBonusResult">
+        <include refid="selectPerformanceBonusVo"/>
+        <where>
+            <if test="batchId != null "> and batch_id = #{batchId}</if>
+            <if test="bonusCycle != null  and bonusCycle != ''"> and bonus_cycle = #{bonusCycle}</if>
+            <if test="dept != null "> and dept = #{dept}</if>
+            <if test="evaluationTeam != null  and evaluationTeam != ''"> and evaluation_team = #{evaluationTeam}</if>
+            <if test="employmentNature != null  and employmentNature != ''"> and employment_nature = #{employmentNature}</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="monthBonusTotal != null "> and month_bonus_total = #{monthBonusTotal}</if>
+            <if test="monthBonus != null "> and month_bonus = #{monthBonus}</if>
+            <if test="monthWorkDays != null "> and month_work_days = #{monthWorkDays}</if>
+            <if test="documentExamNoDays != null "> and document_exam_no_days = #{documentExamNoDays}</if>
+            <if test="documentExamNoTimes != null "> and document_exam_no_times = #{documentExamNoTimes}</if>
+            <if test="monthDocumentStandCount != null "> and month_document_stand_count = #{monthDocumentStandCount}</if>
+            <if test="monthDocumentErrorCount != null "> and month_document_error_count = #{monthDocumentErrorCount}</if>
+            <if test="monthDocumentAvaibleCount != null "> and month_document_avaible_count = #{monthDocumentAvaibleCount}</if>
+            <if test="errorPercent != null "> and error_percent = #{errorPercent}</if>
+            <if test="taskpoolDocumentPrice != null "> and taskpool_document_price = #{taskpoolDocumentPrice}</if>
+            <if test="errorPercentParam != null "> and error_percent_param = #{errorPercentParam}</if>
+            <if test="qualityAccidentTimes != null "> and quality_accident_times = #{qualityAccidentTimes}</if>
+            <if test="qualityAccidentDate != null "> and quality_accident_date = #{qualityAccidentDate}</if>
+            <if test="qualityAccidentParam != null "> and quality_accident_param = #{qualityAccidentParam}</if>
+            <if test="qualityAccidentDateBonus != null "> and quality_accident_date_bonus = #{qualityAccidentDateBonus}</if>
+            <if test="qualityAccidentBonus != null "> and quality_accident_bonus = #{qualityAccidentBonus}</if>
+            <if test="monthBonusTotalMail != null "> and month_bonus_total_mail = #{monthBonusTotalMail}</if>
+            <if test="monthBonusStandMail != null "> and month_bonus_stand_mail = #{monthBonusStandMail}</if>
+            <if test="workDaysMail != null "> and work_days_mail = #{workDaysMail}</if>
+            <if test="workCountMail != null "> and work_count_mail = #{workCountMail}</if>
+            <if test="monthAuditDeductionAmount != null "> and month_audit_deduction_amount = #{monthAuditDeductionAmount}</if>
+            <if test="monthAccidentDeductionAmount != null "> and month_accident_deduction_amount = #{monthAccidentDeductionAmount}</if>
+            <if test="monthDeductionAmount != null "> and month_deduction_amount = #{monthDeductionAmount}</if>
+            <if test="evaluationPosition != null  and evaluationPosition != ''"> and evaluation_position = #{evaluationPosition}</if>
+            <if test="evaluationLevelMonth != null  and evaluationLevelMonth != ''"> and evaluation_level_month = #{evaluationLevelMonth}</if>
+            <if test="monthEvaluationParam != null "> and month_evaluation_param = #{monthEvaluationParam}</if>
+            <if test="monthEvaluationBonus != null "> and month_evaluation_bonus = #{monthEvaluationBonus}</if>
+            <if test="monthInternshipSubsidyAmount != null "> and month_internship_subsidy_amount = #{monthInternshipSubsidyAmount}</if>
+            <if test="monthInternshipWorkAmount != null "> and month_internship_work_amount = #{monthInternshipWorkAmount}</if>
+            <if test="dayInternshipSubsidyAmount != null "> and day_internship_subsidy_amount = #{dayInternshipSubsidyAmount}</if>
+            <if test="dayInternshipSubsidyNonAmount != null "> and day_internship_subsidy_non_amount = #{dayInternshipSubsidyNonAmount}</if>
+            <if test="billFlag != null  and billFlag != ''"> and bill_flag = #{billFlag}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectPerformanceBonusById" parameterType="String" resultMap="PerformanceBonusResult">
+        <include refid="selectPerformanceBonusVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertPerformanceBonus" parameterType="cn.wilmar.work.domain.PerformanceBonus" useGeneratedKeys="true" keyProperty="id">
+        insert into work_performance_bonus
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">batchId,</if>
+            <if test="dept != null">dept,</if>
+            <if test="bonusCycle != null">bonus_cycle,</if>
+            <if test="evaluationTeam != null">evaluation_team,</if>
+            <if test="employmentNature != null">employment_nature,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="monthBonusTotal != null">month_bonus_total,</if>
+            <if test="monthBonus != null">month_bonus,</if>
+            <if test="monthWorkDays != null">month_work_days,</if>
+            <if test="documentExamNoDays != null">document_exam_no_days,</if>
+            <if test="documentExamNoTimes != null">document_exam_no_times,</if>
+            <if test="monthDocumentStandCount != null">month_document_stand_count,</if>
+            <if test="monthDocumentErrorCount != null">month_document_error_count,</if>
+            <if test="monthDocumentAvaibleCount != null">month_document_avaible_count,</if>
+            <if test="errorPercent != null">error_percent,</if>
+            <if test="taskpoolDocumentPrice != null">taskpool_document_price,</if>
+            <if test="errorPercentParam != null">error_percent_param,</if>
+            <if test="qualityAccidentTimes != null">quality_accident_times,</if>
+            <if test="qualityAccidentDate != null">quality_accident_date,</if>
+            <if test="qualityAccidentParam != null">quality_accident_param,</if>
+            <if test="qualityAccidentDateBonus != null">quality_accident_date_bonus,</if>
+            <if test="qualityAccidentBonus != null">quality_accident_bonus,</if>
+            <if test="monthBonusTotalMail != null">month_bonus_total_mail,</if>
+            <if test="monthBonusStandMail != null">month_bonus_stand_mail,</if>
+            <if test="workDaysMail != null">work_days_mail,</if>
+            <if test="workCountMail != null">work_count_mail,</if>
+            <if test="monthAuditDeductionAmount != null">month_audit_deduction_amount,</if>
+            <if test="monthAccidentDeductionAmount != null">month_accident_deduction_amount,</if>
+            <if test="monthDeductionAmount != null">month_deduction_amount,</if>
+            <if test="evaluationPosition != null">evaluation_position,</if>
+            <if test="evaluationLevelMonth != null">evaluation_level_month,</if>
+            <if test="monthEvaluationParam != null">month_evaluation_param,</if>
+            <if test="monthEvaluationBonus != null">month_evaluation_bonus,</if>
+            <if test="monthInternshipSubsidyAmount != null">month_internship_subsidy_amount,</if>
+            <if test="monthInternshipWorkAmount != null">month_internship_work_amount,</if>
+            <if test="dayInternshipSubsidyAmount != null">day_internship_subsidy_amount,</if>
+            <if test="dayInternshipSubsidyNonAmount != null">day_internship_subsidy_non_amount,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">#{batchId},</if>
+            <if test="dept != null">#{dept},</if>
+            <if test="bonusCycle != null">#{bonusCycle},</if>
+            <if test="evaluationTeam != null">#{evaluationTeam},</if>
+            <if test="employmentNature != null">#{employmentNature},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="monthBonusTotal != null">#{monthBonusTotal},</if>
+            <if test="monthBonus != null">#{monthBonus},</if>
+            <if test="monthWorkDays != null">#{monthWorkDays},</if>
+            <if test="documentExamNoDays != null">#{documentExamNoDays},</if>
+            <if test="documentExamNoTimes != null">#{documentExamNoTimes},</if>
+            <if test="monthDocumentStandCount != null">#{monthDocumentStandCount},</if>
+            <if test="monthDocumentErrorCount != null">#{monthDocumentErrorCount},</if>
+            <if test="monthDocumentAvaibleCount != null">#{monthDocumentAvaibleCount},</if>
+            <if test="errorPercent != null">#{errorPercent},</if>
+            <if test="taskpoolDocumentPrice != null">#{taskpoolDocumentPrice},</if>
+            <if test="errorPercentParam != null">#{errorPercentParam},</if>
+            <if test="qualityAccidentTimes != null">#{qualityAccidentTimes},</if>
+            <if test="qualityAccidentDate != null">#{qualityAccidentDate},</if>
+            <if test="qualityAccidentParam != null">#{qualityAccidentParam},</if>
+            <if test="qualityAccidentDateBonus != null">#{qualityAccidentDateBonus},</if>
+            <if test="qualityAccidentBonus != null">#{qualityAccidentBonus},</if>
+            <if test="monthBonusTotalMail != null">#{monthBonusTotalMail},</if>
+            <if test="monthBonusStandMail != null">#{monthBonusStandMail},</if>
+            <if test="workDaysMail != null">#{workDaysMail},</if>
+            <if test="workCountMail != null">#{workCountMail},</if>
+            <if test="monthAuditDeductionAmount != null">#{monthAuditDeductionAmount},</if>
+            <if test="monthAccidentDeductionAmount != null">#{monthAccidentDeductionAmount},</if>
+            <if test="monthDeductionAmount != null">#{monthDeductionAmount},</if>
+            <if test="evaluationPosition != null">#{evaluationPosition},</if>
+            <if test="evaluationLevelMonth != null">#{evaluationLevelMonth},</if>
+            <if test="monthEvaluationParam != null">#{monthEvaluationParam},</if>
+            <if test="monthEvaluationBonus != null">#{monthEvaluationBonus},</if>
+            <if test="monthInternshipSubsidyAmount != null">#{monthInternshipSubsidyAmount},</if>
+            <if test="monthInternshipWorkAmount != null">#{monthInternshipWorkAmount},</if>
+            <if test="dayInternshipSubsidyAmount != null">#{dayInternshipSubsidyAmount},</if>
+            <if test="dayInternshipSubsidyNonAmount != null">#{dayInternshipSubsidyNonAmount},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePerformanceBonus" parameterType="cn.wilmar.work.domain.PerformanceBonus">
+        update work_performance_bonus
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchId != null">batch_id = #{batchId},</if>
+            <if test="dept != null">dept = #{dept},</if>
+            <if test="bonusCycle != null">bonus_cycle = #{bonusCycle},</if>
+            <if test="evaluationTeam != null">evaluation_team = #{evaluationTeam},</if>
+            <if test="employmentNature != null">employment_nature = #{employmentNature},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="monthBonusTotal != null">month_bonus_total = #{monthBonusTotal},</if>
+            <if test="monthBonus != null">month_bonus = #{monthBonus},</if>
+            <if test="monthWorkDays != null">month_work_days = #{monthWorkDays},</if>
+            <if test="documentExamNoDays != null">document_exam_no_days = #{documentExamNoDays},</if>
+            <if test="documentExamNoTimes != null">document_exam_no_times = #{documentExamNoTimes},</if>
+            <if test="monthDocumentStandCount != null">month_document_stand_count = #{monthDocumentStandCount},</if>
+            <if test="monthDocumentErrorCount != null">month_document_error_count = #{monthDocumentErrorCount},</if>
+            <if test="monthDocumentAvaibleCount != null">month_document_avaible_count = #{monthDocumentAvaibleCount},</if>
+            <if test="errorPercent != null">error_percent = #{errorPercent},</if>
+            <if test="taskpoolDocumentPrice != null">taskpool_document_price = #{taskpoolDocumentPrice},</if>
+            <if test="errorPercentParam != null">error_percent_param = #{errorPercentParam},</if>
+            <if test="qualityAccidentTimes != null">quality_accident_times = #{qualityAccidentTimes},</if>
+            <if test="qualityAccidentDate != null">quality_accident_date = #{qualityAccidentDate},</if>
+            <if test="qualityAccidentParam != null">quality_accident_param = #{qualityAccidentParam},</if>
+            <if test="qualityAccidentDateBonus != null">quality_accident_date_bonus = #{qualityAccidentDateBonus},</if>
+            <if test="qualityAccidentBonus != null">quality_accident_bonus = #{qualityAccidentBonus},</if>
+            <if test="monthBonusTotalMail != null">month_bonus_total_mail = #{monthBonusTotalMail},</if>
+            <if test="monthBonusStandMail != null">month_bonus_stand_mail = #{monthBonusStandMail},</if>
+            <if test="workDaysMail != null">work_days_mail = #{workDaysMail},</if>
+            <if test="workCountMail != null">work_count_mail = #{workCountMail},</if>
+            <if test="monthAuditDeductionAmount != null">month_audit_deduction_amount = #{monthAuditDeductionAmount},</if>
+            <if test="monthAccidentDeductionAmount != null">month_accident_deduction_amount = #{monthAccidentDeductionAmount},</if>
+            <if test="monthDeductionAmount != null">month_deduction_amount = #{monthDeductionAmount},</if>
+            <if test="evaluationPosition != null">evaluation_position = #{evaluationPosition},</if>
+            <if test="evaluationLevelMonth != null">evaluation_level_month = #{evaluationLevelMonth},</if>
+            <if test="monthEvaluationParam != null">month_evaluation_param = #{monthEvaluationParam},</if>
+            <if test="monthEvaluationBonus != null">month_evaluation_bonus = #{monthEvaluationBonus},</if>
+            <if test="monthInternshipSubsidyAmount != null">month_internship_subsidy_amount = #{monthInternshipSubsidyAmount},</if>
+            <if test="monthInternshipWorkAmount != null">month_internship_work_amount = #{monthInternshipWorkAmount},</if>
+            <if test="dayInternshipSubsidyAmount != null">day_internship_subsidy_amount = #{dayInternshipSubsidyAmount},</if>
+            <if test="dayInternshipSubsidyNonAmount != null">day_internship_subsidy_non_amount = #{dayInternshipSubsidyNonAmount},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePerformanceBonusById" parameterType="String">
+        delete from work_performance_bonus where id = #{id}
+    </delete>
+
+    <delete id="deletePerformanceBonusByIds" parameterType="String">
+        delete from work_performance_bonus where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

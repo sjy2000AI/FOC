@@ -32,7 +32,7 @@
         </tr>
         <tr>
           <td class="header">事由</td>
-          <td class="value" colspan="7" style="text-align: left;">{{ headerInfo.reason }}</td>
+          <td class="value" colspan="7" style="text-align: left">{{ headerInfo.reason }}</td>
         </tr>
       </table>
     </el-card>
@@ -96,16 +96,17 @@
           ></el-option>
         </el-select>
         <el-autocomplete
-                v-model="row.passComm"
-                placeholder="请自定义输入过单意见"
-                :fetch-suggestions="querySearch"
-                :trigger-on-focus="false"
-                :rows="3"
-                type="textarea"
-                :maxlength="500"
-                show-word-limit
-                :disabled="row.isPass === 0"    style="width: 100%; margin-bottom: 5px"
-                @select="handleSelect"
+          v-model="row.passComm"
+          placeholder="请自定义输入过单意见"
+          :fetch-suggestions="querySearch"
+          :trigger-on-focus="false"
+          :rows="3"
+          type="textarea"
+          :maxlength="500"
+          show-word-limit
+          :disabled="row.isPass === 0"
+          style="width: 100%; margin-bottom: 5px"
+          @select="handleSelect"
         />
       </template>
       <template #backBigTypeEdit="{ row }">
@@ -165,16 +166,17 @@
           </el-option>
         </el-select>
         <el-autocomplete
-                v-model="row.backComm"
-                placeholder="请自定义输入退单意见"
-                :fetch-suggestions="querySearch"
-                :trigger-on-focus="false"
-                :rows="3"
-                type="textarea"
-                :maxlength="500"
-                show-word-limit
-                :disabled="row.isPass === 1"    style="width: 100%; margin-bottom: 5px"
-                @select="handleSelect"
+          v-model="row.backComm"
+          placeholder="请自定义输入退单意见"
+          :fetch-suggestions="querySearch"
+          :trigger-on-focus="false"
+          :rows="3"
+          type="textarea"
+          :maxlength="500"
+          show-word-limit
+          :disabled="row.isPass === 1"
+          style="width: 100%; margin-bottom: 5px"
+          @select="handleSelect"
         />
       </template>
       <template #busStanCommEdit="{ row }">
@@ -195,17 +197,17 @@
           </el-option>
         </el-select>
         <el-autocomplete
-                v-model="row.busStanComm"
-                placeholder="请自定义输入业务规范意见"
-                :fetch-suggestions="querySearch"
-                :trigger-on-focus="false"
-                :rows="3"
-                type="textarea"
-                :maxlength="500"
-                show-word-limit
-                :disabled="row.isPass === 0"
-                style="width: 100%; margin-bottom: 5px"
-                @select="handleSelect"
+          v-model="row.busStanComm"
+          placeholder="请自定义输入业务规范意见"
+          :fetch-suggestions="querySearch"
+          :trigger-on-focus="false"
+          :rows="3"
+          type="textarea"
+          :maxlength="500"
+          show-word-limit
+          :disabled="row.isPass === 0"
+          style="width: 100%; margin-bottom: 5px"
+          @select="handleSelect"
         />
       </template>
       <template #toolbar_buttons>
@@ -577,7 +579,7 @@ import {
   getDocuEpmUrl
 } from '@//api/work/epmpending'
 import { getPassBackDrop } from '@//api/work/ApprovalFlow'
-import {getBackBigType} from "@//api/work/ApprovalScore";
+import { getBackBigType } from '@//api/work/ApprovalScore'
 import useResultOcrStore from '@//store/modules/resultOcr'
 import { setStartTime } from '@//api/work/epmpendingflow'
 import { size } from 'lodash'
@@ -760,51 +762,52 @@ const tableHeight = ref(600)
 
 const addPassCommToCache = (value) => {
   // 定义存储键
-  const storageKey = 'passCommHistory';
+  const storageKey = 'passCommHistory'
 
   // 获取现有的历史记录
-  let history = JSON.parse(localStorage.getItem(storageKey)) || [];
+  let history = JSON.parse(localStorage.getItem(storageKey)) || []
 
   // 检查是否已经存在相同的记录
   if (!history.includes(value)) {
     // 将新的过单意见添加到历史记录中
-    history.push(value);
+    history.push(value)
 
     // 限制历史记录的数量（例如，最多保存20条记录）
     if (history.length > 20) {
-      history = history.slice(-10);
+      history = history.slice(-10)
     }
 
     // 保存更新后的历史记录到 localStorage
-    localStorage.setItem(storageKey, JSON.stringify(history));
+    localStorage.setItem(storageKey, JSON.stringify(history))
   }
-};
+}
 
 const querySearch = (queryString, cb) => {
   // 定义存储键
-  const storageKey = 'passCommHistory';
+  const storageKey = 'passCommHistory'
 
   // 获取现有的历史记录
-  let history = JSON.parse(localStorage.getItem(storageKey)) || [];
+  const history = JSON.parse(localStorage.getItem(storageKey)) || []
 
   try {
     if (queryString && typeof queryString === 'string') {
       // 过滤历史记录以匹配查询字符串
-      const results = history.filter(item => {
-        return item && typeof item === 'string' && item.toLowerCase().includes(queryString.toLowerCase());
-      });
+      const results = history.filter((item) => {
+        return (
+          item && typeof item === 'string' && item.toLowerCase().includes(queryString.toLowerCase())
+        )
+      })
       // 调用回调函数返回结果
-      cb(results.map(item => ({ value: item })));
+      cb(results.map((item) => ({ value: item })))
     } else {
       // 如果 queryString 为空或 undefined，直接返回所有历史记录
-      cb(history.map(item => ({ value: item })));
+      cb(history.map((item) => ({ value: item })))
     }
   } catch (error) {
     // 处理错误情况，返回空数组
-    cb([]);
+    cb([])
   }
-};
-
+}
 
 const gridOptions2 = reactive({
   border: true,
@@ -1385,7 +1388,7 @@ function onPassDocument(row) {
   // isPass设置为1
   row.isPass = 1
   row.backBigType = ''
-  row.approvalOpinionCode=''
+  row.approvalOpinionCode = ''
   row.backSmallType = ''
   row.backComm = ''
 }
@@ -1395,7 +1398,7 @@ function onBackDocument(row) {
   const $grid = xGrid2.value
   // isPass设置为0
   row.isPass = 0
-  row.approvalOpinionCode=''
+  row.approvalOpinionCode = ''
   row.passComm = ''
   row.busStanComm = ''
 }
@@ -1519,86 +1522,88 @@ function onClickTurnOver() {
 const loading3 = ref(false)
 
 function commitCheckPoint() {
-    const startSeconds = new Date().getTime();
-    loading3.value = true;
-    const $grid = xGrid2.value;
-    const allList = $grid.getTableData().tableData;
+  const startSeconds = new Date().getTime()
+  loading3.value = true
+  const $grid = xGrid2.value
+  const allList = $grid.getTableData().tableData
 
-    // 创建一个包含所有 getBackBigType 请求的 Promise 数组
-    const backBigTypePromises = [];
+  // 创建一个包含所有 getBackBigType 请求的 Promise 数组
+  const backBigTypePromises = []
 
-    allList.forEach(row => {
-        if (row.passComm) {
-            addPassCommToCache(row.passComm);
-        }
-        if (row.backComm) {
-            addPassCommToCache(row.backComm);
-        }
-        if (row.busStanComm) {
-            addPassCommToCache(row.busStanComm);
-        }
+  allList.forEach((row) => {
+    if (row.passComm) {
+      addPassCommToCache(row.passComm)
+    }
+    if (row.backComm) {
+      addPassCommToCache(row.backComm)
+    }
+    if (row.busStanComm) {
+      addPassCommToCache(row.busStanComm)
+    }
 
-        // 增加条件判断，只有 row.backBigType 存在时才进行 getBackBigType 请求
-        if (row.backBigType) {
-            const promise = getBackBigType({ backBigType: row.backBigType, backSmallType: row.backSmallType })
-                    .then((response) => {
-                        if (!response ||!response.data ||!response.data.approvalOpinionCode) {
-                            const errorMessage = `获取审批意见代码失败，请重新选择退单大小类！错误退单大类：${row.backBigType}，退单小类：${row.backSmallType}`;
-                            throw new Error(errorMessage);
-                            VXETable.modal.message({ content: errorMessage, status: 'error' });
-                        }
-                        row.approvalOpinionCode = response.data.approvalOpinionCode;
-                    });
-            backBigTypePromises.push(promise);
+    // 增加条件判断，只有 row.backBigType 存在时才进行 getBackBigType 请求
+    if (row.backBigType) {
+      const promise = getBackBigType({
+        backBigType: row.backBigType,
+        backSmallType: row.backSmallType
+      }).then((response) => {
+        if (!response || !response.data || !response.data.approvalOpinionCode) {
+          const errorMessage = `获取审批意见代码失败，请重新选择退单大小类！错误退单大类：${row.backBigType}，退单小类：${row.backSmallType}`
+          throw new Error(errorMessage)
+          VXETable.modal.message({ content: errorMessage, status: 'error' })
         }
-    });
+        row.approvalOpinionCode = response.data.approvalOpinionCode
+      })
+      backBigTypePromises.push(promise)
+    }
+  })
 
-    // 等待所有 getBackBigType 请求完成
-    Promise.all(backBigTypePromises)
-            .then(() => {
-                // 前端不做校验，校验给后端做
-                saveBatchNoCheck(false).then((response) => {
-                    // 保存成功
-                    if (response) {
-                        setTimeout(() => {
-                            proxy.$modal.loading('系统提交中...');
-                            // 表格中所有数据交给后端处理
-                            commitAuditResult(allList, myDocumemtId.value, pushTimes.value)
-                                    .then((response) => {
-                                        if (response.code === 200) {
-                                            VXETable.modal.message({ content: response.msg, status:'success' });
-                                        } else {
-                                            VXETable.modal.confirm({ content: response.msg, status: 'error' });
-                                        }
-                                        // 清除提交按钮的 loading
-                                        loading3.value = false;
-                                        proxy.$modal.closeLoading();
-                                        handleCloseTab();
-                                    })
-                                    .catch((error) => {
-                                        // 清除提交按钮的 loading
-                                        loading3.value = false;
-                                        proxy.$modal.closeLoading();
-                                        console.log(error);
-                                        VXETable.modal.confirm({ content: error.message, status: 'error' });
-                                    });
-                        }, 100);
-                    }
-                    // 保存失败
-                    else {
-                        loading3.value = false;
-                        proxy.$modal.closeLoading();
-                    }
-                    const endSeconds = new Date().getTime();
-                    // console.log(`花费的时间(ms)：${endSeconds - startSeconds}`);
-                });
-            })
-            .catch((error) => {
+  // 等待所有 getBackBigType 请求完成
+  Promise.all(backBigTypePromises)
+    .then(() => {
+      // 前端不做校验，校验给后端做
+      saveBatchNoCheck(false).then((response) => {
+        // 保存成功
+        if (response) {
+          setTimeout(() => {
+            proxy.$modal.loading('系统提交中...')
+            // 表格中所有数据交给后端处理
+            commitAuditResult(allList, myDocumemtId.value, pushTimes.value)
+              .then((response) => {
+                if (response.code === 200) {
+                  VXETable.modal.message({ content: response.msg, status: 'success' })
+                } else {
+                  VXETable.modal.confirm({ content: response.msg, status: 'error' })
+                }
                 // 清除提交按钮的 loading
-                loading3.value = false;
-                console.log(error);
-                VXETable.modal.confirm({ content: error.message, status: 'error' });
-            });
+                loading3.value = false
+                proxy.$modal.closeLoading()
+                handleCloseTab()
+              })
+              .catch((error) => {
+                // 清除提交按钮的 loading
+                loading3.value = false
+                proxy.$modal.closeLoading()
+                console.log(error)
+                VXETable.modal.confirm({ content: error.message, status: 'error' })
+              })
+          }, 100)
+        }
+        // 保存失败
+        else {
+          loading3.value = false
+          proxy.$modal.closeLoading()
+        }
+        const endSeconds = new Date().getTime()
+        // console.log(`花费的时间(ms)：${endSeconds - startSeconds}`);
+      })
+    })
+    .catch((error) => {
+      // 清除提交按钮的 loading
+      loading3.value = false
+      console.log(error)
+      VXETable.modal.confirm({ content: error.message, status: 'error' })
+    })
 }
 
 // 提交审核结果至EPM
@@ -1610,7 +1615,7 @@ function commitCheckPointToEpm() {
 function onSaveButton() {
   const $grid = xGrid2.value
   const tableDataList = $grid.getTableData().tableData
-  tableDataList.forEach(row => {
+  tableDataList.forEach((row) => {
     if (row.passComm) {
       addPassCommToCache(row.passComm)
     }

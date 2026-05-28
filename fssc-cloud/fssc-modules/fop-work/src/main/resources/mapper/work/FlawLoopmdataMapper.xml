@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.FlawLoopmdataMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.FlawLoopmdata" id="FlawLoopmdataResult">
+        <result property="id"    column="id"    />
+        <result property="loopName"    column="loop_name"    />
+        <result property="loopDetail"    column="loop_detail"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectFlawLoopmdataVo">
+        select id, loop_name, loop_detail, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_flaw_loopmdata
+    </sql>
+
+    <select id="selectFlawLoopmdataList" parameterType="cn.wilmar.work.domain.FlawLoopmdata" resultMap="FlawLoopmdataResult">
+        <include refid="selectFlawLoopmdataVo"/>
+        <where>  
+            <if test="loopName != null  and loopName != ''"> and loop_name like concat('%', #{loopName}, '%')</if>
+            <if test="loopDetail != null  and loopDetail != ''"> and loop_detail = #{loopDetail}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectFlawLoopmdataById" parameterType="String" resultMap="FlawLoopmdataResult">
+        <include refid="selectFlawLoopmdataVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertFlawLoopmdata" parameterType="cn.wilmar.work.domain.FlawLoopmdata" useGeneratedKeys="true" keyProperty="id">
+        insert into work_flaw_loopmdata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="loopName != null and loopName != ''">loop_name,</if>
+            <if test="loopDetail != null and loopDetail != ''">loop_detail,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="loopName != null and loopName != ''">#{loopName},</if>
+            <if test="loopDetail != null and loopDetail != ''">#{loopDetail},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFlawLoopmdata" parameterType="cn.wilmar.work.domain.FlawLoopmdata">
+        update work_flaw_loopmdata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="loopName != null and loopName != ''">loop_name = #{loopName},</if>
+            <if test="loopDetail != null and loopDetail != ''">loop_detail = #{loopDetail},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFlawLoopmdataById" parameterType="String">
+        delete from work_flaw_loopmdata where id = #{id}
+    </delete>
+
+    <delete id="deleteFlawLoopmdataByIds" parameterType="String">
+        delete from work_flaw_loopmdata where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

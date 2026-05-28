@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.wilmar</groupId>
+        <artifactId>fssc</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>fssc-common-log</module>
+        <module>fssc-common-core</module>
+        <module>fssc-common-redis</module>
+        <module>fssc-common-seata</module>
+        <module>fssc-common-swagger</module>
+        <module>fssc-common-security</module>
+        <module>fssc-common-datascope</module>
+        <module>fssc-common-datasource</module>
+        <module>fssc-common-rabbitmq</module>
+        <module>fssc-common-job</module>
+        <module>fssc-common-sse</module>
+        <module>fssc-common-esign</module>
+    </modules>
+
+    <artifactId>fssc-common</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        fssc-common通用模块
+    </description>
+
+</project>

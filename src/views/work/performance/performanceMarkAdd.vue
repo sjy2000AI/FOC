@@ -2,7 +2,10 @@
   <div class="app-container">
     <div class="page-header">
       <el-breadcrumb separator="/">
-        <el-breadcrumb-item :to="{ path: '/work/performance/performance', query: { activeName: 'PerformanceMark' } }"><b>绩效指标管理</b></el-breadcrumb-item>
+        <el-breadcrumb-item
+          :to="{ path: '/work/performance/performance', query: { activeName: 'PerformanceMark' } }"
+          ><b>绩效指标管理</b></el-breadcrumb-item
+        >
         <el-breadcrumb-item><b>新增</b></el-breadcrumb-item>
       </el-breadcrumb>
     </div>
@@ -59,11 +62,7 @@
           </el-col>
           <el-col :lg="6">
             <el-form-item label="版本号" prop="evaluationVersion" class="compact-item">
-              <el-input
-                v-model="form.evaluationVersion"
-                clearable
-                style="width: 100%"
-              />
+              <el-input v-model="form.evaluationVersion" clearable style="width: 100%" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -158,7 +157,10 @@
                       placeholder=" "
                       clearable
                       style="width: 100%; margin-right: 10px"
-                      @change="handleTypeChange(module, $event);module.evaluationTypeScore = undefined"
+                      @change="
+                        handleTypeChange(module, $event)
+                        module.evaluationTypeScore = undefined
+                      "
                     >
                       <el-option
                         v-for="item in evaluationTypeOptions"
@@ -171,7 +173,7 @@
                     <!-- 动态权重标签 -->
                     <span
                       v-if="module.evaluationIndexDesc && module.evaluationIndexDesc !== '减分项'"
-                      style="margin-right: 11px; width: 20%; margin-left: 5px;"
+                      style="margin-right: 11px; width: 20%; margin-left: 5px"
                     >
                       {{ module.evaluationIndexName }}
                     </span>
@@ -291,7 +293,11 @@
 import { ref, reactive, toRefs, getCurrentInstance, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import VXETable from 'vxe-table'
-import { addPerformanceMark, addPerformanceMarkNow, getPerformanceMark } from '@/api/work/performanceMark'
+import {
+  addPerformanceMark,
+  addPerformanceMarkNow,
+  getPerformanceMark
+} from '@/api/work/performanceMark'
 import { deptTreeSelectMeeting } from '@/api/system/user'
 import { listDictType, listTitle } from '@//api/work/performanceConfig'
 
@@ -316,9 +322,7 @@ const performanceIndexInfoAddList = ref([
     evaluationTypeScore: undefined,
     evaluationIndexName: '',
     evaluationIndexDesc: '',
-    indicators: [
-      { evaluationIndexDesc: '', evaluationIndexScore: undefined }
-    ]
+    indicators: [{ evaluationIndexDesc: '', evaluationIndexScore: undefined }]
   }
 ])
 
@@ -366,23 +370,23 @@ onMounted(async () => {
 // 考核部门选择变化时，加载对应部门的指标项
 const handleDeptChange = async (deptId) => {
   if (!deptId) {
-    evaluationIndexOptions.value = [];
-    return;
+    evaluationIndexOptions.value = []
+    return
   }
 
   try {
     // 携带部门ID请求后端，获取该部门对应的指标项
-    const indexRes = await listDictType(deptId);
+    const indexRes = await listDictType(deptId)
     // 格式化指标项选项（与原逻辑一致）
-    evaluationIndexOptions.value = indexRes.data.map(item => ({
+    evaluationIndexOptions.value = indexRes.data.map((item) => ({
       label: item.evaluationIndexDesc,
       value: item.evaluationIndexDesc
-    }));
+    }))
   } catch (error) {
-    console.error('根据部门加载指标项失败:', error);
-    VXETable.modal.message({ content: '指标项加载失败，请重试', status: 'error' });
+    console.error('根据部门加载指标项失败:', error)
+    VXETable.modal.message({ content: '指标项加载失败，请重试', status: 'error' })
     // 加载失败时清空选项，避免展示旧数据
-    evaluationIndexOptions.value = [];
+    evaluationIndexOptions.value = []
   }
 }
 
@@ -390,7 +394,7 @@ const handleDeptChange = async (deptId) => {
 const loadDictOptions = async () => {
   // 模块类型选项
   const typeRes = await listTitle()
-  evaluationTypeOptions.value = typeRes.data.map(item => ({
+  evaluationTypeOptions.value = typeRes.data.map((item) => ({
     label: item.evaluationIndexDesc,
     value: item.evaluationIndexDesc,
     indexName: item.evaluationIndexName,
@@ -425,7 +429,7 @@ const initFromCopyData = async (id) => {
     const flatList = originData.performanceIndexInfoList || []
     const moduleMap = new Map()
 
-    flatList.forEach(item => {
+    flatList.forEach((item) => {
       const moduleKey = item.evaluationTypeDesc
       if (!moduleMap.has(moduleKey)) {
         // 新建模块
@@ -448,12 +452,11 @@ const initFromCopyData = async (id) => {
     performanceIndexInfoAddList.value = Array.from(moduleMap.values())
 
     // 触发类型变更事件，补充显示字段
-    performanceIndexInfoAddList.value.forEach(module => {
+    performanceIndexInfoAddList.value.forEach((module) => {
       if (module.evaluationTypeDesc) {
         handleTypeChange(module, module.evaluationTypeDesc)
       }
     })
-
   } catch (error) {
     console.error('复制数据初始化失败:', error)
     VXETable.modal.message({ content: '复制数据加载失败', status: 'error' })
@@ -467,9 +470,7 @@ const addModuleCard = () => {
     evaluationTypeScore: undefined,
     evaluationIndexName: '',
     evaluationIndexDesc: '',
-    indicators: [
-      { evaluationIndexDesc: '', evaluationIndexScore: undefined }
-    ]
+    indicators: [{ evaluationIndexDesc: '', evaluationIndexScore: undefined }]
   })
 }
 
@@ -520,24 +521,20 @@ const flattenPerformanceData = () => {
 // 日期限制
 const disableEndDate = (time) => {
   if (!form.value.evaluationStartDate || typeof form.value.evaluationStartDate !== 'string') {
-    return false;
+    return false
   }
 
-  const startParts = form.value.evaluationStartDate.split('-');
+  const startParts = form.value.evaluationStartDate.split('-')
   const startDate = new Date(
     parseInt(startParts[0]),
     parseInt(startParts[1]) - 1,
     parseInt(startParts[2])
-  );
+  )
 
-  const currentDate = new Date(
-    time.getFullYear(),
-    time.getMonth(),
-    time.getDate()
-  );
+  const currentDate = new Date(time.getFullYear(), time.getMonth(), time.getDate())
 
-  return currentDate.getTime() < startDate.getTime();
-};
+  return currentDate.getTime() < startDate.getTime()
+}
 
 // 提交操作
 const submitFormNow = async () => {
@@ -607,9 +604,7 @@ const handleBack = () => {
 
 // 模块类型变更处理
 const handleTypeChange = (module, selectedValue) => {
-  const selectedOption = evaluationTypeOptions.value.find(
-    item => item.value === selectedValue
-  )
+  const selectedOption = evaluationTypeOptions.value.find((item) => item.value === selectedValue)
   if (selectedOption) {
     module.evaluationIndexName = selectedOption.indexName
     module.evaluationIndexDesc = selectedOption.desc

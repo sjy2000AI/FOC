@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherFieldRuleMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherFieldRule" id="VoucherFieldRuleResult">
+        <result property="id" column="id"/>
+        <result property="ruleType" column="rule_type"/>
+        <result property="rule" column="rule"/>
+        <result property="ruleExp" column="rule_exp"/>
+        <result property="templateId" column="template_id"/>
+        <result property="fieldId" column="field_id"/>
+        <result property="fieldName" column="field_name"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="entryAreaType" column="entry_area_type"/>
+        <result property="entryAreaName" column="entry_area_name"/>
+        <result property="fieldPosition" column="field_position"/>
+        <result property="pos" column="pos"/>
+        <result property="entryAreaDesc" column="entry_area_desc"/>
+    </resultMap>
+
+    <sql id="selectVoucherFieldRuleVo">
+        SELECT vfr.id, vfr.rule_type, vfr.rule, vfr.rule_exp, vfr.create_by, vfr.update_by, vfr.create_time, vfr.update_time
+        FROM voucher_field_rule vfr
+    </sql>
+
+    <select id="getByTemplateId" resultMap="VoucherFieldRuleResult" resultType="map">
+        SELECT vfr.id, vfr.rule_type, vfr.rule, vfr.rule_exp, vfr.create_by, vfr.update_by, vfr.create_time, vfr.update_time, tfrr.field_id, tfrr.field_Name,tfrr.template_id, tfrr.entry_area_type, tfrr.entry_area_name
+        , tfrr.field_position, tfrr.pos, tfrr.entry_area_desc
+        FROM voucher_field_rule vfr
+        inner join template_field_rule_ref tfrr on tfrr.rule_id = vfr.id
+        where tfrr.template_id = #{templateId}
+        <if test="fieldId != null">
+            and tfrr.field_id = #{fieldId}
+        </if>
+    </select>
+
+    <select id="getByQuery" resultMap="VoucherFieldRuleResult" resultType="map">
+        SELECT vfr.id, vfr.rule_type, vfr.rule, vfr.rule_exp, vfr.create_by, vfr.update_by, vfr.create_time, vfr.update_time, tfrr.field_id, tfrr.field_Name,tfrr.template_id, tfrr.entry_area_type, tfrr.entry_area_name
+        , tfrr.field_position, tfrr.pos, tfrr.entry_area_desc
+        FROM voucher_field_rule vfr
+        inner join template_field_rule_ref tfrr on tfrr.rule_id = vfr.id
+        where tfrr.template_id = #{templateId}
+        <if test="entryAreaTypeList != null and entryAreaTypeList.size() > 0">
+            and tfrr.entry_area_type in (
+            <foreach item="item" collection="entryAreaTypeList" separator=",">
+                #{item}
+            </foreach>
+            )
+        </if>
+        <if test="entryAreaName != null and entryAreaName != '' ">
+            and tfrr.entry_area_name like concat('%',#{entryAreaName},'%')
+        </if>
+        <if test="entryAreaDesc != null and entryAreaDesc != '' ">
+            and tfrr.entry_area_desc like concat('%',#{entryAreaDesc},'%')
+        </if>
+        <if test="fieldPosition != null">
+            and tfrr.field_position = #{fieldPosition}
+        </if>
+    </select>
+</mapper>

@@ -1877,11 +1877,11 @@ function formatCheckOutcome(value) {
 // 格式化规则显示，将HTML转义字符转换回原始符号
 function formatRule(value) {
   if (value === null || value === undefined || value === '') {
-    return '';
+    return ''
   }
 
   // 将 &gt;= 转换为 >=，将 &lt;= 转换为 <=
-  return value.replace(/&gt;=/g, '>=').replace(/&lt;=/g, '<=');
+  return value.replace(/&gt;=/g, '>=').replace(/&lt;=/g, '<=')
 }
 
 // 格式化百分比显示
@@ -1902,7 +1902,7 @@ function formatPercentage(value) {
   }
 
   // 转换为百分比显示，保留两位小数
-  const percentValue = numValue*100
+  const percentValue = numValue * 100
   return `${percentValue.toFixed(2)}%`
 }
 

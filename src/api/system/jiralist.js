@@ -20,7 +20,7 @@ export function listAllJiralist() {
 // 查询问题分析详细
 export function getJiralist(id) {
   return request({
-    url: '/fop-system/jiralist/' + id,
+    url: `/fop-system/jiralist/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addJiralist(data) {
   return request({
     url: '/fop-system/jiralist',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateJiralist(data) {
   return request({
     url: '/fop-system/jiralist',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除问题分析
 export function delJiralist(id) {
   return request({
-    url: '/fop-system/jiralist/' + id,
+    url: `/fop-system/jiralist/${id}`,
     method: 'delete'
   })
 }
@@ -54,17 +54,16 @@ export function delJiralist(id) {
 // 归档方法
 export function pigeonholelist(id) {
   return request({
-    url: '/fop-system/jiralist/' + id,
+    url: `/fop-system/jiralist/${id}`,
     method: 'put'
   })
 }
-
 
 // 同步Jira问题
 export function syncJiraIssues(jql) {
   return request({
     url: '/fop-system/jiralist/pullData',
     method: 'post',
-    params: { jql: jql }
-  });
+    params: { jql }
+  })
 }

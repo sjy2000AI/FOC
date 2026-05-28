@@ -7,15 +7,32 @@
       </div>
 
       <!-- 搜索表单（可折叠） -->
-      <vxe-form :data="stdQueryParams" v-show="stdShowSearch" title-align="right" title-width="100" @submit="handleStdQuery" @reset="resetStdQuery">
+      <vxe-form
+        :data="stdQueryParams"
+        v-show="stdShowSearch"
+        title-align="right"
+        title-width="100"
+        @submit="handleStdQuery"
+        @reset="resetStdQuery"
+      >
         <vxe-form-item title="单据类型" field="applyBillType" :span="6">
           <template #default="{ data }">
-            <vxe-input v-model="data.applyBillType" placeholder="请输入" clearable @keyup.enter="handleStdQuery" />
+            <vxe-input
+              v-model="data.applyBillType"
+              placeholder="请输入"
+              clearable
+              @keyup.enter="handleStdQuery"
+            />
           </template>
         </vxe-form-item>
         <vxe-form-item title="状态" field="status" :span="6">
           <template #default="{ data }">
-            <vxe-select v-model="data.status" placeholder="请选择" clearable @keyup.enter="handleStdQuery">
+            <vxe-select
+              v-model="data.status"
+              placeholder="请选择"
+              clearable
+              @keyup.enter="handleStdQuery"
+            >
               <vxe-option label="未生效" value="0" />
               <vxe-option label="生效中" value="1" />
               <vxe-option label="失效" value="2" />
@@ -33,7 +50,7 @@
       <!-- 工具栏 -->
       <vxe-toolbar ref="stdToolbarRef">
         <template #buttons>
-          <div style="padding-left: 15px;">
+          <div style="padding-left: 15px">
             <el-button
               type="danger"
               plain
@@ -41,15 +58,30 @@
               size="small"
               :disabled="!canEditStdExpire"
               @click="openExpireDialog('std')"
-            >编辑失效日期</el-button>
+              >编辑失效日期</el-button
+            >
           </div>
         </template>
         <template #tools>
-          <el-tooltip effect="dark" :content="stdShowSearch ? '隐藏搜索' : '显示搜索'" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-search" @click="stdShowSearch = !stdShowSearch" />
+          <el-tooltip
+            effect="dark"
+            :content="stdShowSearch ? '隐藏搜索' : '显示搜索'"
+            placement="top"
+          >
+            <vxe-button
+              class="tool-item"
+              circle
+              icon="vxe-icon-search"
+              @click="stdShowSearch = !stdShowSearch"
+            />
           </el-tooltip>
           <el-tooltip effect="dark" content="刷新" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-refresh" @click="handleStdQuery()" />
+            <vxe-button
+              class="tool-item"
+              circle
+              icon="vxe-icon-refresh"
+              @click="handleStdQuery()"
+            />
           </el-tooltip>
           <el-tooltip effect="dark" content="排序配置" placement="top">
             <vxe-button class="tool-item" circle icon="vxe-icon-sort" @click="openStdSortModal" />
@@ -58,15 +90,15 @@
             <el-popover title="列配置" :width="220" placement="left" trigger="click">
               <div class="checkbox_overflow">
                 <draggable
-                        v-model="stdColumnList"
-                        item-key="prop"
-                        @change="getEend"
-                        chosen-class="chosen"
-                        force-fallback="true"
-                        animation="300"
-                        dragClass="dragClass"
-                        ghostClass="ghostClass"
-                        chosenClass="chosenClass"
+                  v-model="stdColumnList"
+                  item-key="prop"
+                  @change="getEend"
+                  chosen-class="chosen"
+                  force-fallback="true"
+                  animation="300"
+                  dragClass="dragClass"
+                  ghostClass="ghostClass"
+                  chosenClass="chosenClass"
                 >
                   <template #item="{ element }">
                     <el-row type="flex" justify="center" align="middle">
@@ -75,18 +107,18 @@
                       </el-col>
                       <el-col :span="20">
                         <vxe-checkbox
-                                v-model="element.visible"
-                                :content="element.label"
-                                size="default"
-                                :checked-value="true"
-                                :unchecked-value="false"
+                          v-model="element.visible"
+                          :content="element.label"
+                          size="default"
+                          :checked-value="true"
+                          :unchecked-value="false"
                         />
                       </el-col>
                     </el-row>
                   </template>
                 </draggable>
               </div>
-              <el-row justify="end" style="padding-right:10px">
+              <el-row justify="end" style="padding-right: 10px">
                 <el-button type="warning" size="small" @click="handleLayoutSet">配置模板</el-button>
                 <el-button type="primary" size="small" @click="personalLayout">保存</el-button>
               </el-row>
@@ -100,31 +132,31 @@
 
       <!-- 标准单表格（移除表格内编辑） -->
       <vxe-table
-              ref="stdTableRef"
-              :data="stdList"
-              class="std-table"
-              border
-              round
-              show-overflow
-              width="100%"
-              size="small"
-              align="center"
-              :empty-text="stdList.length ? '' : '暂无数据'"
-              :column-config="{ resizable: true, isHover: true }"
-              :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
-              :loading="stdLoading"
-              @checkbox-change="handleStdSelection"
-              @checkbox-all="handleStdSelection"
+        ref="stdTableRef"
+        :data="stdList"
+        class="std-table"
+        border
+        round
+        show-overflow
+        width="100%"
+        size="small"
+        align="center"
+        :empty-text="stdList.length ? '' : '暂无数据'"
+        :column-config="{ resizable: true, isHover: true }"
+        :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
+        :loading="stdLoading"
+        @checkbox-change="handleStdSelection"
+        @checkbox-all="handleStdSelection"
       >
         <vxe-column type="checkbox" width="50" align="center" />
         <template v-for="(column, index) of stdColumnList" :key="index">
           <vxe-column
-                  :field="column.prop"
-                  :title="column.label"
-                  :width="column.width"
-                  :visible="column.visible"
-                  align="center"
-                  sortable
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            align="center"
+            sortable
           >
             <template #default="{ row }" v-if="column.prop === 'currentNode'">
               {{ formatCurrentNode(row.currentNode) }}
@@ -147,7 +179,8 @@
               type="text"
               class="del-btn"
               @click="deleteStdRow(row)"
-            >-</el-button>
+              >-</el-button
+            >
           </template>
         </vxe-column>
       </vxe-table>
@@ -162,7 +195,16 @@
             placeholder="请输入"
             :disabled="stdExpireOnly"
             inputmode="numeric"
-            @blur="() => { if (stdForm.stdOrderQtyTarget !== null && stdForm.stdOrderQtyTarget !== '' && stdForm.stdOrderQtyTarget !== undefined) stdForm.stdOrderQtyTarget = Math.trunc(Number(stdForm.stdOrderQtyTarget)) }"
+            @blur="
+              () => {
+                if (
+                  stdForm.stdOrderQtyTarget !== null &&
+                  stdForm.stdOrderQtyTarget !== '' &&
+                  stdForm.stdOrderQtyTarget !== undefined
+                )
+                  stdForm.stdOrderQtyTarget = Math.trunc(Number(stdForm.stdOrderQtyTarget))
+              }
+            "
           />
         </el-form-item>
         <el-form-item label="适用单据类型" prop="applyBillTypeCode">
@@ -172,7 +214,7 @@
             filterable
             clearable
             placeholder="请选择"
-            style="width:100%"
+            style="width: 100%"
             :disabled="stdExpireOnly"
             :filter-method="filterDocumenMdata"
             @change="handleStdApplyBillTypeCodeChange"
@@ -186,21 +228,32 @@
           </el-select>
         </el-form-item>
         <el-form-item label="审核节点" prop="currentNode">
-          <el-select v-model="stdForm.currentNode" multiple placeholder="请选择" style="width:100%" :disabled="stdExpireOnly">
+          <el-select
+            v-model="stdForm.currentNode"
+            multiple
+            placeholder="请选择"
+            style="width: 100%"
+            :disabled="stdExpireOnly"
+          >
             <el-option label="一审" value="1" />
             <el-option label="二审" value="2" />
             <el-option label="退单" value="3" />
           </el-select>
         </el-form-item>
         <el-form-item label="生效日期" prop="effectiveDate">
-          <el-date-picker v-model="stdForm.effectiveDate" type="date" style="width:100%" :disabled="stdExpireOnly" />
+          <el-date-picker
+            v-model="stdForm.effectiveDate"
+            type="date"
+            style="width: 100%"
+            :disabled="stdExpireOnly"
+          />
         </el-form-item>
         <el-form-item label="失效日期" prop="expireDate">
-          <el-date-picker v-model="stdForm.expireDate" type="date" style="width:100%" />
+          <el-date-picker v-model="stdForm.expireDate" type="date" style="width: 100%" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <div class="dialog-footer" style="display: flex; justify-content: flex-end; gap: 12px;">
+        <div class="dialog-footer" style="display: flex; justify-content: flex-end; gap: 12px">
           <el-button @click="stdDialogVisible = false">取消</el-button>
           <el-button type="primary" @click="saveStdForm">确定</el-button>
         </div>
@@ -214,12 +267,29 @@
       </div>
 
       <!-- ========== 搜索表单（可折叠） ========== -->
-      <vxe-form :data="targetQueryParams" v-show="targetShowSearch" title-align="right" title-width="120" @submit="handleTargetQuery" @reset="resetTargetQuery">
+      <vxe-form
+        :data="targetQueryParams"
+        v-show="targetShowSearch"
+        title-align="right"
+        title-width="120"
+        @submit="handleTargetQuery"
+        @reset="resetTargetQuery"
+      >
         <vxe-form-item title="单据类型" field="documentType" :span="6">
-          <vxe-input v-model="targetQueryParams.documentType" placeholder="请输入" clearable @keyup.enter="handleTargetQuery" />
+          <vxe-input
+            v-model="targetQueryParams.documentType"
+            placeholder="请输入"
+            clearable
+            @keyup.enter="handleTargetQuery"
+          />
         </vxe-form-item>
         <vxe-form-item title="状态" field="status" :span="6">
-          <vxe-select v-model="targetQueryParams.status" placeholder="请选择" clearable @keyup.enter="handleTargetQuery">
+          <vxe-select
+            v-model="targetQueryParams.status"
+            placeholder="请选择"
+            clearable
+            @keyup.enter="handleTargetQuery"
+          >
             <vxe-option label="未生效" value="0" />
             <vxe-option label="生效中" value="1" />
             <vxe-option label="失效" value="2" />
@@ -236,37 +306,81 @@
         <template #buttons>
           <div class="module-actions">
             <div class="btn-group-left">
-              <el-button type="primary" size="small" @click="openTargetEditDialog()">+ 增加</el-button>
+              <el-button type="primary" size="small" @click="openTargetEditDialog()"
+                >+ 增加</el-button
+              >
               <el-button type="danger" size="small" @click="batchDeleteTarget">删除</el-button>
               <el-button type="warning" size="small" @click="handleEditTarget">修改</el-button>
-              <el-button class="ml-10" type="danger" plain size="small" @click="openExpireDialog('target')">编辑失效日期</el-button>
+              <el-button
+                class="ml-10"
+                type="danger"
+                plain
+                size="small"
+                @click="openExpireDialog('target')"
+                >编辑失效日期</el-button
+              >
             </div>
           </div>
         </template>
         <template #tools>
           <el-tooltip effect="dark" content="导入" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-upload" @click="handleImportTarget" />
+            <vxe-button
+              class="tool-item"
+              circle
+              icon="vxe-icon-upload"
+              @click="handleImportTarget"
+            />
           </el-tooltip>
           <el-tooltip effect="dark" content="导出" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-download" @click="exportTargetData" />
+            <vxe-button
+              class="tool-item"
+              circle
+              icon="vxe-icon-download"
+              @click="exportTargetData"
+            />
           </el-tooltip>
           <el-tooltip effect="dark" content="刷新" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-refresh" @click="handleTargetQuery" />
+            <vxe-button
+              class="tool-item"
+              circle
+              icon="vxe-icon-refresh"
+              @click="handleTargetQuery"
+            />
           </el-tooltip>
-          <el-tooltip effect="dark" :content="targetShowSearch ? '隐藏搜索' : '显示搜索'" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-search" @click="targetShowSearch = !targetShowSearch" />
+          <el-tooltip
+            effect="dark"
+            :content="targetShowSearch ? '隐藏搜索' : '显示搜索'"
+            placement="top"
+          >
+            <vxe-button
+              class="tool-item"
+              circle
+              icon="vxe-icon-search"
+              @click="targetShowSearch = !targetShowSearch"
+            />
           </el-tooltip>
           <el-tooltip effect="dark" content="排序配置" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-sort" @click="openTargetSortModal" />
+            <vxe-button
+              class="tool-item"
+              circle
+              icon="vxe-icon-sort"
+              @click="openTargetSortModal"
+            />
           </el-tooltip>
           <el-tooltip effect="dark" content="列配置" placement="top">
             <el-popover title="列配置" width="220" placement="left" trigger="click">
               <div class="checkbox_overflow">
-                <draggable v-model="targetColumnList" item-key="prop" animation="300"
-                           dragClass="dragClass" ghostClass="ghostClass" chosenClass="chosenClass">
+                <draggable
+                  v-model="targetColumnList"
+                  item-key="prop"
+                  animation="300"
+                  dragClass="dragClass"
+                  ghostClass="ghostClass"
+                  chosenClass="chosenClass"
+                >
                   <template #item="{ element }">
                     <el-row align="middle">
-                      <el-col :span="4" style="cursor:move"><Rank /></el-col>
+                      <el-col :span="4" style="cursor: move"><Rank /></el-col>
                       <el-col :span="20">
                         <vxe-checkbox v-model="element.visible" :content="element.label" />
                       </el-col>
@@ -274,9 +388,13 @@
                   </template>
                 </draggable>
               </div>
-              <el-row justify="end" style="padding-right:10px">
-                <el-button size="small" type="warning" @click="handleTargetLayoutSet">配置模板</el-button>
-                <el-button size="small" type="primary" @click="saveTargetPersonalLayout">保存</el-button>
+              <el-row justify="end" style="padding-right: 10px">
+                <el-button size="small" type="warning" @click="handleTargetLayoutSet"
+                  >配置模板</el-button
+                >
+                <el-button size="small" type="primary" @click="saveTargetPersonalLayout"
+                  >保存</el-button
+                >
               </el-row>
               <template #reference>
                 <vxe-button class="tool-item" circle icon="vxe-icon-custom-column" />
@@ -287,17 +405,17 @@
       </vxe-toolbar>
 
       <vxe-table
-              ref="targetTableRef"
-              :data="targetList"
-              border
-              class="target-table"
-              width="100%"
-              align="center"
-              :column-config="{ resizable: true, isHover: true }"
-              :sort-config="{ multiple: true }"
-              :loading="targetLoading"
-              @checkbox-change="handleTargetSelection"
-              @checkbox-all="handleTargetSelection"
+        ref="targetTableRef"
+        :data="targetList"
+        border
+        class="target-table"
+        width="100%"
+        align="center"
+        :column-config="{ resizable: true, isHover: true }"
+        :sort-config="{ multiple: true }"
+        :loading="targetLoading"
+        @checkbox-change="handleTargetSelection"
+        @checkbox-all="handleTargetSelection"
       >
         <vxe-column type="checkbox" width="50" align="center" />
         <template v-for="(col, i) of targetColumnList" :key="i">
@@ -324,7 +442,6 @@
           @current-change="getTargetList"
         />
       </div>
-
     </div>
 
     <div class="bottom-btn-group">
@@ -340,7 +457,7 @@
             clearable
             placeholder="请选择"
             :filter-method="filterDocumenMdata"
-            style="width: 100%;"
+            style="width: 100%"
             @change="handleTargetDocumentTypeChange"
           >
             <el-option
@@ -352,7 +469,12 @@
           </el-select>
         </el-form-item>
         <el-form-item label="审核节点">
-          <el-select v-model="targetForm.currentNode" multiple placeholder="请选择" style="width:100%">
+          <el-select
+            v-model="targetForm.currentNode"
+            multiple
+            placeholder="请选择"
+            style="width: 100%"
+          >
             <el-option label="一审" value="1" />
             <el-option label="二审" value="2" />
             <el-option label="退单" value="3" />
@@ -372,14 +494,14 @@
         </el-form-item>
         <!-- 绩效考核处理量折算系数：系统自动计算，不在弹窗展示 -->
         <el-form-item label="生效日期">
-          <el-date-picker v-model="targetForm.effectiveDate" type="date" style="width:100%" />
+          <el-date-picker v-model="targetForm.effectiveDate" type="date" style="width: 100%" />
         </el-form-item>
         <el-form-item label="失效日期">
-          <el-date-picker v-model="targetForm.expireDate" type="date" style="width:100%" />
+          <el-date-picker v-model="targetForm.expireDate" type="date" style="width: 100%" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <div class="dialog-footer" style="display: flex; justify-content: flex-end; gap: 12px;">
+        <div class="dialog-footer" style="display: flex; justify-content: flex-end; gap: 12px">
           <el-button @click="targetDialogVisible = false">取消</el-button>
           <el-button type="primary" @click="saveTargetForm">确定</el-button>
         </div>
@@ -389,7 +511,7 @@
     <el-dialog v-model="expireDialogVisible" title="编辑失效日期" width="500px">
       <el-form :model="expireForm" label-width="120px">
         <el-form-item label="失效日期">
-          <el-date-picker v-model="expireForm.expireDate" type="date" style="width:100%" />
+          <el-date-picker v-model="expireForm.expireDate" type="date" style="width: 100%" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -403,23 +525,29 @@
     <!-- 绩效目标导入弹窗 -->
     <el-dialog v-model="upload.open" :title="upload.title" width="600px" append-to-body>
       <el-upload
-              ref="uploadRef"
-              :limit="1"
-              accept=".xlsx, .xls"
-              :headers="upload.headers"
-              :action="upload.url + '?updateSupport=' + upload.updateSupport"
-              :disabled="upload.isUploading"
-              :on-progress="handleFileUploadProgress"
-              :on-success="handleFileSuccess"
-              :auto-upload="false"
-              drag
+        ref="uploadRef"
+        :limit="1"
+        accept=".xlsx, .xls"
+        :headers="upload.headers"
+        :action="upload.url + '?updateSupport=' + upload.updateSupport"
+        :disabled="upload.isUploading"
+        :on-progress="handleFileUploadProgress"
+        :on-success="handleFileSuccess"
+        :auto-upload="false"
+        drag
       >
         <el-icon class="el-icon--upload"><upload-filled /></el-icon>
         <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
         <template #tip>
           <div class="el-upload__tip text-center">
             <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link type="primary" :underline="false" style="font-size:12px;vertical-align: baseline;" @click="importTemplate">下载模板</el-link>
+            <el-link
+              type="primary"
+              :underline="false"
+              style="font-size: 12px; vertical-align: baseline"
+              @click="importTemplate"
+              >下载模板</el-link
+            >
           </div>
         </template>
       </el-upload>
@@ -432,18 +560,34 @@
     </el-dialog>
 
     <!-- 页面模板配置 -->
-    <vxe-modal v-model="showLayoutSet" title="配置页面布局模板" width="500" min-width="500"
-               resize show-zoom esc-closable destroy-on-close>
+    <vxe-modal
+      v-model="showLayoutSet"
+      title="配置页面布局模板"
+      width="500"
+      min-width="500"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
+    >
       <vxe-form :data="layout" title-width="100" @submit="departmentLayout">
-        <vxe-form-item field="layoutDeptId" title="模板级别" :item-render="{}" :title-prefix="{ message: '请选择 公司/部门/小组 以配置模板级别', icon: 'vxe-icon-question-circle-fill' }">
+        <vxe-form-item
+          field="layoutDeptId"
+          title="模板级别"
+          :item-render="{}"
+          :title-prefix="{
+            message: '请选择 公司/部门/小组 以配置模板级别',
+            icon: 'vxe-icon-question-circle-fill'
+          }"
+        >
           <template #default="{ data }">
             <el-tree-select
-                    v-model="data.layoutDeptId"
-                    :data="deptOptions"
-                    :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
-                    value-key="deptId"
-                    placeholder="选择上级部门"
-                    check-strictly
+              v-model="data.layoutDeptId"
+              :data="deptOptions"
+              :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
+              value-key="deptId"
+              placeholder="选择上级部门"
+              check-strictly
             />
           </template>
         </vxe-form-item>
@@ -457,33 +601,45 @@
     </vxe-modal>
 
     <!-- 标准单 - 排序弹窗 -->
-    <vxe-modal v-model="showStdSortModal" title="标准单 - 排序配置" width="700" min-width="700"
-               resize show-zoom esc-closable destroy-on-close>
-      <el-row :gutter="10" type="flex" style="flex-wrap:wrap">
+    <vxe-modal
+      v-model="showStdSortModal"
+      title="标准单 - 排序配置"
+      width="700"
+      min-width="700"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
+    >
+      <el-row :gutter="10" type="flex" style="flex-wrap: wrap">
         <el-col :span="11">
           <el-card class="sort-card">
             <template #header>列信息</template>
             <draggable
-                    v-model="stdColumnSortList"
-                    item-key="column"
-                    :group="groupA"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass">
+              v-model="stdColumnSortList"
+              item-key="column"
+              :group="groupA"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
+            >
               <template #item="{ element }">
-                <el-row justify="space-between" type="flex" align="middle" style="cursor: move;">
+                <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
                   <el-col :span="4">
-                    <el-icon><Rank/></el-icon>
+                    <el-icon><Rank /></el-icon>
                   </el-col>
                   <el-col :span="14">
-                    {{element.column.label}}
+                    {{ element.column.label }}
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                            v-model="element.sort"
-                            :open-value="true" :close-value="false"
-                            open-label="升序" close-label="降序"></vxe-switch>
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
+                    ></vxe-switch>
                   </el-col>
                 </el-row>
               </template>
@@ -497,26 +653,30 @@
           <el-card>
             <template #header>排序信息</template>
             <draggable
-                    v-model="stdSelectColumnSortList"
-                    item-key="column"
-                    :group="groupB"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass">
+              v-model="stdSelectColumnSortList"
+              item-key="column"
+              :group="groupB"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
+            >
               <template #item="{ element }">
-                <el-row justify="space-between" type="flex" align="middle" style="cursor: move;">
+                <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
                   <el-col :span="4">
-                    <el-icon><Rank/></el-icon>
+                    <el-icon><Rank /></el-icon>
                   </el-col>
                   <el-col :span="14">
-                    {{element.column.label}}
+                    {{ element.column.label }}
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                            v-model="element.sort"
-                            :open-value="true" :close-value="false"
-                            open-label="升序" close-label="降序"></vxe-switch>
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
+                    ></vxe-switch>
                   </el-col>
                 </el-row>
               </template>
@@ -524,37 +684,51 @@
           </el-card>
         </el-col>
       </el-row>
-      <el-row justify="end"><vxe-button status="primary" @click="setStdSort" class="mt10">设置排序</vxe-button></el-row>
+      <el-row justify="end"
+        ><vxe-button status="primary" @click="setStdSort" class="mt10">设置排序</vxe-button></el-row
+      >
     </vxe-modal>
 
     <!-- 绩效目标 - 排序弹窗 -->
-    <vxe-modal v-model="showTargetSortModal" title="绩效目标 - 排序配置" width="700" min-width="700"
-               resize show-zoom esc-closable destroy-on-close>
-      <el-row :gutter="10" type="flex" style="flex-wrap:wrap">
+    <vxe-modal
+      v-model="showTargetSortModal"
+      title="绩效目标 - 排序配置"
+      width="700"
+      min-width="700"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
+    >
+      <el-row :gutter="10" type="flex" style="flex-wrap: wrap">
         <el-col :span="11">
           <el-card class="sort-card">
             <template #header>列信息</template>
             <draggable
-                    v-model="targetColumnSortList"
-                    item-key="column"
-                    :group="groupA"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass">
+              v-model="targetColumnSortList"
+              item-key="column"
+              :group="groupA"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
+            >
               <template #item="{ element }">
-                <el-row justify="space-between" type="flex" align="middle" style="cursor: move;">
+                <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
                   <el-col :span="4">
-                    <el-icon><Rank/></el-icon>
+                    <el-icon><Rank /></el-icon>
                   </el-col>
                   <el-col :span="14">
-                    {{element.column.label}}
+                    {{ element.column.label }}
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                            v-model="element.sort"
-                            :open-value="true" :close-value="false"
-                            open-label="升序" close-label="降序"></vxe-switch>
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
+                    ></vxe-switch>
                   </el-col>
                 </el-row>
               </template>
@@ -568,26 +742,30 @@
           <el-card>
             <template #header>排序信息</template>
             <draggable
-                    v-model="targetSelectColumnSortList"
-                    item-key="column"
-                    :group="groupB"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass">
+              v-model="targetSelectColumnSortList"
+              item-key="column"
+              :group="groupB"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
+            >
               <template #item="{ element }">
-                <el-row justify="space-between" type="flex" align="middle" style="cursor: move;">
+                <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
                   <el-col :span="4">
-                    <el-icon><Rank/></el-icon>
+                    <el-icon><Rank /></el-icon>
                   </el-col>
                   <el-col :span="14">
-                    {{element.column.label}}
+                    {{ element.column.label }}
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                            v-model="element.sort"
-                            :open-value="true" :close-value="false"
-                            open-label="升序" close-label="降序"></vxe-switch>
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
+                    ></vxe-switch>
                   </el-col>
                 </el-row>
               </template>
@@ -595,7 +773,11 @@
           </el-card>
         </el-col>
       </el-row>
-      <el-row justify="end"><vxe-button status="primary" @click="setTargetSort" class="mt10">设置排序</vxe-button></el-row>
+      <el-row justify="end"
+        ><vxe-button status="primary" @click="setTargetSort" class="mt10"
+          >设置排序</vxe-button
+        ></el-row
+      >
     </vxe-modal>
   </div>
 </template>
@@ -660,13 +842,16 @@ const stdRules = reactive({
     {
       validator: (_, value, callback) => {
         if (value === null || value === undefined || value === '') return callback()
-        if (!Number.isInteger(value) || value <= 0) return callback(new Error('标准单量目标值必须为正整数'))
+        if (!Number.isInteger(value) || value <= 0)
+          return callback(new Error('标准单量目标值必须为正整数'))
         callback()
       },
       trigger: ['blur', 'change']
     }
   ],
-  applyBillTypeCode: [{ required: true, type: 'array', message: '请选择适用单据类型', trigger: 'change' }],
+  applyBillTypeCode: [
+    { required: true, type: 'array', message: '请选择适用单据类型', trigger: 'change' }
+  ],
   currentNode: [{ required: true, type: 'array', message: '请选择审核节点', trigger: 'change' }],
   effectiveDate: [{ required: true, message: '请选择生效日期', trigger: 'change' }],
   expireDate: [{ required: true, message: '请选择失效日期', trigger: 'change' }]
@@ -805,9 +990,9 @@ const handleFileSuccess = (response, file) => {
   upload.isUploading = false
   proxy.$refs.uploadRef.handleRemove(file)
   proxy.$alert(
-          `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${response.msg}</div>`,
-          '导入结果',
-          { dangerouslyUseHTMLString: true }
+    `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${response.msg}</div>`,
+    '导入结果',
+    { dangerouslyUseHTMLString: true }
   )
   getTargetList()
 }
@@ -828,15 +1013,15 @@ const deptOptions = ref([])
 const layout = reactive({ layoutDeptId: null })
 
 const currentNodeMap = {
-  '1': '一审',
-  '2': '二审',
-  '3': '退单'
+  1: '一审',
+  2: '二审',
+  3: '退单'
 }
 
 const formatCurrentNode = (value) => {
   if (!value) return ''
   const arr = Array.isArray(value) ? value : value.split(';')
-  return arr.map(item => currentNodeMap[item] || item).join('；')
+  return arr.map((item) => currentNodeMap[item] || item).join('；')
 }
 
 const formatDateWithTime = (date, type) => {
@@ -850,9 +1035,8 @@ const formatDateWithTime = (date, type) => {
 
   if (type === 'start') {
     return `${year}-${month}-${day} 00:00:00`
-  } else {
-    return `${year}-${month}-${day} 23:59:59`
   }
+  return `${year}-${month}-${day} 23:59:59`
 }
 
 // ====== 阶段绩效目标：折算系数自动计算（保留2位小数） ======
@@ -874,7 +1058,11 @@ const parseDateSafe = (val) => {
 const splitToArr = (raw) => {
   if (!raw) return []
   if (Array.isArray(raw)) return raw.map(String)
-  return String(raw).replaceAll('；', ';').split(';').map(s => s.trim()).filter(Boolean)
+  return String(raw)
+    .replaceAll('；', ';')
+    .split(';')
+    .map((s) => s.trim())
+    .filter(Boolean)
 }
 
 const findStdForTarget = () => {
@@ -901,7 +1089,7 @@ const findStdForTarget = () => {
     // 审核节点匹配：主数据需命中子项审核节点中的任意一条
     const stdNodes = splitToArr(s?.currentNode)
     if (!targetNodes.length) return false
-    return targetNodes.some(node => stdNodes.includes(node))
+    return targetNodes.some((node) => stdNodes.includes(node))
   })
 
   if (matchedList.length === 0) {
@@ -921,7 +1109,7 @@ const calcTargetKpiCoef = () => {
   const stdQty = Number(std?.stdOrderQtyTarget)
   const daily = Number(targetForm.dailyProcessingTarget)
 
-  console.log("计算的数据",std,stdQty,daily)
+  console.log('计算的数据', std, stdQty, daily)
   if (!std || !Number.isFinite(stdQty) || stdQty <= 0 || !Number.isFinite(daily) || daily <= 0) {
     targetForm.kpiProcConvCoef = null
     return
@@ -962,7 +1150,7 @@ const getStdList = async (queryParams = {}) => {
     })
     const data = res.rows || []
 
-    const processedData = data.map(item => ({
+    const processedData = data.map((item) => ({
       ...item,
       // 统一用 splitToArr，兼容中文分号/数组/空值
       applyBillTypeCode: splitToArr(item.applyBillTypeCode || item.apply_bill_type_code),
@@ -970,16 +1158,20 @@ const getStdList = async (queryParams = {}) => {
       currentNode: splitToArr(item.currentNode)
     }))
 
-    stdList.value = processedData.length ? processedData : [{
-      id: null,
-      status: '0',
-      stdOrderQtyTarget: null,
-      applyBillType: [],
-      applyBillTypeCode: [],
-      currentNode: [],
-      effectiveDate: '',
-      expireDate: ''
-    }]
+    stdList.value = processedData.length
+      ? processedData
+      : [
+          {
+            id: null,
+            status: '0',
+            stdOrderQtyTarget: null,
+            applyBillType: [],
+            applyBillTypeCode: [],
+            currentNode: [],
+            effectiveDate: '',
+            expireDate: ''
+          }
+        ]
   } finally {
     stdLoading.value = false
   }
@@ -1010,9 +1202,16 @@ const openStdEditDialog = (row) => {
   nextTick(() => stdFormRef.value?.clearValidate?.())
 
   // 兼容历史数据：如果只有名称没有 code，尝试按名称反查 code
-  if ((!stdForm.applyBillTypeCode || stdForm.applyBillTypeCode.length === 0) && Array.isArray(stdForm.applyBillType) && stdForm.applyBillType.length) {
+  if (
+    (!stdForm.applyBillTypeCode || stdForm.applyBillTypeCode.length === 0) &&
+    Array.isArray(stdForm.applyBillType) &&
+    stdForm.applyBillType.length
+  ) {
     const codes = stdForm.applyBillType
-      .map((desc) => documenMdataOptions.value.find((x) => x?.documentTypeDesc === desc)?.documentTypeCode)
+      .map(
+        (desc) =>
+          documenMdataOptions.value.find((x) => x?.documentTypeDesc === desc)?.documentTypeCode
+      )
       .filter(Boolean)
     stdForm.applyBillTypeCode = codes
   }
@@ -1040,7 +1239,6 @@ const saveStdForm = async () => {
     submitData.currentNode = submitData.currentNode.join(';')
   }
 
-
   if (submitData.effectiveDate) {
     submitData.effectiveDate = formatDateWithTime(submitData.effectiveDate, 'start')
   }
@@ -1067,7 +1265,7 @@ const deleteStdRow = async (row) => {
     await delPerformanceStd(row.id)
   }
   // 本地删除
-  stdList.value = stdList.value.filter(item => item !== row)
+  stdList.value = stdList.value.filter((item) => item !== row)
   ElMessage.success('删除成功')
   // 删完如果空了，再加一行空的保持体验
   if (stdList.value.length === 0) {
@@ -1091,7 +1289,7 @@ const handleStdQuery = () => {
   })
 }
 const resetStdQuery = () => {
-  Object.keys(stdQueryParams).forEach(key => stdQueryParams[key] = null)
+  Object.keys(stdQueryParams).forEach((key) => (stdQueryParams[key] = null))
   stdQueryParams.status = '1'
   handleStdQuery()
 }
@@ -1106,8 +1304,8 @@ const handleSubmit = async () => {
       return
     }
 
-    const invalidStdItems = stdSelectedData.filter(item => item.status !== '0')
-    const invalidTargetItems = targetSelectedData.filter(item => item.status !== '0')
+    const invalidStdItems = stdSelectedData.filter((item) => item.status !== '0')
+    const invalidTargetItems = targetSelectedData.filter((item) => item.status !== '0')
 
     if (invalidStdItems.length > 0 || invalidTargetItems.length > 0) {
       let message = '只能提交状态为"未生效"的数据'
@@ -1129,7 +1327,7 @@ const handleSubmit = async () => {
     }
 
     const processData = (data) => {
-      return data.map(item => {
+      return data.map((item) => {
         const processed = { ...item }
 
         if (Array.isArray(processed.applyBillType)) {
@@ -1183,7 +1381,7 @@ const handleSubmit = async () => {
     await getTargetList()
   } catch (error) {
     console.error('提交失败:', error)
-    ElMessage.error('提交失败：' + (error.message || '未知错误'))
+    ElMessage.error(`提交失败：${error.message || '未知错误'}`)
   }
 }
 
@@ -1197,7 +1395,7 @@ const openStdSortModal = () => {
 }
 const initStdColumnSort = () => {
   stdColumnSortList.value = []
-  stdColumnList.value.forEach(item => {
+  stdColumnList.value.forEach((item) => {
     if (item.visible === true) {
       stdColumnSortList.value.push({ column: item, sort: true })
     }
@@ -1205,9 +1403,9 @@ const initStdColumnSort = () => {
 }
 const setStdSort = () => {
   const $table = stdTableRef.value
-  let sortList = []
+  const sortList = []
   $table.clearSort()
-  stdSelectColumnSortList.value.forEach(item => {
+  stdSelectColumnSortList.value.forEach((item) => {
     sortList.push({ field: item.column.prop, order: item.sort ? 'asc' : 'desc' })
   })
   $table.sort(sortList)
@@ -1221,7 +1419,7 @@ const openTargetSortModal = () => {
 }
 const initTargetColumnSort = () => {
   targetColumnSortList.value = []
-  targetColumnList.value.forEach(item => {
+  targetColumnList.value.forEach((item) => {
     if (item.visible === true) {
       targetColumnSortList.value.push({ column: item, sort: true })
     }
@@ -1229,9 +1427,9 @@ const initTargetColumnSort = () => {
 }
 const setTargetSort = () => {
   const $table = targetTableRef.value
-  let sortList = []
+  const sortList = []
   $table.clearSort()
-  targetSelectColumnSortList.value.forEach(item => {
+  targetSelectColumnSortList.value.forEach((item) => {
     sortList.push({ field: item.column.prop, order: item.sort ? 'asc' : 'desc' })
   })
   $table.sort(sortList)
@@ -1240,33 +1438,39 @@ const setTargetSort = () => {
 
 // 布局方法
 const initLayout = () => {
-  getlayout("work_PerformanceStd").then(res => {
+  getlayout('work_PerformanceStd').then((res) => {
     if (res.msg) {
-      let list = JSON.parse(res.msg)
+      const list = JSON.parse(res.msg)
       stdColumnList.value = list
     }
   })
-  getlayout("work_performanceTarget").then(res => {
+  getlayout('work_performanceTarget').then((res) => {
     if (res.msg) {
-      let list = JSON.parse(res.msg)
+      const list = JSON.parse(res.msg)
       targetColumnList.value = list
     }
   })
 }
 
 const personalLayout = () => {
-  saveLayoutPersonal(JSON.stringify(stdColumnList.value), "work_PerformanceStd").then(() => {
+  saveLayoutPersonal(JSON.stringify(stdColumnList.value), 'work_PerformanceStd').then(() => {
     VXETable.modal.message({ content: '保存成功', status: 'success' })
   })
 }
 
 const handleLayoutSet = () => {
   showLayoutSet.value = true
-  listDept().then(res => { deptOptions.value = proxy.handleTree(res.data, "deptId") })
+  listDept().then((res) => {
+    deptOptions.value = proxy.handleTree(res.data, 'deptId')
+  })
 }
 
 const departmentLayout = () => {
-  saveLayoutDept(JSON.stringify(stdColumnList.value), "work_PerformanceStd", layout.layoutDeptId).then(() => {
+  saveLayoutDept(
+    JSON.stringify(stdColumnList.value),
+    'work_PerformanceStd',
+    layout.layoutDeptId
+  ).then(() => {
     VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
   })
 }
@@ -1278,7 +1482,7 @@ const handleTargetQuery = () => {
 }
 
 const resetTargetQuery = () => {
-  Object.keys(targetQueryParams).forEach(key => targetQueryParams[key] = null)
+  Object.keys(targetQueryParams).forEach((key) => (targetQueryParams[key] = null))
   targetQueryParams.status = '1'
   targetQueryParams.pageNum = 1
   targetQueryParams.pageSize = 10
@@ -1286,14 +1490,16 @@ const resetTargetQuery = () => {
 }
 
 const saveTargetPersonalLayout = () => {
-  saveLayoutPersonal(JSON.stringify(targetColumnList.value), "work_PerformanceTarget").then(() => {
+  saveLayoutPersonal(JSON.stringify(targetColumnList.value), 'work_PerformanceTarget').then(() => {
     ElMessage.success('个人布局保存成功')
   })
 }
 
 const handleTargetLayoutSet = () => {
   showLayoutSet.value = true
-  listDept().then(res => { deptOptions.value = proxy.handleTree(res.data, "deptId") })
+  listDept().then((res) => {
+    deptOptions.value = proxy.handleTree(res.data, 'deptId')
+  })
 }
 
 const handleTargetPageSizeChange = () => {
@@ -1310,7 +1516,7 @@ const getTargetList = async () => {
       pageSize: targetPage.pageSize
     })
 
-    const processedData = (res.rows || []).map(item => ({
+    const processedData = (res.rows || []).map((item) => ({
       ...item,
       currentNode: item.currentNode ? item.currentNode.split(';') : []
     }))
@@ -1343,7 +1549,11 @@ const openTargetEditDialog = (row) => {
       id: row.id,
       documentType: row.documentType,
       documentTypeCode: row.documentTypeCode,
-      currentNode: Array.isArray(row.currentNode) ? row.currentNode : (row.currentNode ? row.currentNode.split(';') : []),
+      currentNode: Array.isArray(row.currentNode)
+        ? row.currentNode
+        : row.currentNode
+          ? row.currentNode.split(';')
+          : [],
       stdSglCoef: row.stdSglCoef,
       permOpenMonths: row.permOpenMonths,
       errRateTarget: row.errRateTarget,
@@ -1418,15 +1628,16 @@ const formatDocumentTypeLabel = (row) => {
 const handleStdApplyBillTypeCodeChange = (codes) => {
   const list = Array.isArray(codes) ? codes : []
   stdForm.applyBillType = list
-    .map((code) => documenMdataOptions.value.find((x) => x?.documentTypeCode === code)?.documentTypeDesc)
+    .map(
+      (code) =>
+        documenMdataOptions.value.find((x) => x?.documentTypeCode === code)?.documentTypeDesc
+    )
     .filter(Boolean)
 }
 
 const formatStdApplyBillTypeLabel = (row) => {
   const codes = row?.applyBillTypeCode
-  const arr = Array.isArray(codes)
-    ? codes
-    : (codes ? String(codes).split(';').filter(Boolean) : [])
+  const arr = Array.isArray(codes) ? codes : codes ? String(codes).split(';').filter(Boolean) : []
   if (arr.length) {
     return arr
       .map((code) => {
@@ -1439,13 +1650,13 @@ const formatStdApplyBillTypeLabel = (row) => {
   const descList = row?.applyBillType
   const descArr = Array.isArray(descList)
     ? descList
-    : (descList ? String(descList).split(';').filter(Boolean) : [])
+    : descList
+      ? String(descList).split(';').filter(Boolean)
+      : []
   return descArr.join('；')
 }
 
-
 const saveTargetForm = async () => {
-
   try {
     // 提交前确保 code/desc 同步 + 自动计算折算系数
     handleTargetDocumentTypeChange(targetForm.documentTypeCode)
@@ -1455,13 +1666,17 @@ const saveTargetForm = async () => {
       id: targetForm.id,
       documentType: targetForm.documentType,
       documentTypeCode: targetForm.documentTypeCode,
-      currentNode: Array.isArray(targetForm.currentNode) ? targetForm.currentNode.join(';') : targetForm.currentNode,
+      currentNode: Array.isArray(targetForm.currentNode)
+        ? targetForm.currentNode.join(';')
+        : targetForm.currentNode,
       stdSglCoef: targetForm.stdSglCoef,
       permOpenMonths: targetForm.permOpenMonths,
       errRateTarget: targetForm.errRateTarget,
       dailyProcessingTarget: targetForm.dailyProcessingTarget,
       kpiProcConvCoef: targetForm.kpiProcConvCoef,
-      effectiveDate: targetForm.effectiveDate ? formatDateWithTime(targetForm.effectiveDate, 'start') : '',
+      effectiveDate: targetForm.effectiveDate
+        ? formatDateWithTime(targetForm.effectiveDate, 'start')
+        : '',
       expireDate: targetForm.expireDate ? formatDateWithTime(targetForm.expireDate, 'end') : ''
     }
 
@@ -1485,7 +1700,7 @@ const batchDeleteTarget = async () => {
   if (!selectedTargets.value.length) return ElMessage.warning('请选择要删除的数据')
 
   try {
-    const deletePromises = selectedTargets.value.map(row => delPerformanceTarget(row.id))
+    const deletePromises = selectedTargets.value.map((row) => delPerformanceTarget(row.id))
     await Promise.all(deletePromises)
     ElMessage.success(`成功删除${selectedTargets.value.length}条数据`)
     selectedTargets.value = []
@@ -1529,8 +1744,12 @@ const saveExpireDate = async () => {
           await updatePerformanceStd({
             id: row.id,
             stdOrderQtyTarget: row.stdOrderQtyTarget,
-            applyBillType: Array.isArray(row.applyBillType) ? row.applyBillType.join(';') : row.applyBillType,
-            currentNode: Array.isArray(row.currentNode) ? row.currentNode.join(';') : row.currentNode,
+            applyBillType: Array.isArray(row.applyBillType)
+              ? row.applyBillType.join(';')
+              : row.applyBillType,
+            currentNode: Array.isArray(row.currentNode)
+              ? row.currentNode.join(';')
+              : row.currentNode,
             effectiveDate: row.effectiveDate,
             expireDate: formattedDate
           })
@@ -1552,7 +1771,9 @@ const saveExpireDate = async () => {
           await updatePerformanceTarget({
             id: row.id,
             documentType: row.documentType,
-            currentNode: Array.isArray(row.currentNode) ? row.currentNode.join(';') : row.currentNode,
+            currentNode: Array.isArray(row.currentNode)
+              ? row.currentNode.join(';')
+              : row.currentNode,
             stdSglCoef: row.stdSglCoef,
             permOpenMonths: row.permOpenMonths,
             errRateTarget: row.errRateTarget,
@@ -1582,7 +1803,7 @@ const saveExpireDate = async () => {
     await getTargetList()
   } catch (error) {
     console.error('更新失效日期失败:', error)
-    ElMessage.error('更新失效日期失败: ' + (error.message || '未知错误'))
+    ElMessage.error(`更新失效日期失败: ${error.message || '未知错误'}`)
   }
 }
 
@@ -1594,7 +1815,9 @@ onMounted(() => {
   listAllWorkDocumenMdata()
     .then((res) => {
       const rows = res?.rows || res?.data || []
-      documenMdataOptions.value = (rows || []).filter((x) => String(x?.isDeleted ?? x?.isDeleted) === '0')
+      documenMdataOptions.value = (rows || []).filter(
+        (x) => String(x?.isDeleted ?? x?.isDeleted) === '0'
+      )
     })
     .catch(() => {
       documenMdataOptions.value = []
@@ -1671,7 +1894,7 @@ onMounted(() => {
 }
 
 .chosenClass {
-  background-color: #87CEFA !important;
+  background-color: #87cefa !important;
   opacity: 1 !important;
 }
 
@@ -1725,6 +1948,6 @@ onMounted(() => {
 
 /* 原有删除按钮样式 */
 .del-btn {
-  color: #F53F3F;
+  color: #f53f3f;
 }
 </style>

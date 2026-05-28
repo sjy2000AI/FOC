@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmCustomerSalesMapper">
+
+    <resultMap id="CustomerSalesResult" type="com.ruoyi.system.api.domain.MdmCustomerSales">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="vkorg" column="vkorg" jdbcType="CHAR"/>
+            <result property="vtweg" column="vtweg" jdbcType="CHAR"/>
+            <result property="spart" column="spart" jdbcType="CHAR"/>
+            <result property="kalks" column="kalks" jdbcType="CHAR"/>
+            <result property="kdgrp" column="kdgrp" jdbcType="CHAR"/>
+            <result property="bzirk" column="bzirk" jdbcType="VARCHAR"/>
+            <result property="pltyp" column="pltyp" jdbcType="CHAR"/>
+            <result property="awahr" column="awahr" jdbcType="VARCHAR"/>
+            <result property="inco1" column="inco1" jdbcType="VARCHAR"/>
+            <result property="inco2" column="inco2" jdbcType="VARCHAR"/>
+            <result property="antlf" column="antlf" jdbcType="TINYINT"/>
+            <result property="kzazu" column="kzazu" jdbcType="TINYINT"/>
+            <result property="lprio" column="lprio" jdbcType="CHAR"/>
+            <result property="vsbed" column="vsbed" jdbcType="CHAR"/>
+            <result property="kvawt" column="kvawt" jdbcType="DECIMAL"/>
+            <result property="waers" column="waers" jdbcType="VARCHAR"/>
+            <result property="klabc" column="klabc" jdbcType="CHAR"/>
+            <result property="ktgrd" column="ktgrd" jdbcType="CHAR"/>
+            <result property="zterm" column="zterm" jdbcType="VARCHAR"/>
+            <result property="vwerk" column="vwerk" jdbcType="VARCHAR"/>
+            <result property="vkgrp" column="vkgrp" jdbcType="VARCHAR"/>
+            <result property="vkbur" column="vkbur" jdbcType="VARCHAR"/>
+            <result property="kvgr3" column="kvgr3" jdbcType="VARCHAR"/>
+            <result property="prfre" column="prfre" jdbcType="CHAR"/>
+            <result property="cassd" column="cassd" jdbcType="TINYINT"/>
+            <result property="uebto" column="uebto" jdbcType="DECIMAL"/>
+            <result property="untto" column="untto" jdbcType="DECIMAL"/>
+            <result property="zztest1" column="zztest1" jdbcType="VARCHAR"/>
+            <result property="zztest2" column="zztest2" jdbcType="VARCHAR"/>
+            <result property="zztest3" column="zztest3" jdbcType="VARCHAR"/>
+            <result property="zztest4" column="zztest4" jdbcType="VARCHAR"/>
+            <result property="zztest5" column="zztest5" jdbcType="VARCHAR"/>
+            <result property="zztest6" column="zztest6" jdbcType="VARCHAR"/>
+            <result property="zztest7" column="zztest7" jdbcType="VARCHAR"/>
+            <result property="zztest8" column="zztest8" jdbcType="VARCHAR"/>
+            <result property="konda" column="konda" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="aufsd" column="aufsd" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="CustomerSalesSelectList">
+        select
+            id,kunnr,vkorg,
+            vtweg,spart,kalks,
+            kdgrp,bzirk,pltyp,
+            awahr,inco1,inco2,
+            antlf,kzazu,lprio,
+            vsbed,kvawt,waers,
+            klabc,ktgrd,zterm,
+            vwerk,vkgrp,vkbur,
+            kvgr3,prfre,cassd,
+            uebto,untto,zztest1,
+            zztest2,zztest3,zztest4,
+            zztest5,zztest6,zztest7,
+            zztest8,konda,create_by,
+            create_time,update_by,update_time
+        from mdm_customer_sales
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_sales(
+            kunnr,vkorg,
+            vtweg,spart,kalks,
+            kdgrp,bzirk,pltyp,
+            awahr,inco1,inco2,
+            antlf,kzazu,lprio,
+            vsbed,kvawt,waers,
+            klabc,ktgrd,zterm,
+            vwerk,vkgrp,vkbur,
+            kvgr3,prfre,cassd,
+            uebto,untto,zztest1,
+            zztest2,zztest3,zztest4,
+            zztest5,zztest6,zztest7,
+            zztest8,konda,create_by,
+            create_time,update_by,
+            update_time,aufsd
+        ) values
+        <foreach collection="list" separator="," item="item">
+        (
+            #{item.kunnr},#{item.vkorg},
+            #{item.vtweg},#{item.spart},#{item.kalks},
+            #{item.kdgrp},#{item.bzirk},#{item.pltyp},
+            #{item.awahr},#{item.inco1},#{item.inco2},
+            #{item.antlf},#{item.kzazu},#{item.lprio},
+            #{item.vsbed},#{item.kvawt},#{item.waers},
+            #{item.klabc},#{item.ktgrd},#{item.zterm},
+            #{item.vwerk},#{item.vkgrp},#{item.vkbur},
+            #{item.kvgr3},#{item.prfre},#{item.cassd},
+            #{item.uebto},#{item.untto},#{item.zztest1},
+            #{item.zztest2},#{item.zztest3},#{item.zztest4},
+            #{item.zztest5},#{item.zztest6},#{item.zztest7},
+            #{item.zztest8},#{item.konda},#{item.createBy},sysdate(),
+            #{item.updateBy},sysdate(),#{item.aufsd}
+        )
+        </foreach>
+        on duplicate key update
+            kunnr = values(kunnr),
+            vkorg = values(vkorg),
+            vtweg = values(vtweg),
+            spart = values(spart),
+            kalks = values(kalks),
+            kdgrp = values(kdgrp),
+            bzirk = values(bzirk),
+            pltyp = values(pltyp),
+            awahr = values(awahr),
+            inco1 = values(inco1),
+            inco2 = values(inco2),
+            antlf = values(antlf),
+            kzazu = values(kzazu),
+            lprio = values(lprio),
+            vsbed = values(vsbed),
+            kvawt = values(kvawt),
+            waers = values(waers),
+            klabc = values(klabc),
+            ktgrd = values(ktgrd),
+            zterm = values(zterm),
+            vwerk = values(vwerk),
+            vkgrp = values(vkgrp),
+            vkbur = values(vkbur),
+            kvgr3 = values(kvgr3),
+            prfre = values(prfre),
+            cassd = values(cassd),
+            uebto = values(uebto),
+            untto = values(untto),
+            zztest1 = values(zztest1),
+            zztest2 = values(zztest2),
+            zztest3 = values(zztest3),
+            zztest4 = values(zztest4),
+            zztest5 = values(zztest5),
+            zztest6 = values(zztest6),
+            zztest7 = values(zztest7),
+            zztest8 = values(zztest8),
+            konda = values(konda),
+            update_by = values(update_by),
+            update_time = sysdate(),
+            aufsd = values(aufsd)
+    </insert>
+</mapper>

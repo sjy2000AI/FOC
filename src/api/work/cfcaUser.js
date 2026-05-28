@@ -20,7 +20,7 @@ export function listAllCfcaUser() {
 // 查询支付安全用户详细
 export function getCfcaUser(id) {
   return request({
-    url: '/work/cfcaUser/' + id,
+    url: `/work/cfcaUser/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addCfcaUser(data) {
   return request({
     url: '/work/cfcaUser',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateCfcaUser(data) {
   return request({
     url: '/work/cfcaUser',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除支付安全用户
 export function delCfcaUser(id) {
   return request({
-    url: '/work/cfcaUser/' + id,
+    url: `/work/cfcaUser/${id}`,
     method: 'delete'
   })
 }

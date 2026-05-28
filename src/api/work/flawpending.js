@@ -43,7 +43,6 @@ export function getFlawpending(id) {
   })
 }
 
-
 // 根据流程编号查询瑕疵代办详细
 export function getFlawpendingPro(processNumber) {
   return request({
@@ -237,7 +236,7 @@ export function listQuaFlawpending(query) {
 export function getQuaCount() {
   return request({
     url: '/work/flawpending/QuaCount',
-    method: 'get',
+    method: 'get'
   })
 }
 
@@ -245,7 +244,7 @@ export function getQuaCount() {
 export function getDocumentXcCount() {
   return request({
     url: '/work/flawpending/XcCount',
-    method: 'get',
+    method: 'get'
   })
 }
 
@@ -255,7 +254,7 @@ export function getMyNotice(myDept) {
     url: '/work/flawpending/getMyDeptNotice',
     method: 'get',
     params: {
-      myDept: myDept
+      myDept
     }
   })
 }
@@ -267,7 +266,6 @@ export function getMyQuaCount() {
     method: 'get'
   })
 }
-
 
 export function getTip(documentNumber, processNumber) {
   return request({

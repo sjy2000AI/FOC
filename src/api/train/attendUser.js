@@ -20,7 +20,7 @@ export function listAllAttendUser() {
 // 查询培训签到信息详细
 export function getAttendUser(id) {
   return request({
-    url: '/train/attendUser/' + id,
+    url: `/train/attendUser/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addAttendUser(data) {
   return request({
     url: '/train/attendUser',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateAttendUser(data) {
   return request({
     url: '/train/attendUser',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除培训签到信息
 export function delAttendUser(id) {
   return request({
-    url: '/train/attendUser/' + id,
+    url: `/train/attendUser/${id}`,
     method: 'delete'
   })
 }

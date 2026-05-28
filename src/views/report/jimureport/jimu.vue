@@ -6,7 +6,6 @@
 import { getToken } from '@//utils/auth'
 import iFrame from '@//components/iFrame/index.vue'
 
-
 export default {
   name: 'Jimu',
   components: { iFrame },

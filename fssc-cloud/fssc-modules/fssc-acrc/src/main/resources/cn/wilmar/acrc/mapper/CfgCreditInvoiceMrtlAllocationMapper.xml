@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.CfgCreditInvoiceMrtlAllocationMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.CfgCreditInvoiceMrtlAllocation">
+            <id property="id" column="id" />
+            <result property="cfgName" column="cfg_name" />
+            <result property="allocationReverseType" column="allocation_reverse_type" />
+            <result property="allocationReverseValue" column="allocation_reverse_value" />
+            <result property="invoiceRangeType" column="invoice_range_type" />
+            <result property="invoiceRangeValue" column="invoice_range_value" />
+            <result property="mrtlRangeType" column="mrtl_range_type" />
+            <result property="productLine" column="product_line" />
+            <result property="createBy" column="create_by" />
+            <result property="createTime" column="create_time" />
+            <result property="updateBy" column="update_by" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,cfg_name,allocation_reverse_type,allocation_reverse_value,invoice_range_type,invoice_range_value,
+        mrtl_range_type,product_line,create_by,create_time,update_by,
+        update_time
+    </sql>
+</mapper>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormTaxBillingInfoMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormTaxBillingInfo">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+        <result property="vtext" column="vtext" jdbcType="VARCHAR"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="zno" column="zno" jdbcType="VARCHAR"/>
+        <result property="zposnr" column="zposnr" jdbcType="VARCHAR"/>
+        <result property="vbelnfp" column="vbelnfp" jdbcType="VARCHAR"/>
+        <result property="posnr" column="posnr" jdbcType="VARCHAR"/>
+        <result property="vatnum" column="vatNum" jdbcType="VARCHAR"/>
+        <result property="btype" column="btype" jdbcType="VARCHAR"/>
+        <result property="zno1" column="zno1" jdbcType="VARCHAR"/>
+        <result property="zno2" column="zno2" jdbcType="VARCHAR"/>
+        <result property="zivdate" column="zivDate" jdbcType="VARCHAR"/>
+        <result property="sapbtype" column="sapbtype" jdbcType="VARCHAR"/>
+        <result property="bstatus" column="bStatus" jdbcType="VARCHAR"/>
+        <result property="vatsta" column="vatsta" jdbcType="VARCHAR"/>
+        <result property="vatnetwr" column="vatnetwr" jdbcType="DECIMAL"/>
+        <result property="ymwsbp" column="ymwsbp" jdbcType="DECIMAL"/>
+        <result property="vatco" column="vatco" jdbcType="VARCHAR"/>
+        <result property="vatsfhc" column="vatSfhc" jdbcType="VARCHAR"/>
+        <result property="kunag" column="kunag" jdbcType="VARCHAR"/>
+        <result property="name1" column="name1" jdbcType="VARCHAR"/>
+        <result property="yline" column="yline" jdbcType="VARCHAR"/>
+        <result property="zbukrs" column="zbukrs" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vkorg,vtext,batch_no,zno,
+        zposnr,vbelnfp,posnr,
+        vatNum,btype,zno1,
+        zno2,zivDate,sapbtype,
+        bStatus,vatsta,vatnetwr,
+        ymwsbp,vatco,vatSfhc,
+        kunag,name1,yline,
+        zbukrs,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_tax_billing_info(
+        vkorg,vtext,batch_no,zno,
+        zposnr,vbelnfp,posnr,
+        vatNum,btype,zno1,
+        zno2,zivDate,sapbtype,
+        bStatus,vatsta,vatnetwr,
+        ymwsbp,vatco,vatSfhc,
+        kunag,name1,yline,
+        zbukrs, doc_no,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vkorg},
+            #{item.vtext},
+            #{item.batchNo},
+            #{item.zno},
+            #{item.zposnr},
+            #{item.vbelnfp},
+            #{item.posnr},
+            #{item.vatnum},
+            #{item.btype},
+            #{item.zno1},
+            #{item.zno2},
+            #{item.zivdate},
+            #{item.sapbtype},
+            #{item.bstatus},
+            #{item.vatsta},
+            #{item.vatnetwr},
+            #{item.ymwsbp},
+            #{item.vatco},
+            #{item.vatsfhc},
+            #{item.kunag},
+            #{item.name1},
+            #{item.yline},
+            #{item.zbukrs},
+            #{item.docNo},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        vkorg = values(vkorg),
+        vtext = values(vtext),
+        batch_no = values(batch_no),
+        zno = values(zno),
+        zposnr = values(zposnr),
+        vbelnfp = values(vbelnfp),
+        posnr = values(posnr),
+        vatNum = values(vatNum),
+        btype = values(btype),
+        zno1 = values(zno1),
+        zno2 = values(zno2),
+        zivDate = values(zivDate),
+        sapbtype = values(sapbtype),
+        bStatus = values(bStatus),
+        vatsta = values(vatsta),
+        vatnetwr = values(vatnetwr),
+        ymwsbp = values(ymwsbp),
+        vatco = values(vatco),
+        vatSfhc = values(vatSfhc),
+        kunag = values(kunag),
+        name1 = values(name1),
+        yline = values(yline),
+        zbukrs = values(zbukrs),
+        doc_no = values(doc_no),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

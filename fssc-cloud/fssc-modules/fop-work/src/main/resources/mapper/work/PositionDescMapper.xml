@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PositionDescMapper">
+
+    <resultMap type="cn.wilmar.work.domain.PositionDesc" id="PositionDescResult">
+        <result property="id"    column="id"    />
+        <result property="postId"    column="post_id"    />
+        <result property="postDesc"    column="post_desc"    />
+        <result property="postName"    column="post_name"    />
+        <result property="postPosition"    column="post_position"    />
+        <result property="postMaturity"    column="post_maturity"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="isCfca"    column="is_cfca"    />
+    </resultMap>
+
+    <sql id="selectPositionDescVo">
+        select id, post_id, post_desc,post_name, post_position, post_maturity, create_by, create_time, update_by, update_time, remark, is_deleted , is_cfca from work_position_desc
+    </sql>
+
+    <select id="selectPositionDescList" parameterType="cn.wilmar.work.domain.PositionDesc" resultMap="PositionDescResult">
+        <include refid="selectPositionDescVo"/>
+        <where>
+            <if test="postId != null "> and post_id = #{postId}</if>
+            <if test="postName != null  and postName != ''"> and post_name = #{postName}</if>
+            <if test="postDesc != null  and postDesc != ''"> and post_desc = #{postDesc}</if>
+            <if test="postDescList != null  and postDescList.size() > 0">
+                and post_desc IN
+                <foreach collection="postDescList" item="postDesc" separator="," open="(" close=")">
+                    #{postDesc}
+                </foreach>
+            </if>
+            <if test="postPosition != null  and postPosition != ''"> and post_position = #{postPosition}</if>
+            <if test="postMaturity != null  and postMaturity != ''"> and post_maturity = #{postMaturity}</if>
+            <if test="isCfca != null  and isCfca != ''"> and is_cfca = #{isCfca}</if>
+            <if test="true">and is_deleted=0</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectPositionDescById" parameterType="String" resultMap="PositionDescResult">
+        <include refid="selectPositionDescVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getpermitli"  resultMap="PositionDescResult">
+        <include refid="selectPositionDescVo"/>
+        where is_deleted='0'
+    </select>
+
+    <select id="selectpermit" parameterType="String" resultMap="PositionDescResult">
+        <include refid="selectPositionDescVo"/>
+        where post_desc = #{postDesc} and is_deleted='0'
+    </select>
+
+    <select id="checkPostDesc" parameterType="String" resultType="int">
+        select count(1) from work_position_desc where  post_desc = #{postDesc} and is_deleted = '0'
+    </select>
+
+    <select id="checkPostName" parameterType="String" resultType="int">
+        select count(1) from work_position_desc where  post_name = #{postName} and is_deleted = '0'
+    </select>
+
+    <insert id="insertPositionDesc" parameterType="cn.wilmar.work.domain.PositionDesc" useGeneratedKeys="true" keyProperty="id">
+        insert into work_position_desc
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="postId != null">post_id,</if>
+            <if test="postDesc != null">post_desc,</if>
+            <if test="postName != null">post_name,</if>
+            <if test="postPosition != null">post_position,</if>
+            <if test="postMaturity != null">post_maturity,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="isCfca != null">is_cfca,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="postId != null">#{postId},</if>
+            <if test="postDesc != null">#{postDesc},</if>
+            <if test="postName != null">#{postName},</if>
+            <if test="postPosition != null">#{postPosition},</if>
+            <if test="postMaturity != null">#{postMaturity},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="isCfca != null">#{isCfca},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePositionDesc" parameterType="cn.wilmar.work.domain.PositionDesc">
+        update work_position_desc
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="postId != null">post_id = #{postId},</if>
+            <if test="postDesc != null">post_desc = #{postDesc},</if>
+            <if test="postName != null">post_name = #{postName},</if>
+            <if test="postPosition != null">post_position = #{postPosition},</if>
+            <if test="postMaturity != null">post_maturity = #{postMaturity},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="isCfca != null">is_cfca= #{isCfca},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePositionDescById" parameterType="String">
+        delete from work_position_desc where id = #{id}
+    </delete>
+
+    <delete id="deletePositionDescByIds" parameterType="String">
+        delete from work_position_desc where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -74,7 +74,10 @@
       <div class="order-count-container">
         <div class="order-count-and-progress">
           <span class="claimable-text">
-            <strong>待办任务(<strong>{{ total }}</strong>)</strong>
+            <strong
+              >待办任务(<strong>{{ total }}</strong
+              >)</strong
+            >
           </span>
         </div>
       </div>
@@ -244,8 +247,13 @@
                     @keyup.enter="handleManualSave(row)"
                     @blur="handleEditBlur(row)"
                   />
-                  <el-button style="margin-left: 10px; width: 5px;" type="success" :icon="Check"
-                             @click="handleManualSave(row)" plain/>
+                  <el-button
+                    style="margin-left: 10px; width: 5px"
+                    type="success"
+                    :icon="Check"
+                    @click="handleManualSave(row)"
+                    plain
+                  />
                 </div>
               </div>
               <span v-else @click="enterEditMode(row)" style="cursor: pointer">
@@ -269,8 +277,8 @@
           <template #filter="{ $panel, column }">
             <div style="padding: 10px; width: 220px">
               <select
-                      :value="column.filters && column.filters.length > 0 ? column.filters[0].data : ''"
-                      @change="
+                :value="column.filters && column.filters.length > 0 ? column.filters[0].data : ''"
+                @change="
                   (e) => {
                     const value = e.target.value
                     // 确保filters数组存在
@@ -285,7 +293,7 @@
                     $panel.confirmFilter()
                   }
                 "
-                      style="width: 100%; padding: 5px; border-radius: 4px; border: 1px solid #dcdfe6"
+                style="width: 100%; padding: 5px; border-radius: 4px; border: 1px solid #dcdfe6"
               >
                 <option value="">全部</option>
                 <option value="审核标准变更">审核标准变更</option>
@@ -299,12 +307,12 @@
           <template #default="{ row }">
             <!-- 判断：如果是审核标准变更，则拼接内外版本标识 -->
             <span v-if="row.proposalType === '审核标准变更'">
-            {{ row.proposalType }}-{{ row.isInterVersion === 1 ? '内部' : '外部' }}
-          </span>
-                  <!-- 其他情况，直接显示原始值 -->
-                  <span v-else>
-            {{ row.proposalType }}
-          </span>
+              {{ row.proposalType }}-{{ row.isInterVersion === 1 ? '内部' : '外部' }}
+            </span>
+            <!-- 其他情况，直接显示原始值 -->
+            <span v-else>
+              {{ row.proposalType }}
+            </span>
           </template>
         </vxe-column>
 
@@ -447,7 +455,7 @@
           </el-card>
         </el-col>
         <el-col :span="2">
-          <Sort class="icon-mid"/>
+          <Sort class="icon-mid" />
         </el-col>
         <el-col :span="11">
           <el-card>
@@ -642,9 +650,9 @@ function initLayout() {
   getlayout('work_myapply').then((res) => {
     if (res.msg) {
       const list = JSON.parse(res.msg)
-      columnList.value = columnList.value.map(item => {
-        const find = list.find(i => i.prop === item.prop)
-        return find ? find : item
+      columnList.value = columnList.value.map((item) => {
+        const find = list.find((i) => i.prop === item.prop)
+        return find || item
       })
     }
     initColumnSort()
@@ -652,12 +660,14 @@ function initLayout() {
 }
 
 function personalLayout() {
-  saveLayoutPersonal(JSON.stringify(columnList.value), 'work_myapply').then(() => {
-    VXETable.modal.message({ content: '个人布局保存成功', status: 'success' })
-    showLayoutSet.value = false
-  }).catch((error) => {
-    VXETable.modal.confirm({ content: error, status: 'error' })
-  })
+  saveLayoutPersonal(JSON.stringify(columnList.value), 'work_myapply')
+    .then(() => {
+      VXETable.modal.message({ content: '个人布局保存成功', status: 'success' })
+      showLayoutSet.value = false
+    })
+    .catch((error) => {
+      VXETable.modal.confirm({ content: error, status: 'error' })
+    })
   initColumnSort()
 }
 
@@ -672,12 +682,14 @@ function handleLayoutSet() {
 function departmentLayout() {
   getDept(layout.layoutDeptId).then((res) => {
     VXETable.modal.confirm(`模板配置层级为 ${res.data.deptName}`).then(() => {
-      saveLayoutDept(JSON.stringify(columnList.value), 'work_myapply', layout.layoutDeptId).then(() => {
-        VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
-        showLayoutSet.value = false
-      }).catch((error) => {
-        VXETable.modal.confirm({ content: error, status: 'error' })
-      })
+      saveLayoutDept(JSON.stringify(columnList.value), 'work_myapply', layout.layoutDeptId)
+        .then(() => {
+          VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
+          showLayoutSet.value = false
+        })
+        .catch((error) => {
+          VXETable.modal.confirm({ content: error, status: 'error' })
+        })
     })
   })
   initColumnSort()
@@ -817,25 +829,31 @@ const submitLoading = ref()
 function submitForm() {
   submitLoading.value = true
   if (form.value.id) {
-    updateMyapply(form.value).then(() => {
-      VXETable.modal.message({ content: '修改成功', status: 'success' })
-      open.value = false
-      getList()
-    }).catch((error) => {
-      VXETable.modal.confirm({ content: error, status: 'error' })
-    }).finally(() => {
-      submitLoading.value = false
-    })
+    updateMyapply(form.value)
+      .then(() => {
+        VXETable.modal.message({ content: '修改成功', status: 'success' })
+        open.value = false
+        getList()
+      })
+      .catch((error) => {
+        VXETable.modal.confirm({ content: error, status: 'error' })
+      })
+      .finally(() => {
+        submitLoading.value = false
+      })
   } else {
-    addMyapply(form.value).then(() => {
-      VXETable.modal.message({ content: '新增成功', status: 'success' })
-      open.value = false
-      getList()
-    }).catch((error) => {
-      VXETable.modal.confirm({ content: error, status: 'error' })
-    }).finally(() => {
-      submitLoading.value = false
-    })
+    addMyapply(form.value)
+      .then(() => {
+        VXETable.modal.message({ content: '新增成功', status: 'success' })
+        open.value = false
+        getList()
+      })
+      .catch((error) => {
+        VXETable.modal.confirm({ content: error, status: 'error' })
+      })
+      .finally(() => {
+        submitLoading.value = false
+      })
   }
 }
 
@@ -846,7 +864,7 @@ function handleDelete() {
   }
   const selectedRow = checkedRows.value[0]
   const isDeleted = Array.isArray(selectedRow.evaluatorResult)
-    ? selectedRow.evaluatorResult.some(r => Number(r) === 1)
+    ? selectedRow.evaluatorResult.some((r) => Number(r) === 1)
     : Number(selectedRow.evaluatorResult) === 1
   if (isDeleted) {
     VXETable.modal.message({ content: '该申请已作废，不可重复作废', status: 'warning' })
@@ -863,20 +881,25 @@ function confirmDelete() {
     VXETable.modal.message({ content: '请填写作废原因', status: 'warning' })
     return
   }
-  delMyapply({ id: currentDeleteId.value, deletedReason: reason }).then(() => {
-    VXETable.modal.message({ content: '作废成功', status: 'success' })
-    deleteReasonModal.value = false
-    form.value.deletedReason = ''
-    currentDeleteId.value = ''
-    getList()
-  }).catch((error) => {
-    VXETable.modal.confirm({ content: `作废失败：${error.message || '未知错误'}`, status: 'error' })
-  })
+  delMyapply({ id: currentDeleteId.value, deletedReason: reason })
+    .then(() => {
+      VXETable.modal.message({ content: '作废成功', status: 'success' })
+      deleteReasonModal.value = false
+      form.value.deletedReason = ''
+      currentDeleteId.value = ''
+      getList()
+    })
+    .catch((error) => {
+      VXETable.modal.confirm({
+        content: `作废失败：${error.message || '未知错误'}`,
+        status: 'error'
+      })
+    })
 }
 
 const tableHeight = ref(500)
 const calculateFirstSectionHeight = () => {
-  tableHeight.value = window.innerHeight - 250 + 'px'
+  tableHeight.value = `${window.innerHeight - 250}px`
 }
 
 function getUserSelet() {
@@ -964,8 +987,8 @@ onBeforeUnmount(() => {
   flex: 1;
 }
 .claimable-text {
-  font-family: "微软雅黑", sans-serif;
-  color: #4672C4;
+  font-family: '微软雅黑', sans-serif;
+  color: #4672c4;
   font-size: 16px;
 }
 </style>

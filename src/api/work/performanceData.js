@@ -20,7 +20,7 @@ export function listAllPerformanceData() {
 // 查询绩效数据详细
 export function getPerformanceData(id) {
   return request({
-    url: '/work/performanceData/' + id,
+    url: `/work/performanceData/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addPerformanceData(data) {
   return request({
     url: '/work/performanceData',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updatePerformanceData(data) {
   return request({
     url: '/work/performanceData',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除绩效数据
 export function delPerformanceData(id) {
   return request({
-    url: '/work/performanceData/' + id,
+    url: `/work/performanceData/${id}`,
     method: 'delete'
   })
 }
@@ -56,7 +56,7 @@ export function submitPerformanceData(data) {
   return request({
     url: '/work/performanceData/submit',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -65,7 +65,7 @@ export function rejectPerformanceData(data) {
   return request({
     url: '/work/performanceData/reject',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -74,7 +74,7 @@ export function approvePerformanceData(data) {
   return request({
     url: '/work/performanceData/approve',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -83,6 +83,6 @@ export function cancelPublishPerformanceData(data) {
   return request({
     url: '/work/performanceData/cancelPublish',
     method: 'post',
-    data: data
+    data
   })
 }

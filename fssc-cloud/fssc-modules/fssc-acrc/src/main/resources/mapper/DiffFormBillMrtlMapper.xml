@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormBillMrtlMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.DiffFormBillMrtl">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="itemIndex" column="item_index" jdbcType="DECIMAL"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="slNo" column="sl_no" jdbcType="VARCHAR"/>
+        <result property="splitOriginalIndex" column="split_original_index" jdbcType="DECIMAL"/>
+        <result property="buckleAmount" column="buckle_amount" jdbcType="DECIMAL"/>
+        <result property="splitAmount" column="split_amount" jdbcType="DECIMAL"/>
+        <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+        <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+        <result property="mrtlTax" column="mrtl_tax" jdbcType="DECIMAL"/>
+        <result property="feeTax" column="fee_tax" jdbcType="DECIMAL"/>
+        <result property="priceBefDisc" column="price_bef_disc" jdbcType="DECIMAL"/>
+        <result property="priceAftDisc" column="price_aft_disc" jdbcType="DECIMAL"/>
+        <result property="busiReason" column="busi_reason" jdbcType="VARCHAR"/>
+        <result property="busiReasonTxt" column="busi_reason_txt" jdbcType="VARCHAR"/>
+        <result property="orderReason" column="order_reason" jdbcType="VARCHAR"/>
+        <result property="orderReasonTxt" column="order_reason_txt" jdbcType="VARCHAR"/>
+        <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+        <result property="vtwegTxt" column="vtweg_txt" jdbcType="VARCHAR"/>
+        <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+        <result property="kkberTxt" column="kkber_txt" jdbcType="VARCHAR"/>
+        <result property="prodLine" column="prod_line" jdbcType="VARCHAR"/>
+        <result property="prodLineTxt" column="prod_line_txt" jdbcType="VARCHAR"/>
+        <result property="priceGrp" column="price_grp" jdbcType="VARCHAR"/>
+        <result property="mydd" column="mydd" jdbcType="VARCHAR"/>
+        <result property="currency" column="currency" jdbcType="VARCHAR"/>
+        <result property="csCode" column="cs_code" jdbcType="VARCHAR"/>
+        <result property="csText" column="cs_text" jdbcType="VARCHAR"/>
+        <result property="feeMrtl" column="fee_mrtl" jdbcType="VARCHAR"/>
+        <result property="showSplit" column="show_split" jdbcType="BOOLEAN"/>
+        <result property="hasSplit" column="has_split" jdbcType="BOOLEAN"/>
+        <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+        <result property="groupNo" column="group_no" jdbcType="INTEGER"/>
+        <result property="dataHandleType" column="data_handle_type" jdbcType="INTEGER"/>
+        <result property="deductPoint" column="deduct_point" jdbcType="DECIMAL"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,item_index,
+        batch_no,sl_no,
+        split_original_index,buckle_amount,split_amount,
+        mrtl,mrtl_txt,mrtl_tax,
+        fee_tax,price_bef_disc,price_aft_disc,
+        busi_reason,busi_reason_txt,
+        order_reason,order_reason_txt,
+        vtweg,vtweg_txt,
+        kkber,kkber_txt,
+        prod_line,prod_line_txt,
+        price_grp, mydd,
+        currency,cs_code,
+        cs_text,fee_mrtl,show_split,
+        has_split,send_to,group_no,
+        data_handle_type,deduct_point,
+        create_by,create_time,update_by,update_time
+    </sql>
+</mapper>

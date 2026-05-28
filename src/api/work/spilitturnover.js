@@ -20,7 +20,7 @@ export function listAllSpilitturnover() {
 // 查询分单日志详细
 export function getSpilitturnover(id) {
   return request({
-    url: '/work/spilitturnover/' + id,
+    url: `/work/spilitturnover/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addSpilitturnover(data) {
   return request({
     url: '/work/spilitturnover',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateSpilitturnover(data) {
   return request({
     url: '/work/spilitturnover',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除分单日志
 export function delSpilitturnover(id) {
   return request({
-    url: '/work/spilitturnover/' + id,
+    url: `/work/spilitturnover/${id}`,
     method: 'delete'
   })
 }

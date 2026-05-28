@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmHrEmplOrgMapper">
+
+    <resultMap id="MdmHrEmplOrgResult" type="cn.wilmar.mdm.domain.MdmHrEmplOrg">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="pernr" column="pernr" jdbcType="VARCHAR"/>
+        <result property="begda" column="begda" jdbcType="DATE"/>
+        <result property="endda" column="endda" jdbcType="DATE"/>
+        <result property="aedtm" column="aedtm" jdbcType="DATE"/>
+        <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+        <result property="werks" column="werks" jdbcType="VARCHAR"/>
+        <result property="kostl" column="kostl" jdbcType="VARCHAR"/>
+        <result property="orgeh" column="orgeh" jdbcType="VARCHAR"/>
+        <result property="plans" column="plans" jdbcType="VARCHAR"/>
+        <result property="opera" column="opera" jdbcType="CHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="MdmHrEmplOrgSelectList">
+        select id,
+               pernr,
+               begda,
+               endda,
+               aedtm,
+               bukrs,
+               werks,
+               kostl,
+               orgeh,
+               plans,
+               opera,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_hr_empl_org
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_hr_empl_org(
+        pernr,begda,
+        endda,aedtm,
+        bukrs,werks,kostl,
+        orgeh,plans,opera,create_by,
+        create_time,update_by,update_time
+        )values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pernr},#{item.begda},
+            #{item.endda},#{item.aedtm},
+            #{item.bukrs},#{item.werks},#{item.kostl},
+            #{item.orgeh},#{item.plans},#{item.opera},#{item.createBy},
+            sysdate(),#{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        pernr = values(pernr),
+        begda = values(begda),
+        endda = values(endda),
+        aedtm = values(aedtm),
+        bukrs = values(bukrs),
+        werks = values(werks),
+        kostl = values(kostl),
+        orgeh = values(orgeh),
+        plans = values(plans),
+        opera = values(opera),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

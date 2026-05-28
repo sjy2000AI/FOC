@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.MaycurFetchCarMapper">
+    <select id="listByQueryCar"
+            resultType="cn.wilmar.train.domain.MaycurCarOrder"
+            parameterType="cn.wilmar.train.domain.MaycurCarOrder">
+
+        select id,operation_id FROM maycur_car_order where operation_id = #{query}
+
+    </select>
+
+    <select id="listByQueryCars"
+            resultType="cn.wilmar.train.domain.MaycurCarOrder"
+            parameterType="java.util.List">
+
+        SELECT *
+        FROM maycur_car_order
+        WHERE operation_id IN
+        <foreach item="query" collection="querys" open="(" close=")" separator=",">
+            #{query}
+        </foreach>
+
+    </select>
+
+
+</mapper>

@@ -10,7 +10,7 @@ export function listSuggestJobStdFile(query) {
 
 export function getSuggestJobStdFile(id) {
   return request({
-    url: '/work/suggestJobStdFile/' + id,
+    url: `/work/suggestJobStdFile/${id}`,
     method: 'get'
   })
 }
@@ -33,7 +33,7 @@ export function updateSuggestJobStdFile(data) {
 
 export function delSuggestJobStdFile(ids) {
   return request({
-    url: '/work/suggestJobStdFile/' + ids,
+    url: `/work/suggestJobStdFile/${ids}`,
     method: 'delete'
   })
 }

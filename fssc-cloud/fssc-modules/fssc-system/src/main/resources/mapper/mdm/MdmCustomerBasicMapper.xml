@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmCustomerBasicMapper">
+
+    <resultMap id="CustBasicResult" type="com.ruoyi.system.api.domain.MdmCustomerBasic">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="name" column="name" jdbcType="VARCHAR"/>
+            <result property="ktokd" column="ktokd" jdbcType="CHAR"/>
+            <result property="txt30" column="TXT30" jdbcType="VARCHAR"/>
+            <result property="lifnr" column="lifnr" jdbcType="VARCHAR"/>
+            <result property="land1" column="land1" jdbcType="CHAR"/>
+            <result property="landx" column="landx" jdbcType="VARCHAR"/>
+            <result property="ort01" column="ort01" jdbcType="VARCHAR"/>
+            <result property="pstlz" column="PSTLZ" jdbcType="VARCHAR"/>
+            <result property="regio" column="REGIO" jdbcType="CHAR"/>
+            <result property="bezei" column="BEZEI" jdbcType="VARCHAR"/>
+            <result property="sortl" column="SORTL" jdbcType="VARCHAR"/>
+            <result property="stras" column="STRAS" jdbcType="VARCHAR"/>
+            <result property="telf1" column="TELF1" jdbcType="VARCHAR"/>
+            <result property="adrnr" column="ADRNR" jdbcType="VARCHAR"/>
+            <result property="konzs" column="KONZS" jdbcType="VARCHAR"/>
+            <result property="kukla" column="KUKLA" jdbcType="CHAR"/>
+            <result property="vbund" column="VBUND" jdbcType="CHAR"/>
+            <result property="stceg" column="STCEG" jdbcType="VARCHAR"/>
+            <result property="loevm" column="LOEVM" jdbcType="TINYINT"/>
+            <result property="sperr" column="SPERR" jdbcType="TINYINT"/>
+            <result property="nodel" column="NODEL" jdbcType="TINYINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustBasicSelectList">
+        select
+            id,kunnr,`name`,
+            ktokd,txt30,lifnr,
+            land1,landx,ort01,
+            pstlz,regio,bezei,
+            sortl,stras,telf1,
+            adrnr,konzs,kukla,
+            vbund,stceg,loevm,
+            sperr,nodel,create_by,
+            create_time,update_by,update_time
+        from mdm_customer_basic
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_basic (
+            kunnr,`name`,
+            ktokd,TXT30,lifnr,
+            land1,landx,ort01,
+            PSTLZ,REGIO,BEZEI,
+            SORTL,STRAS,TELF1,
+            ADRNR,KONZS,KUKLA,
+            VBUND,STCEG,LOEVM,
+            SPERR,NODEL,create_by,
+            create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+        (
+            #{item.kunnr},#{item.name},
+            #{item.ktokd},#{item.txt30},#{item.lifnr},
+            #{item.land1},#{item.landx},#{item.ort01},
+            #{item.pstlz},#{item.regio},#{item.bezei},
+            #{item.sortl},#{item.stras},#{item.telf1},
+            #{item.adrnr},#{item.konzs},#{item.kukla},
+            #{item.vbund},#{item.stceg},#{item.loevm},
+            #{item.sperr},#{item.nodel},#{item.createBy},
+            sysdate(),#{item.updateBy},sysdate()
+        )
+        </foreach>
+        on duplicate key
+        update
+        kunnr = values(kunnr),
+        `name`= values(`name`),
+        ktokd = values(ktokd),
+        txt30 = values(txt30),
+        lifnr = values(lifnr),
+        land1 = values(land1),
+        landx = values(landx),
+        ort01 = values(ort01),
+        pstlz = values(pstlz),
+        regio = values(regio),
+        bezei = values(bezei),
+        sortl = values(sortl),
+        stras = values(stras),
+        telf1 = values(telf1),
+        adrnr = values(adrnr),
+        konzs = values(konzs),
+        kukla = values(kukla),
+        vbund = values(vbund),
+        stceg = values(stceg),
+        loevm = values(loevm),
+        sperr = values(sperr),
+        nodel = values(nodel),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+    <select id="getNonRelatedPartyCustomers" resultType="com.ruoyi.system.api.domain.MdmCustomerBasic">
+        select t.kunnr, t.name
+        from mdm_customer_basic t
+        where (t.kunnr like "%"#{filter}"%" or t.name like "%"#{filter}"%")
+        and not exists(select 1 from mdm_vendor_bukrs v where v.kunnr = t.kunnr and jsdzsxrq is not null)
+    </select>
+    <select id="getAllGroup" resultType="String">
+        select distinct konzs from mdm_customer_basic where konzs is not null
+    </select>
+</mapper>

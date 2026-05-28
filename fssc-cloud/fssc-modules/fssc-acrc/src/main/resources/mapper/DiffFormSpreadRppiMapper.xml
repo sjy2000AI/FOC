@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormSpreadRppiMapper">
+
+    <resultMap id="DiffFormSpreadRppiMap" type="cn.wilmar.acrc.domain.DiffFormSpreadRppi">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="itemNum" column="item_num" jdbcType="SMALLINT"/>
+            <result property="priceNo" column="price_no" jdbcType="VARCHAR"/>
+            <result property="amountSum" column="amount_sum" jdbcType="DECIMAL"/>
+            <result property="createAt" column="create_at" jdbcType="DATE"/>
+            <result property="closeAt" column="close_at" jdbcType="DATE"/>
+            <result property="currAmount" column="curr_amount" jdbcType="DECIMAL"/>
+            <result property="procUsedAmount" column="proc_used_amount" jdbcType="DECIMAL"/>
+            <result property="sumUsedAmount" column="sum_used_amount" jdbcType="DECIMAL"/>
+            <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+            <result property="maktx" column="maktx" jdbcType="VARCHAR"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="custTxt" column="cust_txt" jdbcType="VARCHAR"/>
+            <result property="psLimit" column="ps_limit" jdbcType="DECIMAL"/>
+            <result property="kaBasicBox" column="ka_basic_box" jdbcType="DECIMAL"/>
+            <result property="kaBasicBottle" column="ka_basic_bottle" jdbcType="DECIMAL"/>
+            <result property="kaSpecialBox" column="ka_special_box" jdbcType="DECIMAL"/>
+            <result property="kaSpecialBottle" column="ka_special_bottle" jdbcType="DECIMAL"/>
+            <result property="y601" column="y601" jdbcType="DECIMAL"/>
+            <result property="deleteFlag" column="delete_flag" jdbcType="TINYINT"/>
+            <result property="currentQuantity" column="current_quantity" jdbcType="DECIMAL"/>
+            <result property="groupNo" column="group_no" jdbcType="INTEGER"/>
+            <result property="procMrtl" column="proc_mrtl" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Diff_Form_Spread_Rppi_Column_List">
+        id,business_id,item_num,
+        price_no,amount_sum,create_at,
+        close_at,curr_amount,proc_used_amount,
+        sum_used_amount,matnr,maktx,
+        cust,cust_txt,ps_limit,
+        ka_basic_box,ka_basic_bottle,ka_special_box,
+        ka_special_bottle,y601,delete_flag,
+        current_quantity,group_no,proc_mrtl,
+        create_by,create_time,update_by,update_time
+    </sql>
+    <insert id="saveOrUpdateRppiBatch" parameterType="java.util.List">
+        insert into diff_form_spread_rppi(
+        business_id,item_num,
+        price_no,amount_sum,create_at,
+        close_at,curr_amount,proc_used_amount,
+        sum_used_amount,matnr,maktx,
+        cust,cust_txt,ps_limit,
+        ka_basic_box,ka_basic_bottle,ka_special_box,
+        ka_special_bottle,y601,
+        current_quantity,group_no,proc_mrtl,
+        create_by,create_time,update_by,update_time
+        )
+        values
+        <foreach collection="list" item="item" separator=','>
+            (#{item.businessId},#{item.itemNum},
+            #{item.priceNo},#{item.amountSum},#{item.createAt},
+            #{item.closeAt},#{item.currAmount},#{item.procUsedAmount},
+            #{item.sumUsedAmount},#{item.matnr},#{item.maktx},
+            #{item.cust},#{item.custTxt},#{item.psLimit},
+            #{item.kaBasicBox},#{item.kaBasicBottle},
+            #{item.kaSpecialBox},#{item.kaSpecialBottle},#{item.y601},
+            #{item.currentQuantity},#{item.groupNo},#{item.procMrtl},
+            #{item.createBy},#{item.createTime},
+            #{item.updateBy},#{item.updateTime})
+        </foreach>
+        on duplicate key update
+        price_no = VALUES(price_no),
+        amount_sum = VALUES(amount_sum),
+        create_at = VALUES(create_at),
+        close_at = VALUES(close_at),
+        curr_amount = VALUES(curr_amount),
+        proc_used_amount = VALUES(proc_used_amount),
+        sum_used_amount = VALUES(sum_used_amount),
+        matnr = VALUES(matnr),
+        maktx = VALUES(maktx),
+        cust = VALUES(cust),
+        cust_txt = VALUES(cust_txt),
+        ps_limit = VALUES(ps_limit),
+        ka_basic_box = VALUES(ka_basic_box),
+        ka_basic_bottle = VALUES(ka_basic_bottle),
+        ka_special_box = VALUES(ka_special_box),
+        ka_special_bottle = VALUES(ka_special_bottle),
+        y601 = VALUES(y601),
+        curr_amount = VALUES(curr_amount),
+        proc_used_amount = VALUES(proc_used_amount),
+        current_quantity = VALUES(current_quantity)
+    </insert>
+    <insert id="insertIgnoreRppiData" parameterType="java.util.List">
+        insert ignore into diff_form_spread_rppi(
+        business_id,item_num,
+        price_no,amount_sum,create_at,
+        close_at,curr_amount,proc_used_amount,
+        sum_used_amount,matnr,maktx,
+        cust,cust_txt,ps_limit,
+        ka_basic_box,ka_basic_bottle,ka_special_box,
+        ka_special_bottle,y601,
+        current_quantity,group_no,proc_mrtl,
+        create_by,create_time,update_by,update_time
+        )
+        values
+        <foreach collection="list" item="item" separator=','>
+            (#{item.businessId},#{item.itemNum},
+            #{item.priceNo},#{item.amountSum},#{item.createAt},
+            #{item.closeAt},#{item.currAmount},#{item.procUsedAmount},
+            #{item.sumUsedAmount},#{item.matnr},#{item.maktx},
+            #{item.cust},#{item.custTxt},#{item.psLimit},
+            #{item.kaBasicBox},#{item.kaBasicBottle},
+            #{item.kaSpecialBox},#{item.kaSpecialBottle},#{item.y601},
+            #{item.currentQuantity},#{item.groupNo},#{item.procMrtl},
+            #{item.createBy},#{item.createTime},
+            #{item.updateBy},#{item.updateTime})
+        </foreach>
+    </insert>
+
+</mapper>

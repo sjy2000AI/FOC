@@ -1,0 +1,15 @@
+package cn.wilmar.train.domain;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class SendData {
+    private List<String> ids;
+    private List<String> names;
+}

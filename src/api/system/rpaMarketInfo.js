@@ -20,7 +20,7 @@ export function listAllRpaMarketInfo() {
 // 查询卖场信息详细
 export function getRpaMarketInfo(id) {
   return request({
-    url: '/fop-system/rpaMarketInfo/' + id,
+    url: `/fop-system/rpaMarketInfo/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addRpaMarketInfo(data) {
   return request({
     url: '/fop-system/rpaMarketInfo',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateRpaMarketInfo(data) {
   return request({
     url: '/fop-system/rpaMarketInfo',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除卖场信息
 export function delRpaMarketInfo(id) {
   return request({
-    url: '/fop-system/rpaMarketInfo/' + id,
+    url: `/fop-system/rpaMarketInfo/${id}`,
     method: 'delete'
   })
 }

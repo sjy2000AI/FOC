@@ -20,7 +20,7 @@ export function listAllHrPostRole() {
 // 查询岗位角色映射详细
 export function getHrPostRole(id) {
   return request({
-    url: '/fop-system/hrPostRole/' + id,
+    url: `/fop-system/hrPostRole/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addHrPostRole(data) {
   return request({
     url: '/fop-system/hrPostRole',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateHrPostRole(data) {
   return request({
     url: '/fop-system/hrPostRole',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除岗位角色映射
 export function delHrPostRole(id) {
   return request({
-    url: '/fop-system/hrPostRole/' + id,
+    url: `/fop-system/hrPostRole/${id}`,
     method: 'delete'
   })
 }

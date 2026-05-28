@@ -66,7 +66,7 @@ export function saveQuaSamFlawDraft(data) {
     url: '/work/qualitySamplingInfo/draft',
     method: 'post',
     data
-  });
+  })
 }
 
 // 质量抽检审批提交
@@ -75,7 +75,7 @@ export function submitQuaSamFlaw(data) {
     url: '/work/qualitySamplingInfo/appealSubmit',
     method: 'post',
     data
-  });
+  })
 }
 
 // 获取批次列表
@@ -84,7 +84,7 @@ export function getflawPushTimes(documentNumber) {
     url: '/work/qualitySamplingInfo/flawPushTimes',
     method: 'get',
     params: { documentNumber }
-  });
+  })
 }
 
 // 获取费用小类和校验点下拉数据
@@ -93,9 +93,8 @@ export function getDropdownData(documentNumber) {
     url: '/work/qualitySamplingInfo/dropdownData',
     method: 'get',
     params: { documentNumber }
-  });
+  })
 }
-
 
 // 查询我的抽检列表
 export function listMyQuaSamInfo(query) {

@@ -1,0 +1,13 @@
+com.ruoyi.system.api.factory.RemoteUserFallbackFactory
+com.ruoyi.system.api.factory.RemoteLogFallbackFactory
+com.ruoyi.system.api.factory.RemoteHrUserFallbackFactory
+com.ruoyi.system.api.factory.RemoteMdmSapBukrsFallbackFactory
+com.ruoyi.system.api.factory.RemoteMdmVkorgFallbackFactory
+com.ruoyi.system.api.factory.RemoteMdmCustomerFallbackFactory
+com.ruoyi.system.api.factory.RemoteMdmSapDelvoFallbackFactory
+com.ruoyi.system.api.factory.RemoteMdmSapInvoiceFallbackFactory
+com.ruoyi.system.api.factory.RemoteMdmSapSoFallbackFactory
+com.ruoyi.system.api.factory.RemoteSapDivisionFallbakFactory
+com.ruoyi.system.api.factory.RemoteSapOrderReasonFallbakFactory
+com.ruoyi.system.api.factory.RemoteMdmDataFallbackFactory
+com.ruoyi.system.api.factory.RemoteSysCommonFallbackFactory

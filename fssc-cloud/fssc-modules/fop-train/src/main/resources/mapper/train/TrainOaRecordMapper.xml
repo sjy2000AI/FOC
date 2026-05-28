@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainOaRecordMapper">
+
+    <resultMap type="cn.wilmar.train.domain.TrainOaRecord" id="TrainOaRecordResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="systemName"    column="system_name"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="teamName"    column="team_name"    />
+        <result property="userPost"    column="user_post"    />
+        <result property="attendanceMonth"    column="attendance_month"    />
+        <result property="workDays"    column="work_days"    />
+        <result property="setteleDays"    column="settele_days"    />
+        <result property="attendanceDay"    column="attendance_day"    />
+        <result property="companyDays"    column="company_days"    />
+        <result property="restDays"    column="rest_days"    />
+        <result property="yearDays"    column="year_days"    />
+        <result property="otherDays"    column="other_days"    />
+        <result property="sickDays"    column="sick_days"    />
+        <result property="businessDays"    column="business_days"    />
+        <result property="exsitDays"    column="exsit_days"    />
+        <result property="averageTime"    column="average_time"    />
+        <result property="weekendTime"    column="weekend_time"    />
+        <result property="lawTime"    column="law_time"    />
+        <result property="totalTime"    column="total_time"    />
+        <result property="unnormalTime"    column="unnormal_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isRight"    column="is_right"    />
+        <result property="sign"    column="sign"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="isReportState"    column="is_report_state"    />
+    </resultMap>
+
+    <sql id="selectTrainOaRecordVo">
+        select tm.id, tm.user_id, tm.user_name, tm.system_name, tm.dept_id, tm.dept_name,tm.user_post, tm.team_name, tm.attendance_month, tm.work_days, tm.settele_days, tm.attendance_day, tm.company_days, tm.rest_days, tm.year_days, tm.other_days, tm.sick_days, tm.business_days, tm.exsit_days, tm.average_time, tm.weekend_time, tm.law_time, tm.total_time, tm.unnormal_time, tm.remark, tm.is_right, tm.sign, tm.create_by, tm.create_time, tm.update_by, tm.update_time, tm.is_deleted, tm.is_report_state
+        from train_oa_record tm
+    </sql>
+
+    <select id="selectTrainOaRecordList" parameterType="cn.wilmar.train.domain.TrainOaRecord" resultMap="TrainOaRecordResult">
+        select * FROM (
+        <include refid="selectTrainOaRecordVo"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = tm.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = tm.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = tm.user_id
+        where tm.is_deleted='0' and tm.user_id is not null
+        <if test="trainOaRecord.id != null "> and tm.id = #{trainOaRecord.id}</if>
+        <if test="trainOaRecord.userName != null  and trainOaRecord.userName != ''"> and tm.user_name like concat('%', #{trainOaRecord.userName}, '%')</if>
+        <if test="trainOaRecord.userPost != null  and trainOaRecord.userPost != ''"> and tm.user_post like concat('%', #{trainOaRecord.userPost}, '%')</if>
+        <if test="trainOaRecord.deptList != null  and trainOaRecord.deptList.size() > 0">
+            and tm.dept_id IN
+            <foreach collection="trainOaRecord.deptList" item="dept_id" separator="," open="(" close=")">
+                #{dept_id}
+            </foreach>
+        </if>
+        <if test="trainOaRecord.attendanceMonth != null  and trainOaRecord.attendanceMonth != ''"> and tm.attendance_month = #{trainOaRecord.attendanceMonth}</if>
+        <if test="trainOaRecord.isRight != null  and trainOaRecord.isRight != ''"> and tm.is_right = #{trainOaRecord.isRight}</if>
+        <if test="trainOaRecord.isReportState != null  and trainOaRecord.isReportState != ''"> and tm.is_report_state = #{trainOaRecord.isReportState}</if>
+        ${trainOaRecord.params.fopDataScope}
+        )AS t group by t.id
+    </select>
+
+    <select id="selectTrainOaRecordById" parameterType="String" resultMap="TrainOaRecordResult">
+        <include refid="selectTrainOaRecordVo"/>
+        where id = #{id}
+    </select>
+    <select id="getUserList" resultType="cn.wilmar.train.domain.TrainUserinfo">
+        select a.*,b.user_name as systemName from train_userinfo a
+                                                      left join `${fopSystemSchema}`.sys_user b on a.name = convert(b.nick_name using utf8mb4) collate utf8mb4_0900_ai_ci
+        where a.is_deleted = '0'
+    </select>
+    <select id="getMonthWorkDay" resultType="java.lang.Integer">
+        SELECT
+            SUM(IF(is_weekday = 1, 1, 0)) AS working_days
+        FROM
+            calendar where YEAR(date) = #{year} and MONTH(date) = #{month}
+        GROUP BY
+            MONTH(date)
+    </select>
+    <select id="getMonthLeaveDay" resultType="java.util.Map">
+        SELECT
+            system_name,
+            MONTH(oa_date) AS month,
+            SUM(IF(is_morning = '266', 0.5, 0) + IF(is_afternoon = '266', 0.5, 0)) AS leave_days_tuneoff,
+            SUM(IF(is_morning = '219', 0.5, 0) + IF(is_afternoon = '219', 0.5, 0)) AS leave_days_annual_leave,
+            SUM(IF(is_morning IN ('220', '224', '223', '225', '227', '222', '221', '228', '267', '268', '226', '312', '579', '581'), 0.5, 0) +
+            IF(is_afternoon IN ('220', '224', '223', '225', '227', '222', '221', '228', '267', '268', '226', '312', '579', '581'), 0.5, 0)) AS leave_days_welfare,
+            SUM(IF(is_morning = '216', 0.5, 0) + IF(is_afternoon = '216', 0.5, 0)) AS leave_days_sick_leave,
+            SUM(IF(is_morning = '214', 0.5, 0) + IF(is_afternoon = '214', 0.5, 0)) AS leave_days_personal_leave,
+            SUM(IF((is_morning IN ('2', '3')), 0.5, 0) + IF((is_afternoon IN ('2', '5', '6')), 0.5, 0)) AS leave_days_absent
+        FROM
+            train_oa_check
+        WHERE
+            is_deleted = '0' and system_name = #{systemName} and YEAR(oa_date) = #{year} and MONTH(oa_date) = #{month}
+        GROUP BY
+            system_name,
+            MONTH(oa_date)
+    </select>
+
+    <select id="getOvberTime" resultType="java.util.Map">
+        SELECT
+            zh,
+            MONTH(sjjsrq) AS month,
+            CASE jblx
+            WHEN '232' THEN '平时'
+            WHEN '235' THEN '周末'
+            WHEN '236' THEN '法定'
+        END AS overtime_type,
+   SUM(TIMESTAMPDIFF(MINUTE, STR_TO_DATE(CONCAT(sjksrq,' ',sjkssj), '%Y-%m-%d %H:%i:%s'), STR_TO_DATE(CONCAT(sjjsrq,' ',sjjssj), '%Y-%m-%d %H:%i:%s'))) / 60 AS total_overtime_hours
+FROM
+    train_em_overtime
+WHERE
+    jblx IN ('232', '235', '236') and is_deleted = '0' and YEAR(sjjsrq) = #{year} and MONTH(sjjsrq) = #{month} and zh = #{systemName}
+        GROUP BY
+        zh,
+        MONTH(sjjsrq),
+        CASE jblx
+        WHEN '232' THEN '平时'
+        WHEN '235' THEN '周末'
+        WHEN '236' THEN '法定'
+        END
+    </select>
+
+    <select id="getappData" resultType="java.util.Map">
+        select
+            user_name,
+            combined.rybh,
+            combined.year,
+            combined.month,
+            combined.total_application_hours_all
+        from
+            (
+                select
+                    rybh,
+                    year,
+                    month,
+                    SUM(total_application_hours) as total_application_hours_all
+                from
+                    (
+                    select
+                    t1.rybh as rybh,
+                    year(t2.yjksrq) as year,
+                    month(t2.yjksrq) as month,
+                    SUM(t2.sqscxs) as total_application_hours
+                    from
+                    train_em_shanghai_non_time_detail t2
+                    join train_em_shanghai_non_time t1 on
+                    t2.shanghai_id = t1.id
+                    where
+                    t2.is_deleted = '0'
+                    group by
+                    t1.rybh,
+                    year(t2.yjksrq),
+                    month(t2.yjksrq)
+                    union all
+                    select
+                    rybh,
+                    year(yjksrq) as year,
+                    month(yjksrq) as month,
+                    SUM(sqsc) as total_application_hours
+                    from
+                    train_em_non_time
+                    where
+                    is_deleted = '0'
+                    group by
+                    rybh,
+                    year(yjksrq),
+                    month(yjksrq)
+                    ) as combined
+                group by
+                    rybh,
+                    year,
+                    month
+            ) as combined
+                join `${fopSystemSchema}`.sys_user u on
+                    combined.rybh = convert(u.user_code
+                                            using utf8mb4) collate utf8mb4_0900_ai_ci where combined.month=#{month} and combined.year=#{year} and user_name = #{systemName}
+
+    </select>
+
+    <insert id="insertTrainOaRecord" parameterType="cn.wilmar.train.domain.TrainOaRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into train_oa_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="systemName != null">system_name,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="deptName != null">dept_name,</if>
+            <if test="teamName != null">team_name,</if>
+            <if test="userPost != null">user_post,</if>
+            <if test="attendanceMonth != null">attendance_month,</if>
+            <if test="workDays != null">work_days,</if>
+            <if test="setteleDays != null">settele_days,</if>
+            <if test="attendanceDay != null">attendance_day,</if>
+            <if test="companyDays != null">company_days,</if>
+            <if test="restDays != null">rest_days,</if>
+            <if test="yearDays != null">year_days,</if>
+            <if test="otherDays != null">other_days,</if>
+            <if test="sickDays != null">sick_days,</if>
+            <if test="businessDays != null">business_days,</if>
+            <if test="exsitDays != null">exsit_days,</if>
+            <if test="averageTime != null">average_time,</if>
+            <if test="weekendTime != null">weekend_time,</if>
+            <if test="lawTime != null">law_time,</if>
+            <if test="totalTime != null">total_time,</if>
+            <if test="unnormalTime != null">unnormal_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isRight != null">is_right,</if>
+            <if test="sign != null">sign,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="isReportState != null">is_report_state,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="systemName != null">#{systemName},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="teamName != null">#{teamName},</if>
+            <if test="userPost != null">#{userPost},</if>
+            <if test="attendanceMonth != null">#{attendanceMonth},</if>
+            <if test="workDays != null">#{workDays},</if>
+            <if test="setteleDays != null">#{setteleDays},</if>
+            <if test="attendanceDay != null">#{attendanceDay},</if>
+            <if test="companyDays != null">#{companyDays},</if>
+            <if test="restDays != null">#{restDays},</if>
+            <if test="yearDays != null">#{yearDays},</if>
+            <if test="otherDays != null">#{otherDays},</if>
+            <if test="sickDays != null">#{sickDays},</if>
+            <if test="businessDays != null">#{businessDays},</if>
+            <if test="exsitDays != null">#{exsitDays},</if>
+            <if test="averageTime != null">#{averageTime},</if>
+            <if test="weekendTime != null">#{weekendTime},</if>
+            <if test="lawTime != null">#{lawTime},</if>
+            <if test="totalTime != null">#{totalTime},</if>
+            <if test="unnormalTime != null">#{unnormalTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isRight != null">#{isRight},</if>
+            <if test="sign != null">#{sign},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="isReportState != null">#{isReportState},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTrainOaRecord" parameterType="cn.wilmar.train.domain.TrainOaRecord">
+        update train_oa_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="systemName != null">system_name = #{systemName},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="teamName != null">team_name = #{teamName},</if>
+            <if test="userPost != null">user_post = #{userPost},</if>
+            <if test="attendanceMonth != null">attendance_month = #{attendanceMonth},</if>
+            <if test="workDays != null">work_days = #{workDays},</if>
+            <if test="setteleDays != null">settele_days = #{setteleDays},</if>
+            <if test="attendanceDay != null">attendance_day = #{attendanceDay},</if>
+            <if test="companyDays != null">company_days = #{companyDays},</if>
+            <if test="restDays != null">rest_days = #{restDays},</if>
+            <if test="yearDays != null">year_days = #{yearDays},</if>
+            <if test="otherDays != null">other_days = #{otherDays},</if>
+            <if test="sickDays != null">sick_days = #{sickDays},</if>
+            <if test="businessDays != null">business_days = #{businessDays},</if>
+            <if test="exsitDays != null">exsit_days = #{exsitDays},</if>
+            <if test="averageTime != null">average_time = #{averageTime},</if>
+            <if test="weekendTime != null">weekend_time = #{weekendTime},</if>
+            <if test="lawTime != null">law_time = #{lawTime},</if>
+            <if test="totalTime != null">total_time = #{totalTime},</if>
+            <if test="unnormalTime != null">unnormal_time = #{unnormalTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isRight != null">is_right = #{isRight},</if>
+            <if test="sign != null">sign = #{sign},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="isReportState != null">is_report_state = #{isReportState},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateTrainOaRecordbyId" parameterType="cn.wilmar.train.domain.TrainOaRecord">
+        update train_oa_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="systemName != null">system_name = #{systemName},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="teamName != null">team_name = #{teamName},</if>
+            <if test="userPost != null">user_post = #{userPost},</if>
+            <if test="attendanceMonth != null">attendance_month = #{attendanceMonth},</if>
+            <if test="workDays != null">work_days = #{workDays},</if>
+            <if test="setteleDays != null">settele_days = #{setteleDays},</if>
+            <if test="attendanceDay != null">attendance_day = #{attendanceDay},</if>
+            <if test="companyDays != null">company_days = #{companyDays},</if>
+            <if test="restDays != null">rest_days = #{restDays},</if>
+            <if test="yearDays != null">year_days = #{yearDays},</if>
+            <if test="otherDays != null">other_days = #{otherDays},</if>
+            <if test="sickDays != null">sick_days = #{sickDays},</if>
+            <if test="businessDays != null">business_days = #{businessDays},</if>
+            <if test="exsitDays != null">exsit_days = #{exsitDays},</if>
+            <if test="averageTime != null">average_time = #{averageTime},</if>
+            <if test="weekendTime != null">weekend_time = #{weekendTime},</if>
+            <if test="lawTime != null">law_time = #{lawTime},</if>
+            <if test="totalTime != null">total_time = #{totalTime},</if>
+            <if test="unnormalTime != null">unnormal_time = #{unnormalTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isRight != null">is_right = #{isRight},</if>
+            <if test="sign != null">sign = #{sign},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id} and is_deleted = '0' and is_report_state = 0
+    </update>
+
+    <delete id="deleteTrainOaRecordById" parameterType="Long">
+        delete from train_oa_record where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainOaRecordByIds" parameterType="String">
+        delete from train_oa_record where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="getRecord" resultType="cn.wilmar.train.domain.TrainOaRecord" parameterType="cn.wilmar.train.domain.TrainOaRecord">
+        select * from train_oa_record where attendance_month  = #{dateString} and is_deleted = 0
+    </select>
+
+    <select id="getColum" resultType="java.lang.String">
+        select column_comment from information_schema.columns where table_name = 'train_oa_record' AND column_name = #{data}
+    </select>
+</mapper>

@@ -41,12 +41,13 @@
 
       <vxe-form-item title="状态" field="state" :span="6" :item-render="{}">
         <template #default="{ data }">
-          <vxe-select v-model="data.state" placeholder="请选择" clearable style="width:210px">
+          <vxe-select v-model="data.state" placeholder="请选择" clearable style="width: 210px">
             <vxe-option
               v-for="dict in train_open_state"
               :key="dict.value"
               :label="dict.label"
-              :value="dict.value"/>
+              :value="dict.value"
+            />
           </vxe-select>
         </template>
       </vxe-form-item>
@@ -75,16 +76,27 @@
     <vxe-toolbar ref="toolbarRef">
       <template #tools>
         <el-tooltip content="导出" placement="top">
-          <vxe-button class="tool-item" circle icon="vxe-icon-download" @click="handleExport" v-hasPermi="['train:time:export']"/>
+          <vxe-button
+            class="tool-item"
+            circle
+            icon="vxe-icon-download"
+            @click="handleExport"
+            v-hasPermi="['train:time:export']"
+          />
         </el-tooltip>
         <el-tooltip content="刷新" placement="top">
-          <vxe-button class="tool-item" circle icon="vxe-icon-refresh" @click="handleQuery"/>
+          <vxe-button class="tool-item" circle icon="vxe-icon-refresh" @click="handleQuery" />
         </el-tooltip>
         <el-tooltip :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top">
-          <vxe-button class="tool-item" circle icon="vxe-icon-search" @click="showSearch = !showSearch"/>
+          <vxe-button
+            class="tool-item"
+            circle
+            icon="vxe-icon-search"
+            @click="showSearch = !showSearch"
+          />
         </el-tooltip>
         <el-tooltip content="排序配置" placement="top">
-          <vxe-button class="tool-item" circle icon="vxe-icon-sort" @click="onClickSort"/>
+          <vxe-button class="tool-item" circle icon="vxe-icon-sort" @click="onClickSort" />
         </el-tooltip>
         <el-tooltip content="列配置" placement="top">
           <span>
@@ -99,7 +111,7 @@
                 >
                   <template #item="{ element }">
                     <el-row type="flex" align="middle">
-                      <el-col :span="4" style="cursor:move">
+                      <el-col :span="4" style="cursor: move">
                         <el-icon><Rank /></el-icon>
                       </el-col>
                       <el-col :span="20">
@@ -119,7 +131,7 @@
                 <el-button type="primary" size="small" @click="personalLayout">保存</el-button>
               </el-row>
               <template #reference>
-                <vxe-button class="tool-item" circle icon="vxe-icon-custom-column"/>
+                <vxe-button class="tool-item" circle icon="vxe-icon-custom-column" />
               </template>
             </el-popover>
           </span>
@@ -143,7 +155,7 @@
       :row-config="{ isCurrent: true }"
       class="mytable-scrollbar"
     >
-      <vxe-column type="seq" width="50"/>
+      <vxe-column type="seq" width="50" />
       <template v-for="(col, idx) of columnList" :key="idx">
         <vxe-column
           v-if="col.prop === 'state'"
@@ -154,7 +166,7 @@
           align="center"
         >
           <template #default="{ row }">
-            <dict-tag :options="train_open_state" :value="row.state"/>
+            <dict-tag :options="train_open_state" :value="row.state" />
           </template>
         </vxe-column>
         <vxe-column
@@ -183,8 +195,12 @@
       <vxe-column title="操作" width="170" align="center">
         <template #default="{ row }">
           <el-button v-if="row.state == 0" size="small" type="info" disabled>暂未生成</el-button>
-          <el-button v-if="row.state == 1" size="small" type="success" @click="toPage(row)">生成报告</el-button>
-          <el-button v-if="row.state == 2" size="small" type="primary" @click="toPage(row)">查看详情</el-button>
+          <el-button v-if="row.state == 1" size="small" type="success" @click="toPage(row)"
+            >生成报告</el-button
+          >
+          <el-button v-if="row.state == 2" size="small" type="primary" @click="toPage(row)"
+            >查看详情</el-button
+          >
         </template>
       </vxe-column>
     </vxe-table>
@@ -195,7 +211,7 @@
       v-model:page-size="queryParams.pageSize"
       :total="total"
       @page-change="getList"
-      :page-sizes="[20,50,100,500,1000]"
+      :page-sizes="[20, 50, 100, 500, 1000]"
     />
 
     <!--布局/排序/导入弹窗 略-->
@@ -246,7 +262,7 @@ const data = reactive({
   queryParams: {
     pageNum: 1,
     pageSize: 20,
-    keyword: null,        // 关键词搜索
+    keyword: null, // 关键词搜索
     beginDatetime: null,
     endDatetime: null,
     beginTrueTime: null,
@@ -259,9 +275,9 @@ const { queryParams } = toRefs(data)
 // 格式化时间
 const formatTrainTime = ({ row }) => {
   if (!row.happenTime || !row.endTime) return '-'
-  const fmt = t => {
+  const fmt = (t) => {
     const d = new Date(t)
-    return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`
+    return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
   }
   return `${fmt(row.happenTime)} - ${fmt(row.endTime)}`
 }
@@ -289,7 +305,7 @@ function getList() {
       queryParams.value.beginTrueTime = null
       queryParams.value.endTrueTime = null
     }
-    listTime(queryParams.value).then(res => {
+    listTime(queryParams.value).then((res) => {
       timeList.value = res.rows
       total.value = res.total
       loading.value = false
@@ -332,7 +348,15 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
-.mytable-scrollbar ::-webkit-scrollbar { width: 8px; height: 8px; }
-.tool-item { margin-left: 10px; }
-.checkbox_overflow { max-height: 240px; overflow: auto; }
+.mytable-scrollbar ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.tool-item {
+  margin-left: 10px;
+}
+.checkbox_overflow {
+  max-height: 240px;
+  overflow: auto;
+}
 </style>

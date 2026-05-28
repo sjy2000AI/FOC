@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmCustomerPartnerMapper">
+
+    <resultMap id="CustomerPartnerResult" type="com.ruoyi.system.api.domain.MdmCustomerPartner">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="vkorg" column="vkorg" jdbcType="CHAR"/>
+        <result property="vtweg" column="vtweg" jdbcType="CHAR"/>
+        <result property="spart" column="spart" jdbcType="CHAR"/>
+        <result property="parvw" column="parvw" jdbcType="CHAR"/>
+        <result property="kunn2" column="kunn2" jdbcType="VARCHAR"/>
+        <result property="knref" column="knref" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustomerPartnerSelectList">
+        select id,
+               kunnr,
+               vkorg,
+               vtweg,
+               spart,
+               parvw,
+               kunn2,
+               knref,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_customer_partner
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_partner (
+        kunnr,vkorg,
+        vtweg,spart,parvw,
+        kunn2,knref,create_by,
+        create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.kunnr},#{item.vkorg},
+            #{item.vtweg},#{item.spart},#{item.parvw},
+            #{item.kunn2},#{item.knref},#{item.createBy},
+            sysdate(),#{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        kunnr = values(kunnr),
+        vkorg = values(vkorg),
+        vtweg = values(vtweg),
+        spart = values(spart),
+        parvw = values(parvw),
+        kunn2 = values(kunn2),
+        knref = values(knref),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

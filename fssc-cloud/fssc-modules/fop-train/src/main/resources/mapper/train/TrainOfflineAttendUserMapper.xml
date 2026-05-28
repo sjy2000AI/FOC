@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainOfflineAttendUserMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.TrainOfflineAttendUser" id="TrainOfflineAttendUserResult">
+        <result property="id"    column="id"    />
+        <result property="relatedId"    column="related_id"    />
+        <result property="nickName"    column="nick_name"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="myCompany"    column="my_company"    />
+        <result property="myDept"    column="my_dept"    />
+        <result property="myTeam"    column="my_team"    />
+        <result property="attendTime"    column="attend_time"    />
+        <result property="attendTotalTime"    column="attend_total_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectTrainOfflineAttendUserVo">
+        select id, related_id, nick_name, user_code, my_company, my_dept, my_team, attend_time, attend_total_time, create_by, create_time, update_by, update_time, remark, is_deleted from train_offline_attend_user
+    </sql>
+
+    <select id="selectTrainOfflineAttendUserList" parameterType="cn.wilmar.train.domain.TrainOfflineAttendUser" resultMap="TrainOfflineAttendUserResult">
+        <include refid="selectTrainOfflineAttendUserVo"/>
+        <where>  
+            <if test="relatedId != null  and relatedId != ''"> and related_id = #{relatedId}</if>
+            <if test="nickName != null  and nickName != ''"> and nick_name like concat('%', #{nickName}, '%')</if>
+            <if test="userCode != null  and userCode != ''"> and user_code = #{userCode}</if>
+            <if test="myCompany != null  and myCompany != ''"> and my_company = #{myCompany}</if>
+            <if test="myDept != null  and myDept != ''"> and my_dept = #{myDept}</if>
+            <if test="myTeam != null  and myTeam != ''"> and my_team = #{myTeam}</if>
+            <if test="attendTime != null "> and attend_time = #{attendTime}</if>
+            <if test="attendTotalTime != null "> and attend_total_time = #{attendTotalTime}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectTrainOfflineAttendUserById" parameterType="Long" resultMap="TrainOfflineAttendUserResult">
+        <include refid="selectTrainOfflineAttendUserVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTrainOfflineAttendUser" parameterType="cn.wilmar.train.domain.TrainOfflineAttendUser" useGeneratedKeys="true" keyProperty="id">
+        insert into train_offline_attend_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="relatedId != null">related_id,</if>
+            <if test="nickName != null">nick_name,</if>
+            <if test="userCode != null">user_code,</if>
+            <if test="myCompany != null">my_company,</if>
+            <if test="myDept != null">my_dept,</if>
+            <if test="myTeam != null">my_team,</if>
+            <if test="attendTime != null">attend_time,</if>
+            <if test="attendTotalTime != null">attend_total_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="relatedId != null">#{relatedId},</if>
+            <if test="nickName != null">#{nickName},</if>
+            <if test="userCode != null">#{userCode},</if>
+            <if test="myCompany != null">#{myCompany},</if>
+            <if test="myDept != null">#{myDept},</if>
+            <if test="myTeam != null">#{myTeam},</if>
+            <if test="attendTime != null">#{attendTime},</if>
+            <if test="attendTotalTime != null">#{attendTotalTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTrainOfflineAttendUser" parameterType="cn.wilmar.train.domain.TrainOfflineAttendUser">
+        update train_offline_attend_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="relatedId != null">related_id = #{relatedId},</if>
+            <if test="nickName != null">nick_name = #{nickName},</if>
+            <if test="userCode != null">user_code = #{userCode},</if>
+            <if test="myCompany != null">my_company = #{myCompany},</if>
+            <if test="myDept != null">my_dept = #{myDept},</if>
+            <if test="myTeam != null">my_team = #{myTeam},</if>
+            <if test="attendTime != null">attend_time = #{attendTime},</if>
+            <if test="attendTotalTime != null">attend_total_time = #{attendTotalTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTrainOfflineAttendUserById" parameterType="Long">
+        delete from train_offline_attend_user where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainOfflineAttendUserByIds" parameterType="String">
+        delete from train_offline_attend_user where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="addFile">
+        insert into train_offline_upload_info(
+            upload_id,
+            url,
+            create_time,
+            create_by
+        )values(
+                   #{uploadId},
+                   #{url},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+
+    <insert id="addFilePhoto">
+        insert into train_offline_upload_photo(
+            photo_id,
+            url,
+            create_time,
+            create_by
+        )values(
+                   #{photoId},
+                   #{url},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+</mapper>

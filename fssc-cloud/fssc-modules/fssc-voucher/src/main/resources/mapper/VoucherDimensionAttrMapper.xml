@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherDimensionAttrMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherDimensionAttr" id="VoucherDimensionAttrResult">
+        <result property="id" column="id"/>
+        <result property="dimensionId" column="dimension_id"/>
+        <result property="attrName" column="attr_name"/>
+        <result property="attrType" column="attr_type"/>
+        <result property="attrSource" column="attr_source"/>
+        <result property="required" column="required"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectVoucherDimensionAttrVo">
+        SELECT id, dimension_id, attr_name, attr_type, attr_source, required, create_by, update_by, create_time, update_time
+        FROM voucher_dimension_attr
+    </sql>
+
+    <select id="selectByDimensionId" resultType="long" resultMap="VoucherDimensionAttrResult">
+        <include refid="selectVoucherDimensionAttrVo"/>
+        WHERE dimension_id = #{dimensionId}
+    </select>
+</mapper>

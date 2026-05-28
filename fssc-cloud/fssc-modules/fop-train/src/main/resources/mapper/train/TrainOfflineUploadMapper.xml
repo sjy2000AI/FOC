@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainOfflineUploadMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.TrainOfflineUpload" id="TrainOfflineUploadResult">
+        <result property="id"    column="id"    />
+        <result property="trainId"    column="train_id"    />
+        <result property="trainDate"    column="train_date"    />
+        <result property="trainPlace"    column="train_place"    />
+        <result property="happenTime"    column="happen_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="trainTime"    column="train_time"    />
+        <result property="subject"    column="subject"    />
+        <result property="nature"    column="nature"    />
+        <result property="lecturer"    column="lecturer"    />
+        <result property="trainCompany"    column="train_company"    />
+        <result property="trainDept"    column="train_dept"    />
+        <result property="trainGroup"    column="train_group"    />
+        <result property="object"    column="object"    />
+        <result property="testForm"    column="test_form"    />
+        <result property="state"    column="state"    />
+        <result property="trainRemark"    column="train_remark"    />
+        <result property="trainLevel"    column="train_level"    />
+        <result property="trainNumber"    column="train_number"    />
+        <result property="markAverage"    column="mark_average"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectTrainOfflineUploadVo">
+        select id, train_id, train_date, train_place, happen_time, end_time, train_time, subject, nature, lecturer, train_company, train_dept, train_group, object, test_form, state, train_remark, train_level, train_number, mark_average, create_by, create_time, update_by, update_time, remark, is_deleted from train_offline_upload
+    </sql>
+
+    <select id="selectTrainOfflineUploadList" parameterType="cn.wilmar.train.domain.TrainOfflineUpload" resultMap="TrainOfflineUploadResult">
+        <include refid="selectTrainOfflineUploadVo"/>
+        <where>  
+            <if test="trainId != null  and trainId != ''"> and train_id = #{trainId}</if>
+            <if test="subject != null  and subject != ''"> and subject = #{subject}</if>
+            <if test="lecturer != null  and lecturer != ''"> and lecturer = #{lecturer}</if>
+            <if test="trainCompany != null  and trainCompany != ''"> and train_company = #{trainCompany}</if>
+            <if test="trainDept != null  and trainDept != ''"> and train_dept = #{trainDept}</if>
+            <if test="trainGroup != null  and trainGroup != ''"> and train_group = #{trainGroup}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="trainDateSort != null  and trainDateSort != ''">
+                order by train_date
+                <choose>
+                    <when test="trainDateSort == 'asc' or trainDateSort == 'ASC'">asc</when>
+                    <when test="trainDateSort == 'desc' or trainDateSort == 'DESC'">desc</when>
+                    <otherwise>desc</otherwise> <!-- 默认排序方向，避免空值 -->
+                </choose>
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectTrainOfflineUploadById" parameterType="String" resultMap="TrainOfflineUploadResult">
+        <include refid="selectTrainOfflineUploadVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTrainOfflineUpload" parameterType="cn.wilmar.train.domain.TrainOfflineUpload" useGeneratedKeys="true" keyProperty="id">
+        insert into train_offline_upload
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="trainId != null">train_id,</if>
+            <if test="trainDate != null">train_date,</if>
+            <if test="trainPlace != null">train_place,</if>
+            <if test="happenTime != null">happen_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="trainTime != null">train_time,</if>
+            <if test="subject != null">subject,</if>
+            <if test="nature != null">nature,</if>
+            <if test="lecturer != null">lecturer,</if>
+            <if test="trainCompany != null">train_company,</if>
+            <if test="trainDept != null">train_dept,</if>
+            <if test="trainGroup != null">train_group,</if>
+            <if test="object != null">object,</if>
+            <if test="testForm != null">test_form,</if>
+            <if test="state != null">state,</if>
+            <if test="trainRemark != null">train_remark,</if>
+            <if test="trainLevel != null">train_level,</if>
+            <if test="trainNumber != null">train_number,</if>
+            <if test="markAverage != null">mark_average,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="trainId != null">#{trainId},</if>
+            <if test="trainDate != null">#{trainDate},</if>
+            <if test="trainPlace != null">#{trainPlace},</if>
+            <if test="happenTime != null">#{happenTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="trainTime != null">#{trainTime},</if>
+            <if test="subject != null">#{subject},</if>
+            <if test="nature != null">#{nature},</if>
+            <if test="lecturer != null">#{lecturer},</if>
+            <if test="trainCompany != null">#{trainCompany},</if>
+            <if test="trainDept != null">#{trainDept},</if>
+            <if test="trainGroup != null">#{trainGroup},</if>
+            <if test="object != null">#{object},</if>
+            <if test="testForm != null">#{testForm},</if>
+            <if test="state != null">#{state},</if>
+            <if test="trainRemark != null">#{trainRemark},</if>
+            <if test="trainLevel != null">#{trainLevel},</if>
+            <if test="trainNumber != null">#{trainNumber},</if>
+            <if test="markAverage != null">#{markAverage},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTrainOfflineUpload" parameterType="cn.wilmar.train.domain.TrainOfflineUpload">
+        update train_offline_upload
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="trainId != null">train_id = #{trainId},</if>
+            <if test="trainDate != null">train_date = #{trainDate},</if>
+            <if test="trainPlace != null">train_place = #{trainPlace},</if>
+            <if test="happenTime != null">happen_time = #{happenTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="trainTime != null">train_time = #{trainTime},</if>
+            <if test="subject != null">subject = #{subject},</if>
+            <if test="nature != null">nature = #{nature},</if>
+            <if test="lecturer != null">lecturer = #{lecturer},</if>
+            <if test="trainCompany != null">train_company = #{trainCompany},</if>
+            <if test="trainDept != null">train_dept = #{trainDept},</if>
+            <if test="trainGroup != null">train_group = #{trainGroup},</if>
+            <if test="object != null">object = #{object},</if>
+            <if test="testForm != null">test_form = #{testForm},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="trainRemark != null">train_remark = #{trainRemark},</if>
+            <if test="trainLevel != null">train_level = #{trainLevel},</if>
+            <if test="trainNumber != null">train_number = #{trainNumber},</if>
+            <if test="markAverage != null">mark_average = #{markAverage},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTrainOfflineUploadById" parameterType="Long">
+        delete from train_offline_upload where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainOfflineUploadByIds" parameterType="String">
+        delete from train_offline_upload where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

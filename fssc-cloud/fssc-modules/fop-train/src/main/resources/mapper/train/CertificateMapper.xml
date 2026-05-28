@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.CertificateMapper">
+
+    <resultMap type="cn.wilmar.train.domain.Certificate" id="CertificateResult">
+        <result property="id"    column="id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="userId"    column="user_id"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="certificateType"    column="certificate_type"    />
+        <result property="certificateName"    column="certificate_name"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="isPeopleDeleted"    column="is_people_deleted"    />
+        <result property="isPassed"    column="is_passed"    />
+        <result property="isCertified"    column="is_certified"    />
+        <result property="certificateLevel"    column="certificate_level"    />
+        <result property="postType"    column="post_type"    />
+        <result property="examDate"    column="exam_date"    />
+        <result property="theoryScore"    column="theory_score"    />
+        <result property="practiceScore"    column="practice_score"    />
+        <result property="totalScore"    column="total_score"    />
+        <result property="effectiveStart"    column="effective_start"    />
+        <result property="firstEffectiveStart" column="first_effective_start" />
+        <result property="effectiveEnd"    column="effective_end"    />
+        <result property="effectiveLeft"    column="effective_left"    />
+    </resultMap>
+
+    <sql id="selectCertificateVo">
+        select tc.id, tc.user_name, tc.user_id, tc.dept_id ,tc.certificate_type, tc.certificate_name, tc.create_by, tc.create_time, tc.update_by, tc.update_time, tc.remark, tc.is_deleted, tc.is_passed, tc.is_certified,tc.is_people_deleted, tc.certificate_level, tc.post_type, tc.exam_date, tc.theory_score, tc.practice_score, tc.total_score, tc.effective_start, tc.effective_end, tc.effective_left,
+               MIN(tc.effective_start) OVER (PARTITION BY tc.user_name, tc.certificate_name) AS first_effective_start
+        from train_certificate tc
+    </sql>
+
+    <select id="selectCertificateList" parameterType="cn.wilmar.train.domain.Certificate" resultMap="CertificateResult">
+        select  * FROM (
+        <include refid="selectCertificateVo"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = tc.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = tc.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = tc.user_id
+        where tc.is_deleted='0' and tc.is_passed ='1' and tc.is_people_deleted='0'
+        <if test="item.userName != null  and item.userName != ''"> and tc.user_name like concat('%', #{item.userName}, '%')</if>
+        <if test="item.certificateType != null  and item.certificateType != ''"> and tc.certificate_type = #{item.certificateType}</if>
+        <if test="item.certificateName != null  and item.certificateName != ''"> and tc.certificate_name = #{item.certificateName}</if>
+        <if test="item.certificateLevel != null  and item.certificateLevel != ''"> and tc.certificate_level = #{item.certificateLevel}</if>
+        <if test="item.postType != null  and item.postType != ''"> and tc.post_type = #{item.postType}</if>
+        <if test="item.params.beginExamDate != null and item.params.beginExamDate != '' and item.params.endExamDate != null and item.params.endExamDate != ''"> and tc.exam_date between #{item.params.beginExamDate} and #{item.params.endExamDate}</if>
+        <if test="item.searchStr != null  and item.searchStr != ''"> and ${item.searchStr}</if>
+        <if test="item.isPassed != null  and item.isPassed != ''"> and tc.is_passed = #{item.isPassed}</if>
+        <if test="item.isCertified != null  and item.isCertified != ''"> and tc.is_certified = #{item.isCertified}</if>
+        <if test="item.deptList != null  and item.deptList.size() > 0">
+            and tc.dept_id IN
+            <foreach collection="item.deptList" item="dept_id" separator="," open="(" close=")">
+                #{dept_id}
+            </foreach>
+        </if>
+        ${item.params.fopDataScope}
+        ) AS t group by t.id
+        <!-- 按生效开始时间排序 -->
+        <if test="item.effectiveStartSort != null  and item.effectiveStartSort != ''">
+            order by tc.effective_start
+            <choose>
+                <when test="item.effectiveStartSort == 'asc' or item.effectiveStartSort == 'ASC'">asc</when>
+                <when test="item.effectiveStartSort == 'desc' or item.effectiveStartSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+        <!-- 按考试日期排序 -->
+        <if test="item.examDateSort != null  and item.examDateSort != ''">
+            order by tc.exam_date
+            <choose>
+                <when test="item.examDateSort == 'asc' or item.examDateSort == 'ASC'">asc</when>
+                <when test="item.examDateSort == 'desc' or item.examDateSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+        <!-- 按生效结束时间排序 -->
+        <if test="item.effectiveEndSort != null  and item.effectiveEndSort != ''">
+            order by tc.effective_end
+            <choose>
+                <when test="item.effectiveEndSort == 'asc' or item.effectiveEndSort == 'ASC'">asc</when>
+                <when test="item.effectiveEndSort == 'desc' or item.effectiveEndSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+    </select>
+
+    <select id="selectCertificateListNew" parameterType="cn.wilmar.train.domain.Certificate" resultMap="CertificateResult">
+        select  * FROM (
+        <include refid="selectCertificateVo"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = tc.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = tc.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = tc.user_id
+        where tc.is_deleted='0' and tc.is_people_deleted='0'
+        <if test="item.userName != null  and item.userName != ''"> and tc.user_name like concat('%', #{item.userName}, '%')</if>
+        <if test="item.certificateType != null  and item.certificateType != ''"> and tc.certificate_type = #{item.certificateType}</if>
+        <if test="item.certificateName != null  and item.certificateName != ''"> and tc.certificate_name = #{item.certificateName}</if>
+        <if test="item.certificateLevel != null  and item.certificateLevel != ''"> and tc.certificate_level = #{item.certificateLevel}</if>
+        <if test="item.postType != null  and item.postType != ''"> and tc.post_type = #{item.postType}</if>
+        <if test="item.params.beginExamDate != null and item.params.beginExamDate != '' and item.params.endExamDate != null and item.params.endExamDate != ''"> and tc.exam_date between #{item.params.beginExamDate} and #{item.params.endExamDate}</if>
+        <if test="item.searchStr != null  and item.searchStr != ''"> and ${item.searchStr}</if>
+        <if test="item.isPassed != null  and item.isPassed != ''"> and tc.is_passed = #{item.isPassed}</if>
+        <if test="item.isCertified != null  and item.isCertified != ''"> and tc.is_certified = #{item.isCertified}</if>
+        <if test="item.deptList != null  and item.deptList.size() > 0">
+            and tc.dept_id IN
+            <foreach collection="item.deptList" item="dept_id" separator="," open="(" close=")">
+                #{dept_id}
+            </foreach>
+        </if>
+        ${item.params.fopDataScope}
+        ) AS t group by t.id
+        <!-- 按生效开始时间排序 -->
+        <if test="item.effectiveStartSort != null  and item.effectiveStartSort != ''">
+            order by tc.effective_start
+            <choose>
+                <when test="item.effectiveStartSort == 'asc' or item.effectiveStartSort == 'ASC'">asc</when>
+                <when test="item.effectiveStartSort == 'desc' or item.effectiveStartSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+        <!-- 按考试日期排序 -->
+        <if test="item.examDateSort != null  and item.examDateSort != ''">
+            order by tc.exam_date
+            <choose>
+                <when test="item.examDateSort == 'asc' or item.examDateSort == 'ASC'">asc</when>
+                <when test="item.examDateSort == 'desc' or item.examDateSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+        <!-- 按生效结束时间排序 -->
+        <if test="item.effectiveEndSort != null  and item.effectiveEndSort != ''">
+            order by tc.effective_end
+            <choose>
+                <when test="item.effectiveEndSort == 'asc' or item.effectiveEndSort == 'ASC'">asc</when>
+                <when test="item.effectiveEndSort == 'desc' or item.effectiveEndSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+    </select>
+
+    <select id="selectCertificateStats" resultType="cn.wilmar.train.domain.CertificateStats">
+        select
+            sum(case when tc.effective_left >= 0 then 1 else 0 end) as validCertCount,
+            count(distinct case when tc.effective_left >= 0 then tc.user_name end) as onJobPeopleCount,
+            sum(case when tc.effective_left >= 0 and tc.effective_left &lt; 90 then 1 else 0 end) as expiringCertCount,
+            sum(case when tc.effective_left &lt; 0 then 1 else 0 end) as expiredCertCount,
+            count(distinct case when tc.effective_left &lt; 0 then tc.user_name end) as expiredPeopleCount
+        from train_certificate tc
+        where tc.is_deleted='0' and tc.is_passed ='1' and tc.is_people_deleted='0'
+    </select>
+
+    <select id="selectCertificateById" parameterType="String" resultMap="CertificateResult">
+        <include refid="selectCertificateVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getUnData" resultType="cn.wilmar.train.domain.Certificate">
+        select * from train_certificate where
+            effective_left &lt;= 90 and is_send ='0'
+                                          and is_passed ='1'
+                                          and is_deleted='0'
+                                          and (send_date !=#{sendDate} or send_date is null)
+    </select>
+    <select id="getUnDataEmail" resultType="cn.wilmar.train.domain.Certificate">
+        select * from train_certificate where
+            effective_left &lt;= 90 and is_email_send ='0'
+                                          and is_passed ='1'
+                                          and is_certified ='0'
+                                          and is_deleted='0'
+                                          and post_type ='1'
+                                          and (send_email_date !=#{sendDate} or send_email_date is null)
+    </select>
+    <select id="getDataByUserName" resultType="cn.wilmar.train.domain.Certificate">
+        select * from train_certificate where user_name = #{userName}
+                                          and certificate_name= #{certificateName} and (is_send = '0' or is_email_send = '0')
+    </select>
+    <select id="selectCertificateLists" resultType="cn.wilmar.train.domain.Certificates">
+        select  * FROM (
+        <include refid="selectCertificateVo"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = tc.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = tc.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = tc.user_id
+        where tc.is_deleted='0' and tc.is_passed ='1' and tc.is_people_deleted='0'
+        <if test="item.userName != null  and item.userName != ''"> and tc.user_name like concat('%', #{item.userName}, '%')</if>
+        <if test="item.certificateType != null  and item.certificateType != ''"> and tc.certificate_type = #{item.certificateType}</if>
+        <if test="item.certificateName != null  and item.certificateName != ''"> and tc.certificate_name = #{item.certificateName}</if>
+        <if test="item.certificateLevel != null  and item.certificateLevel != ''"> and tc.certificate_level = #{item.certificateLevel}</if>
+        <if test="item.postType != null  and item.postType != ''"> and tc.post_type = #{item.postType}</if>
+        <if test="item.params.beginExamDate != null and item.params.beginExamDate != '' and item.params.endExamDate != null and item.params.endExamDate != ''"> and tc.exam_date between #{item.params.beginExamDate} and #{item.params.endExamDate}</if>
+        <if test="item.searchStr != null  and item.searchStr != ''"> and ${item.searchStr}</if>
+        <if test="item.isPassed != null  and item.isPassed != ''"> and tc.is_passed = #{item.isPassed}</if>
+        <if test="item.isCertified != null  and item.isCertified != ''"> and tc.is_certified = #{item.isCertified}</if>
+        <if test="item.deptList != null  and item.deptList.size() > 0">
+            and tc.dept_id IN
+            <foreach collection="item.deptList" item="dept_id" separator="," open="(" close=")">
+                #{dept_id}
+            </foreach>
+        </if>
+        ${item.params.fopDataScope}
+        ) AS t group by t.id
+        <!-- 按生效开始时间排序 -->
+        <if test="item.effectiveStartSort != null  and item.effectiveStartSort != ''">
+            order by tc.effective_start
+            <choose>
+                <when test="item.effectiveStartSort == 'asc' or item.effectiveStartSort == 'ASC'">asc</when>
+                <when test="item.effectiveStartSort == 'desc' or item.effectiveStartSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+        <!-- 按考试日期排序 -->
+        <if test="item.examDateSort != null  and item.examDateSort != ''">
+            order by tc.exam_date
+            <choose>
+                <when test="item.examDateSort == 'asc' or item.examDateSort == 'ASC'">asc</when>
+                <when test="item.examDateSort == 'desc' or item.examDateSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+        <!-- 按生效结束时间排序 -->
+        <if test="item.effectiveEndSort != null  and item.effectiveEndSort != ''">
+            order by tc.effective_end
+            <choose>
+                <when test="item.effectiveEndSort == 'asc' or item.effectiveEndSort == 'ASC'">asc</when>
+                <when test="item.effectiveEndSort == 'desc' or item.effectiveEndSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+    </select>
+
+    <insert id="insertCertificate" parameterType="cn.wilmar.train.domain.Certificate" useGeneratedKeys="true" keyProperty="id">
+        insert into train_certificate
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userName != null">user_name,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="certificateType != null and certificateType != ''">certificate_type,</if>
+            <if test="certificateName != null and certificateName != ''">certificate_name,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="isPassed != null">is_passed,</if>
+            <if test="isCertified != null">is_certified,</if>
+            <if test="certificateLevel != null">certificate_level,</if>
+            <if test="postType != null">post_type,</if>
+            <if test="examDate != null">exam_date,</if>
+            <if test="theoryScore != null">theory_score,</if>
+            <if test="practiceScore != null">practice_score,</if>
+            <if test="totalScore != null">total_score,</if>
+            <if test="effectiveStart != null">effective_start,</if>
+            <if test="effectiveEnd != null">effective_end,</if>
+            <if test="effectiveLeft != null">effective_left,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userName != null">#{userName},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="certificateType != null and certificateType != ''">#{certificateType},</if>
+            <if test="certificateName != null and certificateName != ''">#{certificateName},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="isPassed != null">#{isPassed},</if>
+            <if test="isCertified != null">#{isCertified},</if>
+            <if test="certificateLevel != null">#{certificateLevel},</if>
+            <if test="postType != null">#{postType},</if>
+            <if test="examDate != null">#{examDate},</if>
+            <if test="theoryScore != null">#{theoryScore},</if>
+            <if test="practiceScore != null">#{practiceScore},</if>
+            <if test="totalScore != null">#{totalScore},</if>
+            <if test="effectiveStart != null">#{effectiveStart},</if>
+            <if test="effectiveEnd != null">#{effectiveEnd},</if>
+            <if test="effectiveLeft != null">#{effectiveLeft},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCertificate" parameterType="cn.wilmar.train.domain.Certificate">
+        update train_certificate
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="certificateType != null and certificateType != ''">certificate_type = #{certificateType},</if>
+            <if test="certificateName != null and certificateName != ''">certificate_name = #{certificateName},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="isPeopleDeleted != null">is_people_deleted = #{isPeopleDeleted},</if>
+            <if test="isPeopleDeleted == null">is_people_deleted = #{isPeopleDeleted},</if>
+            <if test="isPassed != null">is_passed = #{isPassed},</if>
+            <if test="isCertified != null">is_certified = #{isCertified},</if>
+            <if test="certificateLevel != null">certificate_level = #{certificateLevel},</if>
+            <if test="postType != null">post_type = #{postType},</if>
+            <if test="examDate != null">exam_date = #{examDate},</if>
+            <if test="theoryScore != null">theory_score = #{theoryScore},</if>
+            <if test="practiceScore != null">practice_score = #{practiceScore},</if>
+            <if test="totalScore != null">total_score = #{totalScore},</if>
+            <if test="effectiveStart != null">effective_start = #{effectiveStart},</if>
+            <if test="effectiveStart == null">effective_start = NULL,</if>
+            <if test="effectiveEnd != null">effective_end = #{effectiveEnd},</if>
+            <if test="effectiveEnd == null">effective_end = NULL,</if>
+            <if test="effectiveLeft != null">effective_left = #{effectiveLeft},</if>
+            <if test="effectiveLeft == null">effective_left = NULL,</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateLeft">
+        update train_certificate set effective_left=#{days}
+        where id = #{id}
+    </update>
+
+    <update id="updateSend">
+        update train_certificate set send_date = #{sendDate}
+        where id = #{id}
+    </update>
+
+    <update id="updateEmailSend">
+        update train_certificate set send_email_date = #{sendDate}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCertificateById" parameterType="String">
+        update train_certificate set is_deleted = '1' where id = #{id}
+    </delete>
+
+    <delete id="deleteCertificateByIds" parameterType="String">
+        update train_certificate set is_deleted = '1' where id = #{id}
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

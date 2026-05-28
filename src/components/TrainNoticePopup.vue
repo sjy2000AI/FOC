@@ -55,7 +55,9 @@
 
     <template #footer>
       <div class="footer">
-        <el-button v-if="!isExamDateChange" @click="snooze" :disabled="actionLoading">稍后提醒</el-button>
+        <el-button v-if="!isExamDateChange" @click="snooze" :disabled="actionLoading"
+          >稍后提醒</el-button
+        >
         <el-button type="primary" @click="acknowledge" :loading="actionLoading">我知道了</el-button>
       </div>
     </template>
@@ -101,24 +103,24 @@ const payload = computed(() => {
   const directStart =
     parseDateLike(
       d.startTime ??
-      d.happenTime ??
-      d.happen_time ??
-      d.beginTime ??
-      d.begin_time ??
-      d.trainStartTime ??
-      d.train_start_time ??
-      d.planSendTime ??
-      d.plan_send_time ??
-      (Array.isArray(d.trainTimeRange) ? d.trainTimeRange[0] : null)
+        d.happenTime ??
+        d.happen_time ??
+        d.beginTime ??
+        d.begin_time ??
+        d.trainStartTime ??
+        d.train_start_time ??
+        d.planSendTime ??
+        d.plan_send_time ??
+        (Array.isArray(d.trainTimeRange) ? d.trainTimeRange[0] : null)
     ) || null
   const directEnd =
     parseDateLike(
       d.endTime ??
-      d.finishTime ??
-      d.finish_time ??
-      d.trainEndTime ??
-      d.train_end_time ??
-      (Array.isArray(d.trainTimeRange) ? d.trainTimeRange[1] : null)
+        d.finishTime ??
+        d.finish_time ??
+        d.trainEndTime ??
+        d.train_end_time ??
+        (Array.isArray(d.trainTimeRange) ? d.trainTimeRange[1] : null)
     ) || null
 
   const contentText = stripHtml(decoded)
@@ -145,10 +147,14 @@ const changePayload = computed(() => {
     let certText = obj.certificates || ''
     if (certText && typeof certText === 'string') {
       const dictArr = train_certificate_name.value || []
-      certText = certText.split(',').map(id => {
-        const item = dictArr.find(i => i.value === id)
-        return item ? item.label : id
-      }).filter(Boolean).join('、')
+      certText = certText
+        .split(',')
+        .map((id) => {
+          const item = dictArr.find((i) => i.value === id)
+          return item ? item.label : id
+        })
+        .filter(Boolean)
+        .join('、')
     }
 
     return {
@@ -230,18 +236,18 @@ function parseTrainingPayload(decodedContent) {
 
     const startTime = parseDateLike(
       obj.startTime ??
-      obj.happenTime ??
-      obj.beginTime ??
-      obj.trainStartTime ??
-      obj.planSendTime ??
-      (Array.isArray(obj.trainTimeRange) ? obj.trainTimeRange[0] : null)
+        obj.happenTime ??
+        obj.beginTime ??
+        obj.trainStartTime ??
+        obj.planSendTime ??
+        (Array.isArray(obj.trainTimeRange) ? obj.trainTimeRange[0] : null)
     )
     const endTime = parseDateLike(
       obj.endTime ??
-      obj.finishTime ??
-      obj.endTimeStr ??
-      obj.trainEndTime ??
-      (Array.isArray(obj.trainTimeRange) ? obj.trainTimeRange[1] : null)
+        obj.finishTime ??
+        obj.endTimeStr ??
+        obj.trainEndTime ??
+        (Array.isArray(obj.trainTimeRange) ? obj.trainTimeRange[1] : null)
     )
 
     return { subject, remindType, startTime, endTime }
@@ -448,7 +454,7 @@ async function tick() {
     rows.forEach((r) => {
       const reason = getRowBlockReason(r)
       if (reason === null) candidates.push(r)
-      else reasonCount.set(reason, (reasonCount.get(reason) || 1))
+      else reasonCount.set(reason, reasonCount.get(reason) || 1)
     })
 
     console.debug('[TrainNoticePopup] tick', {

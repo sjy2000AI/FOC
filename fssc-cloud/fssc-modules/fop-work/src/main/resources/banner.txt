@@ -1,0 +1,8 @@
+Spring Boot Version: ${spring-boot.version}
+Spring Application Name: ${spring.application.name}
+  __                                        _
+ / _|                                      | |
+| |_ ___ ___  ___ ________      _____  _ __| | __
+|  _/ __/ __|/ __|______\ \ /\ / / _ \| '__| |/ /
+| | \__ \__ \ (__        \ V  V / (_) | |  |   <
+|_| |___/___/\___|        \_/\_/ \___/|_|  |_|\_\

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmVatInvoiceSubItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmVatInvoiceSubItem">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vatnum" column="vatnum" jdbcType="VARCHAR"/>
+        <result property="zposnr" column="zposnr" jdbcType="VARCHAR"/>
+        <result property="zno2" column="zno2" jdbcType="VARCHAR"/>
+        <result property="zevatTszt" column="zevat_tszt" jdbcType="VARCHAR"/>
+        <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+        <result property="targetSysId" column="target_sys_id" jdbcType="VARCHAR"/>
+        <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+        <result property="belnr" column="belnr" jdbcType="VARCHAR"/>
+        <result property="gjahr" column="gjahr" jdbcType="VARCHAR"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vatnum,zposnr,zno2,zevat_tszt,doc_no,target_sys_id,
+        vkorg,bukrs,belnr,gjahr,batch_no,
+        create_by,create_time,update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_vat_invoice_sub_item(
+        vatnum,zposnr,zno2,zevat_tszt,doc_no,target_sys_id,
+        vkorg,bukrs,belnr,gjahr,batch_no,
+        create_by,create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vatnum}, #{item.zposnr}, #{item.zno2}, #{item.zevatTszt}, #{item.docNo}, #{item.targetSysId},
+            #{item.vkorg}, #{item.bukrs}, #{item.belnr}, #{item.gjahr}, #{item.batchNo},
+            #{item.createBy}, sysdate(), #{item.updateBy}, sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        zno2 = values(zno2),
+        zevat_tszt = values(zevat_tszt),
+        doc_no = values(doc_no),
+        target_sys_id = values(target_sys_id),
+        vkorg = values(vkorg),
+        bukrs = values(bukrs),
+        belnr = values(belnr),
+        gjahr = values(gjahr),
+        batch_no = values(batch_no),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <delete id="deleteByVatnumList" parameterType="java.util.List">
+        delete from mdm_vat_invoice_sub_item
+        where vatnum in
+        <foreach collection="list" item="vatnum" open="(" separator="," close=")">
+            #{vatnum}
+        </foreach>
+    </delete>
+
+</mapper>

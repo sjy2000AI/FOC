@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.RegionalResultsSummaryMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.RegionalResultsSummary" id="RegionalResultsSummaryResult">
+        <result property="id"    column="id"    />
+        <result property="FiscalMonth"    column="FiscalMonth"    />
+        <result property="SAPCode"    column="SAPCode"    />
+        <result property="Region"    column="Region"    />
+        <result property="NoMasterDataCount"    column="NoMasterDataCount"    />
+        <result property="OverdueRate"    column="OverdueRate"    />
+        <result property="LastDayCCPImpact"    column="LastDayCCPImpact"    />
+        <result property="UnissuedInvoices"    column="UnissuedInvoices"    />
+        <result property="UnshippedOrdersCount"    column="UnshippedOrdersCount"    />
+        <result property="Last3DaysOrderRatio"    column="Last3DaysOrderRatio"    />
+        <result property="LastDayUrgentOrders"    column="LastDayUrgentOrders"    />
+        <result property="StartMonthOrdersCount"    column="StartMonthOrdersCount"    />
+        <result property="ReturnRate"    column="ReturnRate"    />
+        <result property="MaterialErrorCount"    column="MaterialErrorCount"    />
+        <result property="NetBankingUnconfirmed"    column="NetBankingUnconfirmed"    />
+        <result property="ReverseOrders"    column="ReverseOrders"    />
+        <result property="DelayedClosing"    column="DelayedClosing"    />
+        <result property="AVNonReceipts"    column="AVNonReceipts"    />
+        <result property="RelatedPartyDiscrepancies"    column="RelatedPartyDiscrepancies"    />
+        <result property="RankNoMasterDataCount"    column="RankNoMasterDataCount"    />
+        <result property="RankOverdueRate"    column="RankOverdueRate"    />
+        <result property="RankLastDayCCPImpact"    column="RankLastDayCCPImpact"    />
+        <result property="RankUnissuedInvoices"    column="RankUnissuedInvoices"    />
+        <result property="RankUnshippedOrdersCount"    column="RankUnshippedOrdersCount"    />
+        <result property="RankLast3DaysOrderRatio"    column="RankLast3DaysOrderRatio"    />
+        <result property="RankLastDayUrgentOrders"    column="RankLastDayUrgentOrders"    />
+        <result property="RankStartMonthOrdersCount"    column="RankStartMonthOrdersCount"    />
+        <result property="RankReturnRate"    column="RankReturnRate"    />
+        <result property="RankMaterialErrorCount"    column="RankMaterialErrorCount"    />
+        <result property="RankNetBankingUnconfirmed"    column="RankNetBankingUnconfirmed"    />
+        <result property="RankReverseOrders"    column="RankReverseOrders"    />
+        <result property="RankDelayedClosing"    column="RankDelayedClosing"    />
+        <result property="RankAVNonReceipts"    column="RankAVNonReceipts"    />
+        <result property="RankRelatedPartyDiscrepancies"    column="RankRelatedPartyDiscrepancies"    />
+        <result property="RankIssuesDescendingScore"    column="RankIssuesDescendingScore"    />
+        <result property="OverallRank"    column="OverallRank"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+
+    <select id="selectRegionalResultsSummaryList" parameterType="cn.wilmar.train.domain.RegionalResultsSummary" resultMap="RegionalResultsSummaryResult">
+        select * from `${fopPublishSchema}`.regional_results_summary where is_deleted ='0'
+    </select>
+
+    <select id="getDataByRegion" resultType="cn.wilmar.train.domain.RegionalResultsSummary">
+        select * from `${fopPublishSchema}`.regional_results_summary where Region = #{Region}
+                                          and FiscalMonth= #{FiscalMonth} and (is_deleted = '0')
+    </select>
+
+    <insert id="insertRegionalResultsSummary" parameterType="cn.wilmar.train.domain.RegionalResultsSummary" useGeneratedKeys="false" keyProperty="id">
+        insert into `${fopPublishSchema}`.regional_results_summary
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="item.FiscalMonth != null">fiscalMonth,</if>
+            <if test="item.SAPCode != null">SAPCode,</if>
+            <if test="item.Region != null">Region,</if>
+            <if test="item.NoMasterDataCount != null">NoMasterDataCount,</if>
+            <if test="item.OverdueRate != null">OverdueRate,</if>
+            <if test="item.LastDayCCPImpact != null">LastDayCCPImpact,</if>
+            <if test="item.UnissuedInvoices != null">UnissuedInvoices,</if>
+            <if test="item.UnshippedOrdersCount != null">UnshippedOrdersCount,</if>
+            <if test="item.Last3DaysOrderRatio != null">Last3DaysOrderRatio,</if>
+            <if test="item.LastDayUrgentOrders != null">LastDayUrgentOrders,</if>
+            <if test="item.StartMonthOrdersCount != null">StartMonthOrdersCount,</if>
+            <if test="item.ReturnRate != null">ReturnRate,</if>
+            <if test="item.MaterialErrorCount != null">MaterialErrorCount,</if>
+            <if test="item.NetBankingUnconfirmed != null">NetBankingUnconfirmed,</if>
+            <if test="item.ReverseOrders != null">ReverseOrders,</if>
+            <if test="item.DelayedClosing != null">DelayedClosing,</if>
+            <if test="item.AVNonReceipts != null">AVNonReceipts,</if>
+            <if test="item.RelatedPartyDiscrepancies != null">RelatedPartyDiscrepancies,</if>
+            <if test="item.RankNoMasterDataCount != null">RankNoMasterDataCount,</if>
+            <if test="item.RankOverdueRate != null">RankOverdueRate,</if>
+            <if test="item.RankLastDayCCPImpact != null">RankLastDayCCPImpact,</if>
+            <if test="item.RankUnissuedInvoices != null">RankUnissuedInvoices,</if>
+            <if test="item.RankUnshippedOrdersCount != null">RankUnshippedOrdersCount,</if>
+            <if test="item.RankLast3DaysOrderRatio != null">RankLast3DaysOrderRatio,</if>
+            <if test="item.RankLastDayUrgentOrders != null">RankLastDayUrgentOrders,</if>
+            <if test="item.RankStartMonthOrdersCount != null">RankStartMonthOrdersCount,</if>
+            <if test="item.RankReturnRate != null">RankReturnRate,</if>
+            <if test="item.RankMaterialErrorCount != null">RankMaterialErrorCount,</if>
+            <if test="item.RankNetBankingUnconfirmed != null">RankNetBankingUnconfirmed,</if>
+            <if test="item.RankReverseOrders != null">RankReverseOrders,</if>
+            <if test="item.RankDelayedClosing != null">RankDelayedClosing,</if>
+            <if test="item.RankAVNonReceipts != null">RankAVNonReceipts,</if>
+            <if test="item.RankRelatedPartyDiscrepancies != null">RankRelatedPartyDiscrepancies,</if>
+            <if test="item.RankIssuesDescendingScore != null">RankIssuesDescendingScore,</if>
+            <if test="item.OverallRank != null">OverallRank,</if>
+            <if test="item.createBy != null">create_by,</if>
+            <if test="item.createTime != null">create_time,</if>
+            <if test="item.updateBy != null">update_by,</if>
+            <if test="item.updateTime != null">update_time,</if>
+            <if test="item.remark != null">remark,</if>
+            <if test="item.version != null">version,</if>
+            <if test="item.isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="item.FiscalMonth != null">#{item.FiscalMonth},</if>
+            <if test="item.SAPCode != null">#{item.SAPCode},</if>
+            <if test="item.Region != null">#{item.Region},</if>
+            <if test="item.NoMasterDataCount != null">#{item.NoMasterDataCount},</if>
+            <if test="item.OverdueRate != null">#{item.OverdueRate},</if>
+            <if test="item.LastDayCCPImpact != null">#{item.LastDayCCPImpact},</if>
+            <if test="item.UnissuedInvoices != null">#{item.UnissuedInvoices},</if>
+            <if test="item.UnshippedOrdersCount != null">#{item.UnshippedOrdersCount},</if>
+            <if test="item.Last3DaysOrderRatio != null">#{item.Last3DaysOrderRatio},</if>
+            <if test="item.LastDayUrgentOrders != null">#{item.LastDayUrgentOrders},</if>
+            <if test="item.StartMonthOrdersCount != null">#{item.StartMonthOrdersCount},</if>
+            <if test="item.ReturnRate != null">#{item.ReturnRate},</if>
+            <if test="item.MaterialErrorCount != null">#{item.MaterialErrorCount},</if>
+            <if test="item.NetBankingUnconfirmed != null">#{item.NetBankingUnconfirmed},</if>
+            <if test="item.ReverseOrders != null">#{item.ReverseOrders},</if>
+            <if test="item.DelayedClosing != null">#{item.DelayedClosing},</if>
+            <if test="item.AVNonReceipts != null">#{item.AVNonReceipts},</if>
+            <if test="item.RelatedPartyDiscrepancies != null">#{item.RelatedPartyDiscrepancies},</if>
+            <if test="item.RankNoMasterDataCount != null">#{item.RankNoMasterDataCount},</if>
+            <if test="item.RankOverdueRate != null">#{item.RankOverdueRate},</if>
+            <if test="item.RankLastDayCCPImpact != null">#{item.RankLastDayCCPImpact},</if>
+            <if test="item.RankUnissuedInvoices != null">#{item.RankUnissuedInvoices},</if>
+            <if test="item.RankUnshippedOrdersCount != null">#{item.RankUnshippedOrdersCount},</if>
+            <if test="item.RankLast3DaysOrderRatio != null">#{item.RankLast3DaysOrderRatio},</if>
+            <if test="item.RankLastDayUrgentOrders != null">#{item.RankLastDayUrgentOrders},</if>
+            <if test="item.RankStartMonthOrdersCount != null">#{item.RankStartMonthOrdersCount},</if>
+            <if test="item.RankReturnRate != null">#{item.RankReturnRate},</if>
+            <if test="item.RankMaterialErrorCount != null">#{item.RankMaterialErrorCount},</if>
+            <if test="item.RankNetBankingUnconfirmed != null">#{item.RankNetBankingUnconfirmed},</if>
+            <if test="item.RankReverseOrders != null">#{item.RankReverseOrders},</if>
+            <if test="item.RankDelayedClosing != null">#{item.RankDelayedClosing},</if>
+            <if test="item.RankAVNonReceipts != null">#{item.RankAVNonReceipts},</if>
+            <if test="item.RankRelatedPartyDiscrepancies != null">#{item.RankRelatedPartyDiscrepancies},</if>
+            <if test="item.RankIssuesDescendingScore != null">#{item.RankIssuesDescendingScore},</if>
+            <if test="item.OverallRank != null">#{item.OverallRank},</if>
+            <if test="item.createBy != null">#{item.createBy},</if>
+            <if test="item.createTime != null">#{item.createTime},</if>
+            <if test="item.updateBy != null">#{item.updateBy},</if>
+            <if test="item.updateTime != null">#{item.updateTime},</if>
+            <if test="item.remark != null">#{item.remark},</if>
+            <if test="item.version != null">#{item.version},</if>
+            <if test="item.isDeleted != null">#{item.isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDelete">
+        update `${fopPublishSchema}`.regional_results_summary set is_deleted = '1' where id = #{id}
+    </update>
+
+    <delete id="deleteRegionalResultsSummaryByIds" parameterType="String">
+        delete from `fop-publish-uat`.regional_results_summary where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

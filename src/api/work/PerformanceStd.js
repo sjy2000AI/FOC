@@ -20,7 +20,7 @@ export function listAllPerformanceStd() {
 // 查询标准单设置详细
 export function getPerformanceStd(id) {
   return request({
-    url: '/work/PerformanceStd/' + id,
+    url: `/work/PerformanceStd/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addPerformanceStd(data) {
   return request({
     url: '/work/PerformanceStd',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updatePerformanceStd(data) {
   return request({
     url: '/work/PerformanceStd',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除标准单设置
 export function delPerformanceStd(id) {
   return request({
-    url: '/work/PerformanceStd/' + id,
+    url: `/work/PerformanceStd/${id}`,
     method: 'delete'
   })
 }
@@ -56,6 +56,6 @@ export function submitPerformanceData(data) {
   return request({
     url: '/work/PerformanceStd/submit',
     method: 'post',
-    data: data
+    data
   })
 }

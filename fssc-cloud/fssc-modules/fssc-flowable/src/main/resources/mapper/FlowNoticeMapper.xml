@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.flowable.mapper.FlowNoticeMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.flowable.domain.FlowNotice">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="noticeType" column="notice_type" jdbcType="CHAR"/>
+            <result property="status" column="status" jdbcType="CHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,notice_type,status,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <sql id="selectFlowNotice">
+        select t.id,
+               t.status as noticeStatus,
+               f.flow_instance_id,
+               f.flow_display_name,
+               f.bukrs,
+               f.status,
+               f.form_id,
+               f.form_code,
+               f.form_name,
+               f.business_id,
+               f.business_type,
+               f.business_type_txt,
+               f.create_by,
+               f.create_by_txt,
+               f.create_time,
+               f.applicant,
+               f.applicant_txt,
+               t.create_time as task_created_at
+            from flow_notice t
+            join flow_instance f on f.flow_instance_id = t.flow_instance_id
+            join sys_form form on f.form_id = form.form_id
+    </sql>
+
+    <select id="queryNotification" parameterType="cn.wilmar.flowable.domain.vo.FlowQueryVo"
+            resultType="cn.wilmar.flowable.domain.dto.FlowNoticeDto">
+        <include refid="selectFlowNotice"/>
+        where <include refid="commonConditions"/>
+        order by t.create_time desc
+    </select>
+
+    <sql id="commonConditions">
+        notice_type = '1' and t.create_by = #{taskCreateBy}
+        <if test="taskCreatTimeFrom != null">
+            and t.create_time >= #{taskCreatTimeFrom}
+        </if>
+        <if test="taskCreatTimeTo != null">
+            and t.create_time &lt;= #{taskCreatTimeTo}
+        </if>
+        <if test="noticeStatus != null and noticeStatus != ''">
+            and t.status = #{noticeStatus}
+        </if>
+        <if test="bukrs != null and bukrs != ''">
+            and f.bukrs = #{bukrs}
+        </if>
+        <if test="businessId != null and businessId != ''">
+            and f.business_id = #{businessId}
+        </if>
+        <if test="applicant != null and applicant != ''">
+            and f.applicant = #{applicant}
+        </if>
+        <if test="status != null and status != ''">
+            and f.status = #{status}
+        </if>
+        <if test="submitor != null and submitor != ''">
+            and f.create_by = #{submitor}
+        </if>
+        <if test="workflowCreateTimeFrom != null">
+            and f.create_time >= #{workflowCreateTimeFrom}
+        </if>
+        <if test="workflowCreateTimeTo != null">
+            and f.create_time &lt;= #{workflowCreateTimeTo}
+        </if>
+        <if test="formCode != null and formCode != ''">
+            and f.form_code = #{formCode}
+        </if>
+        <if test="businessType != null and businessType != ''">
+            and f.business_type = #{businessType}
+        </if>
+        <if test="flowDisplayName != null and flowDisplayName != ''">
+            and f.flow_display_name like concat('%', #{flowDisplayName}, '%')
+        </if>
+    </sql>
+
+    <select id="countFlowNotice" resultType="java.lang.Integer"
+            parameterType="cn.wilmar.flowable.domain.vo.FlowQueryVo">
+        select count(0) from flow_notice t
+            join flow_instance f on f.flow_instance_id = t.flow_instance_id
+        where <include refid="commonConditions"/>
+    </select>
+
+</mapper>

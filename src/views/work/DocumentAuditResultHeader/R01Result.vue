@@ -1,12 +1,23 @@
 <template>
   <div style="">
     <div class="iframe-container">
-        <a :href="url"  target="_blank" style="font-size: 20px;margin-top: 40px;margin-left: 20px;color:blue;">点击此处跳转EPM原始界面</a>
+      <a
+        :href="url"
+        target="_blank"
+        style="font-size: 20px; margin-top: 40px; margin-left: 20px; color: blue"
+        >点击此处跳转EPM原始界面</a
+      >
     </div>
     <el-row :gutter="10" style="margin: 15px" justify="end">
       <el-col :span="1.5">
-        <el-button type="info" plain icon="DataAnalysis" @click="goBackToOriginalPage" v-if="fromUrl"
-        >瑕疵分析/申诉</el-button>
+        <el-button
+          type="info"
+          plain
+          icon="DataAnalysis"
+          @click="goBackToOriginalPage"
+          v-if="fromUrl"
+          >瑕疵分析/申诉</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Paperclip" @click="onClickTurnOver">
@@ -36,18 +47,18 @@
       </el-col>
       <el-col :span="10">
         <el-input
-                v-model="comment"
-                placeholder="请输入审批意见"
-                :disabled="isFromPool === '1'"
-                maxlength="500"
-                show-word-limit
+          v-model="comment"
+          placeholder="请输入审批意见"
+          :disabled="isFromPool === '1'"
+          maxlength="500"
+          show-word-limit
         >
           <template #suffix>
             <el-button
-                    icon="el-icon-view"
-                    circle
-                    @click="showCommentModal = true"
-                    :disabled="isFromPool === '1'"
+              icon="el-icon-view"
+              circle
+              @click="showCommentModal = true"
+              :disabled="isFromPool === '1'"
             ></el-button>
           </template>
         </el-input>
@@ -60,34 +71,35 @@
           @click="onClickPass"
           :loading="passLoading"
           :disabled="isFromPool === '1'"
-          >通过</el-button>
+          >通过</el-button
+        >
       </el-col>
     </el-row>
 
     <!-- 审批意见弹窗 -->
     <vxe-modal
-            v-model="showCommentModal"
-            title="审批意见"
-            :width="1000+'px'"
-            :height="300+'px'"
-            :mask="false"
-            :body-style="{ padding: '10px' }"
-            :style="{ position: 'absolute'}"
-            resize
-            show-zoom
-            destroy-on-close
+      v-model="showCommentModal"
+      title="审批意见"
+      :width="1000 + 'px'"
+      :height="300 + 'px'"
+      :mask="false"
+      :body-style="{ padding: '10px' }"
+      :style="{ position: 'absolute' }"
+      resize
+      show-zoom
+      destroy-on-close
     >
       <div class="modal-content-container">
         <el-input
-                v-model="comment"
-                type="textarea"
-                :autosize="{ minRows: 10 }"
-                placeholder="请输入审批意见"
-                :disabled="isFromPool === '1'"
-                maxlength="500"
-                show-word-limit
-                :autofocus="true"
-                style="width: 100%; height: 100%; box-sizing: border-box"
+          v-model="comment"
+          type="textarea"
+          :autosize="{ minRows: 10 }"
+          placeholder="请输入审批意见"
+          :disabled="isFromPool === '1'"
+          maxlength="500"
+          show-word-limit
+          :autofocus="true"
+          style="width: 100%; height: 100%; box-sizing: border-box"
         ></el-input>
       </div>
     </vxe-modal>
@@ -254,7 +266,7 @@
         </el-col>
       </el-row>
     </vxe-modal>
-    
+
     <!--单据流转记录-->
     <vxe-modal
       v-model="showTurnover"
@@ -331,7 +343,7 @@
 </template>
 
 <script setup>
-import { getCurrentInstance, onMounted, reactive, ref ,defineProps} from 'vue'
+import { getCurrentInstance, onMounted, reactive, ref, defineProps } from 'vue'
 import {
   commitAuditResultV1,
   getAccTreatEpmUrl,
@@ -340,13 +352,13 @@ import {
 } from '@//api/work/epmpending'
 import { useRoute } from 'vue-router'
 import { listApprovalScore } from '@//api/work/ApprovalScore'
-import {getPassBack} from '@//api/work/ApprovalFlow'
+import { getPassBack } from '@//api/work/ApprovalFlow'
 import VXETable from 'vxe-table'
 import XEUtils from 'xe-utils'
 import { getTurnOverByDocumentNumber } from '@//api/work/EpmpendingTurnover'
 import { getCheckpointCommV1 } from '@//api/work/checkpoint'
 import { setStartTime } from '@//api/work/epmpendingflow'
-import {getBack} from "@//api/work/turnover";
+import { getBack } from '@//api/work/turnover'
 
 const showCommentModal = ref(false)
 
@@ -404,7 +416,6 @@ const goBackToOriginalPage = () => {
   }
 }
 
-
 onMounted(() => {
   // 接收路由参数
   myDocumemtId.value = route.params && route.params.documentId
@@ -445,13 +456,16 @@ function getScoreList() {
   //   loadingScoreLeft.value = false
   //   console.log(scoreListLeft.value)
   // })
-  getPassBack({ documentNumber: myDocumemtId.value, pushTimes: pushTimes.value,approvalOpinionType:queryParams.approvalOpinionType}).then((response) => {
-      scoreListLeft.value = response.data
-      loadingScoreLeft.value = false
-      console.log(scoreListLeft.value)
+  getPassBack({
+    documentNumber: myDocumemtId.value,
+    pushTimes: pushTimes.value,
+    approvalOpinionType: queryParams.approvalOpinionType
+  }).then((response) => {
+    scoreListLeft.value = response.data
+    loadingScoreLeft.value = false
+    console.log(scoreListLeft.value)
   })
 }
-
 
 // 关闭当前页签
 function handleCloseTab() {
@@ -498,18 +512,19 @@ const loadingScoreRight = ref(false)
 function onClickConfig() {
   loadingScoreRight.value = true
   checkedRows.value.forEach((item) => {
-      const fontItem = commitForm.scoreList.find(
-              e => e.approvalOpinionCode === item.approvalOpinionCode &&
-              e.approvalOpinionClass === item.approvalOpinionClass &&
-              e.approvalOpinionSubclass === item.approvalOpinionSubclass &&
-              e.opinionScore === item.opinionScore
-      )
-      if (!fontItem) {
-          // 如果右边列表中已有该数据，则不再插入
-          if (XEUtils.indexOf(commitForm.scoreList, item) === -1) {
-              commitForm.scoreList.push(item)
-          }
+    const fontItem = commitForm.scoreList.find(
+      (e) =>
+        e.approvalOpinionCode === item.approvalOpinionCode &&
+        e.approvalOpinionClass === item.approvalOpinionClass &&
+        e.approvalOpinionSubclass === item.approvalOpinionSubclass &&
+        e.opinionScore === item.opinionScore
+    )
+    if (!fontItem) {
+      // 如果右边列表中已有该数据，则不再插入
+      if (XEUtils.indexOf(commitForm.scoreList, item) === -1) {
+        commitForm.scoreList.push(item)
       }
+    }
   })
   loadingScoreRight.value = false
 }
@@ -544,25 +559,25 @@ function onClickBack() {
   showBackModal.value = true
   commitForm.opinion = comment
   commitForm.scoreList = []
-  getBack(myDocumemtId.value,pushTimes.value).then(r=> {
+  getBack(myDocumemtId.value, pushTimes.value).then((r) => {
     for (let i = 0; i < r.data.length; i++) {
-      const data = findLeft(scoreListLeft.value,r.data[i].backBigType,r.data[i].backSmallType)
+      const data = findLeft(scoreListLeft.value, r.data[i].backBigType, r.data[i].backSmallType)
       if (data) {
         commitForm.scoreList.push({
-          approvalOpinionCode : data.approvalOpinionCode,
-          approvalOpinionClass : r.data[i].backBigType,
-          approvalOpinionSubclass : r.data[i].backSmallType,
-          opinionScore : data.opinionScore,
+          approvalOpinionCode: data.approvalOpinionCode,
+          approvalOpinionClass: r.data[i].backBigType,
+          approvalOpinionSubclass: r.data[i].backSmallType,
+          opinionScore: data.opinionScore
         })
       }
     }
   })
 }
 
-function findLeft(list,bigType,smallType) {
-  return list.find(item => item.approvalOpinionClass === bigType
-          &&
-          item.approvalOpinionSubclass === smallType )
+function findLeft(list, bigType, smallType) {
+  return list.find(
+    (item) => item.approvalOpinionClass === bigType && item.approvalOpinionSubclass === smallType
+  )
 }
 
 // 通过
@@ -666,7 +681,8 @@ function handleSetStartTime() {
   padding: 10px;
   box-sizing: border-box;
 
-  :deep(.el-textarea__inner) { // 深度选择器穿透
+  :deep(.el-textarea__inner) {
+    // 深度选择器穿透
     height: 100% !important;
     resize: none; // 禁用用户手动调整
   }

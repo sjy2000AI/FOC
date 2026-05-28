@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapWbsMapper">
+
+    <!-- 批量插入或更新 -->
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        INSERT INTO mdm_sap_wbs (pspnr, posid, post1, pbukr, is_del, create_by, create_time, update_by, update_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.pspnr}, #{item.posid}, #{item.post1}, #{item.pbukr}, #{item.isDel}, #{item.createBy}, NOW(), #{item.updateBy}, NOW())
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        pspnr = VALUES(pspnr),
+        post1 = VALUES(post1),
+        pbukr = VALUES(pbukr),
+        is_del = VALUES(is_del),
+        update_by = VALUES(update_by),
+        update_time = NOW()
+    </insert>
+</mapper>

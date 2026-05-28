@@ -20,7 +20,7 @@ export function listAllPerformanceBonus() {
 // 查询绩效奖金详细
 export function getPerformanceBonus(id) {
   return request({
-    url: '/work/PerformanceBonus/' + id,
+    url: `/work/PerformanceBonus/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addPerformanceBonus(data) {
   return request({
     url: '/work/PerformanceBonus',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updatePerformanceBonus(data) {
   return request({
     url: '/work/PerformanceBonus',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除绩效奖金
 export function delPerformanceBonus(id) {
   return request({
-    url: '/work/PerformanceBonus/' + id,
+    url: `/work/PerformanceBonus/${id}`,
     method: 'delete'
   })
 }

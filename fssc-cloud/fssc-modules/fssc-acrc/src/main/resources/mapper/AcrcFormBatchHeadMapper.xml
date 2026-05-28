@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormBatchHeadMapper">
+
+    <resultMap id="BatchHeadMap" type="cn.wilmar.acrc.api.domain.AcrcFormBatchHead">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="batchDate" column="batch_date" jdbcType="TIMESTAMP"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="cust" column="cust" jdbcType="VARCHAR"/>
+        <result property="custTxt" column="cust_txt" jdbcType="VARCHAR"/>
+        <result property="grp" column="grp" jdbcType="VARCHAR"/>
+        <result property="isDistserNo" column="is_distser_no" jdbcType="TINYINT"/>
+        <result property="isInvoice" column="is_invoice" jdbcType="TINYINT"/>
+        <result property="salesOrg" column="sales_org" jdbcType="VARCHAR"/>
+        <result property="salesOrgTxt" column="sales_org_txt" jdbcType="VARCHAR"/>
+        <result property="sys" column="sys" jdbcType="VARCHAR"/>
+        <result property="sysTxt" column="sys_txt" jdbcType="VARCHAR"/>
+        <result property="acctPers" column="acct_pers" jdbcType="VARCHAR"/>
+        <result property="acctPersTxt" column="acct_pers_txt" jdbcType="VARCHAR"/>
+        <result property="bu" column="bu" jdbcType="VARCHAR"/>
+        <result property="buTxt" column="bu_txt" jdbcType="VARCHAR"/>
+        <result property="cpyToSo" column="cpy_to_so" jdbcType="VARCHAR"/>
+        <result property="isSubmit" column="is_submit" jdbcType="TINYINT"/>
+        <result property="isSalesReturn" column="is_sales_return" jdbcType="TINYINT"/>
+        <result property="isComplete" column="is_complete" jdbcType="TINYINT"/>
+        <result property="comments" column="comments" jdbcType="VARCHAR"/>
+        <result property="submitDate" column="submit_date" jdbcType="TIMESTAMP"/>
+        <result property="billDate" column="bill_date" jdbcType="TIMESTAMP"/>
+        <result property="grpRep" column="grp_rep" jdbcType="VARCHAR"/>
+        <result property="sysRep" column="sys_rep" jdbcType="VARCHAR"/>
+        <result property="sysTxtRep" column="sys_txt_rep" jdbcType="VARCHAR"/>
+        <result property="custRep" column="cust_rep" jdbcType="VARCHAR"/>
+        <result property="custTxtRep" column="cust_txt_rep" jdbcType="VARCHAR"/>
+        <result property="groupId" column="group_id" jdbcType="VARCHAR"/>
+        <result property="groupName" column="group_name" jdbcType="VARCHAR"/>
+        <result property="cpyTxt" column="cpy_txt" jdbcType="VARCHAR"/>
+        <result property="orgId" column="org_id" jdbcType="VARCHAR"/>
+        <result property="orgTxt" column="org_txt" jdbcType="VARCHAR"/>
+        <result property="isReturnBatch" column="is_return_batch" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="balanceAccountSource" column="balance_account_source" jdbcType="VARCHAR"/>
+        <result property="balanceAccountType" column="balance_account_type" jdbcType="VARCHAR"/>
+        <result property="balanceAccountRule" column="balance_account_rule" jdbcType="VARCHAR"/>
+        <result property="balanceCompareNumberType" column="balance_compare_number_type" jdbcType="VARCHAR"/>
+        <result property="balanceCompareAmountType" column="balance_compare_amount_type" jdbcType="VARCHAR"/>
+        <result property="pgiDay" column="pgi_day" jdbcType="VARCHAR"/>
+        <result property="ticketToleranceL" column="ticket_tolerance_l" jdbcType="DECIMAL"/>
+        <result property="ticketToleranceH" column="ticket_tolerance_h" jdbcType="DECIMAL"/>
+        <result property="ticketToleranceType" column="ticket_tolerance_type" jdbcType="VARCHAR"/>
+        <result property="ticketToleranceCondition" column="ticket_tolerance_condition" jdbcType="VARCHAR"/>
+        <result property="preInvoice" column="pre_invoice" jdbcType="TINYINT"/>
+        <result property="pushTime" column="push_time" jdbcType="TIMESTAMP"/>
+        <result property="billTime" column="bill_time" jdbcType="TIMESTAMP"/>
+        <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+        <result property="existsPriceLoan" column="exists_Price_Loan" jdbcType="TINYINT"/>
+        <result property="invoiceResult" column="invoice_result" jdbcType="VARCHAR"/>
+        <result property="mergeBatchNo" column="merge_batch_no" jdbcType="VARCHAR"/>
+        <result property="displayDiscount" column="display_discount" jdbcType="TINYINT"/>
+        <result property="onDemondFlag" column="on_demond_flag" jdbcType="TINYINT"/>
+        <result property="submitRealTime" column="submit_real_time" jdbcType="TINYINT"/>
+        <result property="quantityTolerance" column="quantity_tolerance" jdbcType="TINYINT"/>
+        <result property="quantityToleranceL" column="quantity_tolerance_l" jdbcType="DECIMAL"/>
+        <result property="quantityToleranceH" column="quantity_tolerance_h" jdbcType="DECIMAL"/>
+        <result property="usedQt" column="used_qt" jdbcType="DECIMAL"/>
+    </resultMap>
+
+    <sql id="Batch_Head_List">
+        id,batch_date,batch_no,
+        cust,cust_txt,grp,
+        is_distser_no,is_invoice,
+        sales_org,sales_org_txt,sys,
+        sys_txt,acct_pers,acct_pers_txt,
+        bu,bu_txt,cpy_to_so,
+        is_submit,is_sales_return,is_complete,
+        comments,submit_date,
+        bill_date,
+        grp_rep,sys_rep,
+        sys_txt_rep,cust_rep,cust_txt_rep,
+        group_id,group_name,cpy_txt,
+        org_id,org_txt,
+        is_return_batch,create_by,create_time,
+        update_by,update_time,
+        balance_account_source,balance_account_type,
+        balance_account_rule,balance_compare_number_type,
+        balance_compare_amount_type,pgi_day,
+        ticket_tolerance_l,ticket_tolerance_h,
+        ticket_tolerance_type,ticket_tolerance_condition,
+        pre_invoice,push_time,
+        bill_time,doc_no,exists_Price_Loan,invoice_result,
+        merge_batch_no,display_discount,on_demond_flag,
+        submit_real_time,
+        quantity_tolerance,quantity_tolerance_l,quantity_tolerance_h,used_qt
+    </sql>
+
+    <insert id="coverBatchHeadData" useGeneratedKeys="true" keyProperty="id" parameterType="java.util.List">
+        insert into acrc_form_batch_head(
+        id,batch_date,batch_no,
+        cust,cust_txt,grp,
+        is_distser_no,is_invoice,
+        sales_org,sales_org_txt,sys,
+        sys_txt,acct_pers,acct_pers_txt,
+        bu,bu_txt,cpy_to_so,
+        is_submit,is_sales_return,is_complete,
+        comments,submit_date,
+        bill_date,
+        grp_rep,sys_rep,
+        sys_txt_rep,cust_rep,cust_txt_rep,
+        group_id,group_name,cpy_txt,
+        org_id,org_txt,
+        is_return_batch,create_by,create_time,
+        update_by,update_time,
+        balance_account_source,balance_account_type,
+        balance_account_rule,balance_compare_number_type,
+        balance_compare_amount_type,pgi_day,
+        ticket_tolerance_l,ticket_tolerance_h,
+        ticket_tolerance_type,ticket_tolerance_condition,
+        pre_invoice,push_time,
+        bill_time,doc_no,exists_Price_Loan,invoice_result,
+        merge_batch_no,display_discount,on_demond_flag,
+        submit_real_time,
+        quantity_tolerance,quantity_tolerance_l,quantity_tolerance_h,used_qt
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+             #{item.id},
+            #{item.batchDate},
+            #{item.batchNo},
+            #{item.cust},
+            #{item.custTxt},
+            #{item.grp},
+            #{item.isDistserNo},
+            #{item.isInvoice},
+            #{item.salesOrg},
+            #{item.salesOrgTxt},
+            #{item.sys},
+            #{item.sysTxt},
+            #{item.acctPers},
+            #{item.acctPersTxt},
+            #{item.bu},
+            #{item.buTxt},
+            #{item.cpyToSo},
+            #{item.isSubmit},
+            #{item.isSalesReturn},
+            #{item.isComplete},
+            #{item.comments},
+            #{item.submitDate},
+            #{item.billDate},
+            #{item.grpRep},
+            #{item.sysRep},
+            #{item.sysTxtRep},
+            #{item.custRep},
+            #{item.custTxtRep},
+            #{item.groupId},
+            #{item.groupName},
+            #{item.cpyTxt},
+            #{item.orgId},
+            #{item.orgTxt},
+            #{item.isReturnBatch},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate(),
+            #{item.balanceAccountSource},
+            #{item.balanceAccountType},
+            #{item.balanceAccountRule},
+            #{item.balanceCompareNumberType},
+            #{item.balanceCompareAmountType},
+            #{item.pgiDay},
+            #{item.ticketToleranceL},
+            #{item.ticketToleranceH},
+            #{item.ticketToleranceType},
+            #{item.ticketToleranceCondition},
+            #{item.preInvoice},
+            #{item.pushTime},
+            #{item.billTime},
+            #{item.docNo},
+            #{item.existsPriceLoan},
+            #{item.invoiceResult},
+            #{item.mergeBatchNo},
+            #{item.displayDiscount},
+            #{item.onDemondFlag},
+            #{item.submitRealTime},
+            #{item.quantityTolerance},
+            #{item.quantityToleranceL},
+            #{item.quantityToleranceH},
+            #{item.usedQt}
+            )
+        </foreach>
+        on duplicate key
+        update
+        batch_date = values(batch_date),
+        batch_no = values(batch_no),
+        cust = values(cust),
+        cust_txt = values(cust_txt),
+        grp = values(grp),
+        is_distser_no = values(is_distser_no),
+        is_invoice = values(is_invoice),
+        sales_org = values(sales_org),
+        sales_org_txt = values(sales_org_txt),
+        sys = values(sys),
+        sys_txt = values(sys_txt),
+        acct_pers = values(acct_pers),
+        acct_pers_txt = values(acct_pers_txt),
+        bu = values(bu),
+        bu_txt = values(bu_txt),
+        cpy_to_so = values(cpy_to_so),
+        is_submit = values(is_submit),
+        is_sales_return = values(is_sales_return),
+        is_complete = values(is_complete),
+        comments = values(comments),
+        submit_date = values(submit_date),
+        bill_date = values(bill_date),
+        grp_rep = values(grp_rep),
+        sys_rep = values(sys_rep),
+        sys_txt_rep = values(sys_txt_rep),
+        cust_rep = values(cust_rep),
+        cust_txt_rep = values(cust_txt_rep),
+        group_id = values(group_id),
+        group_name = values(group_name),
+        cpy_txt = values(cpy_txt),
+        org_id = values(org_id),
+        org_txt = values(org_txt),
+        is_return_batch = values(is_return_batch),
+        update_by = values(update_by),
+        update_time = sysdate(),
+        balance_account_source = values(balance_account_source),
+        balance_account_type = values(balance_account_type),
+        balance_account_rule = values(balance_account_rule),
+        balance_compare_number_type = values(balance_compare_number_type),
+        balance_compare_amount_type = values(balance_compare_amount_type),
+        pgi_day = values(pgi_day),
+        ticket_tolerance_l = values(ticket_tolerance_l),
+        ticket_tolerance_h = values(ticket_tolerance_h),
+        ticket_tolerance_type = values(ticket_tolerance_type),
+        ticket_tolerance_condition = values(ticket_tolerance_condition),
+        pre_invoice = values(pre_invoice),
+        push_time = values(push_time),
+        bill_time = values(bill_time),
+        doc_no = values(doc_no),
+        exists_Price_Loan = values(exists_Price_Loan),
+        invoice_result = values(invoice_result),
+        merge_batch_no = values(merge_batch_no),
+        display_discount = values(display_discount),
+        on_demond_flag = values(on_demond_flag),
+        submit_real_time = values(submit_real_time),
+        quantity_tolerance = values(quantity_tolerance),
+        quantity_tolerance_l = values(quantity_tolerance_l),
+        quantity_tolerance_h = values(quantity_tolerance_h),
+        used_qt = values(used_qt)
+    </insert>
+
+    <select id="querySapBySalesOrgBuCust" parameterType="map" resultMap="BatchHeadMap">
+        select
+            <include refid="Batch_Head_List"/>
+            from acrc_form_batch_head h
+        where
+        h.is_invoice ='0' and h.is_submit ='0'
+        and not exists (
+        select 1 from acrc_form_sap_data s
+        where s.batch_no = h.batch_no  and s.source_type != 'M'
+        )
+        and h.sales_org = #{salesOrg}
+        and h.bu = #{bu}
+        and h.cust = #{customer}
+    </select>
+
+    <select id="queryMarketBySalesOrgBuCust" parameterType="map" resultMap="BatchHeadMap">
+        select
+        <include refid="Batch_Head_List"/>
+        from acrc_form_batch_head h
+        where
+        h.is_invoice ='0' and h.is_submit ='0'
+        and not exists (
+        select 1 from acrc_form_market_data m
+        where m.batch_no = h.batch_no  and m.source_type != 'M'
+        )
+        and h.sales_org = #{salesOrg}
+        and h.bu = #{bu}
+        and h.cust = #{customer}
+    </select>
+</mapper>

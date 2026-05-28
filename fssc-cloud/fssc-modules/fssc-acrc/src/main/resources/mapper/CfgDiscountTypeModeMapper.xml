@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.CfgDiscountTypeModeMapper">
+    <resultMap id="CfgDiscountTypeModeBaseResultMap" type="cn.wilmar.acrc.domain.CfgDiscountTypeMode">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="procType" column="proc_type" jdbcType="VARCHAR"/>
+        <result property="deductionTypeCode" column="deduction_type_code" jdbcType="VARCHAR"/>
+        <result property="amountTypeCode" column="amount_type_code" jdbcType="TINYINT"/>
+        <result property="discountModeCode" column="discount_mode_code" jdbcType="VARCHAR"/>
+        <result property="orderTypeCode" column="order_type_code" jdbcType="VARCHAR"/>
+        <result property="discountModeDefault" column="discount_mode_default" jdbcType="BOOLEAN"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CfgDiscountTypeMode_Column_List">
+        id,proc_type,deduction_type_code,
+        amount_type_code,discount_mode_code,order_type_code,
+        discount_mode_default,create_by,create_time,
+        update_by,update_time
+    </sql>
+    <delete id="deleteByUniqueKey" parameterType="java.util.List">
+        delete
+        from cfg_bill_discount_type_mode
+        where (proc_type,deduction_type_code)
+        in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            (#{item.procType},#{item.deductionTypeCode})
+        </foreach>
+    </delete>
+    <select id="getOrderTypeDataByDeductionType" resultType="cn.wilmar.acrc.domain.CfgLoanBusinessReason">
+        select distinct cb.busi_reason, cb.busi_reason_txt, cb.order_type, cb.order_type_txt
+        from cfg_loan_business_reason cb
+        where (cb.proc_type, cb.order_type)
+                  in (select distinct cdo.proc_type, cdo.order_type_code
+                      from cfg_discount_type_mode cdo
+                      where cdo.proc_type = #{procType}
+                        and cdo.deduction_type_code = #{deductionTypeCode})
+        order by cb.order_type;
+    </select>
+</mapper>

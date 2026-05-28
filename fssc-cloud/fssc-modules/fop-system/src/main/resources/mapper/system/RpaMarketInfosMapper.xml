@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.RpaMarketInfosMapper">
+    
+    <resultMap type="cn.wilmar.system.domain.RpaMarketInfos" id="RpaMarketInfosResult">
+        <result property="id"    column="id"    />
+        <result property="marketName"    column="market_name"    />
+        <result property="keyValue"    column="key_value"    />
+        <result property="clique"    column="clique"    />
+        <result property="systemName"    column="system_name"    />
+        <result property="systemCode"    column="system_code"    />
+        <result property="companyName"    column="company_name"    />
+        <result property="factoryCode"    column="factory_code"    />
+        <result property="supplyCompany"    column="supply_company"    />
+        <result property="customerCode"    column="customer_code"    />
+        <result property="undertakingCode"    column="undertaking_code"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="reconciliationEmail"    column="reconciliation_email"    />
+        <result property="invoiceType"    column="invoice_type"    />
+        <result property="salesOrganization"    column="sales_organization"    />
+        <result property="companyCode"    column="company_code"    />
+        <result property="accountAllowance"    column="account_allowance"    />
+        <result property="accountWay"    column="account_way"    />
+        <result property="forcedMatchingTolerance"    column="forced_matching_tolerance"    />
+        <result property="submitGoldenTaxTolerance"    column="submit_golden_tax_tolerance"    />
+        <result property="allocationFlowNumberType"    column="allocation_flow_number_type"    />
+        <result property="invoiceRemarkType"    column="invoice_remark_type"    />
+        <result property="invoiceRemarkText"    column="invoice_remark_text"    />
+        <result property="invoiceLimit"    column="invoice_limit"    />
+        <result property="epmType"    column="epm_type"    />
+        <result property="reconciliationMethod"    column="reconciliation_method"    />
+        <result property="reconciliationEntryMethod"    column="reconciliation_entry_method"    />
+        <result property="isActualSales"    column="is_actual_sales"    />
+        <result property="actualSupplementTypeDesc"    column="actual_supplement_type_desc"    />
+        <result property="isTicketDiscount"    column="is_ticket_discount"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectRpaMarketInfosVo">
+        select id, market_name, key_value, clique, system_name, system_code, company_name, factory_code, supply_company, customer_code, undertaking_code, customer_name, reconciliation_email, invoice_type, sales_organization, company_code, account_allowance, account_way, forced_matching_tolerance, submit_golden_tax_tolerance, allocation_flow_number_type, invoice_remark_type, invoice_remark_text, invoice_limit, epm_type, reconciliation_method, reconciliation_entry_method, is_actual_sales, actual_supplement_type_desc, is_ticket_discount, create_by, create_time, update_by, update_time, version, is_deleted from rpa_market_info
+    </sql>
+
+    <select id="selectRpaMarketInfosList" parameterType="cn.wilmar.system.domain.RpaMarketInfos" resultMap="RpaMarketInfosResult">
+        <include refid="selectRpaMarketInfosVo"/>
+        <where>  
+            <if test="marketName != null  and marketName != ''"> and market_name like concat('%', #{marketName}, '%')</if>
+            <if test="keyValue != null  and keyValue != ''"> and key_value = #{keyValue}</if>
+            <if test="clique != null  and clique != ''"> and clique = #{clique}</if>
+            <if test="systemName != null  and systemName != ''"> and system_name like concat('%', #{systemName}, '%')</if>
+            <if test="systemCode != null  and systemCode != ''"> and system_code = #{systemCode}</if>
+            <if test="companyName != null  and companyName != ''"> and company_name like concat('%', #{companyName}, '%')</if>
+            <if test="factoryCode != null  and factoryCode != ''"> and factory_code = #{factoryCode}</if>
+            <if test="supplyCompany != null  and supplyCompany != ''"> and supply_company = #{supplyCompany}</if>
+            <if test="customerCode != null  and customerCode != ''"> and customer_code = #{customerCode}</if>
+            <if test="undertakingCode != null  and undertakingCode != ''"> and undertaking_code = #{undertakingCode}</if>
+            <if test="customerName != null  and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="reconciliationEmail != null  and reconciliationEmail != ''"> and reconciliation_email = #{reconciliationEmail}</if>
+            <if test="invoiceType != null  and invoiceType != ''"> and invoice_type = #{invoiceType}</if>
+            <if test="salesOrganization != null  and salesOrganization != ''"> and sales_organization = #{salesOrganization}</if>
+            <if test="companyCode != null  and companyCode != ''"> and company_code = #{companyCode}</if>
+            <if test="accountAllowance != null  and accountAllowance != ''"> and account_allowance = #{accountAllowance}</if>
+            <if test="accountWay != null  and accountWay != ''"> and account_way = #{accountWay}</if>
+            <if test="forcedMatchingTolerance != null  and forcedMatchingTolerance != ''"> and forced_matching_tolerance = #{forcedMatchingTolerance}</if>
+            <if test="submitGoldenTaxTolerance != null  and submitGoldenTaxTolerance != ''"> and submit_golden_tax_tolerance = #{submitGoldenTaxTolerance}</if>
+            <if test="allocationFlowNumberType != null  and allocationFlowNumberType != ''"> and allocation_flow_number_type = #{allocationFlowNumberType}</if>
+            <if test="invoiceRemarkType != null  and invoiceRemarkType != ''"> and invoice_remark_type = #{invoiceRemarkType}</if>
+            <if test="invoiceRemarkText != null  and invoiceRemarkText != ''"> and invoice_remark_text = #{invoiceRemarkText}</if>
+            <if test="invoiceLimit != null  and invoiceLimit != ''"> and invoice_limit = #{invoiceLimit}</if>
+            <if test="epmType != null  and epmType != ''"> and epm_type = #{epmType}</if>
+            <if test="reconciliationMethod != null  and reconciliationMethod != ''"> and reconciliation_method = #{reconciliationMethod}</if>
+            <if test="reconciliationEntryMethod != null  and reconciliationEntryMethod != ''"> and reconciliation_entry_method = #{reconciliationEntryMethod}</if>
+            <if test="isActualSales != null  and isActualSales != ''"> and is_actual_sales = #{isActualSales}</if>
+            <if test="actualSupplementTypeDesc != null  and actualSupplementTypeDesc != ''"> and actual_supplement_type_desc = #{actualSupplementTypeDesc}</if>
+            <if test="isTicketDiscount != null  and isTicketDiscount != ''"> and is_ticket_discount = #{isTicketDiscount}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectRpaMarketInfosById" parameterType="String" resultMap="RpaMarketInfosResult">
+        <include refid="selectRpaMarketInfosVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertRpaMarketInfos" parameterType="cn.wilmar.system.domain.RpaMarketInfos" useGeneratedKeys="true" keyProperty="id">
+        insert into rpa_market_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="marketName != null">market_name,</if>
+            <if test="keyValue != null">key_value,</if>
+            <if test="clique != null">clique,</if>
+            <if test="systemName != null">system_name,</if>
+            <if test="systemCode != null">system_code,</if>
+            <if test="companyName != null">company_name,</if>
+            <if test="factoryCode != null">factory_code,</if>
+            <if test="supplyCompany != null">supply_company,</if>
+            <if test="customerCode != null">customer_code,</if>
+            <if test="undertakingCode != null">undertaking_code,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="reconciliationEmail != null">reconciliation_email,</if>
+            <if test="invoiceType != null">invoice_type,</if>
+            <if test="salesOrganization != null">sales_organization,</if>
+            <if test="companyCode != null">company_code,</if>
+            <if test="accountAllowance != null">account_allowance,</if>
+            <if test="accountWay != null">account_way,</if>
+            <if test="forcedMatchingTolerance != null">forced_matching_tolerance,</if>
+            <if test="submitGoldenTaxTolerance != null">submit_golden_tax_tolerance,</if>
+            <if test="allocationFlowNumberType != null">allocation_flow_number_type,</if>
+            <if test="invoiceRemarkType != null">invoice_remark_type,</if>
+            <if test="invoiceRemarkText != null">invoice_remark_text,</if>
+            <if test="invoiceLimit != null">invoice_limit,</if>
+            <if test="epmType != null">epm_type,</if>
+            <if test="reconciliationMethod != null">reconciliation_method,</if>
+            <if test="reconciliationEntryMethod != null">reconciliation_entry_method,</if>
+            <if test="isActualSales != null">is_actual_sales,</if>
+            <if test="actualSupplementTypeDesc != null">actual_supplement_type_desc,</if>
+            <if test="isTicketDiscount != null">is_ticket_discount,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="marketName != null">#{marketName},</if>
+            <if test="keyValue != null">#{keyValue},</if>
+            <if test="clique != null">#{clique},</if>
+            <if test="systemName != null">#{systemName},</if>
+            <if test="systemCode != null">#{systemCode},</if>
+            <if test="companyName != null">#{companyName},</if>
+            <if test="factoryCode != null">#{factoryCode},</if>
+            <if test="supplyCompany != null">#{supplyCompany},</if>
+            <if test="customerCode != null">#{customerCode},</if>
+            <if test="undertakingCode != null">#{undertakingCode},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="reconciliationEmail != null">#{reconciliationEmail},</if>
+            <if test="invoiceType != null">#{invoiceType},</if>
+            <if test="salesOrganization != null">#{salesOrganization},</if>
+            <if test="companyCode != null">#{companyCode},</if>
+            <if test="accountAllowance != null">#{accountAllowance},</if>
+            <if test="accountWay != null">#{accountWay},</if>
+            <if test="forcedMatchingTolerance != null">#{forcedMatchingTolerance},</if>
+            <if test="submitGoldenTaxTolerance != null">#{submitGoldenTaxTolerance},</if>
+            <if test="allocationFlowNumberType != null">#{allocationFlowNumberType},</if>
+            <if test="invoiceRemarkType != null">#{invoiceRemarkType},</if>
+            <if test="invoiceRemarkText != null">#{invoiceRemarkText},</if>
+            <if test="invoiceLimit != null">#{invoiceLimit},</if>
+            <if test="epmType != null">#{epmType},</if>
+            <if test="reconciliationMethod != null">#{reconciliationMethod},</if>
+            <if test="reconciliationEntryMethod != null">#{reconciliationEntryMethod},</if>
+            <if test="isActualSales != null">#{isActualSales},</if>
+            <if test="actualSupplementTypeDesc != null">#{actualSupplementTypeDesc},</if>
+            <if test="isTicketDiscount != null">#{isTicketDiscount},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateRpaMarketInfos" parameterType="cn.wilmar.system.domain.RpaMarketInfos">
+        update rpa_market_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="marketName != null">market_name = #{marketName},</if>
+            <if test="keyValue != null">key_value = #{keyValue},</if>
+            <if test="clique != null">clique = #{clique},</if>
+            <if test="systemName != null">system_name = #{systemName},</if>
+            <if test="systemCode != null">system_code = #{systemCode},</if>
+            <if test="companyName != null">company_name = #{companyName},</if>
+            <if test="factoryCode != null">factory_code = #{factoryCode},</if>
+            <if test="supplyCompany != null">supply_company = #{supplyCompany},</if>
+            <if test="customerCode != null">customer_code = #{customerCode},</if>
+            <if test="undertakingCode != null">undertaking_code = #{undertakingCode},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="reconciliationEmail != null">reconciliation_email = #{reconciliationEmail},</if>
+            <if test="invoiceType != null">invoice_type = #{invoiceType},</if>
+            <if test="salesOrganization != null">sales_organization = #{salesOrganization},</if>
+            <if test="companyCode != null">company_code = #{companyCode},</if>
+            <if test="accountAllowance != null">account_allowance = #{accountAllowance},</if>
+            <if test="accountWay != null">account_way = #{accountWay},</if>
+            <if test="forcedMatchingTolerance != null">forced_matching_tolerance = #{forcedMatchingTolerance},</if>
+            <if test="submitGoldenTaxTolerance != null">submit_golden_tax_tolerance = #{submitGoldenTaxTolerance},</if>
+            <if test="allocationFlowNumberType != null">allocation_flow_number_type = #{allocationFlowNumberType},</if>
+            <if test="invoiceRemarkType != null">invoice_remark_type = #{invoiceRemarkType},</if>
+            <if test="invoiceRemarkText != null">invoice_remark_text = #{invoiceRemarkText},</if>
+            <if test="invoiceLimit != null">invoice_limit = #{invoiceLimit},</if>
+            <if test="epmType != null">epm_type = #{epmType},</if>
+            <if test="reconciliationMethod != null">reconciliation_method = #{reconciliationMethod},</if>
+            <if test="reconciliationEntryMethod != null">reconciliation_entry_method = #{reconciliationEntryMethod},</if>
+            <if test="isActualSales != null">is_actual_sales = #{isActualSales},</if>
+            <if test="actualSupplementTypeDesc != null">actual_supplement_type_desc = #{actualSupplementTypeDesc},</if>
+            <if test="isTicketDiscount != null">is_ticket_discount = #{isTicketDiscount},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteRpaMarketInfosById" parameterType="String">
+        delete from rpa_market_info where id = #{id}
+    </delete>
+
+    <delete id="deleteRpaMarketInfosByIds" parameterType="String">
+        delete from rpa_market_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.TemplateFieldRuleRefMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.TemplateFieldRuleRef" id="TemplateFieldRuleRefResult">
+        <result property="id" column="id"/>
+        <result property="templateId" column="template_id"/>
+        <result property="fieldId" column="field_id"/>
+        <result property="ruleId" column="rule_id"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="entryAreaType" column="entry_area_type"/>
+        <result property="entryAreaName" column="entry_area_name"/>
+        <result property="fieldPosition" column="field_position"/>
+        <result property="pos" column="pos"/>
+        <result property="entryAreaDesc" column="entry_area_desc"/>
+    </resultMap>
+
+    <sql id="selectTemplateFieldRuleRefVo">
+        SELECT id, template_id, field_id, rule_id, del_flag, create_by, update_by, create_time, update_time, entry_area_type, entry_area_name, field_position, pos, entry_area_desc
+        FROM template_field_rule_ref
+    </sql>
+
+    <select id="selectTemplateFieldRuleRefList" parameterType="cn.wilmar.voucher.domain.TemplateFieldRuleRef"
+            resultMap="TemplateFieldRuleRefResult">
+        <include refid="selectTemplateFieldRuleRefVo"/>
+        <where>
+            <if test="templateId != null">
+                AND template_id = #{templateId}
+            </if>
+            <if test="fieldId != null and fieldId != ''">
+                AND field_id = #{fieldId}
+            </if>
+            <if test="ruleId != null">
+                AND rule_id = #{ruleId}
+            </if>
+            <if test="delFlag != null and delFlag != ''">
+                AND del_flag = #{delFlag}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectTemplateFieldRuleRefById" parameterType="Long" resultMap="TemplateFieldRuleRefResult">
+        <include refid="selectTemplateFieldRuleRefVo"/>
+        WHERE id = #{id}
+    </select>
+
+    <delete id="deleteTemplateFieldRuleRefById" parameterType="Long">
+        DELETE FROM template_field_rule_ref WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteTemplateFieldRuleRefByIds" parameterType="String">
+        DELETE FROM template_field_rule_ref WHERE id IN
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

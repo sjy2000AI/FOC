@@ -52,8 +52,8 @@ export function delMarketinfo(id) {
 }
 
 export function copy(id) {
-    return request({
-        url: `/fop-system/marketinfo/copy/${id}`,
-        method: 'get'
-    })
+  return request({
+    url: `/fop-system/marketinfo/copy/${id}`,
+    method: 'get'
+  })
 }

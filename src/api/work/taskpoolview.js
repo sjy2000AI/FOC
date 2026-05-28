@@ -20,7 +20,7 @@ export function listAllTaskpoolview() {
 // 查询taskPoolView详细
 export function getTaskpoolview(id) {
   return request({
-    url: '/fop-work/taskpoolview/' + id,
+    url: `/fop-work/taskpoolview/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addTaskpoolview(data) {
   return request({
     url: '/fop-work/taskpoolview',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateTaskpoolview(data) {
   return request({
     url: '/fop-work/taskpoolview',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除taskPoolView
 export function delTaskpoolview(id) {
   return request({
-    url: '/fop-work/taskpoolview/' + id,
+    url: `/fop-work/taskpoolview/${id}`,
     method: 'delete'
   })
 }

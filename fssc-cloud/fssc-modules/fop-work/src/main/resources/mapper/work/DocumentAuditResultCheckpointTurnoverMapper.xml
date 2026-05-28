@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentAuditResultCheckpointTurnoverMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumentAuditResultCheckpointTurnover" id="DocumentAuditResultCheckpointTurnoverResult">
+        <result property="id"    column="id"    />
+        <result property="checkpointId"    column="checkpoint_id"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="currentNode"    column="current_node"    />
+        <result property="currentNodeId"    column="current_node_id"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="isPass"    column="is_pass"    />
+        <result property="passComm"    column="pass_comm"    />
+        <result property="backBigType"    column="back_big_type"    />
+        <result property="backSmallType"    column="back_small_type"    />
+        <result property="backComm"    column="back_comm"    />
+        <result property="busStanComm"    column="bus_stan_comm"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectDocumentAuditResultCheckpointTurnoverVo">
+        select id, checkpoint_id, document_number, current_node, current_node_id, owner_id, is_pass, pass_comm, back_big_type, back_small_type, back_comm, bus_stan_comm, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_document_audit_result_checkpoint_turnover
+    </sql>
+
+    <select id="selectDocumentAuditResultCheckpointTurnoverList" parameterType="cn.wilmar.work.domain.DocumentAuditResultCheckpointTurnover" resultMap="DocumentAuditResultCheckpointTurnoverResult">
+        <include refid="selectDocumentAuditResultCheckpointTurnoverVo"/>
+        <where>  
+            <if test="checkpointId != null  and checkpointId != ''"> and checkpoint_id = #{checkpointId}</if>
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="currentNode != null  and currentNode != ''"> and current_node = #{currentNode}</if>
+            <if test="currentNodeId != null "> and current_node_id = #{currentNodeId}</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="isPass != null "> and is_pass = #{isPass}</if>
+            <if test="passComm != null  and passComm != ''"> and pass_comm = #{passComm}</if>
+            <if test="backBigType != null  and backBigType != ''"> and back_big_type = #{backBigType}</if>
+            <if test="backSmallType != null  and backSmallType != ''"> and back_small_type = #{backSmallType}</if>
+            <if test="backComm != null  and backComm != ''"> and back_comm = #{backComm}</if>
+            <if test="busStanComm != null  and busStanComm != ''"> and bus_stan_comm = #{busStanComm}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectDocumentAuditResultCheckpointTurnoverById" parameterType="String" resultMap="DocumentAuditResultCheckpointTurnoverResult">
+        <include refid="selectDocumentAuditResultCheckpointTurnoverVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectDocumentAuditResultCheckpointTurnoverCount" resultType="java.lang.Long">
+        select count(0) from work_document_audit_result_checkpoint_turnover
+        <where>
+            <if test="checkpointId != null  and checkpointId != ''"> and checkpoint_id = #{checkpointId}</if>
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="currentNode != null  and currentNode != ''"> and current_node = #{currentNode}</if>
+            <if test="currentNodeId != null "> and current_node_id = #{currentNodeId}</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="isPass != null "> and is_pass = #{isPass}</if>
+            <if test="passComm != null  and passComm != ''"> and pass_comm = #{passComm}</if>
+            <if test="backBigType != null  and backBigType != ''"> and back_big_type = #{backBigType}</if>
+            <if test="backSmallType != null  and backSmallType != ''"> and back_small_type = #{backSmallType}</if>
+            <if test="backComm != null  and backComm != ''"> and back_comm = #{backComm}</if>
+            <if test="busStanComm != null  and busStanComm != ''"> and bus_stan_comm = #{busStanComm}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <insert id="insertDocumentAuditResultCheckpointTurnover" parameterType="cn.wilmar.work.domain.DocumentAuditResultCheckpointTurnover" useGeneratedKeys="true" keyProperty="id">
+        insert into work_document_audit_result_checkpoint_turnover
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="checkpointId != null">checkpoint_id,</if>
+            <if test="documentNumber != null">document_number,</if>
+            <if test="currentNode != null">current_node,</if>
+            <if test="currentNodeId != null">current_node_id,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="isPass != null">is_pass,</if>
+            <if test="passComm != null">pass_comm,</if>
+            <if test="backBigType != null">back_big_type,</if>
+            <if test="backSmallType != null">back_small_type,</if>
+            <if test="backComm != null">back_comm,</if>
+            <if test="busStanComm != null">bus_stan_comm,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="checkpointId != null">#{checkpointId},</if>
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="currentNode != null">#{currentNode},</if>
+            <if test="currentNodeId != null">#{currentNodeId},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="isPass != null">#{isPass},</if>
+            <if test="passComm != null">#{passComm},</if>
+            <if test="backBigType != null">#{backBigType},</if>
+            <if test="backSmallType != null">#{backSmallType},</if>
+            <if test="backComm != null">#{backComm},</if>
+            <if test="busStanComm != null">#{busStanComm},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumentAuditResultCheckpointTurnover" parameterType="cn.wilmar.work.domain.DocumentAuditResultCheckpointTurnover">
+        update work_document_audit_result_checkpoint_turnover
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="checkpointId != null">checkpoint_id = #{checkpointId},</if>
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="currentNode != null">current_node = #{currentNode},</if>
+            <if test="currentNodeId != null">current_node_id = #{currentNodeId},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="isPass != null">is_pass = #{isPass},</if>
+            <if test="passComm != null">pass_comm = #{passComm},</if>
+            <if test="backBigType != null">back_big_type = #{backBigType},</if>
+            <if test="backSmallType != null">back_small_type = #{backSmallType},</if>
+            <if test="backComm != null">back_comm = #{backComm},</if>
+            <if test="busStanComm != null">bus_stan_comm = #{busStanComm},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumentAuditResultCheckpointTurnoverById" parameterType="String">
+        delete from work_document_audit_result_checkpoint_turnover where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumentAuditResultCheckpointTurnoverByIds" parameterType="String">
+        delete from work_document_audit_result_checkpoint_turnover where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

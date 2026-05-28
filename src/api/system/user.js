@@ -12,10 +12,10 @@ export function listUser(query) {
 
 // 获取所有用户
 export function getYear() {
-    return request({
-        url: '/train/leave/getYear',
-        method: 'get'
-    })
+  return request({
+    url: '/train/leave/getYear',
+    method: 'get'
+  })
 }
 
 // 获取所有用户
@@ -49,7 +49,6 @@ export function seletUserCompany() {
     method: 'get'
   })
 }
-
 
 // 查询用户详细
 export function getUser(userId) {
@@ -121,13 +120,13 @@ export function getUserProfile() {
 
 export function birthdayClicks(birthdayFlag) {
   return request({
-    url: '/fop-system/user/profile/birthdayClick?birthdayFlag='+birthdayFlag,
+    url: `/fop-system/user/profile/birthdayClick?birthdayFlag=${birthdayFlag}`,
     method: 'get'
   })
 }
 export function enteryClicks(entryFlag) {
   return request({
-    url: '/fop-system/user/profile/enteryClick?entryFlag=' + entryFlag,
+    url: `/fop-system/user/profile/enteryClick?entryFlag=${entryFlag}`,
     method: 'get'
   })
 }
@@ -238,7 +237,7 @@ export function filedownload(data) {
 export function disablePermissions(userCode) {
   return request({
     url: `/fop-system/user/disablePermissions/${userCode}`,
-    method: 'put',
+    method: 'put'
   })
 }
 
@@ -246,7 +245,7 @@ export function disablePermissions(userCode) {
 export function ablePermissions(userCode) {
   return request({
     url: `/fop-system/user/ablePermissions/${userCode}`,
-    method: 'put',
+    method: 'put'
   })
 }
 

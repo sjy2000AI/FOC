@@ -169,11 +169,7 @@
                   : '下载面谈记录'
               }}
             </el-button>
-            <el-button
-              type="primary"
-              size="small"
-              @click="handleUploadConfirmationResult"
-            >
+            <el-button type="primary" size="small" @click="handleUploadConfirmationResult">
               上传确认结果
             </el-button>
           </div>

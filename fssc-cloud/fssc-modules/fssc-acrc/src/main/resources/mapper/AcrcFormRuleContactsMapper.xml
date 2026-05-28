@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormRuleContactsMapper">
+
+    <resultMap id="RuleContactsResultMap" type="cn.wilmar.acrc.api.domain.AcrcFormRuleContacts">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="contactsType" column="contacts_type" jdbcType="TINYINT"/>
+        <result property="contactsEmpId" column="contacts_emp_id" jdbcType="VARCHAR"/>
+        <result property="contactsName" column="contacts_name" jdbcType="VARCHAR"/>
+        <result property="contactsPhone" column="contacts_phone" jdbcType="VARCHAR"/>
+        <result property="contactsEmail" column="contacts_email" jdbcType="VARCHAR"/>
+        <result property="isTax" column="is_tax" jdbcType="TINYINT"/>
+        <result property="isInquirer" column="is_inquirer" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Rule_Contacts_Column_List_Contacts">
+        id,business_id,item_id,
+        contacts_type,contacts_emp_id,contacts_name,
+        contacts_phone,contacts_email,is_tax,
+        is_inquirer,create_by,create_time,
+        update_by,update_time
+    </sql>
+</mapper>

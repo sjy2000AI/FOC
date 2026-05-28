@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PerformanceDataMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PerformanceData" id="PerformanceDataResult">
+        <result property="id"    column="id"    />
+        <result property="batchId"    column="batch_id"    />
+        <result property="evaluationCycle"    column="evaluation_cycle"    />
+        <result property="evaluationCycleType"    column="evaluation_cycle_type"    />
+        <result property="evaluationCyclePre"    column="evaluation_cycle_pre"    />
+        <result property="evaluationTeam"    column="evaluation_team"    />
+        <result property="employmentNature"    column="employment_nature"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="evaluationPosition"    column="evaluation_position"    />
+        <result property="evaluationLevelMonth"    column="evaluation_level_month"    />
+        <result property="evaluationTeamRanking"    column="evaluation_team_ranking"    />
+        <result property="compreScore"    column="compre_score"    />
+        <result property="taskpoolDocumentNormalCount"    column="taskpool_document_normal_count"    />
+        <result property="outlineNormalCount"    column="outline_normal_count"    />
+        <result property="documentExamNoDays"    column="document_exam_no_days"    />
+        <result property="monthWorkDays"    column="month_work_days"    />
+        <result property="documentExamNoTimes"    column="document_exam_no_times"    />
+        <result property="documentExamNoPercent"    column="document_exam_no_percent"    />
+        <result property="evaluationNormalCount"    column="evaluation_normal_count"    />
+        <result property="processingCountScore"    column="processing_count_score"    />
+        <result property="taskpoolDocumentErrorCount"    column="taskpool_document_error_count"    />
+        <result property="taskpoolErrorPercent"    column="taskpool_error_percent"    />
+        <result property="outlineErrorCount"    column="outline_error_count"    />
+        <result property="evaluationNormalPercent"    column="evaluation_normal_percent"    />
+        <result property="qualityScore"    column="quality_score"    />
+        <result property="qualityCheckPercent"    column="quality_check_percent"    />
+        <result property="qualityCheckScore"    column="quality_check_score"    />
+        <result property="positionCertificateCount"    column="position_certificate_count"    />
+        <result property="positionCertificateScore"    column="position_certificate_score"    />
+        <result property="teachingTimes"    column="teaching_times"    />
+        <result property="teachingTimesScore"    column="teaching_times_score"    />
+        <result property="courseTimes"    column="course_times"    />
+        <result property="courseTimesScore"    column="course_times_score"    />
+        <result property="courseDevelopCount"    column="course_develop_count"    />
+        <result property="courseDevelopScore"    column="course_develop_score"    />
+        <result property="learningPlanAchievementScore"    column="learning_plan_achievement_score"    />
+        <result property="dailyWeeklyMonthlyReviewAchievementScore"    column="daily_weekly_monthly_review_achievement_score"    />
+        <result property="cooperateWithScore"    column="cooperate_with_score"    />
+        <result property="normalOptimizeCount"    column="normal_optimize_count"    />
+        <result property="normalOptimizeScore"    column="normal_optimize_score"    />
+        <result property="systemOptimizeCount"    column="system_optimize_count"    />
+        <result property="systemOptimizeScore"    column="system_optimize_score"    />
+        <result property="managementOptimizeCount"    column="management_optimize_count"    />
+        <result property="managementOptimizeScore"    column="management_optimize_score"    />
+        <result property="falseDiscoveryCount"    column="false_discovery_count"    />
+        <result property="falseDiscoveryScore"    column="false_discovery_score"    />
+        <result property="projectPartScore"    column="project_part_score"    />
+        <result property="benchmarkEmployeeTimes"    column="benchmark_employee_times"    />
+        <result property="benchmarkEmployeeScore"    column="benchmark_employee_score"    />
+        <result property="excellentMentorTimes"    column="excellent_mentor_times"    />
+        <result property="excellentMentorScore"    column="excellent_mentor_score"    />
+        <result property="qualityAccidentTimes"    column="quality_accident_times"    />
+        <result property="qualityAccidentScore"    column="quality_accident_score"    />
+        <result property="lateAttendanceTimes"    column="late_attendance_times"    />
+        <result property="lateAttendanceScore"    column="late_attendance_score"    />
+        <result property="fiveSTimes"    column="five_s_times"    />
+        <result property="fiveSScore"    column="five_s_score"    />
+        <result property="otherScore"    column="other_score"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectPerformanceDataVo">
+        select id, batch_id, evaluation_cycle, evaluation_cycle_type, evaluation_cycle_pre, evaluation_team, dept, employment_nature, owner_id, user_name, evaluation_position, evaluation_level_month, evaluation_team_ranking, compre_score, taskpool_document_normal_count, outline_normal_count, document_exam_no_days, month_work_days, document_exam_no_times, document_exam_no_percent, evaluation_normal_count, processing_count_score, taskpool_document_error_count, taskpool_error_percent, outline_error_count, evaluation_normal_percent, quality_score, quality_check_percent, quality_check_score, position_certificate_count, position_certificate_score, teaching_times, teaching_times_score, course_times, course_times_score, course_develop_count, course_develop_score, learning_plan_achievement_score, daily_weekly_monthly_review_achievement_score, cooperate_with_score, normal_optimize_count, normal_optimize_score, system_optimize_count, system_optimize_score, management_optimize_count, management_optimize_score, false_discovery_count, false_discovery_score, project_part_score, benchmark_employee_times, benchmark_employee_score, excellent_mentor_times, excellent_mentor_score, quality_accident_times, quality_accident_score, late_attendance_times, late_attendance_score, five_s_times, five_s_score, other_score, bill_flag, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_performance_data
+    </sql>
+
+    <select id="selectPerformanceDataList" parameterType="cn.wilmar.work.domain.PerformanceData" resultMap="PerformanceDataResult">
+        <include refid="selectPerformanceDataVo"/>
+        <where>
+            <if test="batchId != null "> and batch_id = #{batchId}</if>
+            <if test="evaluationCycle != null  and evaluationCycle != ''">
+                and (
+                SUBSTRING_INDEX(evaluation_cycle, '-', 1) &lt;= SUBSTRING_INDEX(#{evaluationCycle}, '-', -1)
+                AND
+                SUBSTRING_INDEX(evaluation_cycle, '-', -1) >= SUBSTRING_INDEX(#{evaluationCycle}, '-', 1)
+                )
+            </if>
+            <if test="evaluationCycleType != null  and evaluationCycleType != ''"> and evaluation_cycle_type = #{evaluationCycleType}</if>
+            <if test="evaluationCyclePre != null  and evaluationCyclePre != ''"> and evaluation_cycle_pre = #{evaluationCyclePre}</if>
+            <if test="dept != null  and dept != ''"> and dept = #{dept}</if>
+            <if test="evaluationTeam != null  and evaluationTeam != ''"> and evaluation_team = #{evaluationTeam}</if>
+            <if test="employmentNature != null  and employmentNature != ''"> and employment_nature = #{employmentNature}</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="evaluationPosition != null  and evaluationPosition != ''"> and evaluation_position = #{evaluationPosition}</if>
+            <if test="evaluationLevelMonth != null  and evaluationLevelMonth != ''"> and evaluation_level_month = #{evaluationLevelMonth}</if>
+            <if test="evaluationTeamRanking != null  and evaluationTeamRanking != ''"> and evaluation_team_ranking = #{evaluationTeamRanking}</if>
+            <if test="compreScore != null "> and compre_score = #{compreScore}</if>
+            <if test="taskpoolDocumentNormalCount != null "> and taskpool_document_normal_count = #{taskpoolDocumentNormalCount}</if>
+            <if test="outlineNormalCount != null "> and outline_normal_count = #{outlineNormalCount}</if>
+            <if test="documentExamNoDays != null "> and document_exam_no_days = #{documentExamNoDays}</if>
+            <if test="monthWorkDays != null "> and month_work_days = #{monthWorkDays}</if>
+            <if test="documentExamNoTimes != null "> and document_exam_no_times = #{documentExamNoTimes}</if>
+            <if test="documentExamNoPercent != null "> and document_exam_no_percent = #{documentExamNoPercent}</if>
+            <if test="evaluationNormalCount != null "> and evaluation_normal_count = #{evaluationNormalCount}</if>
+            <if test="processingCountScore != null "> and processing_count_score = #{processingCountScore}</if>
+            <if test="taskpoolDocumentErrorCount != null "> and taskpool_document_error_count = #{taskpoolDocumentErrorCount}</if>
+            <if test="taskpoolErrorPercent != null "> and taskpool_error_percent = #{taskpoolErrorPercent}</if>
+            <if test="outlineErrorCount != null "> and outline_error_count = #{outlineErrorCount}</if>
+            <if test="evaluationNormalPercent != null "> and evaluation_normal_percent = #{evaluationNormalPercent}</if>
+            <if test="qualityScore != null "> and quality_score = #{qualityScore}</if>
+            <if test="qualityCheckPercent != null "> and quality_check_percent = #{qualityCheckPercent}</if>
+            <if test="qualityCheckScore != null "> and quality_check_score = #{qualityCheckScore}</if>
+            <if test="positionCertificateCount != null "> and position_certificate_count = #{positionCertificateCount}</if>
+            <if test="positionCertificateScore != null "> and position_certificate_score = #{positionCertificateScore}</if>
+            <if test="teachingTimes != null "> and teaching_times = #{teachingTimes}</if>
+            <if test="teachingTimesScore != null "> and teaching_times_score = #{teachingTimesScore}</if>
+            <if test="courseTimes != null "> and course_times = #{courseTimes}</if>
+            <if test="courseTimesScore != null "> and course_times_score = #{courseTimesScore}</if>
+            <if test="courseDevelopCount != null "> and course_develop_count = #{courseDevelopCount}</if>
+            <if test="learningPlanAchievementScore != null "> and learning_plan_achievement_score = #{learningPlanAchievementScore}</if>
+            <if test="dailyWeeklyMonthlyReviewAchievementScore != null "> and daily_weekly_monthly_review_achievement_score = #{dailyWeeklyMonthlyReviewAchievementScore}</if>
+            <if test="cooperateWithScore != null "> and cooperate_with_score = #{cooperateWithScore}</if>
+            <if test="normalOptimizeCount != null "> and normal_optimize_count = #{normalOptimizeCount}</if>
+            <if test="normalOptimizeScore != null "> and normal_optimize_score = #{normalOptimizeScore}</if>
+            <if test="systemOptimizeCount != null "> and system_optimize_count = #{systemOptimizeCount}</if>
+            <if test="systemOptimizeScore != null "> and system_optimize_score = #{systemOptimizeScore}</if>
+            <if test="managementOptimizeCount != null "> and management_optimize_count = #{managementOptimizeCount}</if>
+            <if test="managementOptimizeScore != null "> and management_optimize_score = #{managementOptimizeScore}</if>
+            <if test="falseDiscoveryCount != null "> and false_discovery_count = #{falseDiscoveryCount}</if>
+            <if test="falseDiscoveryScore != null "> and false_discovery_score = #{falseDiscoveryScore}</if>
+            <if test="projectPartScore != null "> and project_part_score = #{projectPartScore}</if>
+            <if test="benchmarkEmployeeTimes != null "> and benchmark_employee_times = #{benchmarkEmployeeTimes}</if>
+            <if test="benchmarkEmployeeScore != null "> and benchmark_employee_score = #{benchmarkEmployeeScore}</if>
+            <if test="excellentMentorTimes != null "> and excellent_mentor_times = #{excellentMentorTimes}</if>
+            <if test="excellentMentorScore != null "> and excellent_mentor_score = #{excellentMentorScore}</if>
+            <if test="qualityAccidentTimes != null "> and quality_accident_times = #{qualityAccidentTimes}</if>
+            <if test="qualityAccidentScore != null "> and quality_accident_score = #{qualityAccidentScore}</if>
+            <if test="lateAttendanceTimes != null "> and late_attendance_times = #{lateAttendanceTimes}</if>
+            <if test="lateAttendanceScore != null "> and late_attendance_score = #{lateAttendanceScore}</if>
+            <if test="fiveSTimes != null "> and five_s_times = #{fiveSTimes}</if>
+            <if test="fiveSScore != null "> and five_s_score = #{fiveSScore}</if>
+            <if test="otherScore != null "> and other_score = #{otherScore}</if>
+            <if test="billFlag != null"> and bill_flag = #{billFlag}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectPerformanceDataById" parameterType="String" resultMap="PerformanceDataResult">
+        <include refid="selectPerformanceDataVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertPerformanceData" parameterType="cn.wilmar.work.domain.PerformanceData" useGeneratedKeys="true" keyProperty="id">
+        insert into work_performance_data
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">batch_id,</if>
+            <if test="evaluationCycle != null">evaluation_cycle,</if>
+            <if test="evaluationCycleType != null">evaluation_cycle_type,</if>
+            <if test="evaluationCyclePre != null">evaluation_cycle_pre,</if>
+            <if test="dept != null">dept,</if>
+            <if test="evaluationTeam != null">evaluation_team,</if>
+            <if test="employmentNature != null">employment_nature,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="evaluationPosition != null">evaluation_position,</if>
+            <if test="evaluationLevelMonth != null">evaluation_level_month,</if>
+            <if test="evaluationTeamRanking != null">evaluation_team_ranking,</if>
+            <if test="compreScore != null">compre_score,</if>
+            <if test="taskpoolDocumentNormalCount != null">taskpool_document_normal_count,</if>
+            <if test="outlineNormalCount != null">outline_normal_count,</if>
+            <if test="documentExamNoDays != null">document_exam_no_days,</if>
+            <if test="monthWorkDays != null">month_work_days,</if>
+            <if test="documentExamNoTimes != null">document_exam_no_times,</if>
+            <if test="documentExamNoPercent != null">document_exam_no_percent,</if>
+            <if test="evaluationNormalCount != null">evaluation_normal_count,</if>
+            <if test="processingCountScore != null">processing_count_score,</if>
+            <if test="taskpoolDocumentErrorCount != null">taskpool_document_error_count,</if>
+            <if test="taskpoolErrorPercent != null">taskpool_error_percent,</if>
+            <if test="outlineErrorCount != null">outline_error_count,</if>
+            <if test="evaluationNormalPercent != null">evaluation_normal_percent,</if>
+            <if test="qualityScore != null">quality_score,</if>
+            <if test="qualityCheckPercent != null">quality_check_percent,</if>
+            <if test="qualityCheckScore != null">quality_check_score,</if>
+            <if test="positionCertificateCount != null">position_certificate_count,</if>
+            <if test="positionCertificateScore != null">position_certificate_score,</if>
+            <if test="teachingTimes != null">teaching_times,</if>
+            <if test="teachingTimesScore != null">teaching_times_score,</if>
+            <if test="courseTimes != null">course_times,</if>
+            <if test="courseTimesScore != null">course_times_score,</if>
+            <if test="courseDevelopCount != null">course_develop_count,</if>
+            <if test="courseDevelopScore != null">course_develop_score,</if>
+            <if test="learningPlanAchievementScore != null">learning_plan_achievement_score,</if>
+            <if test="dailyWeeklyMonthlyReviewAchievementScore != null">daily_weekly_monthly_review_achievement_score,</if>
+            <if test="cooperateWithScore != null">cooperate_with_score,</if>
+            <if test="normalOptimizeCount != null">normal_optimize_count,</if>
+            <if test="normalOptimizeScore != null">normal_optimize_score,</if>
+            <if test="systemOptimizeCount != null">system_optimize_count,</if>
+            <if test="systemOptimizeScore != null">system_optimize_score,</if>
+            <if test="managementOptimizeCount != null">management_optimize_count,</if>
+            <if test="managementOptimizeScore != null">management_optimize_score,</if>
+            <if test="falseDiscoveryCount != null">false_discovery_count,</if>
+            <if test="falseDiscoveryScore != null">false_discovery_score,</if>
+            <if test="projectPartScore != null">project_part_score,</if>
+            <if test="benchmarkEmployeeTimes != null">benchmark_employee_times,</if>
+            <if test="benchmarkEmployeeScore != null">benchmark_employee_score,</if>
+            <if test="excellentMentorTimes != null">excellent_mentor_times,</if>
+            <if test="excellentMentorScore != null">excellent_mentor_score,</if>
+            <if test="qualityAccidentTimes != null">quality_accident_times,</if>
+            <if test="qualityAccidentScore != null">quality_accident_score,</if>
+            <if test="lateAttendanceTimes != null">late_attendance_times,</if>
+            <if test="lateAttendanceScore != null">late_attendance_score,</if>
+            <if test="fiveSTimes != null">five_s_times,</if>
+            <if test="fiveSScore != null">five_s_score,</if>
+            <if test="otherScore != null">other_score,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchId != null">#{batchId},</if>
+            <if test="evaluationCycle != null">#{evaluationCycle},</if>
+            <if test="evaluationCycleType != null">#{evaluationCycleType},</if>
+            <if test="evaluationCyclePre != null">#{evaluationCyclePre},</if>
+            <if test="dept != null">#{dept},</if>
+            <if test="evaluationTeam != null">#{evaluationTeam},</if>
+            <if test="employmentNature != null">#{employmentNature},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="evaluationPosition != null">#{evaluationPosition},</if>
+            <if test="evaluationLevelMonth != null">#{evaluationLevelMonth},</if>
+            <if test="evaluationTeamRanking != null">#{evaluationTeamRanking},</if>
+            <if test="compreScore != null">#{compreScore},</if>
+            <if test="taskpoolDocumentNormalCount != null">#{taskpoolDocumentNormalCount},</if>
+            <if test="outlineNormalCount != null">#{outlineNormalCount},</if>
+            <if test="documentExamNoDays != null">#{documentExamNoDays},</if>
+            <if test="monthWorkDays != null">#{monthWorkDays},</if>
+            <if test="documentExamNoTimes != null">#{documentExamNoTimes},</if>
+            <if test="documentExamNoPercent != null">#{documentExamNoPercent},</if>
+            <if test="evaluationNormalCount != null">#{evaluationNormalCount},</if>
+            <if test="processingCountScore != null">#{processingCountScore},</if>
+            <if test="taskpoolDocumentErrorCount != null">#{taskpoolDocumentErrorCount},</if>
+            <if test="taskpoolErrorPercent != null">#{taskpoolErrorPercent},</if>
+            <if test="outlineErrorCount != null">#{outlineErrorCount},</if>
+            <if test="evaluationNormalPercent != null">#{evaluationNormalPercent},</if>
+            <if test="qualityScore != null">#{qualityScore},</if>
+            <if test="qualityCheckPercent != null">#{qualityCheckPercent},</if>
+            <if test="qualityCheckScore != null">#{qualityCheckScore},</if>
+            <if test="positionCertificateCount != null">#{positionCertificateCount},</if>
+            <if test="positionCertificateScore != null">#{positionCertificateScore},</if>
+            <if test="teachingTimes != null">#{teachingTimes},</if>
+            <if test="teachingTimesScore != null">#{teachingTimesScore},</if>
+            <if test="courseTimes != null">#{courseTimes},</if>
+            <if test="courseTimesScore != null">#{courseTimesScore},</if>
+            <if test="courseDevelopCount != null">#{courseDevelopCount},</if>
+            <if test="courseDevelopScore != null">#{courseDevelopScore},</if>
+            <if test="learningPlanAchievementScore != null">#{learningPlanAchievementScore},</if>
+            <if test="dailyWeeklyMonthlyReviewAchievementScore != null">#{dailyWeeklyMonthlyReviewAchievementScore},</if>
+            <if test="cooperateWithScore != null">#{cooperateWithScore},</if>
+            <if test="normalOptimizeCount != null">#{normalOptimizeCount},</if>
+            <if test="normalOptimizeScore != null">#{normalOptimizeScore},</if>
+            <if test="systemOptimizeCount != null">#{systemOptimizeCount},</if>
+            <if test="systemOptimizeScore != null">#{systemOptimizeScore},</if>
+            <if test="managementOptimizeCount != null">#{managementOptimizeCount},</if>
+            <if test="managementOptimizeScore != null">#{managementOptimizeScore},</if>
+            <if test="falseDiscoveryCount != null">#{falseDiscoveryCount},</if>
+            <if test="falseDiscoveryScore != null">#{falseDiscoveryScore},</if>
+            <if test="projectPartScore != null">#{projectPartScore},</if>
+            <if test="benchmarkEmployeeTimes != null">#{benchmarkEmployeeTimes},</if>
+            <if test="benchmarkEmployeeScore != null">#{benchmarkEmployeeScore},</if>
+            <if test="excellentMentorTimes != null">#{excellentMentorTimes},</if>
+            <if test="excellentMentorScore != null">#{excellentMentorScore},</if>
+            <if test="qualityAccidentTimes != null">#{qualityAccidentTimes},</if>
+            <if test="qualityAccidentScore != null">#{qualityAccidentScore},</if>
+            <if test="lateAttendanceTimes != null">#{lateAttendanceTimes},</if>
+            <if test="lateAttendanceScore != null">#{lateAttendanceScore},</if>
+            <if test="fiveSTimes != null">#{fiveSTimes},</if>
+            <if test="fiveSScore != null">#{fiveSScore},</if>
+            <if test="otherScore != null">#{otherScore},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePerformanceData" parameterType="cn.wilmar.work.domain.PerformanceData">
+        update work_performance_data
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchId != null">batch_id = #{batchId},</if>
+            <if test="evaluationCycle != null">evaluation_cycle = #{evaluationCycle},</if>
+            <if test="evaluationCycleType != null">evaluation_cycle_type = #{evaluationCycleType},</if>
+            <if test="evaluationCyclePre != null">evaluation_cycle_pre = #{evaluationCyclePre},</if>
+            <if test="dept != null">dept = #{dept},</if>
+            <if test="evaluationTeam != null">evaluation_team = #{evaluationTeam},</if>
+            <if test="employmentNature != null">employment_nature = #{employmentNature},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="evaluationPosition != null">evaluation_position = #{evaluationPosition},</if>
+            <if test="evaluationLevelMonth != null">evaluation_level_month = #{evaluationLevelMonth},</if>
+            <if test="evaluationTeamRanking != null">evaluation_team_ranking = #{evaluationTeamRanking},</if>
+            <if test="compreScore != null">compre_score = #{compreScore},</if>
+            <if test="taskpoolDocumentNormalCount != null">taskpool_document_normal_count = #{taskpoolDocumentNormalCount},</if>
+            <if test="outlineNormalCount != null">outline_normal_count = #{outlineNormalCount},</if>
+            <if test="documentExamNoDays != null">document_exam_no_days = #{documentExamNoDays},</if>
+            <if test="monthWorkDays != null">month_work_days = #{monthWorkDays},</if>
+            <if test="documentExamNoTimes != null">document_exam_no_times = #{documentExamNoTimes},</if>
+            <if test="documentExamNoPercent != null">document_exam_no_percent = #{documentExamNoPercent},</if>
+            <if test="evaluationNormalCount != null">evaluation_normal_count = #{evaluationNormalCount},</if>
+            <if test="processingCountScore != null">processing_count_score = #{processingCountScore},</if>
+            <if test="taskpoolDocumentErrorCount != null">taskpool_document_error_count = #{taskpoolDocumentErrorCount},</if>
+            <if test="taskpoolErrorPercent != null">taskpool_error_percent = #{taskpoolErrorPercent},</if>
+            <if test="outlineErrorCount != null">outline_error_count = #{outlineErrorCount},</if>
+            <if test="evaluationNormalPercent != null">evaluation_normal_percent = #{evaluationNormalPercent},</if>
+            <if test="qualityScore != null">quality_score = #{qualityScore},</if>
+            <if test="qualityCheckPercent != null">quality_check_percent = #{qualityCheckPercent},</if>
+            <if test="qualityCheckScore != null">quality_check_score = #{qualityCheckScore},</if>
+            <if test="positionCertificateCount != null">position_certificate_count = #{positionCertificateCount},</if>
+            <if test="positionCertificateScore != null">position_certificate_score = #{positionCertificateScore},</if>
+            <if test="teachingTimes != null">teaching_times = #{teachingTimes},</if>
+            <if test="teachingTimesScore != null">teaching_times_score = #{teachingTimesScore},</if>
+            <if test="courseTimes != null">course_times = #{courseTimes},</if>
+            <if test="courseTimesScore != null">course_times_score = #{courseTimesScore},</if>
+            <if test="courseDevelopCount != null">course_develop_count = #{courseDevelopCount},</if>
+            <if test="courseDevelopScore != null">course_develop_score = #{courseDevelopScore},</if>
+            <if test="learningPlanAchievementScore != null">learning_plan_achievement_score = #{learningPlanAchievementScore},</if>
+            <if test="dailyWeeklyMonthlyReviewAchievementScore != null">daily_weekly_monthly_review_achievement_score = #{dailyWeeklyMonthlyReviewAchievementScore},</if>
+            <if test="cooperateWithScore != null">cooperate_with_score = #{cooperateWithScore},</if>
+            <if test="normalOptimizeCount != null">normal_optimize_count = #{normalOptimizeCount},</if>
+            <if test="normalOptimizeScore != null">normal_optimize_score = #{normalOptimizeScore},</if>
+            <if test="systemOptimizeCount != null">system_optimize_count = #{systemOptimizeCount},</if>
+            <if test="systemOptimizeScore != null">system_optimize_score = #{systemOptimizeScore},</if>
+            <if test="managementOptimizeCount != null">management_optimize_count = #{managementOptimizeCount},</if>
+            <if test="managementOptimizeScore != null">management_optimize_score = #{managementOptimizeScore},</if>
+            <if test="falseDiscoveryCount != null">false_discovery_count = #{falseDiscoveryCount},</if>
+            <if test="falseDiscoveryScore != null">false_discovery_score = #{falseDiscoveryScore},</if>
+            <if test="projectPartScore != null">project_part_score = #{projectPartScore},</if>
+            <if test="benchmarkEmployeeTimes != null">benchmark_employee_times = #{benchmarkEmployeeTimes},</if>
+            <if test="benchmarkEmployeeScore != null">benchmark_employee_score = #{benchmarkEmployeeScore},</if>
+            <if test="excellentMentorTimes != null">excellent_mentor_times = #{excellentMentorTimes},</if>
+            <if test="excellentMentorScore != null">excellent_mentor_score = #{excellentMentorScore},</if>
+            <if test="qualityAccidentTimes != null">quality_accident_times = #{qualityAccidentTimes},</if>
+            <if test="qualityAccidentScore != null">quality_accident_score = #{qualityAccidentScore},</if>
+            <if test="lateAttendanceTimes != null">late_attendance_times = #{lateAttendanceTimes},</if>
+            <if test="lateAttendanceScore != null">late_attendance_score = #{lateAttendanceScore},</if>
+            <if test="fiveSTimes != null">five_s_times = #{fiveSTimes},</if>
+            <if test="fiveSScore != null">five_s_score = #{fiveSScore},</if>
+            <if test="otherScore != null">other_score = #{otherScore},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePerformanceDataById" parameterType="String">
+        delete from work_performance_data where id = #{id}
+    </delete>
+
+    <delete id="deletePerformanceDataByIds" parameterType="String">
+        delete from work_performance_data where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

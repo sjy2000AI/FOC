@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormPayDetailMapper">
+
+    <resultMap id="stacPayResultMap" type="cn.wilmar.acrc.domain.StacFormPayDetail">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="payId" column="pay_id" jdbcType="INTEGER"/>
+            <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="konzs" column="konzs" jdbcType="VARCHAR"/>
+            <result property="kdgrp" column="kdgrp" jdbcType="VARCHAR"/>
+            <result property="doctyp" column="doctyp" jdbcType="VARCHAR"/>
+            <result property="invoicenum" column="invoicenum" jdbcType="VARCHAR"/>
+            <result property="wrbtrVat" column="wrbtr_vat" jdbcType="DECIMAL"/>
+            <result property="shareAmount" column="share_amount" jdbcType="DECIMAL"/>
+            <result property="docAmount" column="doc_amount" jdbcType="DECIMAL"/>
+            <result property="zivdate" column="zivdate" jdbcType="TIMESTAMP"/>
+            <result property="djbh" column="djbh" jdbcType="VARCHAR"/>
+            <result property="belnrZq" column="belnr_zq" jdbcType="VARCHAR"/>
+            <result property="gjahrZq" column="gjahr_zq" jdbcType="VARCHAR"/>
+            <result property="vbelnDate" column="vbeln_date" jdbcType="TIMESTAMP"/>
+            <result property="belnrQz" column="belnr_qz" jdbcType="VARCHAR"/>
+            <result property="gjahrQz" column="gjahr_qz" jdbcType="VARCHAR"/>
+            <result property="slId" column="sl_id" jdbcType="BIGINT"/>
+            <result property="dataSource" column="data_source" jdbcType="VARCHAR"/>
+            <result property="hasLimitAmount" column="has_limit_amount" jdbcType="TINYINT"/>
+            <result property="sid" column="sid" jdbcType="VARCHAR"/>
+            <result property="toeccLinenum" column="toecc_linenum" jdbcType="VARCHAR"/>
+            <result property="toeccType" column="toecc_type" jdbcType="VARCHAR"/>
+            <result property="toeccMsg" column="toecc_msg" jdbcType="VARCHAR"/>
+            <result property="toeccTypeJz" column="toecc_type_jz" jdbcType="VARCHAR"/>
+            <result property="toeccMsgJz" column="toecc_msg_jz" jdbcType="VARCHAR"/>
+            <result property="pcBusinessId" column="pc_business_id" jdbcType="VARCHAR"/>
+            <result property="pcInvoiceId" column="pc_invoice_id" jdbcType="BIGINT"/>
+            <result property="pcPartStac" column="pc_part_stac" jdbcType="TINYINT"/>
+            <result property="sapVatAmount" column="sap_vat_amount" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <resultMap id="emailPayDetailResult" type="cn.wilmar.acrc.domain.StacEmailPayDetail">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="jzdat" column="jzdat" jdbcType="TIMESTAMP"/>
+        <result property="fkzje" column="fkzje" jdbcType="DECIMAL"/>
+        <result property="fph" column="fph" jdbcType="VARCHAR"/>
+        <result property="fprq" column="fprq" jdbcType="TIMESTAMP"/>
+        <result property="fpje" column="fpje" jdbcType="DECIMAL"/>
+        <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="mailSentTime" column="mail_sent_time" jdbcType="TIMESTAMP"/>
+        <result property="mailSender" column="mail_sender" jdbcType="VARCHAR"/>
+        <result property="mailSubject" column="mail_subject" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="CHAR"/>
+        <result property="stacBusinessId" column="stac_business_id" jdbcType="VARCHAR"/>
+        <result property="attachmentId" column="attachment_id" jdbcType="BIGINT"/>
+        <result property="deleteBy" column="delete_by" jdbcType="VARCHAR"/>
+        <result property="deleteReason" column="delete_reason" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="stacPay_Column_List">
+        id,business_id,pay_id, bukrs, vkorg,
+        kunnr,bu, kkber,konzs,kdgrp,doctyp,invoicenum,
+        wrbtr_vat,share_amount, doc_amount, zivdate, djbh,
+        belnr_zq, gjahr_zq, vbeln_date, belnr_qz,gjahr_qz,
+        slId, dataSource,has_limit_amount, sid, toecc_linenum,
+        toecc_type, toecc_msg, toecc_type_jz, toecc_msg_jz,
+        pc_business_id, pc_invoice_id, pc_part_stac,sap_vat_amount,
+        create_by, create_time,update_by,update_time
+    </sql>
+
+    <update id="updateBatchVoucher">
+        <foreach collection="list" item="s" separator=";">
+            update
+                stac_form_pay_detail
+            <set>
+                <if test="s.belnrZq != null and s.belnrZq != ''"> belnr_zq = #{s.belnrZq}, </if>
+                <if test="s.gjahrZq != null and s.gjahrZq != ''"> gjahr_zq = #{s.gjahrZq}, </if>
+                <if test="s.vbelnDate != null"> vbeln_date = sysdate(), </if>
+                <if test="s.belnrQz != null and s.belnrQz != ''"> belnr_qz = #{s.belnrQz}, </if>
+                <if test="s.gjahrQz != null and s.gjahrQz != ''"> gjahr_qz = #{s.gjahrQz}, </if>
+                <if test="s.sid != null and s.sid != ''"> sid = #{s.sid}, </if>
+                toecc_type = #{s.toeccType},
+                toecc_msg = #{s.toeccMsg},
+                toecc_type_jz = #{s.toeccTypeJz},
+                toecc_msg_jz = #{s.toeccMsgJz}
+            </set>
+            where
+            id = #{s.id}
+        </foreach>
+    </update>
+
+    <select id="queryEmailPayDetail" resultMap="emailPayDetailResult">
+        select e.*
+        from stac_email_pay_detail e
+                 inner join acrc_form_tax_billing_info t on e.fph = t.vatNum
+        where t.vkorg = #{vkorg} and t.kunag = #{kunnr}  and e.status ='0'
+    </select>
+
+</mapper>

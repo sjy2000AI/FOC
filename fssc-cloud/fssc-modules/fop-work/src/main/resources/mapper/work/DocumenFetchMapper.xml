@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumenFetchMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumenFetch" id="DocumenFetchResult">
+        <result property="id"    column="id"    />
+        <result property="controlContent"    column="control_content"    />
+        <result property="unit"    column="unit"    />
+        <result property="value"    column="value"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectDocumenFetchVo">
+        select id, control_content, unit, value, create_by, create_time, update_by, update_time, remark, is_deleted from work_documen_fetch
+    </sql>
+
+    <select id="selectDocumenFetchList" parameterType="cn.wilmar.work.domain.DocumenFetch" resultMap="DocumenFetchResult">
+        <include refid="selectDocumenFetchVo"/>
+        <where>  
+            <if test="controlContent != null  and controlContent != ''"> and control_content = #{controlContent}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        order by create_time desc
+    </select>
+    
+    <select id="selectDocumenFetchByContent" parameterType="String" resultMap="DocumenFetchResult">
+        <include refid="selectDocumenFetchVo"/>
+        where control_content = #{cont} and is_deleted=0
+    </select>
+
+    <select id="selectDocumenFetchById" parameterType="String" resultMap="DocumenFetchResult">
+        <include refid="selectDocumenFetchVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDocumenFetch" parameterType="cn.wilmar.work.domain.DocumenFetch" useGeneratedKeys="true" keyProperty="id">
+        insert into work_documen_fetch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="controlContent != null">control_content,</if>
+            <if test="unit != null">unit,</if>
+            <if test="value != null">value,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="controlContent != null">#{controlContent},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="value != null">#{value},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumenFetch" parameterType="cn.wilmar.work.domain.DocumenFetch">
+        update work_documen_fetch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="controlContent != null">control_content = #{controlContent},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="value != null">value = #{value},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumenFetchById" parameterType="String">
+        delete from work_documen_fetch where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumenFetchByIds" parameterType="String">
+        delete from work_documen_fetch where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

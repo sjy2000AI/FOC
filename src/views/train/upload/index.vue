@@ -442,17 +442,22 @@
         >
           <vxe-form-item field="trainId" title="培训编码" :span="8" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainId" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainId" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="subject" title="培训主题" :span="16" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.subject" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.subject" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainDate" title="培训日期" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainDate" placeholder="日期选择" type="date" disabled></vxe-input>
+              <vxe-input
+                v-model="data.trainDate"
+                placeholder="日期选择"
+                type="date"
+                disabled
+              ></vxe-input>
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainPlace" title="培训地点" :span="6" :item-render="{}">
@@ -472,7 +477,7 @@
           </vxe-form-item>
           <vxe-form-item field="trainTime" title="课程时长" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainTime" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainTime" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="object" title="培训对象" :span="6" :item-render="{}">
@@ -489,17 +494,17 @@
           </vxe-form-item>
           <vxe-form-item field="trainCompany" title="培训公司" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainCompany" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainCompany" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainDept" title="培训部门" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainDept" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainDept" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainGroup" title="培训组别" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainGroup" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainGroup" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainLevel" title="培训范围" :span="6" :item-render="{}">
@@ -516,12 +521,12 @@
           </vxe-form-item>
           <vxe-form-item field="lecturer" title="培训讲师" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.lecturer" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.lecturer" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainNumber" title="培训人数" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainNumber" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainNumber" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="markAverage" title="满意度均分" :span="6" :item-render="{}">
@@ -566,37 +571,52 @@
         >
           <vxe-form-item field="trainId" title="培训编码" :span="8" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainId" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainId" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="subject" title="培训主题" :span="16" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.subject" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.subject" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainDate" title="培训日期" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainDate" placeholder="日期选择" type="date" disabled></vxe-input>
+              <vxe-input
+                v-model="data.trainDate"
+                placeholder="日期选择"
+                type="date"
+                disabled
+              ></vxe-input>
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainPlace" title="培训地点" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainPlace" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainPlace" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="happenTime" title="开始时间" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.happenTime" placeholder="日期选择" type="time" disabled></vxe-input>
+              <vxe-input
+                v-model="data.happenTime"
+                placeholder="日期选择"
+                type="time"
+                disabled
+              ></vxe-input>
             </template>
           </vxe-form-item>
           <vxe-form-item field="endTime" title="结束时间" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.endTime" placeholder="日期选择" type="time" disabled></vxe-input>
+              <vxe-input
+                v-model="data.endTime"
+                placeholder="日期选择"
+                type="time"
+                disabled
+              ></vxe-input>
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainTime" title="课程时长" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainTime" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainTime" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="object" title="培训对象" :span="6" :item-render="{}">
@@ -613,17 +633,17 @@
           </vxe-form-item>
           <vxe-form-item field="trainCompany" title="培训公司" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainCompany" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainCompany" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainDept" title="培训部门" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainDept" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainDept" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainGroup" title="培训组别" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainGroup" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainGroup" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainLevel" title="培训范围" :span="6" :item-render="{}">
@@ -640,22 +660,22 @@
           </vxe-form-item>
           <vxe-form-item field="lecturer" title="培训讲师" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.lecturer" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.lecturer" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="trainNumber" title="培训人数" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.trainNumber" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.trainNumber" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="markAverage" title="满意度均分" :span="6" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.markAverage" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.markAverage" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="remark" title="培训备注" :span="16" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.remark" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.remark" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
         </vxe-form>
@@ -840,7 +860,14 @@
 </template>
 
 <script setup name="Upload">
-import { listUpload, getUpload, delUpload, addUpload, updateUpload ,sendDate} from '@/api/train/upload'
+import {
+  listUpload,
+  getUpload,
+  delUpload,
+  addUpload,
+  updateUpload,
+  sendDate
+} from '@/api/train/upload'
 import VXETable from 'vxe-table'
 import XEUtils from 'xe-utils'
 import draggable from 'vuedraggable'
@@ -1286,8 +1313,7 @@ function handleDelete(row) {
       getList()
       proxy.$modal.message({ content: '删除成功', status: 'success' })
     })
-      .catch(() => {
-      });
+    .catch(() => {})
 }
 
 // 导出按钮操作
@@ -1449,6 +1475,6 @@ onMounted(() => {
 </style>
 <style>
 .vxe-input--inner[disabled] {
-    color: #3e3939;
+  color: #3e3939;
 }
 </style>

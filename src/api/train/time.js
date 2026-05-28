@@ -20,7 +20,7 @@ export function listAllTime() {
 // 查询培训场次信息详细
 export function getTime(id) {
   return request({
-    url: '/train/time/' + id,
+    url: `/train/time/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addTime(data) {
   return request({
     url: '/train/time',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateTime(data) {
   return request({
     url: '/train/time',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除培训场次信息
 export function delTime(id) {
   return request({
-    url: '/train/time/' + id,
+    url: `/train/time/${id}`,
     method: 'delete'
   })
 }

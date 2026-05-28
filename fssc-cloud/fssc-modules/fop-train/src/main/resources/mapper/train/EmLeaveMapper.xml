@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.EmLeaveMapper">
+
+    <resultMap type="cn.wilmar.train.domain.EmLeave" id="EmLeaveResult">
+        <result property="id"    column="id"    />
+        <result property="lcbh"    column="lcbh"    />
+        <result property="sqry"    column="sqry"    />
+        <result property="zh"    column="zh"    />
+        <result property="rybh"    column="rybh"    />
+        <result property="lsgs"    column="lsgs"    />
+        <result property="deptPath"    column="dept_path"    />
+        <result property="sqrq"    column="sqrq"    />
+        <result property="synj"    column="synj"    />
+        <result property="lsxm"    column="lsxm"    />
+        <result property="xmjl"    column="xmjl"    />
+        <result property="sytx"    column="sytx"    />
+        <result property="qjsy"    column="qjsy"    />
+        <result property="bned"    column="bned"    />
+        <result property="snjy"    column="snjy"    />
+        <result property="bnyynj"    column="bnyynj"    />
+        <result property="bnyydx"    column="bnyydx"    />
+        <result property="yyydx"    column="yyydx"    />
+        <result property="byxzjb"    column="byxzjb"    />
+        <result property="snjydx"    column="snjydx"    />
+        <result property="bnxzjb"    column="bnxzjb"    />
+        <result property="tshj"    column="tshj"    />
+        <result property="qjlx"    column="qjlx"    />
+        <result property="ksrq"    column="ksrq"    />
+        <result property="kssj"    column="kssj"    />
+        <result property="jsrq"    column="jsrq"    />
+        <result property="jssj"    column="jssj"    />
+        <result property="qjxss"    column="qjxss"    />
+        <result property="qjsc"    column="qjsc"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectEmLeaveVo">
+        select id, lcbh, sqry, zh, rybh, lsgs, dept_path, sqrq, synj, lsxm, xmjl, sytx, qjsy, bned, snjy, bnyynj, bnyydx, yyydx, byxzjb, snjydx, bnxzjb, tshj, qjlx, ksrq, kssj, jsrq, jssj, qjxss, qjsc, create_by, create_time, update_by, update_time, remark, is_deleted from train_em_leave
+    </sql>
+
+    <select id="selectEmLeaveList" parameterType="cn.wilmar.train.domain.EmLeave" resultMap="EmLeaveResult">
+        <include refid="selectEmLeaveVo"/>
+        <where>
+            <if test="lcbh != null  and lcbh != ''"> and lcbh = #{lcbh}</if>
+            <if test="zh != null  and zh != ''"> and zh like concat('%', #{zh},'%')</if>
+            <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''">and sqrq between #{beginDatetime} and #{endDatetime}</if>
+            <if test="qjlx != null  and qjlx != ''"> and qjlx = #{qjlx}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="sqrqSort != null  and sqrqSort != ''">
+                order by sqrq
+                <choose>
+                    <when test="sqrqSort == 'asc' or sqrqSort == 'ASC'">asc</when>
+                    <when test="sqrqSort == 'desc' or sqrqSort == 'DESC'">desc</when>
+                    <otherwise>desc</otherwise>
+                </choose>
+            </if>
+        </where>
+    </select>
+
+    <select id="getYear" parameterType="cn.wilmar.train.domain.EmLeave" resultMap="EmLeaveResult">
+        SELECT * FROM train_em_leave WHERE rybh = #{rybh} ORDER BY sqrq DESC LIMIT 1;
+    </select>
+
+    <select id="selectEmLeaveById" parameterType="Long" resultMap="EmLeaveResult">
+        <include refid="selectEmLeaveVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertEmLeave" parameterType="cn.wilmar.train.domain.EmLeave" useGeneratedKeys="true" keyProperty="id">
+        insert into train_em_leave
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="lcbh != null and lcbh != ''">lcbh,</if>
+            <if test="sqry != null">sqry,</if>
+            <if test="zh != null">zh,</if>
+            <if test="rybh != null">rybh,</if>
+            <if test="lsgs != null">lsgs,</if>
+            <if test="deptPath != null">dept_path,</if>
+            <if test="sqrq != null">sqrq,</if>
+            <if test="synj != null">synj,</if>
+            <if test="lsxm != null">lsxm,</if>
+            <if test="xmjl != null">xmjl,</if>
+            <if test="sytx != null">sytx,</if>
+            <if test="qjsy != null">qjsy,</if>
+            <if test="bned != null">bned,</if>
+            <if test="snjy != null">snjy,</if>
+            <if test="bnyynj != null">bnyynj,</if>
+            <if test="bnyydx != null">bnyydx,</if>
+            <if test="yyydx != null">yyydx,</if>
+            <if test="byxzjb != null">byxzjb,</if>
+            <if test="snjydx != null">snjydx,</if>
+            <if test="bnxzjb != null">bnxzjb,</if>
+            <if test="tshj != null">tshj,</if>
+            <if test="qjlx != null">qjlx,</if>
+            <if test="ksrq != null">ksrq,</if>
+            <if test="kssj != null">kssj,</if>
+            <if test="jsrq != null">jsrq,</if>
+            <if test="jssj != null">jssj,</if>
+            <if test="qjxss != null">qjxss,</if>
+            <if test="qjsc != null">qjsc,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="lcbh != null and lcbh != ''">#{lcbh},</if>
+            <if test="sqry != null">#{sqry},</if>
+            <if test="zh != null">#{zh},</if>
+            <if test="rybh != null">#{rybh},</if>
+            <if test="lsgs != null">#{lsgs},</if>
+            <if test="deptPath != null">#{deptPath},</if>
+            <if test="sqrq != null">#{sqrq},</if>
+            <if test="synj != null">#{synj},</if>
+            <if test="lsxm != null">#{lsxm},</if>
+            <if test="xmjl != null">#{xmjl},</if>
+            <if test="sytx != null">#{sytx},</if>
+            <if test="qjsy != null">#{qjsy},</if>
+            <if test="bned != null">#{bned},</if>
+            <if test="snjy != null">#{snjy},</if>
+            <if test="bnyynj != null">#{bnyynj},</if>
+            <if test="bnyydx != null">#{bnyydx},</if>
+            <if test="yyydx != null">#{yyydx},</if>
+            <if test="byxzjb != null">#{byxzjb},</if>
+            <if test="snjydx != null">#{snjydx},</if>
+            <if test="bnxzjb != null">#{bnxzjb},</if>
+            <if test="tshj != null">#{tshj},</if>
+            <if test="qjlx != null">#{qjlx},</if>
+            <if test="ksrq != null">#{ksrq},</if>
+            <if test="kssj != null">#{kssj},</if>
+            <if test="jsrq != null">#{jsrq},</if>
+            <if test="jssj != null">#{jssj},</if>
+            <if test="qjxss != null">#{qjxss},</if>
+            <if test="qjsc != null">#{qjsc},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+        </trim>
+    </insert>
+
+    <update id="updateEmLeave" parameterType="cn.wilmar.train.domain.EmLeave">
+        update train_em_leave
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="lcbh != null and lcbh != ''">lcbh = #{lcbh},</if>
+            <if test="sqry != null">sqry = #{sqry},</if>
+            <if test="zh != null">zh = #{zh},</if>
+            <if test="rybh != null">rybh = #{rybh},</if>
+            <if test="lsgs != null">lsgs = #{lsgs},</if>
+            <if test="deptPath != null">dept_path = #{deptPath},</if>
+            <if test="sqrq != null">sqrq = #{sqrq},</if>
+            <if test="synj != null">synj = #{synj},</if>
+            <if test="lsxm != null">lsxm = #{lsxm},</if>
+            <if test="xmjl != null">xmjl = #{xmjl},</if>
+            <if test="sytx != null">sytx = #{sytx},</if>
+            <if test="qjsy != null">qjsy = #{qjsy},</if>
+            <if test="bned != null">bned = #{bned},</if>
+            <if test="snjy != null">snjy = #{snjy},</if>
+            <if test="bnyynj != null">bnyynj = #{bnyynj},</if>
+            <if test="bnyydx != null">bnyydx = #{bnyydx},</if>
+            <if test="yyydx != null">yyydx = #{yyydx},</if>
+            <if test="byxzjb != null">byxzjb = #{byxzjb},</if>
+            <if test="snjydx != null">snjydx = #{snjydx},</if>
+            <if test="bnxzjb != null">bnxzjb = #{bnxzjb},</if>
+            <if test="tshj != null">tshj = #{tshj},</if>
+            <if test="qjlx != null">qjlx = #{qjlx},</if>
+            <if test="ksrq != null">ksrq = #{ksrq},</if>
+            <if test="kssj != null">kssj = #{kssj},</if>
+            <if test="jsrq != null">jsrq = #{jsrq},</if>
+            <if test="jssj != null">jssj = #{jssj},</if>
+            <if test="qjxss != null">qjxss = #{qjxss},</if>
+            <if test="qjsc != null">qjsc = #{qjsc},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmLeaveById" parameterType="Long">
+        delete from train_em_leave where id = #{id}
+    </delete>
+
+    <delete id="deleteEmLeaveByIds" parameterType="String">
+        delete from train_em_leave where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

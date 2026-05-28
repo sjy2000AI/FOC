@@ -5,44 +5,47 @@
         <!-- 左侧 导出 -->
         <el-tooltip effect="dark" content="导出" placement="top">
           <vxe-button
-                  circle
-                  icon="vxe-icon-download"
-                  @click="handleExport"
-                  v-hasPermi="['work:task:down']"
+            circle
+            icon="vxe-icon-download"
+            @click="handleExport"
+            v-hasPermi="['work:task:down']"
           />
         </el-tooltip>
 
         <!-- 右侧 刷新 -->
         <el-tooltip effect="dark" content="刷新" placement="top">
-          <vxe-button
-                  circle
-                  icon="vxe-icon-refresh"
-                  @click="handleQuery"
-          />
+          <vxe-button circle icon="vxe-icon-refresh" @click="handleQuery" />
         </el-tooltip>
       </div>
       <!--表格-->
       <vxe-table
-              border
-              round
-              :height="height"
-              ref="tableRef"
-              align="center"
-              stripe
-              :loading="loading"
-              :merge-cells="mergeCells"
-              :data="showData"
-              :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
-              :column-config="{ resizable: true }"
-              :row-config="{ isCurrent: true, height: 'auto' }"
-              :scroll-y="{ enabled: true }"
-              @checkbox-change="checkboxChange"
-              @checkbox-all="selectAllCheckboxChange"
+        border
+        round
+        :height="height"
+        ref="tableRef"
+        align="center"
+        stripe
+        :loading="loading"
+        :merge-cells="mergeCells"
+        :data="showData"
+        :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
+        :column-config="{ resizable: true }"
+        :row-config="{ isCurrent: true, height: 'auto' }"
+        :scroll-y="{ enabled: true }"
+        @checkbox-change="checkboxChange"
+        @checkbox-all="selectAllCheckboxChange"
       >
         <vxe-column field="document_team" title="组别名称" align="left">
           <template #default="{ row }">
-            <span v-if="row.isDept" class="dept-header" @click="toggleDept(row.document_dept)" style="cursor: pointer;">
-              <span style="margin-right:8px">{{ collapsedDepts.has(row.document_dept) ? '▶' : '▼' }}</span>
+            <span
+              v-if="row.isDept"
+              class="dept-header"
+              @click="toggleDept(row.document_dept)"
+              style="cursor: pointer"
+            >
+              <span style="margin-right: 8px">{{
+                collapsedDepts.has(row.document_dept) ? '▶' : '▼'
+              }}</span>
               {{ row.document_dept }}
             </span>
             <span v-else>{{ row.document_team }}</span>
@@ -55,8 +58,8 @@
           <vxe-column field="tone" title="一天" align="right">
             <template #default="{ row }">
               <router-link
-                      :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/1/t/${row.document_team}`"
-                      class="link-type"
+                :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/1/t/${row.document_team}`"
+                class="link-type"
               >
                 <span>{{ row.tone }}</span>
               </router-link>
@@ -65,8 +68,8 @@
           <vxe-column field="ttwo" title="二天" align="right">
             <template #default="{ row }">
               <router-link
-                      :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/2/t/${row.document_team}`"
-                      class="link-type"
+                :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/2/t/${row.document_team}`"
+                class="link-type"
               >
                 <span>{{ row.ttwo }}</span>
               </router-link>
@@ -75,8 +78,8 @@
           <vxe-column field="tthress" title="三天(含以上)" align="right">
             <template #default="{ row }">
               <router-link
-                      :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/3/t/${row.document_team}`"
-                      class="link-type"
+                :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/3/t/${row.document_team}`"
+                class="link-type"
               >
                 <span>{{ row.tthress }}</span>
               </router-link>
@@ -85,8 +88,8 @@
           <vxe-column field="ttoal" title="合计" align="right">
             <template #default="{ row }">
               <router-link
-                      :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/7/t/${row.document_team}`"
-                      class="link-type"
+                :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/7/t/${row.document_team}`"
+                class="link-type"
               >
                 <span>{{ row.ttoal }}</span>
               </router-link>
@@ -97,8 +100,8 @@
           <vxe-column field="pone" title="一天" align="right">
             <template #default="{ row }">
               <router-link
-                      :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/8/p/${row.document_team}`"
-                      class="link-type"
+                :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/8/p/${row.document_team}`"
+                class="link-type"
               >
                 <span>{{ row.pone }}</span>
               </router-link>
@@ -107,8 +110,8 @@
           <vxe-column field="ptwo" title="二天" align="right">
             <template #default="{ row }">
               <router-link
-                      :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/9/p/${row.document_team}`"
-                      class="link-type"
+                :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/9/p/${row.document_team}`"
+                class="link-type"
               >
                 <span>{{ row.ptwo }}</span>
               </router-link>
@@ -117,8 +120,8 @@
           <vxe-column field="pthree" title="两天以上" align="right">
             <template #default="{ row }">
               <router-link
-                      :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/10/p/${row.document_team}`"
-                      class="link-type"
+                :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/10/p/${row.document_team}`"
+                class="link-type"
               >
                 <span>{{ row.pthree }}</span>
               </router-link>
@@ -127,8 +130,8 @@
           <vxe-column field="ptoal" title="合计" align="right">
             <template #default="{ row }">
               <router-link
-                      :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/11/p/${row.document_team}`"
-                      class="link-type"
+                :to="`/work/taskpool/taskfrom/index/${row.document_dept}/${row.document_type_desc}/${row.current_node}/11/p/${row.document_team}`"
+                class="link-type"
               >
                 <span>{{ row.ptoal }}</span>
               </router-link>
@@ -234,8 +237,8 @@ function initLayout() {
   getlayout('train_certificate').then((res) => {
     if (res.msg) {
       const list = JSON.parse(res.msg)
-      columnList.value.forEach(item => {
-        if (!list.some(i => i.prop === item.prop)) list.push(item)
+      columnList.value.forEach((item) => {
+        if (!list.some((i) => i.prop === item.prop)) list.push(item)
       })
       columnList.value = list
     }
@@ -246,7 +249,7 @@ function initLayout() {
 const columnSortList = ref([])
 function initColumnSort() {
   columnSortList.value = []
-  columnList.value.forEach(item => {
+  columnList.value.forEach((item) => {
     if (item.visible) columnSortList.value.push({ column: item, sort: true })
   })
 }
@@ -266,14 +269,12 @@ function refreshFilterData() {
   let currentDept = null
   let hide = false
 
-  list.forEach(row => {
+  list.forEach((row) => {
     if (row.isDept) {
       currentDept = row.document_dept
       hide = collapsedDepts.value.has(currentDept)
       res.push(row)
-    } else {
-      if (!hide) res.push(row)
-    }
+    } else if (!hide) res.push(row)
   })
 
   showData.value = res
@@ -286,7 +287,7 @@ function getList() {
     const { data } = response
     const departmentMap = {}
 
-    data.forEach(item => {
+    data.forEach((item) => {
       const dk = item.document_dept
       const tk = item.document_team
       const tyk = item.document_type_desc
@@ -297,8 +298,15 @@ function getList() {
       if (!departmentMap[dk][tk][tyk]) departmentMap[dk][tk][tyk] = {}
       if (!departmentMap[dk][tk][tyk][nk]) {
         departmentMap[dk][tk][tyk][nk] = {
-          tone: 0, ttwo: 0, tthress: 0, tfour: 0, ttoal: 0,
-          pone: 0, ptwo: 0, pthree: 0, ptoal: 0
+          tone: 0,
+          ttwo: 0,
+          tthress: 0,
+          tfour: 0,
+          ttoal: 0,
+          pone: 0,
+          ptwo: 0,
+          pthree: 0,
+          ptoal: 0
         }
       }
       const tar = departmentMap[dk][tk][tyk][nk]
@@ -326,14 +334,31 @@ function getList() {
     const result = []
     for (const dk in departmentMap) {
       result.push({
-        document_dept: dk, document_team: '', document_type_desc: '', current_node: '',
-        tone: '', ttwo: '', tthress: '', tfour: '', ttoal: '',
-        pone: '', ptwo: '', pthree: '', ptoal: '', isDept: true
+        document_dept: dk,
+        document_team: '',
+        document_type_desc: '',
+        current_node: '',
+        tone: '',
+        ttwo: '',
+        tthress: '',
+        tfour: '',
+        ttoal: '',
+        pone: '',
+        ptwo: '',
+        pthree: '',
+        ptoal: '',
+        isDept: true
       })
       for (const tk in departmentMap[dk]) {
         for (const tyk in departmentMap[dk][tk]) {
           for (const nk in departmentMap[dk][tk][tyk]) {
-            result.push({ document_dept: dk, document_team: tk, document_type_desc: tyk, current_node: nk, ...departmentMap[dk][tk][tyk][nk] })
+            result.push({
+              document_dept: dk,
+              document_team: tk,
+              document_type_desc: tyk,
+              current_node: nk,
+              ...departmentMap[dk][tk][tyk][nk]
+            })
           }
         }
       }
@@ -358,20 +383,26 @@ const calculateMergeCells = () => {
       i++
     }
     // 2. 部门小计、公司合计 → 只合并前三列，保留后面的数字
-    else if (row.document_team === "部门小计" || row.document_team === "公司合计") {
+    else if (row.document_team === '部门小计' || row.document_team === '公司合计') {
       cells.push({ row: i, col: 0, rowspan: 1, colspan: 3 })
       i++
     }
     // 3. 正常数据合并
     else {
       let teamEnd = i
-      while (teamEnd < data.length && data[teamEnd].document_team === row.document_team && !data[teamEnd].isDept) teamEnd++
+      while (
+        teamEnd < data.length &&
+        data[teamEnd].document_team === row.document_team &&
+        !data[teamEnd].isDept
+      )
+        teamEnd++
       if (teamEnd - i > 1) cells.push({ row: i, col: 0, rowspan: teamEnd - i, colspan: 1 })
 
       let t = i
       while (t < teamEnd) {
         let typeEnd = t
-        while (typeEnd < teamEnd && data[typeEnd].document_type_desc === data[t].document_type_desc) typeEnd++
+        while (typeEnd < teamEnd && data[typeEnd].document_type_desc === data[t].document_type_desc)
+          typeEnd++
         if (typeEnd - t > 1) cells.push({ row: t, col: 1, rowspan: typeEnd - t, colspan: 1 })
 
         let n = t
@@ -395,7 +426,11 @@ function handleQuery() {
 }
 
 function handleExport() {
-  proxy.download('/work/task/down', { ...queryParams.value }, `任务池报表_${new Date().getTime()}.xlsx`)
+  proxy.download(
+    '/work/task/down',
+    { ...queryParams.value },
+    `任务池报表_${new Date().getTime()}.xlsx`
+  )
 }
 
 getList()
@@ -441,12 +476,18 @@ getList()
   margin-top: -20px;
 }
 
-:deep(.vxe-table--header) { background-color: #f8f9fa; }
-:deep(.vxe-table--body) { font-size: 14px; }
+:deep(.vxe-table--header) {
+  background-color: #f8f9fa;
+}
+:deep(.vxe-table--body) {
+  font-size: 14px;
+}
 
 :deep(.vxe-table--body .vxe-cell) {
   padding-top: 10px !important;
   padding-bottom: 10px !important;
 }
-:deep(.vxe-table .vxe-table--body-wrapper) { overflow-x: auto; }
+:deep(.vxe-table .vxe-table--body-wrapper) {
+  overflow-x: auto;
+}
 </style>

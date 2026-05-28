@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysHrUserMapper">
+
+    <resultMap id="SysHrUserResult" type="com.ruoyi.system.api.domain.SysHrUser">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="VARCHAR"/>
+            <result property="userName" column="user_name" jdbcType="VARCHAR"/>
+            <result property="deptId" column="dept_id" jdbcType="VARCHAR"/>
+            <result property="deptName" column="dept_name" jdbcType="VARCHAR"/>
+            <result property="leaderLine" column="leader_line" jdbcType="VARCHAR"/>
+            <result property="stationGrades" column="station_grades" jdbcType="VARCHAR"/>
+            <result property="stationGradesTxt" column="station_grades_txt" jdbcType="VARCHAR"/>
+            <result property="sex" column="sex" jdbcType="CHAR"/>
+            <result property="phone" column="phone" jdbcType="VARCHAR"/>
+            <result property="email" column="email" jdbcType="VARCHAR"/>
+            <result property="identityCode" column="identity_code" jdbcType="VARCHAR"/>
+            <result property="mainJob" column="main_job" jdbcType="VARCHAR"/>
+            <result property="mainJobTxt" column="main_job_txt" jdbcType="VARCHAR"/>
+            <result property="jobGrades" column="job_grades" jdbcType="VARCHAR"/>
+            <result property="jobGradesTxt" column="job_grades_txt" jdbcType="VARCHAR"/>
+            <result property="hrStatus" column="hr_status" jdbcType="TINYINT"/>
+            <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+            <result property="bukrsTxt" column="bukrs_txt" jdbcType="VARCHAR"/>
+            <result property="costCenter" column="cost_center" jdbcType="VARCHAR"/>
+            <result property="costCenterTxt" column="cost_center_txt" jdbcType="VARCHAR"/>
+            <result property="empLevel" column="emp_level" jdbcType="VARCHAR"/>
+            <result property="empLevelTxt" column="emp_level_txt" jdbcType="VARCHAR"/>
+            <result property="datasource" column="datasource" jdbcType="VARCHAR"/>
+            <result property="isDeleted" column="is_deleted" jdbcType="TINYINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="selectHrUserVo">
+        select
+            id,user_id,user_name,
+            dept_id,dept_name,leader_line,
+            station_grades,station_grades_txt,sex,
+            phone,email,identity_code,
+            main_job,main_job_txt,
+            job_grades,job_grades_txt,hr_status,
+            bukrs,bukrs_txt,cost_center,
+            cost_center_txt,emp_level,emp_level_txt,
+            datasource,is_deleted,create_by,
+            create_time,update_by,update_time
+        from sys_hr_user
+    </sql>
+
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        insert into sys_hr_user(
+            user_id,user_name,
+            dept_id,dept_name,leader_line,
+            station_grades,station_grades_txt,sex,
+            phone,email,identity_code,
+            main_job,main_job_txt,
+            job_grades,job_grades_txt,hr_status,
+            bukrs,bukrs_txt,cost_center,
+            cost_center_txt,emp_level,emp_level_txt,
+            datasource,is_deleted,create_by,
+            create_time,update_by,update_time
+        )values
+        <foreach collection="list" separator="," item="item">
+        (
+            #{item.userId},#{item.userName},
+            #{item.deptId},#{item.deptName},#{item.leaderLine},
+            #{item.stationGrades},#{item.stationGradesTxt},#{item.sex},
+            #{item.phone},#{item.email},#{item.identityCode},
+            #{item.mainJob},#{item.mainJobTxt},
+            #{item.jobGrades},#{item.jobGradesTxt},#{item.hrStatus},
+            #{item.bukrs},#{item.bukrsTxt},#{item.costCenter},
+            #{item.costCenterTxt},#{item.empLevel},#{item.empLevelTxt},
+            #{item.datasource},#{item.isDeleted},#{item.createBy},
+            sysdate(),#{item.updateBy},sysdate()
+        )
+        </foreach>
+        on duplicate key
+        update
+        user_name = values(user_name),
+        dept_id = values(dept_id),
+        dept_name = values(dept_name),
+        leader_line = values(leader_line),
+        station_grades = values(station_grades),
+        station_grades_txt = values(station_grades_txt),
+        sex = values(sex),
+        phone = values(phone),
+        email = values(email),
+        identity_code = values(identity_code),
+        main_job = values(main_job),
+        main_job_txt = values(main_job_txt),
+        job_grades = values(job_grades),
+        job_grades_txt = values(job_grades_txt),
+        hr_status = values(hr_status),
+        bukrs = values(bukrs),
+        bukrs_txt = values(bukrs_txt),
+        cost_center = values(cost_center),
+        cost_center_txt = values(cost_center_txt),
+        emp_level = values(emp_level),
+        emp_level_txt = values(emp_level_txt),
+        datasource = values(datasource),
+        is_deleted = values(is_deleted),
+        update_by = values(update_by),
+        update_time = sysdate();
+    </insert>
+</mapper>

@@ -295,37 +295,43 @@
         >
           <vxe-form-item field="documentNumber" title="单据号" :span="12" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.documentNumber" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.documentNumber" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="pushTimes" title="轮次" :span="12" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.pushTimes" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.pushTimes" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="bussNodeId" title="节点" :span="12" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.bussNodeId" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.bussNodeId" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="exceptionCode" title="异常编码" :span="12" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.exceptionCode" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.exceptionCode" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="exceptionMsg" title="异常信息" :span="12" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.exceptionMsg" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.exceptionMsg" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="isSolved" title="审批时间" :span="12" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.approveTime" placeholder="请输入" disabled/>
+              <vxe-input v-model="data.approveTime" placeholder="请输入" disabled />
             </template>
           </vxe-form-item>
           <vxe-form-item field="isSolved" title="是否解决" :span="12" :item-render="{}">
             <template #default="{ data }">
-              <vxe-switch v-model="data.isSolved" open-label="是" :open-value="1" close-label="否" :close-value="0"></vxe-switch>
+              <vxe-switch
+                v-model="data.isSolved"
+                open-label="是"
+                :open-value="1"
+                close-label="否"
+                :close-value="0"
+              ></vxe-switch>
             </template>
           </vxe-form-item>
           <vxe-form-item field="remark" title="备注" :span="12" :item-render="{}">
@@ -597,7 +603,15 @@ import XEUtils from 'xe-utils'
 import draggable from 'vuedraggable'
 
 import { getlayout, saveLayoutDept, saveLayoutPersonal } from '@//api/system/layout'
-import { getCurrentInstance, nextTick, onBeforeUnmount, onMounted, reactive, ref, toRefs } from 'vue'
+import {
+  getCurrentInstance,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  reactive,
+  ref,
+  toRefs
+} from 'vue'
 import { getDept, listDept } from '@//api/system/dept'
 import { getToken } from '@//utils/auth'
 import { time } from 'echarts'
@@ -1056,25 +1070,25 @@ const submitFetch = () => {
 const tableHeight = ref(500)
 const calculateFirstSectionHeight = () => {
   // 获取当前窗口的高度
-  const windowHeight = window.innerHeight;
+  const windowHeight = window.innerHeight
   // 偏移量，即需要减去的像素值
-  const offset = 300;
-  //转换为字符串，并添加单位 'px'，将
-  tableHeight.value = `${windowHeight - offset}px`;
-  //打印高度
-  console.log(tableHeight.value);
+  const offset = 300
+  // 转换为字符串，并添加单位 'px'，将
+  tableHeight.value = `${windowHeight - offset}px`
+  // 打印高度
+  console.log(tableHeight.value)
 }
 
 onMounted(() => {
   // 调用 calculateFirstSectionHeight 函数来计算并更新第一部分的 高
-  calculateFirstSectionHeight();
+  calculateFirstSectionHeight()
   // 使用 window.addEventListener 监听窗口大小变化事件，在窗口大小发生变化时自动重新计算和更新第一部分的高度。
-  window.addEventListener('resize', calculateFirstSectionHeight);
+  window.addEventListener('resize', calculateFirstSectionHeight)
 })
 
 onBeforeUnmount(() => {
   // 取消监听窗口大小变化事件，以避免出现内存泄漏。
-  window.removeEventListener('resize', calculateFirstSectionHeight);
+  window.removeEventListener('resize', calculateFirstSectionHeight)
 })
 
 onMounted(() => {

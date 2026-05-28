@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmSapYwxMapper">
+
+    <resultMap id="mdmSapYwxMap" type="com.ruoyi.system.api.domain.MdmSapYwx">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="mandt" column="mandt" jdbcType="VARCHAR"/>
+            <result property="ywx" column="ywx" jdbcType="VARCHAR"/>
+            <result property="ywxms" column="ywxms" jdbcType="VARCHAR"/>
+            <result property="zzsyb" column="zzsyb" jdbcType="VARCHAR"/>
+            <result property="zzsybDes" column="zzsyb_des" jdbcType="VARCHAR"/>
+            <result property="yline" column="yline" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="mdmSapYwx_Column_List">
+        id,mandt,ywx,
+        ywxms,zzsyb,zzsyb_des,
+        yline,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        insert into mdm_sap_ywx (
+            mandt, ywx, ywxms, zzsyb, zzsyb_des, yline, create_by, create_time, update_by, update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.mandt},
+            #{item.ywx},
+            #{item.ywxms},
+            #{item.zzsyb},
+            #{item.zzsybDes},
+            #{item.yline},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+    </insert>
+</mapper>

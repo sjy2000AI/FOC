@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.SysUserMapper">
+
+	<resultMap type="com.ruoyi.system.api.domain.fop.FopSysUser" id="SysUserResult">
+		<id     property="userId"       column="user_id"      />
+		<result property="deptId"       column="dept_id"      />
+		<result property="userName"     column="user_name"    />
+		<result property="nickName"     column="nick_name"    />
+		<result property="email"        column="email"        />
+		<result property="phonenumber"  column="phonenumber"  />
+		<result property="sex"          column="sex"          />
+		<result property="avatar"       column="avatar"       />
+		<result property="password"     column="password"     />
+		<result property="status"       column="status"       />
+        <result property="hrType"       column="hr_type"       />
+		<result property="delFlag"      column="del_flag"     />
+		<result property="loginIp"      column="login_ip"     />
+		<result property="loginDate"    column="login_date"   />
+		<result property="createBy"     column="create_by"    />
+		<result property="updateBy"     column="update_by"    />
+		<result property="createTime"   column="create_time"  />
+		<result property="updateTime"   column="update_time"  />
+		<result property="remark"       column="remark"       />
+		<result property="userCode"       column="user_code"       />
+		<result property="managerId"       column="manager_id"       />
+		<result property="directBossId"       column="direct_boss_id"       />
+		<result property="dayAnnualLeave"      column="day_annual_leave"       />
+		<result property="dayCompensatoryLeave"      column="day_compensatory_leave"       />
+		<result property="mentorId"       column="mentor_id"       />
+		<result property="birthday"       column="birthday"       />
+		<result property="entryDay"       column="entry_day"       />
+		<result property="entryDayGroup"       column="entry_day_group"       />
+		<result property="entryFlag"       column="entry_flag"       />
+		<result property="birthdayFlag"       column="birthday_flag"       />
+		<result property="contractDay"       column="contract_day"       />
+		<result property="convertionDay"       column="convertion_day"       />
+		<result property="serviceTime"       column="service_time"       />
+		<result property="myCompany"       column="my_company"       />
+		<result property="myDept"       column="my_dept"       />
+		<result property="myTeam"       column="my_team"       />
+		<result property="myPost"       column="my_post"       />
+		<result property="isSend"       column="is_send"       />
+		<result property="isSendPeople"       column="is_send_people"       />
+		<association property="dept" javaType="com.ruoyi.system.api.domain.fop.FopSysDept" resultMap="deptResult" />
+		<association property="managerName" select="selectUserNameById" column="{id=manager_id}"/>
+		<association property="directBossName" select="selectUserNameById" column="{id=direct_boss_id}"/>
+		<association property="mentorName" select="selectUserNameById" column="{id=mentor_id}"/>
+		<collection  property="roles"   javaType="java.util.List"  resultMap="RoleResult" />
+	</resultMap>
+
+	<resultMap type="com.ruoyi.system.api.domain.fop.FopSysUser" id="SysUserResultRole">
+		<id     property="userId"       column="user_id"      />
+		<result property="deptId"       column="dept_id"      />
+		<result property="userName"     column="user_name"    />
+		<result property="nickName"     column="nick_name"    />
+		<result property="email"        column="email"        />
+		<result property="phonenumber"  column="phonenumber"  />
+		<result property="sex"          column="sex"          />
+		<result property="avatar"       column="avatar"       />
+		<result property="password"     column="password"     />
+		<result property="status"       column="status"       />
+		<result property="delFlag"      column="del_flag"     />
+		<result property="loginIp"      column="login_ip"     />
+		<result property="loginDate"    column="login_date"   />
+		<result property="createBy"     column="create_by"    />
+		<result property="updateBy"     column="update_by"    />
+		<result property="createTime"   column="create_time"  />
+		<result property="updateTime"   column="update_time"  />
+		<result property="remark"       column="remark"       />
+		<result property="userCode"       column="user_code"       />
+		<result property="managerId"       column="manager_id"       />
+		<result property="directBossId"       column="direct_boss_id"       />
+		<result property="dayAnnualLeave"      column="day_annual_leave"       />
+		<result property="dayCompensatoryLeave"      column="day_compensatory_leave"       />
+		<result property="mentorId"       column="mentor_id"       />
+		<result property="birthday"       column="birthday"       />
+		<result property="entryDay"       column="entry_day"       />
+		<result property="contractDay"       column="contract_day"       />
+		<result property="convertionDay"       column="convertion_day"       />
+		<result property="serviceTime"       column="service_time"       />
+		<result property="myCompany"       column="my_company"       />
+		<result property="myDept"       column="my_dept"       />
+		<result property="myTeam"       column="my_team"       />
+		<result property="myPost"       column="my_post"       />
+		<result property="isSend"       column="is_send"       />
+		<result property="isSendPeople"       column="is_send_people"       />
+	</resultMap>
+
+	<resultMap id="deptResult" type="com.ruoyi.system.api.domain.fop.FopSysDept">
+		<id     property="deptId"    column="dept_id"     />
+		<result property="parentId"  column="parent_id"   />
+		<result property="deptName"  column="dept_name"   />
+		<result property="ancestors" column="ancestors"   />
+		<result property="orderNum"  column="order_num"   />
+		<result property="leader"    column="leader"      />
+		<result property="status"    column="dept_status" />
+	</resultMap>
+
+	<resultMap id="RoleResult" type="com.ruoyi.system.api.domain.fop.FopSysRole">
+		<id     property="roleId"       column="role_id"        />
+		<result property="roleName"     column="role_name"      />
+		<result property="roleKey"      column="role_key"       />
+		<result property="roleSort"     column="role_sort"      />
+		<result property="dataScope"    column="data_scope"     />
+		<result property="status"       column="role_status"    />
+	</resultMap>
+
+	<sql id="selectUserVo">
+		select u.entry_flag , u.birthday_flag, u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber, u.password, u.sex, u.status,u.hr_type, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+			   u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day,u.entry_day_group, u.contract_day, u.convertion_day, (datediff(curdate() , u.entry_day) / 365) as `service_time`, u.my_company, u.my_dept, u.my_team, u.my_post, u.is_send, u.is_send_people, u.day_compensatory_leave, u.day_annual_leave,
+			   d.dept_id, d.parent_id, d.ancestors, d.dept_name, d.order_num, d.leader, d.status as dept_status,
+			   r.role_id, r.role_name, r.role_key, r.role_sort, r.data_scope, r.status as role_status
+		from sys_user u
+				 left join sys_dept d on u.dept_id = d.dept_id
+				 left join sys_user_role ur on u.user_id = ur.user_id
+				 left join sys_role r on r.role_id = ur.role_id
+	</sql>
+
+	<sql id="selectUserNoPasswordVo">
+		select u.entry_flag , u.birthday_flag, u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber, u.sex, u.status,u.hr_type, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+			   u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day,u.entry_day_group, u.contract_day, u.convertion_day, (datediff(curdate() , u.entry_day) / 365) as `service_time`, u.my_company, u.my_dept, u.my_team, u.my_post, u.is_send, u.is_send_people, u.day_compensatory_leave, u.day_annual_leave,
+			   d.dept_id, d.parent_id, d.ancestors, d.dept_name, d.order_num, d.leader, d.status as dept_status,
+			   r.role_id, r.role_name, r.role_key, r.role_sort, r.data_scope, r.status as role_status
+		from sys_user u
+				 left join sys_dept d on u.dept_id = d.dept_id
+				 left join sys_user_role ur on u.user_id = ur.user_id
+				 left join sys_role r on r.role_id = ur.role_id
+	</sql>
+
+	<select id="selectUserNameById" resultType="string">
+		select nick_name
+		from sys_user
+		where user_id = #{id}
+	</select>
+
+	<select id="selectUserList" parameterType="com.ruoyi.system.api.domain.fop.FopSysUser" resultMap="SysUserResult">
+		select u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber, u.password, u.sex, u.status,u.hr_type, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+		u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day, u.entry_day_group, u.contract_day, u.convertion_day, u.service_time, u.my_company, u.my_dept, u.my_team, u.my_post, u.is_send, u.day_compensatory_leave, u.day_annual_leave,
+		d.dept_name, d.leader from sys_user u
+		left join sys_dept d on u.dept_id = d.dept_id
+		where u.del_flag = '0'
+		<if test="userId != null and userId != 0">
+			AND u.user_id = #{userId}
+		</if>
+		<if test="userName != null and userName != ''">
+			AND u.user_name like concat('%', #{userName}, '%')
+		</if>
+		<if test="nickName != null and nickName != ''">
+			AND u.nick_name like concat('%', #{nickName}, '%')
+		</if>
+		<if test="status != null and status != ''">
+			AND u.status = #{status}
+		</if>
+		<if test="phonenumber != null and phonenumber != ''">
+			AND u.phonenumber like concat('%', #{phonenumber}, '%')
+		</if>
+		<if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
+			AND date_format(u.create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')
+		</if>
+		<if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
+			AND date_format(u.create_time,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')
+		</if>
+		<if test="myPost != null and myPost != ''">
+			AND u.my_post like concat('%', #{myPost}, '%')
+		</if>
+		<if test="deptId != null and deptId != 0">
+			AND (u.dept_id = #{deptId} OR u.dept_id IN ( SELECT t.dept_id FROM sys_dept t WHERE find_in_set(#{deptId}, ancestors) ))
+		</if>
+		<!-- 数据范围过滤 -->
+		${params.dataScope}
+	</select>
+
+	<select id="selectAllocatedList" parameterType="com.ruoyi.system.api.domain.fop.FopSysUser" resultMap="SysUserResultRole">
+		select distinct u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.phonenumber, u.status, u.create_time
+		from sys_user u
+		left join sys_dept d on u.dept_id = d.dept_id
+		left join sys_user_role ur on u.user_id = ur.user_id
+		left join sys_role r on r.role_id = ur.role_id
+		where u.del_flag = '0' and r.role_id = #{roleId}  and r.status = '0'
+		<if test="userName != null and userName != ''">
+			AND u.user_name like concat('%', #{userName}, '%')
+		</if>
+		<if test="phonenumber != null and phonenumber != ''">
+			AND u.phonenumber like concat('%', #{phonenumber}, '%')
+		</if>
+		<!-- 数据范围过滤 -->
+		${params.dataScope}
+	</select>
+
+	<select id="selectUnallocatedList" parameterType="com.ruoyi.system.api.domain.fop.FopSysUser" resultMap="SysUserResultRole">
+		select distinct u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.phonenumber, u.status, u.create_time
+		from sys_user u
+		left join sys_dept d on u.dept_id = d.dept_id
+		left join sys_user_role ur on u.user_id = ur.user_id
+		left join sys_role r on r.role_id = ur.role_id
+		where u.del_flag = '0' and (r.role_id != #{roleId} or r.role_id IS NULL) and u.status = '0'
+		and u.user_id not in (select u.user_id from sys_user u inner join sys_user_role ur on u.user_id = ur.user_id and ur.role_id = #{roleId})
+		<if test="userName != null and userName != ''">
+			AND u.user_name like concat('%', #{userName}, '%')
+		</if>
+		<if test="phonenumber != null and phonenumber != ''">
+			AND u.phonenumber like concat('%', #{phonenumber}, '%')
+		</if>
+		<!-- 数据范围过滤 -->
+		${params.dataScope}
+	</select>
+
+	<select id="selectUserByUserName" parameterType="String" resultMap="SysUserResult">
+		<include refid="selectUserVo"/>
+		where u.user_name = #{userName} and u.del_flag = '0' and u.status = '0'
+	</select>
+
+	<select id="selectUserByNoPasswordUserName" parameterType="String" resultMap="SysUserResult">
+		<include refid="selectUserNoPasswordVo"/>
+		where u.user_name = #{userName} and u.del_flag = '0' and u.status = '0'
+	</select>
+
+	<select id="selectUserById" parameterType="Long" resultMap="SysUserResult">
+		<include refid="selectUserVo"/>
+		where u.user_id = #{userId}
+	</select>
+
+	<select id="checkUserNameUnique" parameterType="String" resultMap="SysUserResult">
+		select u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber, u.password, u.sex, u.status,u.hr_type, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+			   u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day,u.entry_day_group, u.contract_day, u.convertion_day, u.service_time, u.my_dept, u.my_team, u.my_post, u.is_send ,u.is_send_people
+		from sys_user u where user_name = #{userName} and del_flag = '0' and status = '0' limit 1
+	</select>
+
+	<select id="checkPhoneUnique" parameterType="String" resultMap="SysUserResult">
+		select u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber, u.password, u.sex, u.status,u.hr_type, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+			   u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day, u.contract_day,u.entry_day_group, u.convertion_day, u.service_time, u.my_dept, u.my_team, u.my_post, u.is_send ,u.is_send_people
+		from sys_user u where phonenumber = #{phonenumber} and del_flag = '0' and status = '0' limit 1
+	</select>
+
+	<select id="checkEmailUnique" parameterType="String" resultMap="SysUserResult">
+		select u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber, u.password, u.sex, u.status, u.hr_type,u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+			   u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day,u.entry_day_group, u.contract_day, u.convertion_day, u.service_time, u.my_dept, u.my_team, u.my_post, u.is_send ,u.is_send_people
+		from sys_user u where email = #{email} and del_flag = '0' and status = '0' limit 1
+	</select>
+
+	<select id="checkUserCodeUnique" parameterType="String" resultMap="SysUserResult">
+		select u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber, u.password, u.sex, u.status,u.hr_type, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+			   u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day,u.entry_day_group, u.contract_day, u.convertion_day, u.service_time, u.my_dept, u.my_team, u.my_post, u.is_send ,u.is_send_people
+		from sys_user u where user_code = #{userCode} limit 1
+	</select>
+
+	<!--	根据用户名查找昵称 -->
+	<select id="selectNicknameByName" parameterType="String" resultMap="SysUserResult">
+		select user_name,nick_name from sys_user
+		where user_name=#{userName}
+	</select>
+
+	<select id="queUserList"  resultMap="SysUserResult">
+		select u.entry_flag , u.birthday_flag, u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber,  u.sex, u.status, u.hr_type,u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+			   u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day,u.entry_day_group, u.contract_day, u.convertion_day, (datediff(curdate() , u.entry_day) / 365) as `service_time`, u.my_company, u.my_dept, u.my_team, u.my_post, u.is_send, u.is_send_people, u.day_compensatory_leave, u.day_annual_leave
+		from sys_user u
+		where u.status = '0' and u.del_flag = '0' and u.status = '0'
+	</select>
+
+	<select id="queUserListCom"  resultMap="SysUserResult">
+		select u.entry_flag , u.birthday_flag, u.user_id, u.dept_id, u.user_name, u.nick_name, u.email, u.avatar, u.phonenumber,  u.sex, u.status,u.hr_type, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark,
+			   u.user_code, u.manager_id, u.direct_boss_id, u.mentor_id, u.birthday, u.entry_day,u.entry_day_group, u.contract_day, u.convertion_day, (datediff(curdate() , u.entry_day) / 365) as `service_time`, u.my_company, u.my_dept, u.my_team, u.my_post, u.is_send, u.is_send_people, u.day_compensatory_leave, u.day_annual_leave
+		from sys_user u
+		where u.del_flag = '0' and u.status = '0' and u.my_company='益海嘉里（无锡）数字科技有限公司'
+	</select>
+
+	<select id="selectUserByNickName" parameterType="String" resultMap="SysUserResult">
+        select * from sys_user
+		where nick_name=#{nickName} and del_flag = '0' and status = '0'
+		limit 1
+	</select>
+
+    <select id="findByNickNameDe" parameterType="String" resultMap="SysUserResult">
+        select * from sys_user
+        where nick_name=#{nickName}
+            limit 1
+    </select>
+
+	<select id="selectUserByNickNameFlag" parameterType="String" resultMap="SysUserResult">
+		<include refid="selectUserVo"/>
+		where nick_name=#{nickName} and u.del_flag = '0' and u.status = '0'
+		limit 1
+	</select>
+
+	<select id="selectMydeptByUserId" parameterType="Long" resultMap="SysUserResult">
+		select u.*
+		from sys_user u
+		where user_id=#{userId}
+	</select>
+
+	<select id="selectUserByAd" parameterType="java.util.List" resultMap="SysUserResult">
+		select *
+		from sys_user
+		where user_name in
+		<foreach collection="list" item="item" open="(" close=")" separator=",">
+			#{item}
+		</foreach>
+	</select>
+
+	<insert id="saveOrUpdateBatchIamUser" parameterType="java.util.List">
+		insert into sys_user(
+		user_name,
+		user_code,
+		nick_name,
+		email,
+		phonenumber,
+		status,
+		create_by,
+		remark,
+		when_changed,
+		when_created,
+		create_time
+		)values
+		<foreach collection="list" separator="," item="item">
+			(
+			#{item.userName},
+			#{item.userCode},
+			#{item.nickName},
+			#{item.email},
+			#{item.phonenumber},
+			#{item.status},
+			#{item.createBy},
+			#{item.remark},
+			#{item.whenChanged},
+			#{item.whenCreated},
+			sysdate()
+			)
+		</foreach>
+		on duplicate key
+		update
+		user_code = values(user_code),
+		nick_name = values(nick_name),
+		email = values(email),
+		phonenumber = values(phonenumber),
+		status = values(status),
+		when_changed = values(when_changed),
+		when_created = values(when_created),
+		update_time = sysdate();
+	</insert>
+
+	<select id="selectUserByUserCode" resultType="com.ruoyi.system.api.domain.fop.FopSysUser">
+		SELECT
+			u.user_id,
+			u.dept_id,
+			u.user_name,
+			u.nick_name,
+			u.email,
+			u.avatar,
+			u.phonenumber,
+			u.PASSWORD,
+			u.sex,
+			u.STATUS,
+            u.hr_type,
+			u.del_flag,
+			u.login_ip,
+			u.login_date,
+			u.create_by,
+			u.create_time,
+			u.remark,
+			u.user_code,
+			u.manager_id,
+			u.direct_boss_id,
+			u.mentor_id,
+			u.birthday,
+			u.entry_day,
+			u.entry_day_group,
+			u.contract_day,
+			u.convertion_day,
+			( datediff( curdate(), u.entry_day ) / 365 ) AS `service_time`,
+			u.my_company,
+			u.my_dept,
+			u.my_team,
+			u.my_post,
+			u.is_send,
+			u.is_send_people,
+			u.day_compensatory_leave,
+			u.day_annual_leave
+		FROM
+			sys_user u
+		where u.user_code = #{usercode}
+			limit 1
+	</select>
+	<select id="getFiles" resultType="com.ruoyi.system.api.domain.fop.FopSysUserInfo">
+		select id,user_id as userId,type,url,create_time as createTime,create_by as createBy from sys_user_info where user_id = #{userId} and is_deleted = '0'
+	</select>
+
+	<insert id="insertUser" parameterType="com.ruoyi.system.api.domain.fop.FopSysUser" useGeneratedKeys="true" keyProperty="userId">
+		insert into sys_user(
+		<if test="userId != null and userId != 0">user_id,</if>
+		<if test="deptId != null and deptId != 0">dept_id,</if>
+		<if test="userName != null and userName != ''">user_name,</if>
+		<if test="nickName != null and nickName != ''">nick_name,</if>
+		<if test="email != null and email != ''">email,</if>
+		<if test="avatar != null and avatar != ''">avatar,</if>
+		<if test="phonenumber != null and phonenumber != ''">phonenumber,</if>
+		<if test="sex != null and sex != ''">sex,</if>
+		<if test="password != null and password != ''">password,</if>
+		<if test="status != null and status != ''">status,</if>
+        <if test="hrType != null and hrType != ''">hr_type,</if>
+		<if test="createBy != null and createBy != ''">create_by,</if>
+		<if test="remark != null and remark != ''">remark,</if>
+		<if test="userCode != null and userCode != ''">user_code,</if>
+		<if test="managerId != null and managerId != ''">manager_id,</if>
+		<if test="directBossId != null and directBossId != ''">direct_boss_id,</if>
+		<if test="mentorId != null and mentorId != ''">mentor_id,</if>
+		<if test="birthday != null and birthday != ''">birthday,</if>
+		<if test="entryDay != null and entryDay != ''">entry_day,</if>
+		<if test="entryDayGroup != null and entryDayGroup != ''">entry_day_group,</if>
+		<if test="contractDay != null and contractDay != ''">contract_day,</if>
+		<if test="convertionDay != null and convertionDay != ''">convertion_day,</if>
+		<if test="serviceTime != null and serviceTime != ''">service_time,</if>
+		<if test="myCompany != null and myCompany != ''">my_company,</if>
+		<if test="myDept != null and myDept != ''">my_dept,</if>
+		<if test="myTeam != null and myTeam != ''">my_team,</if>
+		<if test="myPost != null and myPost != ''">my_post,</if>
+		<if test="isSend != null and isSend != ''">is_send,</if>
+		<if test="isSendPeople != null and isSendPeople != ''">is_send_people,</if>
+		<if test="dayCompensatoryLeave != null and dayCompensatoryLeave != ''">day_compensatory_leave,</if>
+		<if test="dayAnnualLeave != null and dayAnnualLeave != ''">day_annual_leave,</if>
+		create_time
+		)values(
+		<if test="userId != null and userId != ''">#{userId},</if>
+		<if test="deptId != null and deptId != ''">#{deptId},</if>
+		<if test="userName != null and userName != ''">#{userName},</if>
+		<if test="nickName != null and nickName != ''">#{nickName},</if>
+		<if test="email != null and email != ''">#{email},</if>
+		<if test="avatar != null and avatar != ''">#{avatar},</if>
+		<if test="phonenumber != null and phonenumber != ''">#{phonenumber},</if>
+		<if test="sex != null and sex != ''">#{sex},</if>
+		<if test="password != null and password != ''">#{password},</if>
+		<if test="status != null and status != ''">#{status},</if>
+        <if test="hrType != null and hrType != ''">#{hrType},</if>
+		<if test="createBy != null and createBy != ''">#{createBy},</if>
+		<if test="remark != null and remark != ''">#{remark},</if>
+		<if test="userCode != null and userCode != ''">#{userCode},</if>
+		<if test="managerId != null and managerId != ''">#{managerId},</if>
+		<if test="directBossId != null and directBossId != ''">#{directBossId},</if>
+		<if test="mentorId != null and mentorId != ''">#{mentorId},</if>
+		<if test="birthday != null ">#{birthday},</if>
+		<if test="entryDay != null ">#{entryDay},</if>
+		<if test="contractDay != null ">#{contractDay},</if>
+		<if test="convertionDay != null ">#{convertionDay},</if>
+		<if test="serviceTime != null and serviceTime != ''">#{serviceTime},</if>
+		<if test="myCompany != null and myCompany != ''">#{myCompany},</if>
+		<if test="myDept != null and myDept != ''">#{myDept},</if>
+		<if test="myTeam != null and myTeam != ''">#{myTeam},</if>
+		<if test="myPost != null and myPost != ''">#{myPost},</if>
+		<if test="isSend != null and isSend != ''">#{isSend},</if>
+		<if test="isSendPeople != null and isSendPeople != ''">#{isSendPeople},</if>
+		<if test="dayCompensatoryLeave != null and dayCompensatoryLeave != ''">#{dayCompensatoryLeave},</if>
+		<if test="dayAnnualLeave != null and dayAnnualLeave != ''">#{dayCompensatoryLeave},</if>
+		sysdate()
+		)
+	</insert>
+	<insert id="addFile">
+		insert into sys_user_info(
+			user_id,
+			user_name,
+			type,
+			url,
+			create_time,
+			create_by
+		)values(
+				   #{userId},
+				   #{userName},
+				   #{type},
+				   #{url},
+				   sysdate(),
+				   #{createBy}
+			   )
+	</insert>
+
+	<update id="updateUser" parameterType="com.ruoyi.system.api.domain.fop.FopSysUser">
+		update sys_user
+		<set>
+			<if test="deptId != null and deptId != 0">dept_id = #{deptId},</if>
+			<if test="userName != null and userName != ''">user_name = #{userName},</if>
+			<if test="nickName != null and nickName != ''">nick_name = #{nickName},</if>
+			<if test="email != null ">email = #{email},</if>
+			<if test="phonenumber != null ">phonenumber = #{phonenumber},</if>
+			<if test="sex != null and sex != ''">sex = #{sex},</if>
+			<if test="avatar != null and avatar != ''">avatar = #{avatar},</if>
+			<if test="password != null and password != ''">password = #{password},</if>
+			<if test="status != null and status != ''">status = #{status},</if>
+            <if test="hrType != null and hrType != ''">hr_type = #{hrType},</if>
+			<if test="loginIp != null and loginIp != ''">login_ip = #{loginIp},</if>
+			<if test="loginDate != null">login_date = #{loginDate},</if>
+			<if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+			<if test="remark != null">remark = #{remark},</if>
+			<if test="userCode != null and userCode != ''">user_code=#{userCode},</if>
+			<if test="managerId != null and managerId != ''">manager_id=#{managerId},</if>
+			<if test="directBossId != null and directBossId != ''">direct_boss_id=#{directBossId},</if>
+			<if test="mentorId != null and mentorId != ''">mentor_id=#{mentorId},</if>
+			<if test="birthday != null ">birthday=#{birthday},</if>
+			<if test="entryDay != null ">entry_day=#{entryDay},</if>
+			<if test="entryDayGroup != null ">entry_day_group=#{entryDayGroup},</if>
+			<if test="contractDay != null ">contract_day=#{contractDay},</if>
+			<if test="convertionDay != null ">convertion_day=#{convertionDay},</if>
+			<if test="serviceTime != null and serviceTime != ''">service_time=#{serviceTime},</if>
+			<if test="myCompany != null and myCompany != ''">my_company=#{myCompany},</if>
+			<if test="myDept != null and myDept != ''">my_dept=#{myDept},</if>
+			<if test="myTeam != null and myTeam != ''">my_team=#{myTeam},</if>
+			<if test="myPost != null and myPost != ''">my_post=#{myPost},</if>
+			<if test="isSend != null and isSend != ''">is_send=#{isSend},</if>
+			<if test="isSendPeople != null and isSendPeople != ''">is_send_people=#{isSendPeople},</if>
+			<if test="dayCompensatoryLeave != null and dayCompensatoryLeave != ''">day_compensatory_leave=#{dayCompensatoryLeave},</if>
+			<if test="dayAnnualLeave != null and dayAnnualLeave != ''">day_annual_leave=#{dayCompensatoryLeave},</if>
+			<if test="birthdayFlag != null ">birthday_flag=#{birthdayFlag},</if>
+			<if test="entryFlag != null ">entry_flag=#{entryFlag},</if>
+			update_time = sysdate()
+		</set>
+		where user_id = #{userId}
+	</update>
+
+	<update id="updateUserStatus" parameterType="com.ruoyi.system.api.domain.fop.FopSysUser">
+		update sys_user set status = #{status} where user_id = #{userId}
+	</update>
+
+	<update id="updateUserAvatar" parameterType="com.ruoyi.system.api.domain.fop.FopSysUser">
+		update sys_user set avatar = #{avatar} where user_name = #{userName}
+	</update>
+
+	<update id="resetUserPwd" parameterType="com.ruoyi.system.api.domain.fop.FopSysUser">
+		update sys_user set password = #{password} where user_name = #{userName}
+	</update>
+
+	<update id="updateBatchServiceTime">
+		update sys_user t1
+		set t1.service_time = datediff(curdate() , t1.entry_day) / 365
+		where del_flag =0 and status = '0';
+	</update>
+
+
+	<delete id="deleteUserById" parameterType="Long">
+		update sys_user set del_flag = '2' where user_id = #{userId}
+	</delete>
+
+	<delete id="deleteUserByIds" parameterType="Long">
+		update sys_user set del_flag = '2' where user_id in
+		<foreach collection="array" item="userId" open="(" separator="," close=")">
+			#{userId}
+		</foreach>
+	</delete>
+	<delete id="delFile">
+		delete from sys_user_info where id = #{id}
+	</delete>
+
+</mapper>

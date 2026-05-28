@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmHrOrgRelationMapper">
+
+    <resultMap id="MdmHrOrgRelationResult" type="com.ruoyi.system.domain.MdmHrOrgRelation">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="otype" column="otype" jdbcType="VARCHAR"/>
+        <result property="objid" column="objid" jdbcType="VARCHAR"/>
+        <result property="rsign" column="rsign" jdbcType="CHAR"/>
+        <result property="relat" column="relat" jdbcType="VARCHAR"/>
+        <result property="begda" column="begda" jdbcType="DATE"/>
+        <result property="endda" column="endda" jdbcType="DATE"/>
+        <result property="aedtm" column="aedtm" jdbcType="DATE"/>
+        <result property="sclas" column="sclas" jdbcType="VARCHAR"/>
+        <result property="sobid" column="sobid" jdbcType="VARCHAR"/>
+        <result property="opera" column="opera" jdbcType="CHAR"/>
+        <result property="serial" column="serial" jdbcType="BIGINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="MdmHrOrgRelationSelectList">
+        select id,
+               otype,
+               objid,
+               rsign,
+               relat,
+               begda,
+               endda,
+               aedtm,
+               sclas,
+               sobid,
+               opera,
+               serial,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_hr_org_relation
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_hr_org_relation(
+        otype,objid,
+        rsign,
+        relat,
+        begda,
+        endda,aedtm,sclas,
+        sobid,opera,serial,create_by,
+        create_time,update_by,update_time
+        )values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.otype},
+            #{item.objid},
+            #{item.rsign},
+            #{item.relat},
+            #{item.begda},
+            #{item.endda},#{item.aedtm},#{item.sclas},
+            #{item.sobid},#{item.opera},#{item.serial},#{item.createBy},
+            sysdate(),#{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        otype = values(otype),
+        objid = values(objid),
+        rsign = values(rsign),
+        relat = values(relat),
+        begda = values(begda),
+        endda = values(endda),
+        aedtm = values(aedtm),
+        sclas = values(sclas),
+        sobid = values(sobid),
+        opera = values(opera),
+        serial = values(serial),
+        update_by= values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

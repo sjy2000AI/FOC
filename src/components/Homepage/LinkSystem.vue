@@ -52,8 +52,16 @@ const showWaiLian = ref(false)
 // 随机背景色
 function randomBgColor() {
   const colors = [
-    '#e8f4fd', '#fff1e8', '#e8faf2', '#f0e8ff', '#fff4e8',
-    '#e8f7ff', '#fce8ff', '#e8fffb', '#ffeee8', '#f2f4f7'
+    '#e8f4fd',
+    '#fff1e8',
+    '#e8faf2',
+    '#f0e8ff',
+    '#fff4e8',
+    '#e8f7ff',
+    '#fce8ff',
+    '#e8fffb',
+    '#ffeee8',
+    '#f2f4f7'
   ]
   return colors[Math.floor(Math.random() * colors.length)]
 }

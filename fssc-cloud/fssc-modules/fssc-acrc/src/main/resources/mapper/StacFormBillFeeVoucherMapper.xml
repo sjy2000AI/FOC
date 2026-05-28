@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormBillFeeVoucherMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacFormBillFeeVoucher">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="feeItemId" column="fee_item_id" jdbcType="BIGINT"/>
+        <result property="acctSeqNo" column="acct_seq_no" jdbcType="INTEGER"/>
+        <result property="voucherType" column="voucher_type" jdbcType="INTEGER"/>
+        <result property="belnr" column="belnr" jdbcType="VARCHAR"/>
+        <result property="gjahr" column="gjahr" jdbcType="VARCHAR"/>
+        <result property="buzeiDb" column="buzei_db" jdbcType="VARCHAR"/>
+        <result property="buzeiCr" column="buzei_cr" jdbcType="VARCHAR"/>
+        <result property="voucherCreateTime" column="voucher_create_time" jdbcType="TIMESTAMP"/>
+        <result property="msg" column="msg" jdbcType="VARCHAR"/>
+        <result property="applyUuid" column="apply_uuid" jdbcType="INTEGER"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, business_id, fee_item_id, acct_seq_no,
+        voucher_type, belnr, gjahr, buzei_db, buzei_cr,
+        voucher_create_time,msg,apply_uuid,
+        create_by, create_time, update_by, update_time
+    </sql>
+
+    <!-- 根据费用明细id查询凭证列表 -->
+    <select id="selectByFeeItemId" resultMap="BaseResultMap">
+        SELECT
+            <include refid="Base_Column_List"/>
+        FROM stac_form_bill_fee_voucher
+        WHERE fee_item_id = #{feeItemId}
+        ORDER BY id ASC
+    </select>
+
+    <!-- 根据业务单号查询凭证列表 -->
+    <select id="selectByBusinessId" resultMap="BaseResultMap">
+        SELECT
+            <include refid="Base_Column_List"/>
+        FROM stac_form_bill_fee_voucher
+        WHERE business_id = #{businessId}
+        and apply_uuid = #{applyUuid}
+        ORDER BY fee_item_id ASC, id ASC
+    </select>
+
+    <!-- 根据费用明细id列表批量查询凭证列表 -->
+    <select id="selectByFeeItemIds" resultMap="BaseResultMap">
+        SELECT
+            <include refid="Base_Column_List"/>
+        FROM stac_form_bill_fee_voucher
+        WHERE fee_item_id IN
+        <foreach collection="feeItemIds" item="feeItemId" open="(" separator="," close=")">
+            #{feeItemId}
+        </foreach>
+        ORDER BY fee_item_id ASC, id ASC
+    </select>
+
+</mapper>

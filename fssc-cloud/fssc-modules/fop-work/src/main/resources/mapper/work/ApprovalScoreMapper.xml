@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.ApprovalScoreMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.ApprovalScore" id="ApprovalScoreResult">
+        <result property="id"    column="id"    />
+        <result property="approvalOpinionCode"    column="approval_opinion_code"    />
+        <result property="approvalOpinionType"    column="approval_opinion_type"    />
+        <result property="approvalOpinion"    column="approval_opinion"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="approvalOpinionClass"    column="approval_opinion_class"    />
+        <result property="approvalOpinionSubclass"    column="approval_opinion_subclass"    />
+        <result property="opinionScore"    column="opinion_score"    />
+        <result property="isAgainApproval"    column="is_again_approval"    />
+        <result property="opinionScoreValid"    column="opinion_score_valid"    />
+        <result property="isAgainValid"    column="is_again_valid"    />
+        <result property="processType"    column="process_type"    />
+        <result property="businessType"    column="business_type"    />
+    </resultMap>
+
+    <sql id="selectApprovalScoreVo">
+        select id, approval_opinion_code, approval_opinion_type, approval_opinion, create_by, create_time, update_by, update_time, remark, is_deleted, approval_opinion_class, approval_opinion_subclass, opinion_score, is_again_approval, opinion_score_valid, is_again_valid from work_approval_score
+    </sql>
+
+    <select id="selectApprovalScoreList" parameterType="cn.wilmar.work.domain.ApprovalScore" resultMap="ApprovalScoreResult">
+        <include refid="selectApprovalScoreVo"/>
+        <where>  
+            <if test="approvalOpinionCode != null  and approvalOpinionCode != ''"> and approval_opinion_code = #{approvalOpinionCode}</if>
+            <if test="approvalOpinionType != null  and approvalOpinionType != ''"> and approval_opinion_type = #{approvalOpinionType}</if>
+            <if test="approvalOpinion != null  and approvalOpinion != ''"> and approval_opinion = #{approvalOpinion}</if>
+            <if test="approvalOpinionClass != null  and approvalOpinionClass != ''"> and approval_opinion_class = #{approvalOpinionClass}</if>
+            <if test="approvalOpinionSubclass != null  and approvalOpinionSubclass != ''"> and approval_opinion_subclass = #{approvalOpinionSubclass}</if>
+            <if test="opinionScore != null "> and opinion_score = #{opinionScore}</if>
+            <if test="isAgainApproval != null "> and is_again_approval = #{isAgainApproval}</if>
+            <if test="opinionScoreValid != null "> and opinion_score_valid = #{opinionScoreValid}</if>
+            <if test="isAgainValid != null  and isAgainValid != ''"> and is_again_valid = #{isAgainValid}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectApprovalScoreById" parameterType="String" resultMap="ApprovalScoreResult">
+        <include refid="selectApprovalScoreVo"/>
+        where id = #{id}
+    </select>
+
+<!--    <select id="getPassBackDrop" resultMap="ApprovalScoreResult">
+        select t1.id,
+               t1.approval_opinion_code,
+               t1.approval_opinion_type,
+               t1.approval_opinion,
+               t1.create_by,
+               t1.create_time,
+               t1.update_by,
+               t1.update_time,
+               t1.remark,
+               t1.is_deleted,
+               t1.approval_opinion_class,
+               t1.approval_opinion_subclass,
+               t1.opinion_score,
+               t1.is_again_approval,
+               t1.opinion_score_valid,
+               t1.is_again_valid,
+               t1.process_type,
+               t1.business_type
+        from work_approval_score t1
+        where t1
+
+    </select>-->
+
+    <insert id="insertApprovalScore" parameterType="cn.wilmar.work.domain.ApprovalScore" useGeneratedKeys="true" keyProperty="id">
+        insert into work_approval_score
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="approvalOpinionCode != null">approval_opinion_code,</if>
+            <if test="approvalOpinionType != null">approval_opinion_type,</if>
+            <if test="approvalOpinion != null">approval_opinion,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="approvalOpinionClass != null">approval_opinion_class,</if>
+            <if test="approvalOpinionSubclass != null">approval_opinion_subclass,</if>
+            <if test="opinionScore != null">opinion_score,</if>
+            <if test="isAgainApproval != null">is_again_approval,</if>
+            <if test="opinionScoreValid != null">opinion_score_valid,</if>
+            <if test="isAgainValid != null">is_again_valid,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="approvalOpinionCode != null">#{approvalOpinionCode},</if>
+            <if test="approvalOpinionType != null">#{approvalOpinionType},</if>
+            <if test="approvalOpinion != null">#{approvalOpinion},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="approvalOpinionClass != null">#{approvalOpinionClass},</if>
+            <if test="approvalOpinionSubclass != null">#{approvalOpinionSubclass},</if>
+            <if test="opinionScore != null">#{opinionScore},</if>
+            <if test="isAgainApproval != null">#{isAgainApproval},</if>
+            <if test="opinionScoreValid != null">#{opinionScoreValid},</if>
+            <if test="isAgainValid != null">#{isAgainValid},</if>
+         </trim>
+    </insert>
+
+    <update id="updateApprovalScore" parameterType="cn.wilmar.work.domain.ApprovalScore">
+        update work_approval_score
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="approvalOpinionCode != null">approval_opinion_code = #{approvalOpinionCode},</if>
+            <if test="approvalOpinionType != null">approval_opinion_type = #{approvalOpinionType},</if>
+            <if test="approvalOpinion != null">approval_opinion = #{approvalOpinion},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="approvalOpinionClass != null">approval_opinion_class = #{approvalOpinionClass},</if>
+            <if test="approvalOpinionSubclass != null">approval_opinion_subclass = #{approvalOpinionSubclass},</if>
+            <if test="opinionScore != null">opinion_score = #{opinionScore},</if>
+            <if test="isAgainApproval != null">is_again_approval = #{isAgainApproval},</if>
+            <if test="opinionScoreValid != null">opinion_score_valid = #{opinionScoreValid},</if>
+            <if test="isAgainValid != null">is_again_valid = #{isAgainValid},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteApprovalScoreById" parameterType="String">
+        delete from work_approval_score where id = #{id}
+    </delete>
+
+    <delete id="deleteApprovalScoreByIds" parameterType="String">
+        delete from work_approval_score where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+
+</mapper>

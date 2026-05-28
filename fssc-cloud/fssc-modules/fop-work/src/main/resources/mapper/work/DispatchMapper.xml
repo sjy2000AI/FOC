@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DispatchMapper">
+    <resultMap type="java.util.HashMap" id="reslus">
+        <result property="document_type_desc"    column="document_type_desc"    />
+        <result property="applicant"    column="applicant"    />
+        <result property="applicant_desc"    column="applicant_desc"    />
+        <result property="document_type_desc"    column="document_type_desc"    />
+        <result property="document_level"    column="document_level"    />
+        <result property="urgent_reason"    column="urgent_reason"    />
+        <result property="create_time"    column="create_time"    />
+        <result property="nick_name"    column="nick_name"    />
+        <result property="user_name_dispatch"    column="user_name_dispatch"    />
+        <result property="company_code"    column="company_code"    />
+        <result property="company_desc"    column="company_desc"    />
+        <result property="document_number"    column="document_number"    />
+        <result property="push_times"    column="push_times"    />
+        <result property="business_type_desc"    column="business_type_desc"    />
+        <result property="peocess_type_desc"    column="peocess_type_desc"    />
+        <result property="cost_type_desc"    column="cost_type_desc"    />
+        <result property="submitter_desc"    column="submitter_desc"    />
+    </resultMap>
+
+    <select id="getDispatch" resultType="java.util.LinkedHashMap" resultMap="reslus">
+        select         y.id,
+        y.document_type_desc,
+        y.document_type_code,
+        y.applicant,
+        y.applicant_desc,
+        y.reason,
+        '急单' as document_level,
+        y.urgent_reason,
+        y.create_time,
+        y.user_name_dispatch,
+        y.company_code,
+        y.company_desc,
+        y.document_number,
+        y.push_times,
+        y.business_type_desc,
+        y.peocess_type_desc,
+        y.cost_type_desc,
+        y.submitter_desc,
+        ifnull(x.nick_name,'') AS user_nickname
+        from (
+        select
+        b.id,
+        a.document_type_desc,
+        a.document_type_code,
+        b.applicant,
+        b.applicant_desc,
+        b.reason,
+        '急单' as document_level,
+        b.urgent_reason,
+        b.create_time,
+        b.user_name_dispatch,
+        b.company_code,
+        b.company_desc,
+        b.document_number,
+        b.push_times,
+        b.business_type_desc,
+        b.peocess_type_desc,
+        b.cost_type_desc,
+        b.submitter_desc
+        from
+        (select distinct
+        n.id,
+        n.document_type_code,
+        n.document_level,
+        n.applicant,
+        n.applicant_desc,
+        n.reason,
+        n.company_code,
+        n.company_desc,
+        n.document_number,
+        n.push_times,
+        n.business_type_desc,
+        n.peocess_type_desc,
+        n.cost_type_desc,
+        n.submitter_desc,
+        m.urgent_reason,
+        ifnull(m.create_time,n.create_time)as create_time,
+        ifnull(m.create_by,'') as user_name_dispatch
+        from
+        work_epmpending as n
+        left JOIN work_epmpending_dispatch AS M on n.id = M.epmpending_id
+        where ifnull(n.document_level,0) > 0 and ifnull(m.is_urgent,0) > 0
+        <if test="dispatchVo.documentNumber !=null and dispatchVo.documentNumber !='null' and dispatchVo.documentNumber !='' ">
+            AND ifnull(n.document_number,'') LIKE CONCAT('%', LOWER(#{dispatchVo.documentNumber}), '%')
+        </if>
+        ) as b
+        left join work_documen_mdata as a
+        on ifnull(a.document_type_code,'-') = ifnull(b.document_type_code,'')
+        ) as y
+        LEFT JOIN `${fopSystemSchema}`.sys_user AS x
+        ON y.user_name_dispatch = ifnull(x.user_code,'-')
+        <where>
+            <if test="
+        dispatchVo.startDate !=null and dispatchVo.startDate !='null'and dispatchVo.startDate !=''
+        and dispatchVo.endDate !=null and dispatchVo.endDate !='null'and dispatchVo.endDate !=''
+        ">
+                y.create_time >= CONCAT(#{dispatchVo.startDate}, ' 00:00:00')
+                and y.create_time &lt;= CONCAT(#{dispatchVo.endDate}, ' 23:59:59')
+            </if>
+            <if test="dispatchVo.companyCode !=null and dispatchVo.companyCode !='null'and dispatchVo.companyCode !=''">
+                AND  ifnull(y.company_code,'') LIKE CONCAT('%', LOWER(#{dispatchVo.companyCode}), '%')
+            </if>
+            <if test="dispatchVo.peocessTypeDesc !=null and dispatchVo.peocessTypeDesc !='null' and dispatchVo.peocessTypeDesc !='' ">
+                AND ifnull(y.peocess_type_desc,'') LIKE CONCAT('%', LOWER(#{dispatchVo.peocessTypeDesc}), '%')
+            </if>
+            <if test="dispatchVo.documentTypeDesc !=null and dispatchVo.documentTypeDesc !='null' and dispatchVo.documentTypeDesc !=''">
+                AND   ifnull(y.document_type_desc,'') LIKE CONCAT('%', LOWER(#{dispatchVo.documentTypeDesc}), '%')
+            </if>
+            <if test="dispatchVo.businessTypeDesc !=null and dispatchVo.businessTypeDesc !='null' and dispatchVo.businessTypeDesc !=''">
+                AND  ifnull(y.business_type_desc,'')  LIKE CONCAT('%', LOWER(#{dispatchVo.businessTypeDesc}), '%')
+            </if>
+            <if test="dispatchVo.costTypeDesc !=null and dispatchVo.costTypeDesc !='null' and dispatchVo.costTypeDesc !=''">
+                AND  ifnull(y.cost_type_desc,'')  LIKE CONCAT('%', LOWER(#{dispatchVo.costTypeDesc}), '%')
+            </if>
+            <if test="dispatchVo.userCode !=null and dispatchVo.userCode !='null' and dispatchVo.userCode !=''">
+                AND ifnull(y.applicant_desc,'') LIKE CONCAT('%', LOWER(#{dispatchVo.userCode}), '%')
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormContractDeductDetailMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormContractDeductDetail">
+            <id property="id" column="id" />
+            <result property="businessId" column="business_id" />
+            <result property="processId" column="process_id" />
+            <result property="itemId" column="item_id" />
+            <result property="vkorg" column="vkorg" />
+            <result property="kunnr" column="kunnr" />
+            <result property="contractId" column="contract_id" />
+            <result property="contractTermsId" column="contract_terms_id" />
+            <result property="contractTermsSubId" column="contract_terms_sub_id" />
+            <result property="orderId" column="order_id" />
+            <result property="amount" column="amount" />
+            <result property="deduction" column="deduction" />
+            <result property="status" column="status" />
+            <result property="kdgrp" column="kdgrp" />
+            <result property="ktext" column="ktext" />
+            <result property="deductionRange" column="deduction_range" />
+            <result property="belnr" column="belnr" />
+            <result property="buzei" column="buzei" />
+            <result property="gjahr" column="gjahr" />
+            <result property="eaNo" column="ea_no" />
+            <result property="eaItemNo" column="ea_item_no" />
+            <result property="eaDate" column="ea_date" />
+            <result property="eaType" column="ea_type" />
+            <result property="eaAmount" column="ea_amount" />
+            <result property="ccpProcType" column="ccp_proc_type" />
+            <result property="costName" column="cost_name" />
+            <result property="eaOrderNo" column="ea_order_no" />
+            <result property="eaCreateAt" column="ea_create_at" />
+            <result property="eaLastModifyAt" column="ea_last_modify_at" />
+            <result property="eaPayType" column="ea_pay_type" />
+            <result property="valid" column="valid" />
+            <result property="uploadBy" column="upload_by" />
+            <result property="uploadAt" column="upload_at" />
+            <result property="chargesDateFrom" column="charges_date_from" />
+            <result property="chargesDateTo" column="charges_date_to" />
+            <result property="occupyMonth" column="occupy_month" />
+            <result property="calcuSection" column="calcu_section" />
+            <result property="rebateNeedConfirm" column="rebate_need_confirm"/>
+            <result property="contractDeductibleAmount" column="contract_deductible_amount"/>
+            <result property="achievementRate" column="achievement_rate"/>
+            <result property="createBy" column="create_by" />
+            <result property="createTime" column="create_time" />
+            <result property="updateBy" column="update_by" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,process_id,item_id,vkorg,kunnr,
+        contract_id,contract_terms_id,contract_terms_sub_id,order_id,amount,
+        deduction,status,kdgrp,ktext,deduction_range,
+        belnr,buzei,gjahr,ea_no,ea_item_no,
+        ea_date,ea_type,ea_amount,ccp_proc_type,cost_name,
+        ea_order_no,ea_create_at,ea_last_modify_at,ea_pay_type,valid,
+        upload_by,upload_at,charges_date_from,charges_date_to,occupy_month,
+        calcu_section,rebate_need_confirm,contract_deductible_amount,achievement_rate,
+        create_by,create_time,update_by,update_time
+    </sql>
+    <select id="getContractDeductionRecordList" resultType="cn.wilmar.acrc.domain.dto.ContractDeductionDto">
+        select temp.sales_org, CONCAT(temp.kdgrp, '-', temp.ktext) as sys, temp.contract_terms_id, temp.contract_terms_sub_id, temp.order_id,
+               temp.rebate_need_confirm, temp.achievement_rate, temp.contract_deductible_amount, temp.deduction_amount
+        from (
+        select t.id, t.vkorg as sales_org, t.kdgrp, t.ktext, t.contract_terms_id, t.contract_terms_sub_id, t.order_id,
+        t.rebate_need_confirm, t.achievement_rate, t.contract_deductible_amount,
+        SUM(t.deduction) OVER (PARTITION BY t.contract_terms_sub_id, t.contract_terms_id, t.order_id) AS deduction_amount,
+        ROW_NUMBER() OVER (PARTITION BY t.contract_terms_sub_id, t.contract_terms_id, t.order_id ORDER BY id DESC) AS rn
+        from acrc_form_contract_deduct_detail t
+        where t.status != '3'
+        <if test="filter != null and !filter.isEmpty()">
+            AND (
+            <foreach collection="filter" item="item" separator=" OR ">
+                (t.contract_terms_id = #{item.contractTermsId}
+                AND t.contract_terms_sub_id = #{item.contractTermsSubId}
+                AND t.order_id = #{item.orderId})
+            </foreach>
+            )
+        </if>
+        ) temp where temp.rn = 1
+    </select>
+</mapper>

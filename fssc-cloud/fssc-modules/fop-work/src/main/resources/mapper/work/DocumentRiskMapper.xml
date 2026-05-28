@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentRiskMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumentRisk" id="DocumentRiskResult">
+        <result property="id"    column="id"    />
+        <result property="flowtype"    column="flowtype"    />
+        <result property="businesstype"    column="businesstype"    />
+        <result property="costClass"    column="cost_class"    />
+        <result property="documentRisk"    column="document_risk"    />
+        <result property="describeRisk"    column="describe_risk"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectDocumentRiskVo">
+        select id, flowtype, businesstype, cost_class, document_risk, describe_risk, create_by, create_time, update_by, update_time, remark, is_deleted from work_document_risk
+    </sql>
+
+    <select id="selectDocumentRiskList" parameterType="cn.wilmar.work.domain.DocumentRisk" resultMap="DocumentRiskResult">
+        <include refid="selectDocumentRiskVo"/>
+        <where>  
+            <if test="flowtype != null  and flowtype != ''"> and flowtype like concat('%', #{flowtype}, '%')</if>
+            <if test="businesstype != null  and businesstype != ''"> and businesstype like concat('%', #{businesstype}, '%')</if>
+            <if test="costClass != null  and costClass != ''"> and cost_class like concat('%', #{costClass}, '%')</if>
+            <if test="documentRisk != null  and documentRisk != ''"> and document_risk = #{documentRisk}</if>
+            <if test="describeRisk != null  and describeRisk != ''"> and describe_risk = #{describeRisk}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectDocumentRiskById" parameterType="String" resultMap="DocumentRiskResult">
+        <include refid="selectDocumentRiskVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertDocumentRisk" parameterType="cn.wilmar.work.domain.DocumentRisk" useGeneratedKeys="true" keyProperty="id">
+        insert into work_document_risk
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="flowtype != null and flowtype != ''">flowtype,</if>
+            <if test="businesstype != null and businesstype != ''">businesstype,</if>
+            <if test="costClass != null and costClass != ''">cost_class,</if>
+            <if test="documentRisk != null and documentRisk != ''">document_risk,</if>
+            <if test="describeRisk != null and describeRisk != ''">describe_risk,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="flowtype != null and flowtype != ''">#{flowtype},</if>
+            <if test="businesstype != null and businesstype != ''">#{businesstype},</if>
+            <if test="costClass != null and costClass != ''">#{costClass},</if>
+            <if test="documentRisk != null and documentRisk != ''">#{documentRisk},</if>
+            <if test="describeRisk != null and describeRisk != ''">#{describeRisk},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumentRisk" parameterType="cn.wilmar.work.domain.DocumentRisk">
+        update work_document_risk
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="flowtype != null and flowtype != ''">flowtype = #{flowtype},</if>
+            <if test="businesstype != null and businesstype != ''">businesstype = #{businesstype},</if>
+            <if test="costClass != null and costClass != ''">cost_class = #{costClass},</if>
+            <if test="documentRisk != null and documentRisk != ''">document_risk = #{documentRisk},</if>
+            <if test="describeRisk != null and describeRisk != ''">describe_risk = #{describeRisk},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumentRiskById" parameterType="String">
+        delete from work_document_risk where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumentRiskByIds" parameterType="String">
+        delete from work_document_risk where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

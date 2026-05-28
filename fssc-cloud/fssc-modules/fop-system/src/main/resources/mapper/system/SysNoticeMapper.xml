@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.SysNoticeMapper">
+
+    <resultMap type="cn.wilmar.system.domain.SysNotice" id="SysNoticeResult">
+        <result property="noticeId"       column="notice_id"       />
+        <result property="noticeTitle"    column="notice_title"    />
+        <result property="noticeType"     column="notice_type"     />
+        <result property="noticeContent"  column="notice_content"  />
+        <result property="status"         column="status"          />
+        <result property="dept"         column="dept"          />
+        <result property="team"         column="team"          />
+        <result property="deptId"         column="dept_id"          />
+        <result property="createBy"       column="create_by"       />
+        <result property="username"       column="user_name"       />
+        <result property="createTime"     column="create_time"     />
+        <result property="updateBy"       column="update_by"       />
+        <result property="updateTime"     column="update_time"     />
+        <result property="remark"         column="remark"          />
+        <result property="top"         column="top"          />
+        <result property="topStatus"         column="top_status"          />
+        <result property="topTime"         column="top_time"          />
+        <result property="topEnd"         column="top_end"          />
+        <result property="userCode"         column="user_code"          />
+        <result property="noticeState"         column="notice_state"          />
+        <result property="remindType"         column="remind_type"          />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="number"    column="number"    />
+    </resultMap>
+
+    <sql id="selectNoticeVo">
+        select notice_id, notice_state,user_code,user_name,
+               notice_title, notice_type, cast(notice_content as char) as notice_content,
+               status, company,dept ,team, tag, dept_id ,create_by, create_time, update_by, update_time, remark ,is_deleted ,
+               top ,top_status ,top_time ,top_end,number,remind_type
+        from sys_notice
+    </sql>
+
+    <select id="selectNoticeById" parameterType="Long" resultMap="SysNoticeResult">
+        <include refid="selectNoticeVo"/>
+        where notice_id = #{noticeId}
+    </select>
+
+    <select id="selectNoticeListByDept" resultType="cn.wilmar.system.domain.SysNotice" resultMap="SysNoticeResult">
+        <include refid="selectNoticeVo"/>
+        where ((tag = 'j' or company= #{company} or dept = #{dept} or team = #{team} ) and notice_type != '3'and notice_type != '4' and status = '0' and is_deleted='0') or (create_by = #{createBy} and notice_type!= '3' and notice_type!= '4' and is_deleted='0')
+        <if test="noticeTitle != null and noticeTitle != ''">
+            AND notice_title like concat('%', #{noticeTitle}, '%')
+        </if>
+        <if test="noticeType != null and noticeType != ''">
+            AND notice_type = #{noticeType}
+        </if>
+        <if test="createBy != null and createBy != ''">
+            AND create_by like concat('%', #{createBy}, '%')
+        </if>
+        <if test="beginCreateTime != null "> and create_time &gt;= #{beginCreateTime}</if>
+        <if test="endCreateTime != null "> and create_time &lt;= #{endCreateTime}</if>
+        <if test="beginTop != null "> and top_time &gt;= #{beginTop}</if>
+        <if test="endTop != null "> and top_end &lt;= #{endTop}</if>
+        <if test="status != null and status != ''">
+            AND status = #{status}
+        </if>
+        <if test="createTimeSort != null  and createTimeSort != '' and createTimeSort == 'desc'">
+            order by  top_status asc,create_time desc
+        </if>
+        <if test="createTimeSort != null  and createTimeSort != '' and createTimeSort == 'asc'">
+            order by  top_status asc,create_time asc
+        </if>
+    </select>
+
+    <select id="selectNoticeListByPage" resultType="cn.wilmar.system.domain.SysNotice" resultMap="SysNoticeResult">
+        <include refid="selectNoticeVo"/>
+        where (tag = 'j' or company= #{company} or dept = #{dept} or team = #{team} ) and notice_type != '3'and notice_type != '4' and status = '0' and is_deleted='0'
+        <if test="noticeTitle != null and noticeTitle != ''">
+            AND notice_title like concat('%', #{noticeTitle}, '%')
+        </if>
+        <if test="noticeType != null and noticeType != ''">
+            AND notice_type = #{noticeType}
+        </if>
+        <if test="beginCreateTime != null "> and create_time &gt;= #{beginCreateTime}</if>
+        <if test="endCreateTime != null "> and create_time &lt;= #{endCreateTime}</if>
+        <if test="beginTop != null "> and top_time &gt;= #{beginTop}</if>
+        <if test="endTop != null "> and top_end &lt;= #{endTop}</if>
+        <if test="status != null and status != ''">
+            AND status = #{status}
+        </if>
+        <if test="createTimeSort != null  and createTimeSort != '' and createTimeSort == 'desc'">
+            order by  top_status asc,create_time desc
+        </if>
+        <if test="createTimeSort != null  and createTimeSort != '' and createTimeSort == 'asc'">
+            order by  top_status asc,create_time asc
+        </if>
+    </select>
+
+    <select id="selectNoticeList" parameterType="cn.wilmar.system.domain.SysNotice" resultMap="SysNoticeResult">
+        <include refid="selectNoticeVo"/>
+        <where>
+            and notice_type != '3'and notice_type != '4' and is_deleted = '0'
+            <if test="noticeTitle != null and noticeTitle != ''">
+                AND notice_title like concat('%', #{noticeTitle}, '%')
+            </if>
+            <if test="noticeType != null and noticeType != ''">
+                AND notice_type = #{noticeType}
+            </if>
+            <if test="createBy != null and createBy != ''">
+                AND create_by like concat('%', #{createBy}, '%')
+            </if>
+            <if test="beginCreateTime != null "> and create_time &gt;= #{beginCreateTime}</if>
+            <if test="endCreateTime != null"> and create_time &lt;= #{endCreateTime}</if>
+            <if test="beginTop != null "> and top_time &gt;= #{beginTop}</if>
+            <if test="endTop != null "> and top_end &lt;= #{endTop}</if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+            <if test="createTimeSort != null  and createTimeSort != '' and createTimeSort == 'desc'">
+                order by  create_time desc
+            </if>
+            <if test="createTimeSort != null  and createTimeSort != '' and createTimeSort == 'asc'">
+                order by  create_time asc
+            </if>
+        </where>
+    </select>
+
+    <select id="selectNoticeListAll" parameterType="cn.wilmar.system.domain.SysNotice" resultMap="SysNoticeResult">
+        <include refid="selectNoticeVo"/>
+        where is_deleted='0' and (notice_type = '3'or notice_type = '4') and notice_title != '培训变更'
+        <if test="noticeTitle != null and noticeTitle != ''">
+            AND notice_title like concat('%', #{noticeTitle}, '%')
+        </if>
+        <if test="noticeType != null and noticeType != ''">
+            AND notice_type = #{noticeType}
+        </if>
+        <if test="createBy != null and createBy != ''">
+            AND create_by like concat('%', #{createBy}, '%')
+        </if>
+        <if test="createTimeSort != null  and createTimeSort != '' and createTimeSort == 'desc'">
+            order by  create_time desc
+        </if>
+        <if test="createTimeSort != null  and createTimeSort != '' and createTimeSort == 'asc'">
+            order by  create_time asc
+        </if>
+    </select>
+
+    <select id="selectNoticeListByUser" resultType="cn.wilmar.system.domain.SysNotice" resultMap="SysNoticeResult">
+        <include refid="selectNoticeVo"/>
+        where (notice_type = '3' or notice_type = '4') and user_code = #{userCode} and is_deleted='0' and notice_title != '培训变更'
+        <if test="noticeTitle != null and noticeTitle != ''">
+            AND notice_title like concat('%', #{noticeTitle}, '%')
+        </if>
+        <if test="noticeType != null and noticeType != ''">
+            AND notice_type = #{noticeType}
+        </if>
+        <if test="createBy != null and createBy != ''">
+            AND create_by like concat('%', #{createBy}, '%')
+        </if>
+    </select>
+
+    <select id="getUserCode" resultType="java.lang.String">
+        select user_code from sys_user where user_id = #{userId}
+    </select>
+
+    <select id="getFileDatas" resultType="cn.wilmar.system.domain.SysNoticeInfo">
+        select * from sys_notice_info where notice_id = #{noticeId1}
+    </select>
+
+    <select id="selectAll" resultType="cn.wilmar.system.domain.SysNotice" resultMap="SysNoticeResult">
+        select * from sys_notice
+    </select>
+
+    <select id="sendAlls">
+        update sys_notice set status = '0' where notice_id = #{noticeId}
+    </select>
+
+    <select id="getNums" resultType="java.lang.String">
+        select count(*) as nums from sys_notice_info where notice_id = #{noticeId}
+    </select>
+
+    <insert id="insertNotice" keyProperty="noticeId" parameterType="cn.wilmar.system.domain.SysNotice" useGeneratedKeys="true">
+        insert into sys_notice (
+        <if test="noticeTitle != null and noticeTitle != '' ">notice_title, </if>
+        <if test="noticeType != null and noticeType != '' ">notice_type, </if>
+        <if test="noticeContent != null and noticeContent != '' ">notice_content, </if>
+        <if test="status != null and status != '' ">status, </if>
+        <if test="company != null and company != '' ">company, </if>
+        <if test="dept != null and dept != '' ">dept, </if>
+        <if test="team != null and team != '' ">team, </if>
+        <if test="tag != null and tag != '' ">tag, </if>
+        <if test="deptId != null and deptId != '' ">dept_id, </if>
+        <if test="remark != null and remark != ''">remark,</if>
+        <if test="userCode != null and userCode != ''">user_code,</if>
+        <if test="noticeState != null and noticeState != ''">notice_state,</if>
+        <if test="remindType != null and remindType != ''">remind_type,</if>
+        <if test="createBy != null and createBy != ''">create_by,</if>
+        <if test="username != null and username != ''">user_name,</if>
+        <if test="top != null and top != ''">top,</if>
+        <if test="topStatus != null and topStatus != ''">top_status,</if>
+        <if test="topTime != null">top_time,</if>
+        <if test="topEnd != null">top_end,</if>
+        <if test="number != null">number,</if>
+        create_time
+        )values(
+        <if test="noticeTitle != null and noticeTitle != ''">#{noticeTitle}, </if>
+        <if test="noticeType != null and noticeType != ''">#{noticeType}, </if>
+        <if test="noticeContent != null and noticeContent != ''">#{noticeContent}, </if>
+        <if test="status != null and status != ''">#{status}, </if>
+        <if test="company != null and company != ''">#{company}, </if>
+        <if test="dept != null and dept != ''">#{dept}, </if>
+        <if test="team != null and team != ''">#{team}, </if>
+        <if test="tag != null and tag != ''">#{tag}, </if>
+        <if test="deptId != null and deptId != ''">#{deptId}, </if>
+        <if test="remark != null and remark != ''">#{remark},</if>
+        <if test="userCode != null and userCode != ''">#{userCode},</if>
+        <if test="noticeState != null and noticeState != ''">#{noticeState},</if>
+        <if test="remindType != null and remindType != ''">#{remindType},</if>
+        <if test="createBy != null and createBy != ''">#{createBy},</if>
+        <if test="username != null and username != ''">#{username},</if>
+        <if test="top != null and top != ''">#{top},</if>
+        <if test="topStatus != null and topStatus != ''">#{topStatus},</if>
+        <if test="topTime != null">#{topTime},</if>
+        <if test="topEnd != null">#{topEnd},</if>
+        <if test="number != null">#{number},</if>
+        sysdate()
+        )
+    </insert>
+
+    <update id="updateNotice" parameterType="cn.wilmar.system.domain.SysNotice">
+        update sys_notice
+        <set>
+            <if test="userCode != null and userCode != ''">user_code = #{userCode}, </if>
+            <if test="noticeState != null and noticeState != ''">notice_state = #{noticeState}, </if>
+            <if test="noticeTitle != null and noticeTitle != ''">notice_title = #{noticeTitle}, </if>
+            <if test="noticeType != null and noticeType != ''">notice_type = #{noticeType}, </if>
+            <if test="noticeContent != null">notice_content = #{noticeContent}, </if>
+            <if test="status != null and status != ''">status = #{status}, </if>
+            <if test="company != null and company != ''">company = #{company}, </if>
+            <if test="dept != null and dept != ''">dept = #{dept}, </if>
+            <if test="team != null and team != ''">team = #{team}, </if>
+            <if test="tag != null and tag != ''">tag = #{tag}, </if>
+            <if test="top != null and top != ''">top = #{top}, </if>
+            <if test="topStatus != null and topStatus != ''">top_status = #{topStatus}, </if>
+            <if test="topTime != null">top_time = #{topTime}, </if>
+            <if test="topEnd != null">top_end = #{topEnd}, </if>
+            <if test="deptId != null and deptId != ''">dept_id = #{deptId}, </if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where notice_id = #{noticeId}
+    </update>
+
+    <delete id="deleteNoticeById" parameterType="Long">
+        update sys_notice set is_deleted = '1' where notice_id = #{noticeId}
+    </delete>
+
+    <delete id="deleteNoticeByIds" parameterType="Long">
+        update sys_notice set is_deleted = '1' where notice_id in
+        <foreach item="noticeId" collection="noticeIds" open="(" separator="," close=")">
+            #{noticeId}
+        </foreach>
+    </delete>
+
+
+    <update id="updateNoticed" parameterType="cn.wilmar.system.domain.SysNotice">
+        update sys_notice
+        <set>
+            <if test="noticeState != null and noticeState != ''">notice_state = #{noticeState}, </if>
+            update_time = sysdate()
+        </set>
+        where notice_id = #{noticeId} and (notice_type = '3' or notice_type = '4')and user_code = #{createBy}
+    </update>
+
+    <update id="updateTop">
+        update sys_notice
+        set top_status = #{topStatus} where notice_id = #{noticeId}
+    </update>
+
+    <insert id="addFile">
+        insert into sys_notice_info(
+            notice_id,
+            url,
+            create_time,
+            create_by
+        )values(
+                   #{noticeId},
+                   #{url},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+
+    <delete id="delFile">
+        delete from sys_notice_info where id = #{id}
+    </delete>
+
+    <delete id="del">
+        delete from sys_notice_info where notice_id = #{noticeId}
+    </delete>
+
+</mapper>

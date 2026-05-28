@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.FlawpendingInfoMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.FlawpendingInfo" id="FlawpendingInfoResult">
+        <result property="id"    column="id"    />
+        <result property="processNumber"    column="process_number"    />
+        <result property="businessType"    column="business_type"    />
+        <result property="documentType"    column="document_type"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="approveTime"    column="approve_time"    />
+        <result property="loopIssueMajorType"    column="loop_issue_major_type"    />
+        <result property="loopIssueMidType"    column="loop_issue_mid_type"    />
+        <result property="loopIssueMinorType"    column="loop_issue_minor_type"    />
+        <result property="loopReason"    column="loop_reason"    />
+        <result property="cheakPoint"    column="cheak_point"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectFlawpendingInfoVo">
+        select id, process_number, business_type, document_type, owner_id, approve_time, loop_issue_major_type, loop_issue_mid_type, loop_issue_minor_type, loop_reason, cheak_point, create_by, create_time, update_by, update_time, remark, version, is_deleted from work_flawpending_info
+    </sql>
+
+    <select id="selectFlawpendingInfoList" parameterType="cn.wilmar.work.domain.FlawpendingInfo" resultMap="FlawpendingInfoResult">
+        <include refid="selectFlawpendingInfoVo"/>
+        <where>  
+            <if test="processNumber != null  and processNumber != ''"> and process_number = #{processNumber}</if>
+            <if test="documentType != null  and documentType != ''"> and document_type = #{documentType}</if>
+             <if test="businessType != null  and businessType != ''"> and business_type = #{businessType}</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="approveTime != null "> and approve_time = #{approveTime}</if>
+            <if test="loopIssueMajorType != null  and loopIssueMajorType != ''"> and loop_issue_major_type = #{loopIssueMajorType}</if>
+            <if test="loopIssueMidType != null  and loopIssueMidType != ''"> and loop_issue_mid_type = #{loopIssueMidType}</if>
+            <if test="loopIssueMinorType != null  and loopIssueMinorType != ''"> and loop_issue_minor_type = #{loopIssueMinorType}</if>
+            <if test="loopReason != null  and loopReason != ''"> and loop_reason = #{loopReason}</if>
+            <if test="cheakPoint != null  and cheakPoint != ''"> and cheak_point = #{cheakPoint}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectFlawpendingInfoById" parameterType="String" resultMap="FlawpendingInfoResult">
+        <include refid="selectFlawpendingInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getHighFrequencyFlawsTop10" parameterType="map" resultType="map">
+        SELECT  loop_issue_major_type AS loopIssueMajorType,
+                document_type AS documentType,
+                business_type AS businessType,
+                COUNT(*) AS count
+        FROM work_flawpending_info
+        <where>
+            <if test="startDate != null and startDate != ''">
+                AND approve_time >= CONCAT(#{startDate}, ' 00:00:00')
+            </if>
+            <if test="endDate != null and endDate != ''">
+                <![CDATA[ AND approve_time <= CONCAT(#{endDate}, ' 23:59:59') ]]>
+            </if>
+            <if test="true"> AND is_deleted = 0</if>
+        </where>
+        GROUP BY loop_issue_major_type, document_type, business_type
+        ORDER BY count DESC
+        LIMIT 10
+    </select>
+
+    <insert id="insertFlawpendingInfo" parameterType="cn.wilmar.work.domain.FlawpendingInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into work_flawpending_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="processNumber != null">process_number,</if>
+            <if test="documentType != null">document_type,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="approveTime != null">approve_time,</if>
+            <if test="loopIssueMajorType != null">loop_issue_major_type,</if>
+            <if test="loopIssueMidType != null">loop_issue_mid_type,</if>
+            <if test="loopIssueMinorType != null">loop_issue_minor_type,</if>
+            <if test="loopReason != null">loop_reason,</if>
+            <if test="cheakPoint != null">cheak_point,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="processNumber != null">#{processNumber},</if>
+            <if test="documentType != null">#{documentType},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="approveTime != null">#{approveTime},</if>
+            <if test="loopIssueMajorType != null">#{loopIssueMajorType},</if>
+            <if test="loopIssueMidType != null">#{loopIssueMidType},</if>
+            <if test="loopIssueMinorType != null">#{loopIssueMinorType},</if>
+            <if test="loopReason != null">#{loopReason},</if>
+            <if test="cheakPoint != null">#{cheakPoint},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFlawpendingInfo" parameterType="cn.wilmar.work.domain.FlawpendingInfo">
+        update work_flawpending_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="processNumber != null">process_number = #{processNumber},</if>
+            <if test="documentType != null">document_type = #{documentType},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="approveTime != null">approve_time = #{approveTime},</if>
+            <if test="loopIssueMajorType != null">loop_issue_major_type = #{loopIssueMajorType},</if>
+            <if test="loopIssueMidType != null">loop_issue_mid_type = #{loopIssueMidType},</if>
+            <if test="loopIssueMinorType != null">loop_issue_minor_type = #{loopIssueMinorType},</if>
+            <if test="loopReason != null">loop_reason = #{loopReason},</if>
+            <if test="cheakPoint != null">cheak_point = #{cheakPoint},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFlawpendingInfoById" parameterType="String">
+        delete from work_flawpending_info where id = #{id}
+    </delete>
+
+    <delete id="deleteFlawpendingInfoByIds" parameterType="String">
+        delete from work_flawpending_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="getMyHighFrequencyFlaws" parameterType="map" resultType="map">
+        SELECT  loop_issue_major_type AS loopIssueMajorType,
+        document_type AS documentType,
+        business_type AS businessType,
+        COUNT(*) AS count
+        FROM work_flawpending_info
+        <where>
+            <if test="ownerId != null and ownerId != ''">
+                AND owner_id = #{ownerId}
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND approve_time >= CONCAT(#{startDate}, ' 00:00:00')
+            </if>
+            <if test="endDate != null and endDate != ''">
+                <![CDATA[ AND approve_time <= CONCAT(#{endDate}, ' 23:59:59') ]]>
+            </if>
+            <if test="true">AND is_deleted = '0'</if>
+        </where>
+        GROUP BY loop_issue_major_type, document_type, business_type
+        ORDER BY count DESC
+        LIMIT 5
+    </select>
+    <select id="selectFlawpendingInfoByConditions" parameterType="map" resultMap="FlawpendingInfoResult">
+        SELECT *
+        FROM work_flawpending_info
+        <where>
+            <if test="loopIssueMajorType != null and loopIssueMajorType != ''">
+                AND loop_issue_major_type = #{loopIssueMajorType}
+            </if>
+            <if test="documentType != null and documentType != ''">
+                AND document_type = #{documentType}
+            </if>
+            <if test="chart2BusinessTypes != null and chart2BusinessTypes.size() > 0">
+                AND business_type IN
+                <foreach collection="chart2BusinessTypes" item="businessType" open="(" separator="," close=")">
+                    #{businessType}
+                </foreach>
+            </if>
+            <if test="true">AND is_deleted = '0'</if>
+        </where>
+    </select>
+</mapper>

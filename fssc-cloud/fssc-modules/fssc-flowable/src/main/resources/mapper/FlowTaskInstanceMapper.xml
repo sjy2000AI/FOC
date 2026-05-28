@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.flowable.mapper.FlowTaskInstanceMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.flowable.domain.FlowTaskInstance">
+        <id property="taskId" column="task_id" jdbcType="VARCHAR"/>
+        <result property="flowInstanceId" column="flow_instance_id" jdbcType="VARCHAR"/>
+        <result property="taskNodeId" column="task_node_id" jdbcType="VARCHAR"/>
+        <result property="taskNodeName" column="task_node_name" jdbcType="VARCHAR"/>
+        <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
+        <result property="createdByTxt" column="created_by_txt" jdbcType="VARCHAR"/>
+        <result property="createdAt" column="created_at" jdbcType="TIMESTAMP"/>
+        <result property="completedBy" column="completed_by" jdbcType="VARCHAR"/>
+        <result property="completedByTxt" column="completed_by_txt" jdbcType="VARCHAR"/>
+        <result property="completedAt" column="completed_at" jdbcType="TIMESTAMP"/>
+        <result property="agentBy" column="agent_by" jdbcType="VARCHAR"/>
+        <result property="agentByTxt" column="agent_by_txt" jdbcType="VARCHAR"/>
+        <result property="submitRound" column="submit_round" jdbcType="TINYINT"/>
+        <result property="action" column="action" jdbcType="VARCHAR"/>
+        <result property="approveResult" column="approve_result" jdbcType="VARCHAR"/>
+        <result property="approveComments" column="approve_comments" jdbcType="VARCHAR"/>
+        <result property="approveFrom" column="approve_from" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <resultMap id="flowQueryResultMap" type="cn.wilmar.flowable.domain.dto.FlowFinishDto">
+        <id property="flowInstanceId" column="flow_instance_id" jdbcType="VARCHAR"/>
+        <result property="flowDisplayName" column="flow_display_name" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+        <result property="submitRound" column="submit_round" jdbcType="TINYINT"/>
+        <result property="status" column="status" jdbcType="VARCHAR"/>
+        <result property="formId" column="form_id" jdbcType="INTEGER"/>
+        <result property="formCode" column="form_code" jdbcType="VARCHAR"/>
+        <result property="formName" column="form_name" jdbcType="VARCHAR"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="businessType" column="business_type" jdbcType="VARCHAR"/>
+        <result property="businessTypeTxt" column="business_type_txt" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createByTxt" column="create_by_txt" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="applicant" column="applicant" jdbcType="VARCHAR"/>
+        <result property="applicantTxt" column="applicant_txt" jdbcType="VARCHAR"/>
+        <result property="completedTime" column="completed_time" jdbcType="TIMESTAMP"/>
+        <result property="canceledTime" column="canceled_time" jdbcType="TIMESTAMP"/>
+        <result property="taskCreatedAt" column="task_created_at" jdbcType="TIMESTAMP"/>
+        <result property="taskCompletedAt" column="task_completed_at" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="flowFinishVo">
+        select f.flow_instance_id,
+               f.flow_display_name,
+               f.bukrs,
+               f.status,
+               f.form_id,
+               f.form_code,
+               f.form_name,
+               f.business_id,
+               f.business_type,
+               f.business_type_txt,
+               f.create_by,
+               f.create_by_txt,
+               f.create_time,
+               f.applicant,
+               f.applicant_txt,
+               t.task_node_id   as node_id,
+               t.task_node_name   as node_name,
+               t.created_at   as task_created_at,
+               t.completed_at as task_completed_at
+        from flow_instance f
+                 join flow_task_instance t on f.flow_instance_id = t.flow_instance_id
+                 join sys_form form on f.form_id = form.form_id
+    </sql>
+
+    <select id="selectFinishList" parameterType="cn.wilmar.flowable.domain.vo.FlowQueryVo"
+            resultMap="flowQueryResultMap">
+        <include refid="flowFinishVo"/>
+        where 1=1
+        <if test="taskCompleteBy != null and taskCompleteBy != ''">
+            and t.completed_by = #{taskCompleteBy}
+        </if>
+        <if test="taskCreateBy != null">
+            and t.created_by = #{taskCreateBy}
+        </if>
+        <if test="taskCompleteTimeFrom != null">
+            and t.completed_at >= #{taskCompleteTimeFrom}
+        </if>
+        <if test="taskCompleteTimeTo != null">
+            and t.completed_at &lt;= #{taskCompleteTimeTo}
+        </if>
+        <if test="taskCreatTimeFrom != null">
+            and t.created_at >= #{taskCreatTimeFrom}
+        </if>
+        <if test="taskCreatTimeTo != null">
+            and t.created_at &lt;= #{taskCreatTimeTo}
+        </if>
+        <if test="bukrs != null and bukrs != ''">
+            and f.bukrs = #{bukrs}
+        </if>
+        <if test="businessId != null and businessId != ''">
+            and f.business_id = #{businessId}
+        </if>
+        <if test="applicant != null and applicant != ''">
+            and f.applicant = #{applicant}
+        </if>
+        <if test="status != null and status != ''">
+            and f.status = #{status}
+        </if>
+        <if test="submitor != null and submitor != ''">
+            and f.create_by = #{submitor}
+        </if>
+        <if test="workflowCreateTimeFrom != null">
+            and f.create_time >= #{workflowCreateTimeFrom}
+        </if>
+        <if test="workflowCreateTimeTo != null">
+            and f.create_time &lt;= #{workflowCreateTimeTo}
+        </if>
+        <if test="formCode != null and formCode != ''">
+            and f.form_code = #{formCode}
+        </if>
+        <if test="businessType != null and businessType != ''">
+            and f.business_type = #{businessType}
+        </if>
+        <if test="flowDisplayName != null and flowDisplayName != ''">
+            and f.flow_display_name like concat('%', #{flowDisplayName}, '%')
+        </if>
+        order by t.completed_at desc
+    </select>
+
+    <select id="selectMobileFinishList" parameterType="cn.wilmar.flowable.domain.vo.MobileFilterVo"
+            resultMap="flowQueryResultMap">
+        <include refid="flowFinishVo"/> where t.completed_by = #{taskCompleteBy}
+        <if test="searchValue != null and searchValue != ''">
+            and INSTR(CONCAT_WS("-", f.applicant_txt, f.business_id, f.flow_display_name), #{searchValue}) > 0
+        </if>
+        <if test="formCategory != null and formCategory.size() > 0">
+            AND form.form_category IN
+            <foreach item="category" collection="formCategory" open="(" separator="," close=")">
+                #{category}
+            </foreach>
+        </if>
+        order by t.completed_at desc
+    </select>
+</mapper>

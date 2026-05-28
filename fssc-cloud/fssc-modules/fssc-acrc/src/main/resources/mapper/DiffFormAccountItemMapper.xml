@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormAccountItemMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.DiffFormAccountItem">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="itemIndex" column="item_index" jdbcType="DECIMAL"/>
+            <result property="prodLine" column="prod_line" jdbcType="VARCHAR"/>
+            <result property="prodLineTxt" column="prod_line_txt" jdbcType="VARCHAR"/>
+            <result property="dalei" column="dalei" jdbcType="VARCHAR"/>
+            <result property="datxt" column="datxt" jdbcType="VARCHAR"/>
+            <result property="xilei" column="xilei" jdbcType="VARCHAR"/>
+            <result property="xicht" column="xicht" jdbcType="VARCHAR"/>
+            <result property="xxlei2" column="xxlei2" jdbcType="VARCHAR"/>
+            <result property="xxtxt2" column="xxtxt2" jdbcType="VARCHAR"/>
+            <result property="pinpa" column="pinpa" jdbcType="VARCHAR"/>
+            <result property="cxAmount" column="cx_amount" jdbcType="DECIMAL"/>
+            <result property="sendSapFlag" column="send_sap_flag" jdbcType="INTEGER"/>
+            <result property="sapIntId" column="sap_int_id" jdbcType="VARCHAR"/>
+            <result property="cxVoucher" column="cx_voucher" jdbcType="VARCHAR"/>
+            <result property="cxType" column="cx_type" jdbcType="VARCHAR"/>
+            <result property="cxMessage" column="cx_message" jdbcType="VARCHAR"/>
+            <result property="contractTermsId" column="contract_terms_id" jdbcType="VARCHAR"/>
+            <result property="contractTermsSubId" column="contract_terms_sub_id" jdbcType="VARCHAR"/>
+            <result property="orderId" column="order_id" jdbcType="VARCHAR"/>
+            <result property="costCenter" column="cost_center" jdbcType="VARCHAR"/>
+            <result property="contractTermsType" column="contract_terms_type" jdbcType="VARCHAR"/>
+            <result property="costCategory" column="cost_category" jdbcType="VARCHAR"/>
+            <result property="costSubType" column="cost_subtype" jdbcType="VARCHAR"/>
+            <result property="contractAppYear" column="contract_app_year" jdbcType="VARCHAR"/>
+            <result property="periodCost" column="period_cost" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="voucherId" column="voucher_id" jdbcType="BIGINT"/>
+            <result property="gjahr" column="gjahr" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,item_index,prod_line,prod_line_txt,dalei,
+        datxt,xilei,xicht,xxlei2,xxtxt2,
+        pinpa,cx_amount,send_sap_flag,sap_int_id,cx_voucher,
+        cx_type,cx_message,contract_terms_id,
+        contract_terms_sub_id,order_id,cost_center,
+        contract_terms_type,cost_category,cost_subtype,
+        contract_app_year,period_cost,kkber,
+        voucher_id,gjahr,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+</mapper>

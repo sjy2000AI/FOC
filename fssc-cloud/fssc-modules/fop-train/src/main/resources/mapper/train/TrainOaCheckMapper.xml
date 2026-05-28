@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainOaCheckMapper">
+
+    <resultMap type="cn.wilmar.train.domain.TrainOaCheck" id="TrainOaCheckResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="systemName"    column="system_name"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="userPost"    column="user_post"    />
+        <result property="oaDate"    column="oa_date"    />
+        <result property="morningTime"    column="morning_time"    />
+        <result property="afternoonTime"    column="afternoon_time"    />
+        <result property="isMorning"    column="is_morning"    />
+        <result property="isAfternoon"    column="is_afternoon"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="isReportState"    column="is_report_state"    />
+    </resultMap>
+
+    <sql id="selectTrainOaCheckVo">
+        select id, user_id, user_name, system_name, dept_id, dept_name, oa_date, morning_time, afternoon_time, is_morning, is_afternoon, create_by, create_time, update_by, update_time, remark, user_post,is_deleted,is_report_state from train_oa_check
+    </sql>
+
+    <select id="selectTrainOaCheckList" parameterType="cn.wilmar.train.domain.TrainOaCheck" resultMap="TrainOaCheckResult">
+        select * FROM (
+        <include refid="selectTrainOaCheckVo"/>
+        where is_deleted = '0'
+            <if test="systemName != null  and systemName != ''">and system_name like concat('%', #{systemName},'%')</if>
+            <if test="userPost != null  and userPost != ''">and user_post like concat('%', #{userPost},'%')</if>
+            <if test="deptName != null  and deptName != ''">and dept_name like concat('%', #{deptName}, '%')</if>
+            <if test="deptNameList != null  and deptNameList.size() > 0">and dept_name IN
+                <foreach
+                        collection="deptNameList" item="deptName" separator="," open="(" close=")">
+                    #{deptName}
+                </foreach>
+            </if>
+            <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''">and oa_date between #{beginDatetime} and #{endDatetime}</if>
+            <if test="morningTime != null "> and morning_time = #{morningTime}</if>
+            <if test="afternoonTime != null "> and afternoon_time = #{afternoonTime}</if>
+            <if test="isMorningList != null and isMorningList.size() > 0"> and is_morning IN
+                <foreach
+                        collection="isMorningList" item="isMorning" separator="," open="(" close=")">
+                    #{isMorning}
+                </foreach>
+            </if>
+            <if test="isAfternoonList != null and isAfternoonList.size() > 0"> and is_morning IN
+                <foreach
+                        collection="isAfternoonList" item="isAfternoon" separator="," open="(" close=")">
+                    #{isAfternoon}
+                </foreach>
+            </if>
+            <if test="isAfternoon != null and isAfternoon != ''"> and is_afternoon = #{isAfternoon}</if>
+            <if test="isReportState != null and isReportState != ''"> and is_report_state = #{isReportState}</if>
+        ) AS t group by t.id
+        <if test="oaDateSort != null  and oaDateSort != ''">
+            order by oa_date
+            <choose>
+                <when test="oaDateSort == 'asc' or oaDateSort == 'ASC'">asc</when>
+                <when test="oaDateSort == 'desc' or oaDateSort == 'DESC'">desc</when>
+                <otherwise>asc</otherwise>
+            </choose>
+        </if>
+    </select>
+
+    <select id="selectTrainOaCheckById" parameterType="String" resultMap="TrainOaCheckResult">
+        <include refid="selectTrainOaCheckVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTrainOaCheck" parameterType="cn.wilmar.train.domain.TrainOaCheck" useGeneratedKeys="true" keyProperty="id">
+        insert into train_oa_check
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="systemName != null">system_name,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="deptName != null">dept_name,</if>
+            <if test="userPost != null">user_post,</if>
+            <if test="oaDate != null">oa_date,</if>
+            <if test="morningTime != null">morning_time,</if>
+            <if test="afternoonTime != null">afternoon_time,</if>
+            <if test="isMorning != null">is_morning,</if>
+            <if test="isAfternoon != null">is_afternoon,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="systemName != null">#{systemName},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="userPost != null">#{userPost},</if>
+            <if test="oaDate != null">#{oaDate},</if>
+            <if test="morningTime != null">#{morningTime},</if>
+            <if test="afternoonTime != null">#{afternoonTime},</if>
+            <if test="isMorning != null">#{isMorning},</if>
+            <if test="isAfternoon != null">#{isAfternoon},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTrainOaCheck" parameterType="cn.wilmar.train.domain.TrainOaCheck">
+        update train_oa_check
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="systemName != null">system_name = #{systemName},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="userPost != null">user_post = #{userPost},</if>
+            <if test="oaDate != null">oa_date = #{oaDate},</if>
+            <if test="morningTime != null">morning_time = #{morningTime},</if>
+            <if test="afternoonTime != null">afternoon_time = #{afternoonTime},</if>
+            <if test="isMorning != null">is_morning = #{isMorning},</if>
+            <if test="isAfternoon != null">is_afternoon = #{isAfternoon},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateTrainOaCheckById" parameterType="cn.wilmar.train.domain.TrainOaCheck">
+        update train_oa_check
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="systemName != null">system_name = #{systemName},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="userPost != null">user_post = #{userPost},</if>
+            <if test="oaDate != null">oa_date = #{oaDate},</if>
+            <if test="morningTime != null">morning_time = #{morningTime},</if>
+            <if test="afternoonTime != null">afternoon_time = #{afternoonTime},</if>
+            <if test="isMorning != null">is_morning = #{isMorning},</if>
+            <if test="isAfternoon != null">is_afternoon = #{isAfternoon},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id} and is_deleted='0' and is_report_state = 0
+    </update>
+
+
+
+    <delete id="deleteTrainOaCheckById" parameterType="Long">
+        delete from train_oa_check where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainOaCheckByIds" parameterType="String">
+        delete from train_oa_check where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="getProc" resultType="java.util.LinkedHashMap" statementType="CALLABLE">
+        {CALL proc_cursor_attendance(#{startDate},#{endDate},#{userName})}
+    </select>
+
+    <insert id="addFile">
+        insert into train_oa_check_info(
+            sub_id,
+            url,
+            create_time,
+            create_by
+        )values(
+                   #{subId},
+                   #{url},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+
+    <delete id="delFile">
+        update train_oa_check_info set is_deleted = 1 where id = #{id}
+    </delete>
+
+    <select id="getFileDatas" resultType="cn.wilmar.train.domain.TrainOaCheckInfo">
+        select * from train_oa_check_info where sub_id = #{id1} and is_deleted ='0'
+    </select>
+
+    <select id="getList" resultType="java.util.LinkedHashMap">
+        SELECT ifnull(train_oa_check.system_name,'') as oa_system_name,train_oa_check.oa_date,
+        'oa_morning' as oa_time_flag,train_oa_check.is_morning as oa_check_flag,train_oa_check.id,train_oa_check.is_deleted,train_oa_check.is_report_state,train_oa_check.user_name as user_name
+        FROM train_oa_check
+        where ifnull(train_oa_check.is_morning,'') != '1' and train_oa_check.is_deleted = '0' and train_oa_check.is_report_state = 0
+        and train_oa_check.user_id is not NULL and train_oa_check.system_name is not null
+        and train_oa_check.oa_date>=STR_TO_DATE(#{startDate},'%Y-%m-%d')
+        and train_oa_check.oa_date &lt;=STR_TO_DATE(#{endDate},'%Y-%m-%d')
+        <if test="userName != 'null'">
+            and train_oa_check.system_name like CONCAT(#{userName})
+        </if>
+        union
+        SELECT ifnull(train_oa_check.system_name,'')as oa_system_name,train_oa_check.oa_date,
+        'oa_afternoon' as oa_time_flag,train_oa_check.is_afternoon as oa_check_flag,train_oa_check.id,train_oa_check.is_deleted,train_oa_check.is_report_state,train_oa_check.user_name as user_name
+        FROM train_oa_check
+        where ifnull(train_oa_check.is_afternoon,'') != '1' and train_oa_check.is_deleted = '0' and train_oa_check.is_report_state = 0
+        and train_oa_check.user_id is not NULL and train_oa_check.system_name is not null
+        and train_oa_check.oa_date>=STR_TO_DATE(#{startDate},'%Y-%m-%d')
+        and train_oa_check.oa_date &lt;= STR_TO_DATE(#{endDate},'%Y-%m-%d')
+        <if test="userName != 'null'">
+            and train_oa_check.system_name like CONCAT(#{userName})
+        </if>
+        order by oa_system_name,oa_date,oa_time_flag;
+    </select>
+
+    <select id="getCheck" resultType="cn.wilmar.train.domain.TrainOaCheck" parameterType="cn.wilmar.train.domain.TrainOaCheck">
+        select * from train_oa_check where oa_date &gt;= #{startDate} and oa_date &lt;= #{endDate} and is_deleted = 0
+    </select>
+
+
+    <select id="getProcs" resultType="java.lang.Long">
+        {CALL proc_cursor_attendance(#{oaSystemName},#{nickName},#{oaDate},#{oaTimeFlag},#{id})}
+    </select>
+
+    <select id="selectMyCheckList" parameterType="cn.wilmar.train.domain.TrainOaCheck" resultMap="TrainOaCheckResult">
+        SELECT * FROM (
+        <include refid="selectTrainOaCheckVo"/>
+        WHERE is_deleted = '0'
+        AND user_id = #{userId}
+
+        <!-- 复用 selectTrainOaCheckList 中的动态条件 -->
+        <if test="systemName != null  and systemName != ''">AND system_name LIKE CONCAT('%', #{systemName}, '%')</if>
+        <if test="userPost != null  and userPost != ''">AND user_post LIKE CONCAT('%', #{userPost}, '%')</if>
+        <if test="deptNameList != null  and deptNameList.size() > 0">AND dept_name IN
+            <foreach collection="deptNameList" item="deptName" separator="," open="(" close=")">
+                #{deptName}
+            </foreach>
+        </if>
+        <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''">AND oa_date BETWEEN #{beginDatetime} AND #{endDatetime}</if>
+        <if test="morningTime != null">AND morning_time = #{morningTime}</if>
+        <if test="afternoonTime != null">AND afternoon_time = #{afternoonTime}</if>
+        <if test="isMorningList != null and isMorningList.size() > 0">AND is_morning IN
+            <foreach collection="isMorningList" item="isMorning" separator="," open="(" close=")">
+                #{isMorning}
+            </foreach>
+        </if>
+        <if test="isAfternoonList != null and isAfternoonList.size() > 0">AND is_afternoon IN
+            <foreach collection="isAfternoonList" item="isAfternoon" separator="," open="(" close=")">
+                #{isAfternoon}
+            </foreach>
+        </if>
+        <if test="isAfternoon != null and isAfternoon != ''">AND is_afternoon = #{isAfternoon}</if>
+        <if test="isReportState != null and isReportState != ''">AND is_report_state = #{isReportState}</if>
+
+        ) AS t
+        GROUP BY t.id
+        <choose>
+            <when test="oaDateSort != null and oaDateSort != ''">
+                ORDER BY oa_date ${oaDateSort}
+            </when>
+            <otherwise>
+                ORDER BY oa_date DESC
+            </otherwise>
+        </choose>
+    </select>
+    <select id="getMyList" resultType="java.util.LinkedHashMap">
+        SELECT
+        IFNULL(train_oa_check.system_name, '') AS oa_system_name,
+        train_oa_check.oa_date,
+        'oa_morning' AS oa_time_flag,
+        train_oa_check.is_morning AS oa_check_flag,
+        train_oa_check.id,
+        train_oa_check.is_deleted,
+        train_oa_check.is_report_state,
+        train_oa_check.user_name
+        FROM train_oa_check
+        WHERE
+        IFNULL(train_oa_check.is_morning, '') != '1'
+        AND train_oa_check.is_deleted = '0'
+        AND train_oa_check.is_report_state = 0
+        AND train_oa_check.user_id IS NOT NULL
+        AND train_oa_check.system_name IS NOT NULL
+        AND train_oa_check.oa_date >= STR_TO_DATE(#{startDate}, '%Y-%m-%d')
+        AND train_oa_check.oa_date &lt;= STR_TO_DATE(#{endDate}, '%Y-%m-%d')
+
+        UNION
+
+        SELECT
+        IFNULL(train_oa_check.system_name, '') AS oa_system_name,
+        train_oa_check.oa_date,
+        'oa_afternoon' AS oa_time_flag,
+        train_oa_check.is_afternoon AS oa_check_flag,
+        train_oa_check.id,
+        train_oa_check.is_deleted,
+        train_oa_check.is_report_state,
+        train_oa_check.user_name
+        FROM train_oa_check
+        WHERE
+        IFNULL(train_oa_check.is_afternoon, '') != '1'
+        AND train_oa_check.is_deleted = '0'
+        AND train_oa_check.is_report_state = 0
+        AND train_oa_check.user_id IS NOT NULL
+        AND train_oa_check.system_name IS NOT NULL
+        AND train_oa_check.oa_date >= STR_TO_DATE(#{startDate}, '%Y-%m-%d')
+        AND train_oa_check.oa_date &lt;= STR_TO_DATE(#{endDate}, '%Y-%m-%d')
+
+        ORDER BY oa_date Desc, oa_time_flag
+    </select>
+
+    <update id="batchUpdateReportState">
+        UPDATE train_oa_check
+        SET is_report_state = #{state}
+        WHERE id IN
+        <foreach item="id" index="index" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+</mapper>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmVendorPurchaseMapper">
+
+    <!-- MdmVendorPurchase 结果映射 -->
+    <resultMap type="cn.wilmar.mdm.domain.MdmVendorPurchase" id="MdmVendorPurchaseResult">
+        <result property="id" column="id"/>
+        <result property="vendorCode" column="vendor_code"/>
+        <result property="createdDate" column="created_date"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="deletionFlag" column="deletion_flag"/>
+        <result property="purchasingBlocked" column="purchasing_blocked"/>
+        <result property="goodsReceiptBasedInvoiceVerificationFlag" column="goods_receipt_based_invoice_verification_flag"/>
+        <result property="purchasingOrganization" column="purchasing_organization"/>
+        <result property="purchasingOrderCurrency" column="purchasing_order_currency"/>
+        <result property="internationalTradeTermPart1" column="international_trade_term_part1"/>
+        <result property="internationalTradeTermPart2" column="international_trade_term_part2"/>
+        <result property="serviceBasedInvoiceVerificationFlag" column="service_based_invoice_verification_flag"/>
+        <result property="purchasingGroup" column="purchasing_group"/>
+        <result property="paymentTermsCode" column="payment_terms_code"/>
+        <result property="abcIndicator" column="abc_indicator"/>
+        <!-- BaseEntity 字段 -->
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 基础列定义 -->
+    <sql id="BaseColumns">
+        id,
+        vendor_code,
+        created_date,
+        created_by,
+        deletion_flag,
+        purchasing_blocked,
+        goods_receipt_based_invoice_verification_flag,
+        purchasing_organization,
+        purchasing_order_currency,
+        international_trade_term_part1,
+        international_trade_term_part2,
+        service_based_invoice_verification_flag,
+        purchasing_group,
+        payment_terms_code,
+        abc_indicator,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+    </sql>
+
+    <!-- 批量保存或更新 -->
+    <insert id="batchSaveOrUpdate">
+        INSERT INTO mdm_vendor_purchase (
+        vendor_code,
+        created_date,
+        created_by,
+        deletion_flag,
+        purchasing_blocked,
+        goods_receipt_based_invoice_verification_flag,
+        purchasing_organization,
+        purchasing_order_currency,
+        international_trade_term_part1,
+        international_trade_term_part2,
+        service_based_invoice_verification_flag,
+        purchasing_group,
+        payment_terms_code,
+        abc_indicator,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.vendorCode},
+            #{item.createdDate},
+            #{item.createdBy},
+            #{item.deletionFlag},
+            #{item.purchasingBlocked},
+            #{item.goodsReceiptBasedInvoiceVerificationFlag},
+            #{item.purchasingOrganization},
+            #{item.purchasingOrderCurrency},
+            #{item.internationalTradeTermPart1},
+            #{item.internationalTradeTermPart2},
+            #{item.serviceBasedInvoiceVerificationFlag},
+            #{item.purchasingGroup},
+            #{item.paymentTermsCode},
+            #{item.abcIndicator},
+            #{item.createBy},
+            #{item.createTime},
+            #{item.updateBy},
+            #{item.updateTime}
+            )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        created_date = VALUES(created_date),
+        created_by = VALUES(created_by),
+        deletion_flag = VALUES(deletion_flag),
+        purchasing_blocked = VALUES(purchasing_blocked),
+        goods_receipt_based_invoice_verification_flag = VALUES(goods_receipt_based_invoice_verification_flag),
+        purchasing_organization = VALUES(purchasing_organization),
+        purchasing_order_currency = VALUES(purchasing_order_currency),
+        international_trade_term_part1 = VALUES(international_trade_term_part1),
+        international_trade_term_part2 = VALUES(international_trade_term_part2),
+        service_based_invoice_verification_flag = VALUES(service_based_invoice_verification_flag),
+        purchasing_group = VALUES(purchasing_group),
+        payment_terms_code = VALUES(payment_terms_code),
+        abc_indicator = VALUES(abc_indicator),
+        update_by = VALUES(update_by),
+        update_time = VALUES(update_time)
+    </insert>
+</mapper>

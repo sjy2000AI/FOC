@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.SuggestionMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.Suggestion" id="SuggestionResult">
+        <result property="id"    column="id"    />
+        <result property="suggestionNumber"    column="suggestion_number"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="applicant"    column="applicant"    />
+        <result property="applicantDept"    column="applicant_dept"    />
+        <result property="applicantDeptId"    column="applicant_dept_id"    />
+        <result property="applicantGroup"    column="applicant_group"    />
+        <result property="applicantUsercode"    column="applicant_usercode"    />
+        <result property="relateSuggestionNumber"    column="relate_suggestion_number"    />
+        <result property="situationDesc"    column="situation_desc"    />
+        <result property="proposal"    column="proposal"    />
+        <result property="proposalDate"    column="proposal_date"    />
+        <result property="processNumber"    column="process_number"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="loopName"    column="loop_name"    />
+        <result property="proposalType"    column="proposal_type"    />
+        <result property="proposalTypeCode"    column="proposal_type_code"    />
+        <result property="stdFileName"    column="std_file_name"    />
+        <result property="isInterVersion"    column="is_inter_version"    />
+        <result property="changeType"    column="change_type"    />
+        <result property="systemRelated"    column="system_related"    />
+        <result property="exterSysname"    column="exter_sysname"    />
+        <result property="coursewareName"    column="courseware_name"    />
+        <result property="evaluator"    column="evaluator"    />
+        <result property="evaluateDate"    column="evaluate_date"    />
+        <result property="evaluatorResult"    column="evaluator_result"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="rejectionReason"    column="rejection_reason"    />
+        <result property="rejectionReasonSecond"    column="rejection_reason_second"    />
+        <result property="deletedReason"    column="deleted_reason"    />
+        <result property="background"    column="background"    />
+        <result property="requireSummary"    column="require_summary"    />
+        <result property="expectProfit"    column="expect_profit"    />
+        <result property="profitType"    column="profit_type"    />
+        <result property="jiraNo"    column="jira_no"    />
+        <result property="isManagerApproved"    column="is_manager_approved"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="demandCode"    column="demand_code"    />
+        <result property="taskTitle"    column="task_title"    />
+        <result property="flowInstanceId"    column="flow_instance_id"    />
+        <result property="changeSummary"    column="change_summary"    />
+        <result property="relatedResult"    column="related_result"    />
+    </resultMap>
+
+    <sql id="selectSuggestionVo">
+        select id, suggestion_number, owner_id, applicant, applicant_dept, applicant_dept_id,applicant_group, applicant_usercode,demand_code, relate_suggestion_number, situation_desc, proposal, proposal_date, process_number, document_number, loop_name, proposal_type,proposal_type_code, std_file_name, is_inter_version, change_type, system_related, exter_sysname, courseware_name, evaluator, evaluate_date, evaluator_result, bill_flag, rejection_reason,rejection_reason_second, deleted_reason,background, require_summary, expect_profit, profit_type, jira_no, is_manager_approved, task_title, flow_instance_id,change_summary,related_result,  create_by, create_time, update_by, update_time, remark, version, is_deleted,sign from work_suggestion
+    </sql>
+
+    <select id="selectSuggestionList" parameterType="cn.wilmar.work.domain.Suggestion" resultMap="SuggestionResult">
+        <include refid="selectSuggestionVo"/>
+        <where>
+            <if test="applicant != null  and applicant != ''"> and applicant = #{applicant}</if>
+            <if test="billFlag != null  and billFlag != ''"> and bill_flag = #{billFlag}</if>
+            <if test="applicantDeptId != null  and applicantDeptId != ''"> and applicant_dept_id = #{applicantDeptId}</if>
+            <if test="createBy != null  and createBy != ''"> and create_by = #{createBy} </if>
+            <if test="suggestionNumber != null  and suggestionNumber != ''"> and suggestion_number = #{suggestionNumber} </if>
+            <if test="relateSuggestionNumber != null  and relateSuggestionNumber != ''"> and relate_suggestion_number = #{relateSuggestionNumber}</if>
+            <if test="proposalTypeList != null  and proposalTypeList.size() > 0">
+                and proposal_type IN
+                <foreach collection="proposalTypeList" item="proposal_type" separator="," open="(" close=")">
+                    #{proposal_type}
+                </foreach>
+            </if>
+            <if test="evaluatorResultList != null  and evaluatorResultList.size() > 0">
+                and evaluator_result IN
+                <foreach collection="evaluatorResultList" item="evaluator_result" separator="," open="(" close=")">
+                    #{evaluator_result}
+                </foreach>
+            </if>
+            <if test="evaluatorResult != null  and evaluatorResult != ''"> and evaluator_result = #{evaluatorResult}</if>
+            <if test="params.beginExamDate != null and params.beginExamDate != '' and params.endExamDate != null and params.endExamDate != ''"> and proposal_date between #{params.beginExamDate} and #{params.endExamDate}</if>
+            <if test="deptList != null  and deptList.size() > 0">
+                and applicant_dept_id IN
+                <foreach collection="deptList" item="applicant_dept_id" separator="," open="(" close=")">
+                    #{applicant_dept_id}
+                </foreach>
+            </if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <select id="selectSuggestionListFlaw" parameterType="cn.wilmar.work.domain.Suggestion" resultMap="SuggestionResult">
+        <include refid="selectSuggestionVo"/>
+        <where>
+            <if test="processNumber != null  and processNumber != ''"> and process_number = #{processNumber}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectSuggestionById" parameterType="String" resultMap="SuggestionResult">
+        <include refid="selectSuggestionVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertSuggestion" parameterType="cn.wilmar.work.domain.Suggestion" useGeneratedKeys="true" keyProperty="id">
+        insert into work_suggestion
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="suggestionNumber != null">suggestion_number,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="applicant != null">applicant,</if>
+            <if test="applicantDept != null">applicant_dept,</if>
+            <if test="applicantDeptId != null">applicant_dept_id,</if>
+            <if test="applicantGroup != null">applicant_group,</if>
+            <if test="applicantUsercode != null">applicant_usercode,</if>
+            <if test="demandCode != null">demand_code,</if>
+            <if test="relateSuggestionNumber != null">relate_suggestion_number,</if>
+            <if test="situationDesc != null">situation_desc,</if>
+            <if test="proposal != null">proposal,</if>
+            <if test="proposalDate != null">proposal_date,</if>
+            <if test="processNumber != null">process_number,</if>
+            <if test="documentNumber != null">document_number,</if>
+            <if test="loopName != null">loop_name,</if>
+            <if test="proposalType != null">proposal_type,</if>
+            <if test="proposalTypeCode != null">proposal_type_code,</if>
+            <if test="stdFileName != null">std_file_name,</if>
+            <if test="isInterVersion != null">is_inter_version,</if>
+            <if test="changeType != null">change_type,</if>
+            <if test="systemRelated != null">system_related,</if>
+            <if test="exterSysname != null">exter_sysname,</if>
+            <if test="coursewareName != null">courseware_name,</if>
+            <if test="evaluator != null">evaluator,</if>
+            <if test="evaluateDate != null">evaluate_date,</if>
+            <if test="evaluatorResult != null">evaluator_result,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="rejectionReason != null">rejection_reason,</if>
+            <if test="rejectionReasonSecond != null">rejection_reason_second,</if>
+            <if test="deletedReason != null">deleted_reason,</if>
+            <if test="background != null">background,</if>
+            <if test="requireSummary != null">require_summary,</if>
+            <if test="expectProfit != null">expect_profit,</if>
+            <if test="profitType != null">profit_type,</if>
+            <if test="jiraNo != null">jira_no,</if>
+            <if test="isManagerApproved != null">is_manager_approved,</if>
+            <if test="taskTitle != null">task_title,</if>
+            <if test="flowInstanceId != null">flow_instance_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="suggestionNumber != null">#{suggestionNumber},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="applicant != null">#{applicant},</if>
+            <if test="applicantDept != null">#{applicantDept},</if>
+            <if test="applicantDeptId != null">#{applicantDeptId},</if>
+            <if test="applicantGroup != null">#{applicantGroup},</if>
+            <if test="applicantUsercode != null">#{applicantUsercode},</if>
+            <if test="demandCode != null">#{demandCode},</if>
+            <if test="relateSuggestionNumber != null">#{relateSuggestionNumber},</if>
+            <if test="situationDesc != null">#{situationDesc},</if>
+            <if test="proposal != null">#{proposal},</if>
+            <if test="proposalDate != null">#{proposalDate},</if>
+            <if test="processNumber != null">#{processNumber},</if>
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="loopName != null">#{loopName},</if>
+            <if test="proposalType != null">#{proposalType},</if>
+            <if test="proposalTypeCode != null">#{proposalTypeCode},</if>
+            <if test="stdFileName != null">#{stdFileName},</if>
+            <if test="isInterVersion != null">#{isInterVersion},</if>
+            <if test="changeType != null">#{changeType},</if>
+            <if test="systemRelated != null">#{systemRelated},</if>
+            <if test="exterSysname != null">#{exterSysname},</if>
+            <if test="coursewareName != null">#{coursewareName},</if>
+            <if test="evaluator != null">#{evaluator},</if>
+            <if test="evaluateDate != null">#{evaluateDate},</if>
+            <if test="evaluatorResult != null">#{evaluatorResult},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="rejectionReason != null">#{rejectionReason},</if>
+            <if test="deletedReason != null">#{deletedReason},</if>
+            <if test="background != null">#{background},</if>
+            <if test="requireSummary != null">#{requireSummary},</if>
+            <if test="expectProfit != null">#{expectProfit},</if>
+            <if test="profitType != null">#{profitType},</if>
+            <if test="jiraNo != null">#{jiraNo},</if>
+            <if test="isManagerApproved != null">#{isManagerApproved},</if>
+            <if test="taskTitle != null">#{taskTitle},</if>
+            <if test="flowInstanceId != null">#{flowInstanceId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSuggestion" parameterType="cn.wilmar.work.domain.Suggestion">
+        update work_suggestion
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="suggestionNumber != null">suggestion_number = #{suggestionNumber},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="applicant != null">applicant = #{applicant},</if>
+            <if test="applicantDept != null">applicant_dept = #{applicantDept},</if>
+            <if test="applicantDeptId != null">applicant_dept_id = #{applicantDeptId},</if>
+            <if test="applicantGroup != null">applicant_group = #{applicantGroup},</if>
+            <if test="applicantUsercode != null">applicant_usercode = #{applicantUsercode},</if>
+            <if test="demandCode != null">demand_code = #{demandCode},</if>
+            <if test="relateSuggestionNumber != null">relate_suggestion_number = #{relateSuggestionNumber},</if>
+            <if test="situationDesc != null">situation_desc = #{situationDesc},</if>
+            <if test="proposal != null">proposal = #{proposal},</if>
+            <if test="proposalDate != null">proposal_date = #{proposalDate},</if>
+            <if test="processNumber != null">process_number = #{processNumber},</if>
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="loopName != null">loop_name = #{loopName},</if>
+            <if test="proposalType != null">proposal_type = #{proposalType},</if>
+            <if test="proposalTypeCode != null">proposal_type_code = #{proposalTypeCode},</if>
+            <if test="stdFileName != null">std_file_name = #{stdFileName},</if>
+            <if test="isInterVersion != null">is_inter_version = #{isInterVersion},</if>
+            <if test="changeType != null">change_type = #{changeType},</if>
+            <if test="systemRelated != null">system_related = #{systemRelated},</if>
+            <if test="exterSysname != null">exter_sysname = #{exterSysname},</if>
+            <if test="coursewareName != null">courseware_name = #{coursewareName},</if>
+            <if test="evaluator != null">evaluator = #{evaluator},</if>
+            <if test="evaluateDate != null">evaluate_date = #{evaluateDate},</if>
+            <if test="evaluatorResult != null">evaluator_result = #{evaluatorResult},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="rejectionReason != null">rejection_reason = #{rejectionReason},</if>
+            <if test="rejectionReasonSecond != null">rejection_reason_second = #{rejectionReasonSecond},</if>
+            <if test="deletedReason != null">deleted_reason = #{deletedReason},</if>
+            <if test="background != null">background = #{background},</if>
+            <if test="requireSummary != null">require_summary = #{requireSummary},</if>
+            <if test="expectProfit != null">expect_profit = #{expectProfit},</if>
+            <if test="profitType != null">profit_type = #{profitType},</if>
+            <if test="jiraNo != null">jira_no = #{jiraNo},</if>
+            <if test="isManagerApproved != null">is_manager_approved = #{isManagerApproved},</if>
+            <if test="taskTitle != null">task_title = #{taskTitle},</if>
+            <if test="flowInstanceId != null">flow_instance_id = #{flowInstanceId},</if>
+            <if test="changeSummary != null">change_summary = #{changeSummary},</if>
+            <if test="relatedResult != null">related_result = #{relatedResult},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSuggestionById" parameterType="String">
+        delete from work_suggestion where id = #{id}
+    </delete>
+
+    <delete id="deleteSuggestionByIds" parameterType="String">
+        update work_suggestion set evaluator_result ='1' where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="addFile">
+        insert into work_suggestion_info(
+            suggestion_number,
+            url,
+            create_time,
+            create_by
+        )values(
+                   #{suggestionNumber},
+                   #{url},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+
+    <select id="getInfos" resultType="cn.wilmar.work.domain.SuggestionInfo">
+        select * from work_suggestion_info where suggestion_number = #{suggestionNumber} and is_deleted='0'
+    </select>
+
+    <delete id="delFile">
+        update work_suggestion_info set is_deleted ='1' where id = #{id}
+    </delete>
+
+    <select id="selectSuggestionListCount" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM work_suggestion
+        <where>
+            <if test="businessIds != null and businessIds.size() > 0 and processNumber == null">
+                AND suggestion_number IN
+                <foreach collection="businessIds" item="businessId" open="(" separator="," close=")">
+                    #{businessId}
+                </foreach>
+            </if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <select id="selectSuggestionListDept" parameterType="cn.wilmar.work.domain.Suggestion" resultMap="SuggestionResult">
+        <include refid="selectSuggestionVo"/>
+        <where>
+            <if test="applicant != null  and applicant != ''"> and applicant = #{applicant}</if>
+            <if test="applicantDeptId != null  and applicantDeptId != ''"> and applicant_dept_id = #{applicantDeptId}</if>
+            <if test="createBy != null  and createBy != ''"> and create_by = #{createBy} </if>
+            <if test="evaluator != null  and evaluator != ''"> and evaluator = #{evaluator} </if>
+            <if test="suggestionNumber != null  and suggestionNumber != ''"> and suggestion_number = #{suggestionNumber} </if>
+            <if test="proposalTypeList != null  and proposalTypeList.size() > 0">
+                and proposal_type IN
+                <foreach collection="proposalTypeList" item="proposal_type" separator="," open="(" close=")">
+                    #{proposal_type}
+                </foreach>
+            </if>
+            <if test="evaluatorResultList != null  and evaluatorResultList.size() > 0">
+                and evaluator_result IN
+                <foreach collection="evaluatorResultList" item="evaluator_result" separator="," open="(" close=")">
+                    #{evaluator_result}
+                </foreach>
+            </if>
+            <if test="evaluatorResult != null  and evaluatorResult != ''"> and evaluator_result = #{evaluatorResult}</if>
+            <if test="params.beginExamDate != null and params.beginExamDate != '' and params.endExamDate != null and params.endExamDate != ''"> and proposal_date between #{params.beginExamDate} and #{params.endExamDate}</if>
+            <if test="deptList != null  and deptList.size() > 0">
+                and applicant_dept_id IN
+                <foreach collection="deptList" item="applicant_dept_id" separator="," open="(" close=")">
+                    #{applicant_dept_id}
+                </foreach>
+            </if>
+            <if test="businessIds != null and businessIds.size() > 0 and suggestionNumber == null">
+                AND suggestion_number IN
+                <foreach collection="businessIds" item="businessId" open="(" separator="," close=")">
+                    #{businessId}
+                </foreach>
+            </if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="pageNum != null and pageSize != null">
+                LIMIT #{pageNum}, #{pageSize}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectSuggestionListNon" parameterType="cn.wilmar.work.domain.Suggestion" resultMap="SuggestionResult">
+        <include refid="selectSuggestionVo"/>
+        <where>
+            <if test="applicant != null  and applicant != ''"> and applicant = #{applicant}</if>
+            <if test="applicantDeptId != null  and applicantDeptId != ''"> and applicant_dept_id = #{applicantDeptId}</if>
+            <if test="createBy != null  and createBy != ''"> and create_by = #{createBy} </if>
+            <if test="suggestionNumber != null  and suggestionNumber != ''"> and suggestion_number = #{suggestionNumber} </if>
+            <if test="proposalTypeList != null  and proposalTypeList.size() > 0">
+                and proposal_type IN
+                <foreach collection="proposalTypeList" item="proposal_type" separator="," open="(" close=")">
+                    #{proposal_type}
+                </foreach>
+            </if>
+            <if test="evaluatorResultList != null  and evaluatorResultList.size() > 0">
+                and evaluator_result IN
+                <foreach collection="evaluatorResultList" item="evaluator_result" separator="," open="(" close=")">
+                    #{evaluator_result}
+                </foreach>
+            </if>
+            <if test="evaluatorResult != null  and evaluatorResult != ''"> and evaluator_result = #{evaluatorResult}</if>
+            <if test="params.beginExamDate != null and params.beginExamDate != '' and params.endExamDate != null and params.endExamDate != ''"> and proposal_date between #{params.beginExamDate} and #{params.endExamDate}</if>
+            <if test="deptList != null  and deptList.size() > 0">
+                and applicant_dept_id IN
+                <foreach collection="deptList" item="applicant_dept_id" separator="," open="(" close=")">
+                    #{applicant_dept_id}
+                </foreach>
+            </if>
+            <if test="businessIds != null and businessIds.size() > 0 and suggestionNumber == null">
+                AND suggestion_number IN
+                <foreach collection="businessIds" item="businessId" open="(" separator="," close=")">
+                    #{businessId}
+                </foreach>
+            </if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+</mapper>

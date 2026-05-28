@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.spilitConfigArMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.spilitConfigAr" id="spilitConfigArResult">
+        <result property="id"    column="id"    />
+        <result property="groupName"    column="group_name"    />
+        <result property="systemCode"    column="system_code"    />
+        <result property="systemName"    column="system_name"    />
+        <result property="client"    column="client"    />
+        <result property="clientName"    column="client_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectspilitConfigArVo">
+        select id, group_name, system_code, system_name, client, client_name, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_spilit_config_ar
+    </sql>
+
+    <select id="selectspilitConfigArList" parameterType="cn.wilmar.work.domain.spilitConfigAr" resultMap="spilitConfigArResult">
+        <include refid="selectspilitConfigArVo"/>
+        <where>  
+            <if test="groupName != null  and groupName != ''"> and group_name like concat('%', #{groupName}, '%')</if>
+            <if test="systemCode != null  and systemCode != ''"> and system_code = #{systemCode}</if>
+            <if test="systemName != null  and systemName != ''"> and system_name like concat('%', #{systemName}, '%')</if>
+            <if test="client != null  and client != ''"> and client = #{client}</if>
+            <if test="clientName != null  and clientName != ''"> and client_name like concat('%', #{clientName}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectspilitConfigArById" parameterType="String" resultMap="spilitConfigArResult">
+        <include refid="selectspilitConfigArVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertspilitConfigAr" parameterType="cn.wilmar.work.domain.spilitConfigAr" useGeneratedKeys="true" keyProperty="id">
+        insert into work_spilit_config_ar
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="groupName != null">group_name,</if>
+            <if test="systemCode != null">system_code,</if>
+            <if test="systemName != null">system_name,</if>
+            <if test="client != null">client,</if>
+            <if test="clientName != null">client_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="groupName != null">#{groupName},</if>
+            <if test="systemCode != null">#{systemCode},</if>
+            <if test="systemName != null">#{systemName},</if>
+            <if test="client != null">#{client},</if>
+            <if test="clientName != null">#{clientName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updatespilitConfigAr" parameterType="cn.wilmar.work.domain.spilitConfigAr">
+        update work_spilit_config_ar
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="groupName != null">group_name = #{groupName},</if>
+            <if test="systemCode != null">system_code = #{systemCode},</if>
+            <if test="systemName != null">system_name = #{systemName},</if>
+            <if test="client != null">client = #{client},</if>
+            <if test="clientName != null">client_name = #{clientName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletespilitConfigArById" parameterType="String">
+        delete from work_spilit_config_ar where id = #{id}
+    </delete>
+
+    <delete id="deletespilitConfigArByIds" parameterType="String">
+        delete from work_spilit_config_ar where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

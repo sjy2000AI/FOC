@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumenFlowtypeMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumenFlowtype" id="DocumenFlowtypeResult">
+        <result property="id"    column="id"    />
+        <result property="flowtype"    column="flowtype"    />
+        <result property="flowtypeName"    column="flowtype_name"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectDocumenFlowtypeVo">
+        select id, flowtype, flowtype_name, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_documen_flowtype
+    </sql>
+
+    <select id="selectDocumenFlowtypeList" parameterType="cn.wilmar.work.domain.DocumenFlowtype" resultMap="DocumenFlowtypeResult">
+        <include refid="selectDocumenFlowtypeVo"/>
+        <where>  
+            <if test="flowtype != null  and flowtype != ''"> and flowtype like concat('%', #{flowtype}, '%')</if>
+            <if test="flowtypeName != null  and flowtypeName != ''"> and flowtype_name like concat('%', #{flowtypeName}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectDocumenFlowtypeById" parameterType="String" resultMap="DocumenFlowtypeResult">
+        <include refid="selectDocumenFlowtypeVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectAllFl" resultMap="DocumenFlowtypeResult">
+        <include refid="selectDocumenFlowtypeVo"/>
+        where is_deleted='0'
+    </select>
+
+    <insert id="insertDocumenFlowtype" parameterType="cn.wilmar.work.domain.DocumenFlowtype" useGeneratedKeys="true" keyProperty="id">
+        insert into work_documen_flowtype
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="flowtype != null">flowtype,</if>
+            <if test="flowtypeName != null">flowtype_name,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="flowtype != null">#{flowtype},</if>
+            <if test="flowtypeName != null">#{flowtypeName},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumenFlowtype" parameterType="cn.wilmar.work.domain.DocumenFlowtype">
+        update work_documen_flowtype
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="flowtype != null">flowtype = #{flowtype},</if>
+            <if test="flowtypeName != null">flowtype_name = #{flowtypeName},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumenFlowtypeById" parameterType="String">
+        delete from work_documen_flowtype where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumenFlowtypeByIds" parameterType="String">
+        delete from work_documen_flowtype where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

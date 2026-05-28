@@ -1,0 +1,67 @@
+package cn.wilmar.mdm.service;
+
+import cn.wilmar.mdm.domain.MdmHrEmplComm;
+import com.baomidou.mybatisplus.extension.service.IService;
+
+import java.util.Date;
+import java.util.List;
+
+/**
+ * @author zhanliangliang
+ * @description 针对表【mdm_hr_empl_comm(IDOC推送的SAP员工的通讯信息)】的数据库操作Service
+ * @createDate 2024-03-09 11:29:13
+ */
+public interface IMdmHrEmplCommService extends IService<MdmHrEmplComm> {
+
+    /**
+     * 批量新增or更新
+     *
+     * @param mdmHrEmplCommList HR员工通讯信息list
+     * @return: int
+     * @author: zhanliangliang
+     * @time: 2024/3/11 11:41
+     */
+    int saveOrUpdate(List<MdmHrEmplComm> mdmHrEmplCommList);
+
+    /**
+     * 查询当前时间在有效期内和更新时间大于等于当前时间的员工通讯数据
+     *
+     * @param someday 查询的日期
+     * @return: java.util.List<com.ruoyi.system.domain.MdmHrEmplComm>
+     * @author: zhanliangliang
+     * @time: 2024/3/15 9:16
+     */
+    List<MdmHrEmplComm> getBySomeday(Date someday);
+
+    /**
+     * 根据HR员工工号查询有效期内的员工通讯数据
+     *
+     * @param hrUserIds HR员工工号的集合
+     * @param someday   查询的日期
+     * @return: java.util.List<com.ruoyi.system.domain.MdmHrEmplComm>
+     * @author: zhanliangliang
+     * @time: 2024/3/15 9:18
+     */
+    List<MdmHrEmplComm> getValidUserByHrUserId(List<String> hrUserIds, Date someday);
+
+    /**
+     * 根据HR员工号批量删除
+     *
+     * @param userIds
+     * @return: boolean
+     * @author: zhanliangliang
+     * @time: 2024/3/19 18:05
+     */
+    boolean deleteByUserIds(List<String> userIds);
+
+    /**
+     * 根据HR员工号查询后发先至的数据
+     *
+     * @param userIds HR员工号
+     * @param serial  IDOC序列号
+     * @return: java.util.List<com.ruoyi.system.domain.MdmHrEmplComm>
+     * @author: zhanliangliang
+     * @time: 2024/4/2 10:09
+     */
+    List<MdmHrEmplComm> getSerialByUserIds(List<String> userIds, String serial);
+}

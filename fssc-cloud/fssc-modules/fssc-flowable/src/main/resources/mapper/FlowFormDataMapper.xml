@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.flowable.mapper.FlowFormDataMapper">
+
+    <resultMap id="FlowFormDataResult" type="cn.wilmar.flowable.api.domain.FlowFormData">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+        <result property="businessType" column="business_type" jdbcType="VARCHAR"/>
+        <result property="formId" column="form_id" jdbcType="INTEGER"/>
+        <result property="formCode" column="form_code" jdbcType="VARCHAR"/>
+        <result property="commData" column="comm_data" jdbcType="OTHER"/>
+        <result property="flowParams" column="flow_params" jdbcType="OTHER"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="FlowFormDataSelectList">
+        select id,business_id,bukrs,form_id,form_code,
+            business_type,comm_data,flow_params,status,
+            create_by,create_time,
+            update_by,update_time
+        from flow_form_data
+    </sql>
+</mapper>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.ProcessExceptionPendingMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.ProcessExceptionPending" id="ProcessExceptionPendingResult">
+        <result property="id"    column="id"    />
+        <result property="processExceptionType"    column="process_exception_type"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="applyDate"    column="apply_date"    />
+        <result property="applyNumber"    column="apply_number"    />
+        <result property="companyCode"    column="company_code"    />
+        <result property="failureReason"    column="failure_reason"    />
+        <result property="creditOrderLine"    column="credit_order_line"    />
+        <result property="loanItemOrderno"    column="loan_item_orderno"    />
+        <result property="materialNumber"    column="material_number"    />
+        <result property="materialDesc"    column="material_desc"    />
+        <result property="client"    column="client"    />
+        <result property="clientName"    column="client_name"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectProcessExceptionPendingVo">
+        select id, process_exception_type, document_number, apply_date, apply_number, company_code, failure_reason, credit_order_line, loan_item_orderno, material_number, material_desc, client, client_name, owner_id, bill_flag, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_process_exception_pending
+    </sql>
+
+    <select id="selectProcessExceptionPendingList" parameterType="cn.wilmar.work.domain.ProcessExceptionPending" resultMap="ProcessExceptionPendingResult">
+        <include refid="selectProcessExceptionPendingVo"/>
+        <where>
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number like concat('%', #{documentNumber}, '%')</if>
+            <if test="companyCode != null  and companyCode != ''"> and company_code like concat('%', #{companyCode}, '%')</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="params.beginExamDate != null and params.beginExamDate != '' and params.endExamDate != null and params.endExamDate != ''"> and apply_date between #{params.beginExamDate} and #{params.endExamDate}</if>
+            <if test="true"> and is_deleted = 0</if>
+            and bill_flag not in (3, 9)
+        </where>
+    </select>
+    
+    <select id="selectProcessExceptionPendingById" parameterType="String" resultMap="ProcessExceptionPendingResult">
+        <include refid="selectProcessExceptionPendingVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertProcessExceptionPending" parameterType="cn.wilmar.work.domain.ProcessExceptionPending" useGeneratedKeys="true" keyProperty="id">
+        insert into work_process_exception_pending
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="processExceptionType != null">process_exception_type,</if>
+            <if test="documentNumber != null">document_number,</if>
+            <if test="applyDate != null">apply_date,</if>
+            <if test="applyNumber != null">apply_number,</if>
+            <if test="companyCode != null">company_code,</if>
+            <if test="failureReason != null">failure_reason,</if>
+            <if test="creditOrderLine != null">credit_order_line,</if>
+            <if test="loanItemOrderno != null">loan_item_orderno,</if>
+            <if test="materialNumber != null">material_number,</if>
+            <if test="materialDesc != null">material_desc,</if>
+            <if test="client != null">client,</if>
+            <if test="clientName != null">client_name,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="processExceptionType != null">#{processExceptionType},</if>
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="applyDate != null">#{applyDate},</if>
+            <if test="applyNumber != null">#{applyNumber},</if>
+            <if test="companyCode != null">#{companyCode},</if>
+            <if test="failureReason != null">#{failureReason},</if>
+            <if test="creditOrderLine != null">#{creditOrderLine},</if>
+            <if test="loanItemOrderno != null">#{loanItemOrderno},</if>
+            <if test="materialNumber != null">#{materialNumber},</if>
+            <if test="materialDesc != null">#{materialDesc},</if>
+            <if test="client != null">#{client},</if>
+            <if test="clientName != null">#{clientName},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateProcessExceptionPending" parameterType="cn.wilmar.work.domain.ProcessExceptionPending">
+        update work_process_exception_pending
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="processExceptionType != null">process_exception_type = #{processExceptionType},</if>
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="applyDate != null">apply_date = #{applyDate},</if>
+            <if test="applyNumber != null">apply_number = #{applyNumber},</if>
+            <if test="companyCode != null">company_code = #{companyCode},</if>
+            <if test="failureReason != null">failure_reason = #{failureReason},</if>
+            <if test="creditOrderLine != null">credit_order_line = #{creditOrderLine},</if>
+            <if test="loanItemOrderno != null">loan_item_orderno = #{loanItemOrderno},</if>
+            <if test="materialNumber != null">material_number = #{materialNumber},</if>
+            <if test="materialDesc != null">material_desc = #{materialDesc},</if>
+            <if test="client != null">client = #{client},</if>
+            <if test="clientName != null">client_name = #{clientName},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProcessExceptionPendingById" parameterType="String">
+        delete from work_process_exception_pending where id = #{id}
+    </delete>
+
+    <delete id="deleteProcessExceptionPendingByIds" parameterType="String">
+        delete from work_process_exception_pending where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.WorkFirstpageConfigMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.WorkFirstpageConfig" id="WorkFirstpageConfigResult">
+        <result property="id"    column="id"    />
+        <result property="currentDimension"    column="current_dimension"    />
+        <result property="currentType"    column="current_type"    />
+        <result property="currentPost"    column="current_post"    />
+        <result property="currentVisible"    column="current_visible"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectWorkFirstpageConfigVo">
+        select id, current_dimension, current_type, current_post, current_visible, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_firstpage_config
+    </sql>
+
+    <select id="selectWorkFirstpageConfigList" parameterType="cn.wilmar.work.domain.WorkFirstpageConfig" resultMap="WorkFirstpageConfigResult">
+        <include refid="selectWorkFirstpageConfigVo"/>
+        <where>  
+            <if test="currentDimension != null  and currentDimension != ''"> and current_dimension = #{currentDimension}</if>
+            <if test="currentType != null  and currentType != ''"> and current_type = #{currentType}</if>
+            <if test="currentPost != null  and currentPost != ''"> and current_post = #{currentPost}</if>
+            <if test="currentVisible != null  and currentVisible != ''"> and current_visible = #{currentVisible}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectWorkFirstpageConfigById" parameterType="String" resultMap="WorkFirstpageConfigResult">
+        <include refid="selectWorkFirstpageConfigVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertWorkFirstpageConfig" parameterType="cn.wilmar.work.domain.WorkFirstpageConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into work_firstpage_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="currentDimension != null">current_dimension,</if>
+            <if test="currentType != null">current_type,</if>
+            <if test="currentPost != null">current_post,</if>
+            <if test="currentVisible != null">current_visible,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="currentDimension != null">#{currentDimension},</if>
+            <if test="currentType != null">#{currentType},</if>
+            <if test="currentPost != null">#{currentPost},</if>
+            <if test="currentVisible != null">#{currentVisible},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWorkFirstpageConfig" parameterType="cn.wilmar.work.domain.WorkFirstpageConfig">
+        update work_firstpage_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="currentDimension != null">current_dimension = #{currentDimension},</if>
+            <if test="currentType != null">current_type = #{currentType},</if>
+            <if test="currentPost != null">current_post = #{currentPost},</if>
+            <if test="currentVisible != null">current_visible = #{currentVisible},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWorkFirstpageConfigById" parameterType="String">
+        delete from work_firstpage_config where id = #{id}
+    </delete>
+
+    <delete id="deleteWorkFirstpageConfigByIds" parameterType="String">
+        delete from work_firstpage_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

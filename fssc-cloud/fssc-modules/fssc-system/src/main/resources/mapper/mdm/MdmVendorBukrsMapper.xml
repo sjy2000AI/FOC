@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmVendorBukrsMapper">
+
+    <resultMap id="VendorBukrstMap" type="com.ruoyi.system.api.domain.MdmVendorBukrs">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+            <result property="lifnr" column="lifnr" jdbcType="VARCHAR"/>
+            <result property="jsdzsxrq" column="jsdzsxrq" jdbcType="TIMESTAMP"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="VendorBukrs_Column_List">
+        id,kunnr,bukrs,
+        lifnr,jsdzsxrq,create_by,
+        create_time,update_by,update_time
+    </sql>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        insert into mdm_vendor_bukrs (
+            kunnr, bukrs, lifnr, jsdzsxrq, create_by, create_time, update_by, update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.kunnr},
+            #{item.bukrs},
+            #{item.lifnr},
+            #{item.jsdzsxrq},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+    </insert>
+</mapper>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.KmImagePathMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.domain.KmImagePath">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="imagePath" column="image_path" jdbcType="VARCHAR"/>
+            <result property="scanAt" column="scan_at" jdbcType="TIMESTAMP"/>
+            <result property="deleteFlag" column="delete_flag" jdbcType="TINYINT"/>
+            <result property="deleteAt" column="delete_at" jdbcType="TIMESTAMP"/>
+            <result property="deleteBy" column="delete_by" jdbcType="VARCHAR"/>
+            <result property="deleteByTxt" column="delete_by_txt" jdbcType="VARCHAR"/>
+            <result property="sendBack" column="send_back" jdbcType="TINYINT"/>
+            <result property="dataSource" column="data_source" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,image_path,
+        scan_at,delete_flag,delete_at,
+        delete_by,delete_by_txt,send_back,
+        data_source,create_by,create_time,
+        update_by,update_time
+    </sql>
+</mapper>

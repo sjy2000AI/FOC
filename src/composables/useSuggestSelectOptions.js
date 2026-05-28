@@ -10,10 +10,7 @@ export function useSuggestSelectOptions() {
 
   const loadSuggestSelectOptions = async () => {
     try {
-      const [jobRes, cwRes] = await Promise.all([
-        listJobStdFileOptions(),
-        listCoursewareOptions()
-      ])
+      const [jobRes, cwRes] = await Promise.all([listJobStdFileOptions(), listCoursewareOptions()])
       jobStdFileOptions.value = jobRes.data || []
       coursewareOptions.value = cwRes.data || []
     } catch {

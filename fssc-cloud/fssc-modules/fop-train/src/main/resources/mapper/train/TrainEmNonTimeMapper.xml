@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainEmNonTimeMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.TrainEmNonTime" id="TrainEmNonTimeResult">
+        <result property="id"    column="id"    />
+        <result property="lcbh"    column="lcbh"    />
+        <result property="sqr"    column="sqr"    />
+        <result property="rybh"    column="rybh"    />
+        <result property="sqrq"    column="sqrq"    />
+        <result property="lsgs"    column="lsgs"    />
+        <result property="lsbm"    column="lsbm"    />
+        <result property="fsdsjlx"    column="fsdsjlx"    />
+        <result property="bz"    column="bz"    />
+        <result property="yjksrq"    column="yjksrq"    />
+        <result property="yjkssj"    column="yjkssj"    />
+        <result property="yjjsrq"    column="yjjsrq"    />
+        <result property="yjjssj"    column="yjjssj"    />
+        <result property="sqsc"    column="sqsc"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectTrainEmNonTimeVo">
+        select id, lcbh, sqr, rybh, sqrq, lsgs, lsbm, fsdsjlx, bz, yjksrq, yjkssj, yjjsrq, yjjssj, sqsc, create_by, create_time, update_by, update_time, remark, is_deleted from train_em_non_time
+    </sql>
+
+    <select id="selectTrainEmNonTimeList" parameterType="cn.wilmar.train.domain.TrainEmNonTime" resultMap="TrainEmNonTimeResult">
+        <include refid="selectTrainEmNonTimeVo"/>
+        <where>  
+            <if test="lcbh != null  and lcbh != ''"> and lcbh = #{lcbh}</if>
+            <if test="sqr != null  and sqr != ''"> and sqr = #{sqr}</if>
+            <if test="rybh != null  and rybh != ''"> and rybh = #{rybh}</if>
+            <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''">and sqrq between #{beginDatetime} and #{endDatetime}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="sqrqSort != null  and sqrqSort != ''">
+                order by sqrq
+                <choose>
+                    <when test="sqrqSort == 'asc' or sqrqSort == 'ASC'">asc</when>
+                    <when test="sqrqSort == 'desc' or sqrqSort == 'DESC'">desc</when>
+                    <otherwise>desc</otherwise>
+                </choose>
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectTrainEmNonTimeByIds" parameterType="Long" resultMap="TrainEmNonTimeResult">
+        <include refid="selectTrainEmNonTimeVo"/>
+        where ids = #{ids}
+    </select>
+        
+    <insert id="insertTrainEmNonTime" parameterType="cn.wilmar.train.domain.TrainEmNonTime" useGeneratedKeys="true" keyProperty="ids">
+        insert into train_em_non_time
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="lcbh != null">lcbh,</if>
+            <if test="sqr != null">sqr,</if>
+            <if test="rybh != null">rybh,</if>
+            <if test="sqrq != null">sqrq,</if>
+            <if test="lsgs != null">lsgs,</if>
+            <if test="lsbm != null">lsbm,</if>
+            <if test="fsdsjlx != null">fsdsjlx,</if>
+            <if test="bz != null">bz,</if>
+            <if test="yjksrq != null">yjksrq,</if>
+            <if test="yjkssj != null">yjkssj,</if>
+            <if test="yjjsrq != null">yjjsrq,</if>
+            <if test="yjjssj != null">yjjssj,</if>
+            <if test="sqsc != null">sqsc,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="lcbh != null">#{lcbh},</if>
+            <if test="sqr != null">#{sqr},</if>
+            <if test="rybh != null">#{rybh},</if>
+            <if test="sqrq != null">#{sqrq},</if>
+            <if test="lsgs != null">#{lsgs},</if>
+            <if test="lsbm != null">#{lsbm},</if>
+            <if test="fsdsjlx != null">#{fsdsjlx},</if>
+            <if test="bz != null">#{bz},</if>
+            <if test="yjksrq != null">#{yjksrq},</if>
+            <if test="yjkssj != null">#{yjkssj},</if>
+            <if test="yjjsrq != null">#{yjjsrq},</if>
+            <if test="yjjssj != null">#{yjjssj},</if>
+            <if test="sqsc != null">#{sqsc},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTrainEmNonTime" parameterType="cn.wilmar.train.domain.TrainEmNonTime">
+        update train_em_non_time
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="id != null">id = #{id},</if>
+            <if test="lcbh != null">lcbh = #{lcbh},</if>
+            <if test="sqr != null">sqr = #{sqr},</if>
+            <if test="rybh != null">rybh = #{rybh},</if>
+            <if test="sqrq != null">sqrq = #{sqrq},</if>
+            <if test="lsgs != null">lsgs = #{lsgs},</if>
+            <if test="lsbm != null">lsbm = #{lsbm},</if>
+            <if test="fsdsjlx != null">fsdsjlx = #{fsdsjlx},</if>
+            <if test="bz != null">bz = #{bz},</if>
+            <if test="yjksrq != null">yjksrq = #{yjksrq},</if>
+            <if test="yjkssj != null">yjkssj = #{yjkssj},</if>
+            <if test="yjjsrq != null">yjjsrq = #{yjjsrq},</if>
+            <if test="yjjssj != null">yjjssj = #{yjjssj},</if>
+            <if test="sqsc != null">sqsc = #{sqsc},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where ids = #{ids}
+    </update>
+
+    <delete id="deleteTrainEmNonTimeByIds" parameterType="Long">
+        delete from train_em_non_time where ids = #{ids}
+    </delete>
+
+    <delete id="deleteTrainEmNonTimeByIdss" parameterType="String">
+        delete from train_em_non_time where ids in 
+        <foreach item="ids" collection="array" open="(" separator="," close=")">
+            #{ids}
+        </foreach>
+    </delete>
+</mapper>

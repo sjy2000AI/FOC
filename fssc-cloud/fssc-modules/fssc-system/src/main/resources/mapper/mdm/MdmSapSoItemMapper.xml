@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmSapSoItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapSoItem">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+            <result property="posnr" column="posnr" jdbcType="VARCHAR"/>
+            <result property="erdat" column="erdat" jdbcType="DATE"/>
+            <result property="vstel" column="vstel" jdbcType="VARCHAR"/>
+            <result property="ernam" column="ernam" jdbcType="VARCHAR"/>
+            <result property="erzet" column="erzet" jdbcType="VARCHAR"/>
+            <result property="inco1" column="inco1" jdbcType="VARCHAR"/>
+            <result property="inco2" column="inco2" jdbcType="VARCHAR"/>
+            <result property="traty" column="traty" jdbcType="VARCHAR"/>
+            <result property="vsart" column="vsart" jdbcType="VARCHAR"/>
+            <result property="konda" column="konda" jdbcType="VARCHAR"/>
+            <result property="lprio" column="lprio" jdbcType="VARCHAR"/>
+            <result property="erji" column="erji" jdbcType="VARCHAR"/>
+            <result property="yiji" column="yiji" jdbcType="VARCHAR"/>
+            <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+            <result property="vrkme" column="vrkme" jdbcType="VARCHAR"/>
+            <result property="lgort" column="lgort" jdbcType="VARCHAR"/>
+            <result property="charg" column="charg" jdbcType="VARCHAR"/>
+            <result property="werks" column="werks" jdbcType="VARCHAR"/>
+            <result property="lgortTxt" column="lgort_txt" jdbcType="VARCHAR"/>
+            <result property="werksTxt" column="werks_txt" jdbcType="VARCHAR"/>
+            <result property="dalei" column="dalei" jdbcType="VARCHAR"/>
+            <result property="xilei" column="xilei" jdbcType="VARCHAR"/>
+            <result property="xxlei" column="xxlei" jdbcType="VARCHAR"/>
+            <result property="matkl" column="matkl" jdbcType="VARCHAR"/>
+            <result property="pstyv" column="pstyv" jdbcType="VARCHAR"/>
+            <result property="kdmat" column="kdmat" jdbcType="VARCHAR"/>
+            <result property="arktx" column="arktx" jdbcType="VARCHAR"/>
+            <result property="ntgew" column="ntgew" jdbcType="DECIMAL"/>
+            <result property="brgew" column="brgew" jdbcType="DECIMAL"/>
+            <result property="gewei" column="gewei" jdbcType="VARCHAR"/>
+            <result property="umvkz" column="umvkz" jdbcType="VARCHAR"/>
+            <result property="umvkn" column="umvkn" jdbcType="VARCHAR"/>
+            <result property="uebto" column="uebto" jdbcType="DECIMAL"/>
+            <result property="untto" column="untto" jdbcType="DECIMAL"/>
+            <result property="spart" column="spart" jdbcType="VARCHAR"/>
+            <result property="vgbel" column="vgbel" jdbcType="VARCHAR"/>
+            <result property="vgpos" column="vgpos" jdbcType="VARCHAR"/>
+            <result property="zpiece" column="zpiece" jdbcType="VARCHAR"/>
+            <result property="ztaref" column="ztaref" jdbcType="VARCHAR"/>
+            <result property="ztare" column="ztare" jdbcType="DECIMAL"/>
+            <result property="bstkd" column="bstkd" jdbcType="VARCHAR"/>
+            <result property="groes" column="groes" jdbcType="VARCHAR"/>
+            <result property="gbsta" column="gbsta" jdbcType="VARCHAR"/>
+            <result property="posexE" column="posex_e" jdbcType="VARCHAR"/>
+            <result property="werksOld" column="werks_old" jdbcType="VARCHAR"/>
+            <result property="vstelOld" column="vstel_old" jdbcType="VARCHAR"/>
+            <result property="pmatn" column="pmatn" jdbcType="VARCHAR"/>
+            <result property="abgru" column="abgru" jdbcType="VARCHAR"/>
+            <result property="netwr" column="netwr" jdbcType="DECIMAL"/>
+            <result property="waerk" column="waerk" jdbcType="VARCHAR"/>
+            <result property="kwmeng" column="kwmeng" jdbcType="DECIMAL"/>
+            <result property="zmark" column="zmark" jdbcType="VARCHAR"/>
+            <result property="zdate" column="zdate" jdbcType="DATE"/>
+            <result property="volum" column="volum" jdbcType="DECIMAL"/>
+            <result property="voleh" column="voleh" jdbcType="VARCHAR"/>
+            <result property="kpein" column="kpein" jdbcType="VARCHAR"/>
+            <result property="netpr" column="netpr" jdbcType="DECIMAL"/>
+            <result property="taxm1" column="taxm1" jdbcType="VARCHAR"/>
+            <result property="ktgrm" column="ktgrm" jdbcType="VARCHAR"/>
+            <result property="zzcmy" column="zzcmy" jdbcType="VARCHAR"/>
+            <result property="zjjdate" column="zjjdate" jdbcType="DATE"/>
+            <result property="zjjtime" column="zjjtime" jdbcType="VARCHAR"/>
+            <result property="salesman" column="salesman" jdbcType="VARCHAR"/>
+            <result property="pltVkorg" column="plt_vkorg" jdbcType="VARCHAR"/>
+            <result property="wlzhh" column="wlzhh" jdbcType="VARCHAR"/>
+            <result property="tqcode" column="tqcode" jdbcType="VARCHAR"/>
+            <result property="zxsgw" column="zxsgw" jdbcType="VARCHAR"/>
+            <result property="kzwi1" column="kzwi1" jdbcType="DECIMAL"/>
+            <result property="kzwi2" column="kzwi2" jdbcType="DECIMAL"/>
+            <result property="mwsbp" column="mwsbp" jdbcType="DECIMAL"/>
+            <result property="bzirk" column="bzirk" jdbcType="VARCHAR"/>
+            <result property="bztxt" column="bztxt" jdbcType="VARCHAR"/>
+            <result property="zterm" column="zterm" jdbcType="VARCHAR"/>
+            <result property="kursk" column="kursk" jdbcType="DECIMAL"/>
+            <result property="prsdt" column="prsdt" jdbcType="DATE"/>
+            <result property="fkdat" column="fkdat" jdbcType="DATE"/>
+            <result property="bstdk" column="bstdk" jdbcType="DATE"/>
+            <result property="ztrtp" column="ztrtp" jdbcType="VARCHAR"/>
+            <result property="butxt" column="butxt" jdbcType="VARCHAR"/>
+            <result property="zmeng" column="zmeng" jdbcType="DECIMAL"/>
+            <result property="zieme" column="zieme" jdbcType="VARCHAR"/>
+            <result property="zsdqd" column="zsdqd" jdbcType="VARCHAR"/>
+            <result property="reqNo" column="req_no" jdbcType="VARCHAR"/>
+            <result property="zlossf" column="zlossf" jdbcType="VARCHAR"/>
+            <result property="zloss" column="zloss" jdbcType="DECIMAL"/>
+            <result property="empst" column="empst" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vbeln,posnr,
+        erdat,vstel,ernam,
+        erzet,inco1,inco2,
+        traty,vsart,konda,
+        lprio,erji,yiji,
+        matnr,vrkme,lgort,
+        charg,werks,lgort_txt,
+        werks_txt,dalei,xilei,
+        xxlei,matkl,pstyv,
+        kdmat,arktx,ntgew,
+        brgew,gewei,umvkz,
+        umvkn,uebto,untto,
+        spart,vgbel,vgpos,
+        zpiece,ztaref,ztare,
+        bstkd,groes,gbsta,
+        posex_e,werks_old,vstel_old,
+        pmatn,abgru,netwr,
+        waerk,kwmeng,zmark,
+        zdate,volum,voleh,
+        kpein,netpr,taxm1,
+        ktgrm,zzcmy,zjjdate,
+        zjjtime,salesman,plt_vkorg,
+        wlzhh,tqcode,zxsgw,
+        kzwi1,kzwi2,mwsbp,
+        bzirk,bztxt,zterm,
+        kursk,prsdt,fkdat,
+        bstdk,ztrtp,butxt,
+        zmeng,zieme,zsdqd,
+        req_no,zlossf,zloss,empst,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_so_item(
+        vbeln,posnr,
+        erdat,vstel,ernam,
+        erzet,inco1,inco2,
+        traty,vsart,konda,
+        lprio,erji,yiji,
+        matnr,vrkme,lgort,
+        charg,werks,lgort_txt,
+        werks_txt,dalei,xilei,
+        xxlei,matkl,pstyv,
+        kdmat,arktx,ntgew,
+        brgew,gewei,umvkz,
+        umvkn,uebto,untto,
+        spart,vgbel,vgpos,
+        zpiece,ztaref,ztare,
+        bstkd,groes,gbsta,
+        posex_e,werks_old,vstel_old,
+        pmatn,abgru,netwr,
+        waerk,kwmeng,zmark,
+        zdate,volum,voleh,
+        kpein,netpr,taxm1,
+        ktgrm,zzcmy,zjjdate,
+        zjjtime,salesman,plt_vkorg,
+        wlzhh,tqcode,zxsgw,
+        kzwi1,kzwi2,mwsbp,
+        bzirk,bztxt,zterm,
+        kursk,prsdt,fkdat,
+        bstdk,ztrtp,butxt,
+        zmeng,zieme,zsdqd,
+        req_no,zlossf,zloss,empst,
+        create_by,create_time,update_by,
+        update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vbeln},
+            #{item.posnr},
+            #{item.erdat},
+            #{item.vstel},
+            #{item.ernam},
+            #{item.erzet},
+            #{item.inco1},
+            #{item.inco2},
+            #{item.traty},
+            #{item.vsart},
+            #{item.konda},
+            #{item.lprio},
+            #{item.erji},
+            #{item.yiji},
+            #{item.matnr},
+            #{item.vrkme},
+            #{item.lgort},
+            #{item.charg},
+            #{item.werks},
+            #{item.lgortTxt},
+            #{item.werksTxt},
+            #{item.dalei},
+            #{item.xilei},
+            #{item.xxlei},
+            #{item.matkl},
+            #{item.pstyv},
+            #{item.kdmat},
+            #{item.arktx},
+            #{item.ntgew},
+            #{item.brgew},
+            #{item.gewei},
+            #{item.umvkz},
+            #{item.umvkn},
+            #{item.uebto},
+            #{item.untto},
+            #{item.spart},
+            #{item.vgbel},
+            #{item.vgpos},
+            #{item.zpiece},
+            #{item.ztaref},
+            #{item.ztare},
+            #{item.bstkd},
+            #{item.groes},
+            #{item.gbsta},
+            #{item.posexE},
+            #{item.werksOld},
+            #{item.vstelOld},
+            #{item.pmatn},
+            #{item.abgru},
+            #{item.netwr},
+            #{item.waerk},
+            #{item.kwmeng},
+            #{item.zmark},
+            #{item.zdate},
+            #{item.volum},
+            #{item.voleh},
+            #{item.kpein},
+            #{item.netpr},
+            #{item.taxm1},
+            #{item.ktgrm},
+            #{item.zzcmy},
+            #{item.zjjdate},
+            #{item.zjjtime},
+            #{item.salesman},
+            #{item.pltVkorg},
+            #{item.wlzhh},
+            #{item.tqcode},
+            #{item.zxsgw},
+            #{item.kzwi1},
+            #{item.kzwi2},
+            #{item.mwsbp},
+            #{item.bzirk},
+            #{item.bztxt},
+            #{item.zterm},
+            #{item.kursk},
+            #{item.prsdt},
+            #{item.fkdat},
+            #{item.bstdk},
+            #{item.ztrtp},
+            #{item.butxt},
+            #{item.zmeng},
+            #{item.zieme},
+            #{item.zsdqd},
+            #{item.reqNo},
+            #{item.zlossf},
+            #{item.zloss},
+            #{item.empst},
+            #{item.createBy}, sysdate(),
+            #{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        vbeln = values(vbeln),
+        posnr = values(posnr),
+        erdat = values(erdat),
+        vstel = values(vstel),
+        ernam = values(ernam),
+        erzet = values(erzet),
+        inco1 = values(inco1),
+        inco2 = values(inco2),
+        traty = values(traty),
+        vsart = values(vsart),
+        konda = values(konda),
+        lprio = values(lprio),
+        erji = values(erji),
+        yiji = values(yiji),
+        matnr = values(matnr),
+        vrkme = values(vrkme),
+        lgort = values(lgort),
+        charg = values(charg),
+        werks = values(werks),
+        lgort_txt = values(lgort_txt),
+        werks_txt = values(werks_txt),
+        dalei = values(dalei),
+        xilei = values(xilei),
+        xxlei = values(xxlei),
+        matkl = values(matkl),
+        pstyv = values(pstyv),
+        kdmat = values(kdmat),
+        arktx = values(arktx),
+        ntgew = values(ntgew),
+        brgew = values(brgew),
+        gewei = values(gewei),
+        umvkz = values(umvkz),
+        umvkn = values(umvkn),
+        uebto = values(uebto),
+        untto = values(untto),
+        spart = values(spart),
+        vgbel = values(vgbel),
+        vgpos = values(vgpos),
+        zpiece = values(zpiece),
+        ztaref = values(ztaref),
+        ztare = values(ztare),
+        bstkd = values(bstkd),
+        groes = values(groes),
+        gbsta = values(gbsta),
+        posex_e = values(posex_e),
+        werks_old = values(werks_old),
+        vstel_old = values(vstel_old),
+        pmatn = values(pmatn),
+        abgru = values(abgru),
+        netwr = values(netwr),
+        waerk = values(waerk),
+        kwmeng = values(kwmeng),
+        zmark = values(zmark),
+        zdate = values(zdate),
+        volum = values(volum),
+        voleh = values(voleh),
+        kpein = values(kpein),
+        netpr = values(netpr),
+        taxm1 = values(taxm1),
+        ktgrm = values(ktgrm),
+        zzcmy = values(zzcmy),
+        zjjdate = values(zjjdate),
+        zjjtime = values(zjjtime),
+        salesman = values(salesman),
+        plt_vkorg = values(plt_vkorg),
+        wlzhh = values(wlzhh),
+        tqcode = values(tqcode),
+        zxsgw = values(zxsgw),
+        kzwi1 = values(kzwi1),
+        kzwi2 = values(kzwi2),
+        mwsbp = values(mwsbp),
+        bzirk = values(bzirk),
+        bztxt = values(bztxt),
+        zterm = values(zterm),
+        kursk = values(kursk),
+        prsdt = values(prsdt),
+        fkdat = values(fkdat),
+        bstdk = values(bstdk),
+        ztrtp = values(ztrtp),
+        butxt = values(butxt),
+        zmeng = values(zmeng),
+        zieme = values(zieme),
+        zsdqd = values(zsdqd),
+        req_no = values(req_no),
+        zlossf = values(zlossf),
+        zloss = values(zloss),
+        empst = values(empst),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

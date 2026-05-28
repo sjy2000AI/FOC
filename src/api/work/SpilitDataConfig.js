@@ -20,7 +20,7 @@ export function listAllSpilitDataConfig() {
 // 查询拆分配置详细
 export function getSpilitDataConfig(id) {
   return request({
-    url: '/work/SpilitDataConfig/' + id,
+    url: `/work/SpilitDataConfig/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addSpilitDataConfig(data) {
   return request({
     url: '/work/SpilitDataConfig',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateSpilitDataConfig(data) {
   return request({
     url: '/work/SpilitDataConfig',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除拆分配置
 export function delSpilitDataConfig(id) {
   return request({
-    url: '/work/SpilitDataConfig/' + id,
+    url: `/work/SpilitDataConfig/${id}`,
     method: 'delete'
   })
 }

@@ -1,0 +1,28 @@
+# 基础镜像
+FROM g-ttsu8985-docker.pkg.coding.net/devops-admin/public-base/graalvm21-centos:v0.3
+# author
+MAINTAINER zhanll
+ARG JAR_FILE
+
+# 创建目录
+RUN mkdir -p /home/fssc
+# 指定路径
+WORKDIR /home/fssc
+# 复制jar文件到路径
+COPY ${JAR_FILE} /home/fssc/app.jar
+
+ENV TZ=Asia/Shanghai
+ENV LANG zh_CN.UTF-8
+ENV JAVA_OPTS="\
+-Xms768m -Xmx768m \
+-Dfile.encoding=utf-8 \
+-Dsun.jnu.encoding=utf-8 \
+-Djava.security.egd=file:/dev/./urandom \
+-server \
+-XX:+UseContainerSupport \
+-XX:MaxRAMPercentage=75.0 \
+-Duser.timezone=GMT+8"
+
+# 启动认证服务
+#ENTRYPOINT ["java","-jar","ruoyi-auth.jar"]
+ENTRYPOINT ["sh", "-c", "java ${JAVA_OPTS} -jar app.jar ${0} ${@}"]

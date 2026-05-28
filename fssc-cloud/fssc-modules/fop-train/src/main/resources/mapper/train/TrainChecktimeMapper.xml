@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainChecktimeMapper">
+
+    <resultMap type="cn.wilmar.train.domain.TrainChecktime" id="TrainChecktimeResult">
+        <result property="id"    column="id"    />
+        <result property="no"    column="no"    />
+        <result property="name"    column="name"    />
+        <result property="deviceName"    column="device_name"    />
+        <result property="deviceSN"    column="device_s_n"    />
+        <result property="card"    column="card"    />
+        <result property="direction"    column="direction"    />
+        <result property="dateTime"    column="date_time"    />
+        <result property="date"    column="date"    />
+        <result property="time"    column="time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectTrainChecktimeVo">
+        select id, no, name, device_name, device_s_n, card, direction, date_time, date, time, create_by, create_time, update_by, update_time, remark from train_checktime
+    </sql>
+
+    <sql id="selectTrainChecktimeNewVo">
+        select id, name, device_name, date_time ,date from train_checktime
+    </sql>
+
+    <select id="selectTrainChecktimeList" parameterType="cn.wilmar.train.domain.TrainChecktime" resultMap="TrainChecktimeResult">
+        <include refid="selectTrainChecktimeNewVo"/>
+        <where>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''">and date between #{beginDatetime} and #{endDatetime}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="dateTimeSort != null  and dateTimeSort != ''">
+                order by date_time ${dateTimeSort}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectTrainChecktimeById" parameterType="Long" resultMap="TrainChecktimeResult">
+        <include refid="selectTrainChecktimeVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getUserTime" resultType="cn.wilmar.train.domain.TrainChecktime">
+        select
+            name,
+            min(device_name) as deviceName,
+            min(date_time) as startDateTime,
+            max(date_time)  as endDateTime,
+            min(`date`) as `date`,
+            min(if(time &gt; '05:00:00', time, NULL)) as startTime,
+            max(`time`) as endTime
+        FROM train_checktime
+        where name = #{name} and date = #{date} and is_deleted = '0' and time &gt; '05:00:00'
+    </select>
+
+    <insert id="insertTrainChecktime" parameterType="cn.wilmar.train.domain.TrainChecktime" useGeneratedKeys="true" keyProperty="id">
+        insert into train_checktime
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="no != null">no,</if>
+            <if test="name != null">name,</if>
+            <if test="deviceName != null">device_name,</if>
+            <if test="deviceSN != null">device_s_n,</if>
+            <if test="card != null">card,</if>
+            <if test="direction != null">direction,</if>
+            <if test="dateTime != null">date_time,</if>
+            <if test="date != null">date,</if>
+            <if test="time != null">time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="no != null">#{no},</if>
+            <if test="name != null">#{name},</if>
+            <if test="deviceName != null">#{deviceName},</if>
+            <if test="deviceSN != null">#{deviceSN},</if>
+            <if test="card != null">#{card},</if>
+            <if test="direction != null">#{direction},</if>
+            <if test="dateTime != null">#{dateTime},</if>
+            <if test="date != null">#{date},</if>
+            <if test="time != null">#{time},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTrainChecktime" parameterType="cn.wilmar.train.domain.TrainChecktime">
+        update train_checktime
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="no != null">no = #{no},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="deviceName != null">device_name = #{deviceName},</if>
+            <if test="deviceSN != null">device_s_n = #{deviceSN},</if>
+            <if test="card != null">card = #{card},</if>
+            <if test="direction != null">direction = #{direction},</if>
+            <if test="dateTime != null">date_time = #{dateTime},</if>
+            <if test="date != null">date = #{date},</if>
+            <if test="time != null">time = #{time},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTrainChecktimeById" parameterType="Long">
+        delete from train_checktime where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainChecktimeByIds" parameterType="String">
+        delete from train_checktime where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

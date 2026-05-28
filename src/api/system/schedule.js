@@ -20,7 +20,7 @@ export function listAllSchedule() {
 // 查询SU客服排班详细
 export function getSchedule(id) {
   return request({
-    url: '/fop-system/schedule/' + id,
+    url: `/fop-system/schedule/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addSchedule(data) {
   return request({
     url: '/fop-system/schedule',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateSchedule(data) {
   return request({
     url: '/fop-system/schedule',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除SU客服排班
 export function delSchedule(id) {
   return request({
-    url: '/fop-system/schedule/' + id,
+    url: `/fop-system/schedule/${id}`,
     method: 'delete'
   })
 }
@@ -56,6 +56,6 @@ export function batchSchedule(data) {
   return request({
     url: '/fop-system/schedule/batch',
     method: 'post',
-    data: data
+    data
   })
 }

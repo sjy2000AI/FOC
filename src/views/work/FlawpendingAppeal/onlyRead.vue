@@ -853,6 +853,7 @@ import { getFlawModuleVisibleByParams } from '@//api/work/flawModuleVisible'
 import { getByDocumentNumberFlaw } from '@//api/work/epmpending'
 import { getFlawpendingInfoByProNumCopy } from '@//api/work/flawpendingInfo'
 import { listMyapplyFlaw } from '@//api/work/myapply'
+
 const route = useRoute()
 const recordId = ref(route.params.processNumber)
 const identity = ref(route.params.identity)
@@ -863,12 +864,13 @@ const tableRef2 = ref()
 const toolbarRef = ref()
 const single = ref(true)
 const multiple = ref(true)
-const { work_flaw_appeal_type, work_flaw_import_type, evaluator_result, suggest_bill } = proxy.useDict(
-        'work_flaw_appeal_type',
-        'work_flaw_import_type',
-        'evaluator_result',
-        'suggest_bill'
-)
+const { work_flaw_appeal_type, work_flaw_import_type, evaluator_result, suggest_bill } =
+  proxy.useDict(
+    'work_flaw_appeal_type',
+    'work_flaw_import_type',
+    'evaluator_result',
+    'suggest_bill'
+  )
 const router = useRouter()
 // 瑕疵责任节点动态下拉选项数组
 const flawNodeOptions = ref([])
@@ -1654,9 +1656,9 @@ function handleUpdate(row) {
   reset()
   const currentUrl = window.location.href
   const suggestionNumber =
-          row.suggestionNumber || checkedRows.value.map((item) => item.suggestionNumber)
+    row.suggestionNumber || checkedRows.value.map((item) => item.suggestionNumber)
   const evaluatorResult =
-          row.evaluatorResult || checkedRows.value.map((item) => item.evaluatorResult)
+    row.evaluatorResult || checkedRows.value.map((item) => item.evaluatorResult)
   router.push({
     path: '/work/mysuggest/editApply',
     query: {

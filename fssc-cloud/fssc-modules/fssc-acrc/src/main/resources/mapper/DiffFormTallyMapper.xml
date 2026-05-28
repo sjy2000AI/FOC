@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormTallyMapper">
+
+    <resultMap id="DiffFormTallyMap" type="cn.wilmar.acrc.domain.DiffFormTally">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+            <result property="batchId" column="batch_id" jdbcType="BIGINT"/>
+            <result property="batchFlag" column="batch_flag" jdbcType="INTEGER"/>
+            <result property="virtualVkorg" column="virtual_vkorg" jdbcType="VARCHAR"/>
+            <result property="sysInvoice" column="sys_invoice" jdbcType="VARCHAR"/>
+            <result property="invoiceItem" column="invoice_item" jdbcType="VARCHAR"/>
+            <result property="bolNo" column="bol_no" jdbcType="VARCHAR"/>
+            <result property="bolNoItem" column="bol_no_item" jdbcType="VARCHAR"/>
+            <result property="quantity" column="quantity" jdbcType="DECIMAL"/>
+            <result property="salesAmt" column="sales_amt" jdbcType="DECIMAL"/>
+            <result property="salesUnit" column="sales_unit" jdbcType="VARCHAR"/>
+            <result property="poNo" column="po_no" jdbcType="VARCHAR"/>
+            <result property="newPoNo" column="new_po_no" jdbcType="VARCHAR"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="pgiDate" column="pgi_date" jdbcType="DATE"/>
+            <result property="zdfDate" column="zdf_date" jdbcType="DATE"/>
+            <result property="tallyPlant" column="tally_plant" jdbcType="VARCHAR"/>
+            <result property="tallyPlantTxt" column="tally_plant_txt" jdbcType="VARCHAR"/>
+            <result property="shippingPoint" column="shipping_point" jdbcType="VARCHAR"/>
+            <result property="shippingPointTxt" column="shipping_point_txt" jdbcType="VARCHAR"/>
+            <result property="tallyStatus" column="tally_status" jdbcType="VARCHAR"/>
+            <result property="tallyMark" column="tally_mark" jdbcType="TINYINT"/>
+            <result property="tallyEmpld" column="tally_empld" jdbcType="VARCHAR"/>
+            <result property="tallyEmpname" column="tally_empname" jdbcType="VARCHAR"/>
+            <result property="tallyTime" column="tally_time" jdbcType="TIMESTAMP"/>
+            <result property="sapMsg" column="sap_msg" jdbcType="VARCHAR"/>
+            <result property="handleMsg" column="handle_msg" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Diff_Form_Tally_Column_List">
+        id,business_id,batch_no,batch_id,
+        batch_flag,virtual_vkorg,sys_invoice,
+        invoice_item,bol_no,bol_no_item,
+        quantity,sales_amt,sales_unit,po_no,
+        new_po_no,mrtl,mrtl_txt,
+        pgi_date,zdf_date,
+        tally_plant,tally_plant_txt,shipping_point,
+        shipping_point_txt,tally_status,
+        tally_mark,tally_empld,tally_empname,
+        tally_time,sap_msg,handle_msg,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+    <insert id="saveAndUpdateItem" parameterType="java.util.List">
+        insert into diff_form_tally(
+            business_id, batch_no, batch_id, batch_flag, sys_invoice,
+            invoice_item, bol_no, bol_no_item, quantity, sales_amt, sales_unit,
+            po_no, new_po_no, mrtl, mrtl_txt, pgi_date, zdf_date,
+            shipping_point, shipping_point_txt, tally_plant, tally_plant_txt,
+            tally_status, tally_mark, tally_empld, tally_empname, tally_time,
+            sap_msg, handle_msg, create_by, create_time, update_by, update_time
+        )
+        values
+            <foreach collection="list" item="item" separator=",">
+                (
+                    #{item.businessId,jdbcType=VARCHAR},
+                    #{item.batchNo,jdbcType=VARCHAR},
+                    #{item.batchId,jdbcType=BIGINT},
+                    #{item.batchFlag,jdbcType=INTEGER},
+                    #{item.sysInvoice,jdbcType=VARCHAR},
+                    #{item.invoiceItem,jdbcType=VARCHAR},
+                    #{item.bolNo,jdbcType=VARCHAR},
+                    #{item.bolNoItem,jdbcType=VARCHAR},
+                    #{item.quantity,jdbcType=DECIMAL},
+                    #{item.salesAmt,jdbcType=DECIMAL},
+                    #{item.salesUnit,jdbcType=VARCHAR},
+                    #{item.poNo,jdbcType=VARCHAR},
+                    #{item.newPoNo,jdbcType=VARCHAR},
+                    #{item.mrtl,jdbcType=VARCHAR},
+                    #{item.mrtlTxt,jdbcType=VARCHAR},
+                    #{item.pgiDate,jdbcType=DATE},
+                    #{item.zdfDate,jdbcType=DATE},
+                    #{item.shippingPoint,jdbcType=VARCHAR},
+                    #{item.shippingPointTxt,jdbcType=VARCHAR},
+                    #{item.tallyPlant,jdbcType=VARCHAR},
+                    #{item.tallyPlantTxt,jdbcType=VARCHAR},
+                    #{item.tallyStatus,jdbcType=VARCHAR},
+                    #{item.tallyMark,jdbcType=TINYINT},
+                    #{item.tallyEmpld,jdbcType=VARCHAR},
+                    #{item.tallyEmpname,jdbcType=VARCHAR},
+                    #{item.tallyTime,jdbcType=TIMESTAMP},
+                    #{item.sapMsg,jdbcType=VARCHAR},
+                    #{item.handleMsg,jdbcType=VARCHAR},
+                    #{item.createBy,jdbcType=VARCHAR},
+                    #{item.createTime,jdbcType=TIMESTAMP},
+                    #{item.updateBy,jdbcType=VARCHAR},
+                    #{item.updateTime,jdbcType=TIMESTAMP}
+                )
+            </foreach>
+        on duplicate key update
+            batch_flag=values(batch_flag),
+            new_po_no=values(new_po_no),
+            pgi_date=values(pgi_date),
+            zdf_date=values(zdf_date)
+    </insert>
+</mapper>

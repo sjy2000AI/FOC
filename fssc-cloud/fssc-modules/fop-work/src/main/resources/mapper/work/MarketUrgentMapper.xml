@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.MarketUrgentMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.MarketUrgent" id="MarketUrgentResult">
+        <result property="id"    column="id"    />
+        <result property="processType"    column="process_type"    />
+        <result property="peocessTypeDesc"    column="peocess_type_desc"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMarketUrgentVo">
+        select id, process_type, peocess_type_desc, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_market_urgent
+    </sql>
+
+    <select id="selectMarketUrgentList" parameterType="cn.wilmar.work.domain.MarketUrgent" resultMap="MarketUrgentResult">
+        <include refid="selectMarketUrgentVo"/>
+        <where>  
+            <if test="processType != null  and processType != ''"> and process_type like concat('%', #{processType}, '%')</if>
+            <if test="peocessTypeDesc != null  and peocessTypeDesc != ''"> and peocess_type_desc like concat('%', #{peocessTypeDesc}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectMarketUrgentById" parameterType="String" resultMap="MarketUrgentResult">
+        <include refid="selectMarketUrgentVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertMarketUrgent" parameterType="cn.wilmar.work.domain.MarketUrgent" useGeneratedKeys="true" keyProperty="id">
+        insert into work_market_urgent
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="processType != null">process_type,</if>
+            <if test="peocessTypeDesc != null">peocess_type_desc,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="processType != null">#{processType},</if>
+            <if test="peocessTypeDesc != null">#{peocessTypeDesc},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMarketUrgent" parameterType="cn.wilmar.work.domain.MarketUrgent">
+        update work_market_urgent
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="processType != null">process_type = #{processType},</if>
+            <if test="peocessTypeDesc != null">peocess_type_desc = #{peocessTypeDesc},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMarketUrgentById" parameterType="String">
+        delete from work_market_urgent where id = #{id}
+    </delete>
+
+    <delete id="deleteMarketUrgentByIds" parameterType="String">
+        delete from work_market_urgent where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

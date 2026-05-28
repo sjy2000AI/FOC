@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormCreditInvoiceDeductionMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacFormCreditInvoiceDeduction">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="itemNum" column="item_num" jdbcType="INTEGER"/>
+            <result property="billingDeductionName" column="billing_deduction_name" jdbcType="VARCHAR"/>
+            <result property="deductionAmountInclTax" column="deduction_amount_incl_tax" jdbcType="DECIMAL"/>
+            <result property="deductionBillNo" column="deduction_bill_no" jdbcType="VARCHAR"/>
+            <result property="settlementNo" column="settlement_no" jdbcType="VARCHAR"/>
+            <result property="deductionRemarks" column="deduction_remarks" jdbcType="VARCHAR"/>
+            <result property="csCode" column="cs_code" jdbcType="VARCHAR"/>
+            <result property="csText" column="cs_text" jdbcType="VARCHAR"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="expenseOrder" column="expense_order" jdbcType="VARCHAR"/>
+            <result property="costType" column="cost_type" jdbcType="VARCHAR"/>
+            <result property="contractTermsId" column="contract_terms_id" jdbcType="VARCHAR"/>
+            <result property="contractFeePeriod" column="contract_fee_period" jdbcType="VARCHAR"/>
+            <result property="postingDate" column="posting_date" jdbcType="DATE"/>
+            <result property="cxytBelnr" column="cxyt_belnr" jdbcType="VARCHAR"/>
+            <result property="cxytMsg" column="cxyt_msg" jdbcType="VARCHAR"/>
+            <result property="zkqzBelnr" column="zkqz_belnr" jdbcType="VARCHAR"/>
+            <result property="zkqzMsg" column="zkqz_msg" jdbcType="VARCHAR"/>
+            <result property="zxytqzBelnr" column="zxytqz_belnr" jdbcType="VARCHAR"/>
+            <result property="zxytqzMsg" column="zxytqz_msg" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="kjBelnr" column="kj_belnr" jdbcType="VARCHAR"/>
+            <result property="kjItem" column="kj_item" jdbcType="VARCHAR"/>
+            <result property="zxytBelnr" column="zxyt_belnr" jdbcType="VARCHAR"/>
+            <result property="zxytItem" column="zxyt_item" jdbcType="VARCHAR"/>
+            <result property="littleBudgetId" column="little_budget_id" jdbcType="VARCHAR"/>
+            <result property="littleBudgetTxt" column="little_budget_txt" jdbcType="VARCHAR"/>
+            <result property="contractTermsSubId" column="contract_terms_sub_id" jdbcType="VARCHAR"/>
+            <result property="contractOrderId" column="contract_order_id" jdbcType="VARCHAR"/>
+            <result property="busiReason" column="busi_reason" jdbcType="VARCHAR"/>
+            <result property="busiReasonTxt" column="busi_reason_txt" jdbcType="VARCHAR"/>
+            <result property="orderReason" column="order_reason" jdbcType="VARCHAR"/>
+            <result property="orderReasonTxt" column="order_reason_txt" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,item_num,
+        billing_deduction_name,deduction_amount_incl_tax,deduction_bill_no,
+        settlement_no,deduction_remarks,cs_code,
+        cs_text,mrtl,mrtl_txt,
+        expense_order,cost_type,contract_terms_id,
+        contract_fee_period,posting_date,cxyt_belnr,
+        cxyt_msg,zkqz_belnr,zkqz_msg,
+        zxytqz_belnr,zxytqz_msg,kkber,kj_belnr,kj_item,
+        zxyt_belnr,zxyt_item,little_budget_id,little_budget_txt,
+        contract_terms_sub_id,contract_order_id,
+        busi_reason,busi_reason_txt,order_reason,order_reason_txt,
+        create_by,create_time,update_by,update_time
+    </sql>
+    <update id="handleItemNum">
+        update stac_form_credit_invoice_deduction t
+        JOIN (
+            SELECT id, ROW_NUMBER() OVER (PARTITION BY business_id ORDER BY id) AS rn
+            FROM stac_form_credit_invoice_deduction
+            where business_id = #{businessId}
+        ) temp ON t.id = temp.id
+        set t.item_num = temp.rn
+    </update>
+</mapper>  

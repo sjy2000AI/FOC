@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentAuditResultExpenselineMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumentAuditResultExpenseline" id="DocumentAuditResultExpenselineResult">
+        <result property="id"    column="id"    />
+        <result property="documentId"    column="document_id"    />
+        <result property="itemNo"    column="item_no"    />
+        <result property="expenseType"    column="expense_type"    />
+        <result property="costTypeTxt"    column="cost_type_txt"    />
+        <result property="costSubTypeTxt"    column="cost_sub_type_txt"    />
+        <result property="project"    column="project"    />
+        <result property="chargeDate"    column="charge_date"    />
+        <result property="description"    column="description"    />
+        <result property="domesticAmount"    column="domestic_amount"    />
+        <result property="taxRate"    column="tax_rate"    />
+        <result property="tax"    column="tax"    />
+        <result property="amountNoTax"    column="amount_no_tax"    />
+        <result property="carAndTeleStand"    column="car_and_tele_stand"    />
+        <result property="chargeToTxt"    column="charge_to_txt"    />
+        <result property="costCenter"    column="cost_center"    />
+        <result property="costCenterTxt"    column="cost_center_txt"    />
+        <result property="budgetItem"    column="budget_item"    />
+        <result property="internalOrderId"    column="internal_order_id"    />
+        <result property="internalOrder"    column="internal_Order"    />
+        <result property="advApplicationId"    column="adv_application_id"    />
+        <result property="advBusinessType"    column="adv_business_type"    />
+        <result property="applyDate"    column="apply_date"    />
+        <result property="applyAmount"    column="apply_amount"    />
+        <result property="carNumber"    column="car_number"    />
+        <result property="hasAssetNo"    column="has_asset_no"    />
+        <result property="assetNo"    column="asset_no"    />
+        <result property="assetTxt"    column="asset_txt"    />
+        <result property="reportDeptTxt"    column="report_dept_txt"    />
+        <result property="contractNo"    column="contract_no"    />
+        <result property="vendor"    column="vendor"    />
+        <result property="customer"    column="customer"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="invoiceAmount"    column="invoice_amount"    />
+        <result property="costType"    column="cost_type"    />
+        <result property="costSubType"    column="cost_sub_type"    />
+        <result property="processId"    column="process_id"    />
+        <result property="procType"    column="proc_type"    />
+    </resultMap>
+
+    <sql id="selectDocumentAuditResultExpenselineVo">
+        select id, document_id, item_no, expense_type, cost_type_txt, cost_sub_type_txt, project, charge_date, description, domestic_amount, tax_rate, tax, amount_no_tax, car_and_tele_stand, charge_to_txt, cost_center, cost_center_txt, budget_item, internal_order_id, internal_Order, adv_application_id, adv_business_type, apply_date, apply_amount, car_number, has_asset_no, asset_no, asset_txt, report_dept_txt, contract_no, vendor, customer, create_by, create_time, update_by, update_time, remark, is_deleted, invoice_amount, cost_type, cost_sub_type, process_id, proc_type from work_document_audit_result_expenseline
+    </sql>
+
+    <select id="selectDocumentAuditResultExpenselineList" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenseline" resultMap="DocumentAuditResultExpenselineResult">
+        <include refid="selectDocumentAuditResultExpenselineVo"/>
+        <where>  
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="itemNo != null  and itemNo != ''"> and item_no = #{itemNo}</if>
+            <if test="expenseType != null  and expenseType != ''"> and expense_type = #{expenseType}</if>
+            <if test="costTypeTxt != null  and costTypeTxt != ''"> and cost_type_txt = #{costTypeTxt}</if>
+            <if test="costSubTypeTxt != null  and costSubTypeTxt != ''"> and cost_sub_type_txt = #{costSubTypeTxt}</if>
+            <if test="project != null  and project != ''"> and project = #{project}</if>
+            <if test="chargeDate != null "> and charge_date = #{chargeDate}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="domesticAmount != null "> and domestic_amount = #{domesticAmount}</if>
+            <if test="taxRate != null  and taxRate != ''"> and tax_rate = #{taxRate}</if>
+            <if test="tax != null "> and tax = #{tax}</if>
+            <if test="amountNoTax != null "> and amount_no_tax = #{amountNoTax}</if>
+            <if test="carAndTeleStand != null  and carAndTeleStand != ''"> and car_and_tele_stand = #{carAndTeleStand}</if>
+            <if test="chargeToTxt != null  and chargeToTxt != ''"> and charge_to_txt = #{chargeToTxt}</if>
+            <if test="costCenter != null  and costCenter != ''"> and cost_center = #{costCenter}</if>
+            <if test="costCenterTxt != null  and costCenterTxt != ''"> and cost_center_txt = #{costCenterTxt}</if>
+            <if test="budgetItem != null  and budgetItem != ''"> and budget_item = #{budgetItem}</if>
+            <if test="internalOrderId != null  and internalOrderId != ''"> and internal_order_id = #{internalOrderId}</if>
+            <if test="internalOrder != null  and internalOrder != ''"> and internal_Order = #{internalOrder}</if>
+            <if test="advApplicationId != null  and advApplicationId != ''"> and adv_application_id = #{advApplicationId}</if>
+            <if test="advBusinessType != null  and advBusinessType != ''"> and adv_business_type = #{advBusinessType}</if>
+            <if test="applyDate != null "> and apply_date = #{applyDate}</if>
+            <if test="applyAmount != null "> and apply_amount = #{applyAmount}</if>
+            <if test="carNumber != null  and carNumber != ''"> and car_number = #{carNumber}</if>
+            <if test="hasAssetNo != null  and hasAssetNo != ''"> and has_asset_no = #{hasAssetNo}</if>
+            <if test="assetNo != null  and assetNo != ''"> and asset_no = #{assetNo}</if>
+            <if test="assetTxt != null  and assetTxt != ''"> and asset_txt = #{assetTxt}</if>
+            <if test="reportDeptTxt != null  and reportDeptTxt != ''"> and report_dept_txt = #{reportDeptTxt}</if>
+            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
+            <if test="vendor != null  and vendor != ''"> and vendor = #{vendor}</if>
+            <if test="customer != null  and customer != ''"> and customer = #{customer}</if>
+            <if test="invoiceAmount != null "> and invoice_amount = #{invoiceAmount}</if>
+            <if test="costType != null  and costType != ''"> and cost_type = #{costType}</if>
+            <if test="costSubType != null  and costSubType != ''"> and cost_sub_type = #{costSubType}</if>
+            <if test="processId != null  and processId != ''"> and process_id = #{processId}</if>
+            <if test="procType != null  and procType != ''"> and proc_type = #{procType}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectDocumentAuditResultExpenselineById" parameterType="String" resultMap="DocumentAuditResultExpenselineResult">
+        <include refid="selectDocumentAuditResultExpenselineVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectDocumentAuditResultExpenselineCount" resultType="java.lang.Long">
+        select count(0) from work_document_audit_result_expenseline
+        <where>
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="itemNo != null  and itemNo != ''"> and item_no = #{itemNo}</if>
+            <if test="expenseType != null  and expenseType != ''"> and expense_type = #{expenseType}</if>
+            <if test="costTypeTxt != null  and costTypeTxt != ''"> and cost_type_txt = #{costTypeTxt}</if>
+            <if test="costSubTypeTxt != null  and costSubTypeTxt != ''"> and cost_sub_type_txt = #{costSubTypeTxt}</if>
+            <if test="project != null  and project != ''"> and project = #{project}</if>
+            <if test="chargeDate != null "> and charge_date = #{chargeDate}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="domesticAmount != null "> and domestic_amount = #{domesticAmount}</if>
+            <if test="taxRate != null  and taxRate != ''"> and tax_rate = #{taxRate}</if>
+            <if test="tax != null "> and tax = #{tax}</if>
+            <if test="amountNoTax != null "> and amount_no_tax = #{amountNoTax}</if>
+            <if test="carAndTeleStand != null  and carAndTeleStand != ''"> and car_and_tele_stand = #{carAndTeleStand}</if>
+            <if test="chargeToTxt != null  and chargeToTxt != ''"> and charge_to_txt = #{chargeToTxt}</if>
+            <if test="costCenter != null  and costCenter != ''"> and cost_center = #{costCenter}</if>
+            <if test="costCenterTxt != null  and costCenterTxt != ''"> and cost_center_txt = #{costCenterTxt}</if>
+            <if test="budgetItem != null  and budgetItem != ''"> and budget_item = #{budgetItem}</if>
+            <if test="internalOrderId != null  and internalOrderId != ''"> and internal_order_id = #{internalOrderId}</if>
+            <if test="internalOrder != null  and internalOrder != ''"> and internal_Order = #{internalOrder}</if>
+            <if test="advApplicationId != null  and advApplicationId != ''"> and adv_application_id = #{advApplicationId}</if>
+            <if test="advBusinessType != null  and advBusinessType != ''"> and adv_business_type = #{advBusinessType}</if>
+            <if test="applyDate != null "> and apply_date = #{applyDate}</if>
+            <if test="applyAmount != null "> and apply_amount = #{applyAmount}</if>
+            <if test="carNumber != null  and carNumber != ''"> and car_number = #{carNumber}</if>
+            <if test="hasAssetNo != null  and hasAssetNo != ''"> and has_asset_no = #{hasAssetNo}</if>
+            <if test="assetNo != null  and assetNo != ''"> and asset_no = #{assetNo}</if>
+            <if test="assetTxt != null  and assetTxt != ''"> and asset_txt = #{assetTxt}</if>
+            <if test="reportDeptTxt != null  and reportDeptTxt != ''"> and report_dept_txt = #{reportDeptTxt}</if>
+            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
+            <if test="vendor != null  and vendor != ''"> and vendor = #{vendor}</if>
+            <if test="customer != null  and customer != ''"> and customer = #{customer}</if>
+            <if test="invoiceAmount != null "> and invoice_amount = #{invoiceAmount}</if>
+            <if test="costType != null  and costType != ''"> and cost_type = #{costType}</if>
+            <if test="costSubType != null  and costSubType != ''"> and cost_sub_type = #{costSubType}</if>
+            <if test="processId != null  and processId != ''"> and process_id = #{processId}</if>
+            <if test="procType != null  and procType != ''"> and proc_type = #{procType}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <insert id="insertDocumentAuditResultExpenseline" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenseline" useGeneratedKeys="true" keyProperty="id">
+        insert into work_document_audit_result_expenseline
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentId != null">document_id,</if>
+            <if test="itemNo != null">item_no,</if>
+            <if test="expenseType != null">expense_type,</if>
+            <if test="costTypeTxt != null">cost_type_txt,</if>
+            <if test="costSubTypeTxt != null">cost_sub_type_txt,</if>
+            <if test="project != null">project,</if>
+            <if test="chargeDate != null">charge_date,</if>
+            <if test="description != null">description,</if>
+            <if test="domesticAmount != null">domestic_amount,</if>
+            <if test="taxRate != null">tax_rate,</if>
+            <if test="tax != null">tax,</if>
+            <if test="amountNoTax != null">amount_no_tax,</if>
+            <if test="carAndTeleStand != null">car_and_tele_stand,</if>
+            <if test="chargeToTxt != null">charge_to_txt,</if>
+            <if test="costCenter != null">cost_center,</if>
+            <if test="costCenterTxt != null">cost_center_txt,</if>
+            <if test="budgetItem != null">budget_item,</if>
+            <if test="internalOrderId != null">internal_order_id,</if>
+            <if test="internalOrder != null">internal_Order,</if>
+            <if test="advApplicationId != null">adv_application_id,</if>
+            <if test="advBusinessType != null">adv_business_type,</if>
+            <if test="applyDate != null">apply_date,</if>
+            <if test="applyAmount != null">apply_amount,</if>
+            <if test="carNumber != null">car_number,</if>
+            <if test="hasAssetNo != null">has_asset_no,</if>
+            <if test="assetNo != null">asset_no,</if>
+            <if test="assetTxt != null">asset_txt,</if>
+            <if test="reportDeptTxt != null">report_dept_txt,</if>
+            <if test="contractNo != null">contract_no,</if>
+            <if test="vendor != null">vendor,</if>
+            <if test="customer != null">customer,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="invoiceAmount != null">invoice_amount,</if>
+            <if test="costType != null">cost_type,</if>
+            <if test="costSubType != null">cost_sub_type,</if>
+            <if test="processId != null">process_id,</if>
+            <if test="procType != null">proc_type,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentId != null">#{documentId},</if>
+            <if test="itemNo != null">#{itemNo},</if>
+            <if test="expenseType != null">#{expenseType},</if>
+            <if test="costTypeTxt != null">#{costTypeTxt},</if>
+            <if test="costSubTypeTxt != null">#{costSubTypeTxt},</if>
+            <if test="project != null">#{project},</if>
+            <if test="chargeDate != null">#{chargeDate},</if>
+            <if test="description != null">#{description},</if>
+            <if test="domesticAmount != null">#{domesticAmount},</if>
+            <if test="taxRate != null">#{taxRate},</if>
+            <if test="tax != null">#{tax},</if>
+            <if test="amountNoTax != null">#{amountNoTax},</if>
+            <if test="carAndTeleStand != null">#{carAndTeleStand},</if>
+            <if test="chargeToTxt != null">#{chargeToTxt},</if>
+            <if test="costCenter != null">#{costCenter},</if>
+            <if test="costCenterTxt != null">#{costCenterTxt},</if>
+            <if test="budgetItem != null">#{budgetItem},</if>
+            <if test="internalOrderId != null">#{internalOrderId},</if>
+            <if test="internalOrder != null">#{internalOrder},</if>
+            <if test="advApplicationId != null">#{advApplicationId},</if>
+            <if test="advBusinessType != null">#{advBusinessType},</if>
+            <if test="applyDate != null">#{applyDate},</if>
+            <if test="applyAmount != null">#{applyAmount},</if>
+            <if test="carNumber != null">#{carNumber},</if>
+            <if test="hasAssetNo != null">#{hasAssetNo},</if>
+            <if test="assetNo != null">#{assetNo},</if>
+            <if test="assetTxt != null">#{assetTxt},</if>
+            <if test="reportDeptTxt != null">#{reportDeptTxt},</if>
+            <if test="contractNo != null">#{contractNo},</if>
+            <if test="vendor != null">#{vendor},</if>
+            <if test="customer != null">#{customer},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="invoiceAmount != null">#{invoiceAmount},</if>
+            <if test="costType != null">#{costType},</if>
+            <if test="costSubType != null">#{costSubType},</if>
+            <if test="processId != null">#{processId},</if>
+            <if test="procType != null">#{procType},</if>
+         </trim>
+    </insert>
+
+    <insert id="insertsaveBatch">
+        INSERT INTO ${newNameExpense} (document_id, push_times,item_no, sort_key,expense_type,invoice_amount,cost_type,cost_sub_type,cost_type_txt,cost_sub_type_txt,description,domestic_amount,tax_rate,amount_no_tax,tax,car_and_tele_stand,charge_to_txt,
+                                       cost_center,cost_center_txt,budget_item,charge_date,internal_order_id,internal_Order,adv_application_id,adv_business_type,apply_date,apply_amount,car_number,has_asset_no,asset_no,asset_txt,customer,process_id,proc_type,expenseline_json,create_by,update_by)
+        VALUES
+        <foreach collection="expenselineList" item="expenseline" separator=",">
+            (
+            #{expenseline.documentId},
+            #{expenseline.pushTimes},
+            #{expenseline.itemNo},
+            #{expenseline.sortKey},
+            #{expenseline.expenseType},
+            #{expenseline.invoiceAmount},
+            #{expenseline.costType},
+            #{expenseline.costSubType},
+            #{expenseline.costTypeTxt},
+            #{expenseline.costSubTypeTxt},
+            #{expenseline.description},
+            #{expenseline.domesticAmount},
+            #{expenseline.taxRate},
+            #{expenseline.amountNoTax},
+            #{expenseline.tax},
+            #{expenseline.carAndTeleStand},
+            #{expenseline.chargeToTxt},
+            #{expenseline.costCenter},
+            #{expenseline.costCenterTxt},
+            #{expenseline.budgetItem},
+            #{expenseline.chargeDate},
+            #{expenseline.internalOrderId},
+            #{expenseline.internalOrder},
+            #{expenseline.advApplicationId},
+            #{expenseline.advBusinessType},
+            #{expenseline.applyDate},
+            #{expenseline.applyAmount},
+            #{expenseline.carNumber},
+            #{expenseline.hasAssetNo},
+            #{expenseline.assetNo},
+            #{expenseline.assetTxt},
+            #{expenseline.customer},
+            #{expenseline.processId},
+            #{expenseline.procType},
+            #{expenseline.expenselineJson},
+            'SYS_USER',
+            'SYS_USER'
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateDocumentAuditResultExpenseline" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenseline">
+        update work_document_audit_result_expenseline
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentId != null">document_id = #{documentId},</if>
+            <if test="itemNo != null">item_no = #{itemNo},</if>
+            <if test="expenseType != null">expense_type = #{expenseType},</if>
+            <if test="costTypeTxt != null">cost_type_txt = #{costTypeTxt},</if>
+            <if test="costSubTypeTxt != null">cost_sub_type_txt = #{costSubTypeTxt},</if>
+            <if test="project != null">project = #{project},</if>
+            <if test="chargeDate != null">charge_date = #{chargeDate},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="domesticAmount != null">domestic_amount = #{domesticAmount},</if>
+            <if test="taxRate != null">tax_rate = #{taxRate},</if>
+            <if test="tax != null">tax = #{tax},</if>
+            <if test="amountNoTax != null">amount_no_tax = #{amountNoTax},</if>
+            <if test="carAndTeleStand != null">car_and_tele_stand = #{carAndTeleStand},</if>
+            <if test="chargeToTxt != null">charge_to_txt = #{chargeToTxt},</if>
+            <if test="costCenter != null">cost_center = #{costCenter},</if>
+            <if test="costCenterTxt != null">cost_center_txt = #{costCenterTxt},</if>
+            <if test="budgetItem != null">budget_item = #{budgetItem},</if>
+            <if test="internalOrderId != null">internal_order_id = #{internalOrderId},</if>
+            <if test="internalOrder != null">internal_Order = #{internalOrder},</if>
+            <if test="advApplicationId != null">adv_application_id = #{advApplicationId},</if>
+            <if test="advBusinessType != null">adv_business_type = #{advBusinessType},</if>
+            <if test="applyDate != null">apply_date = #{applyDate},</if>
+            <if test="applyAmount != null">apply_amount = #{applyAmount},</if>
+            <if test="carNumber != null">car_number = #{carNumber},</if>
+            <if test="hasAssetNo != null">has_asset_no = #{hasAssetNo},</if>
+            <if test="assetNo != null">asset_no = #{assetNo},</if>
+            <if test="assetTxt != null">asset_txt = #{assetTxt},</if>
+            <if test="reportDeptTxt != null">report_dept_txt = #{reportDeptTxt},</if>
+            <if test="contractNo != null">contract_no = #{contractNo},</if>
+            <if test="vendor != null">vendor = #{vendor},</if>
+            <if test="customer != null">customer = #{customer},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="invoiceAmount != null">invoice_amount = #{invoiceAmount},</if>
+            <if test="costType != null">cost_type = #{costType},</if>
+            <if test="costSubType != null">cost_sub_type = #{costSubType},</if>
+            <if test="processId != null">process_id = #{processId},</if>
+            <if test="procType != null">proc_type = #{procType},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumentAuditResultExpenselineById" parameterType="String">
+        delete from work_document_audit_result_expenseline where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumentAuditResultExpenselineByIds" parameterType="String">
+        delete from work_document_audit_result_expenseline where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectExpense" resultType="cn.wilmar.work.domain.DocumentAuditResultExpenseline">
+        SELECT *
+        FROM ${newNameExpense}
+        WHERE document_id = #{documentNumber}
+          AND push_times = #{pushTimes}
+          AND item_no = #{itemNo}
+        ORDER BY create_time DESC
+            LIMIT 1
+    </select>
+
+    <delete id="removeBatch" >
+        delete from ${newNameExpense}  where document_id = #{documentNumber} and push_times=#{pushTimes}
+    </delete>
+</mapper>

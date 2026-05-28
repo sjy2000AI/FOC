@@ -1,0 +1,333 @@
+package cn.wilmar.work.service.impl;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import cn.wilmar.work.domain.DocumentAuditResultCheckpointTurnover;
+import cn.wilmar.work.domain.DocumentAuditResultHeader;
+import cn.wilmar.work.domain.EpmpendingFlow;
+import cn.wilmar.work.mapper.DocumentAuditResultCheckpointTurnoverMapper;
+import cn.wilmar.work.mapper.EpmpendingFlowMapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.ruoyi.common.core.utils.DateUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import cn.wilmar.work.mapper.DocumentAuditResultExpenselineCheckpointMapper;
+import cn.wilmar.work.domain.DocumentAuditResultExpenselineCheckpoint;
+import cn.wilmar.work.service.IDocumentAuditResultExpenselineCheckpointService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.ruoyi.common.core.utils.StringUtils;
+import com.ruoyi.common.core.exception.ServiceException;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+
+/**
+ * 审核结果2.1-校验点Service业务层处理
+ *
+ * @author kongjie
+ * @date 2024-01-14
+ */
+@Service
+public class DocumentAuditResultExpenselineCheckpointServiceImpl extends ServiceImpl<DocumentAuditResultExpenselineCheckpointMapper, DocumentAuditResultExpenselineCheckpoint> implements IDocumentAuditResultExpenselineCheckpointService
+{
+    @Autowired
+    private DocumentAuditResultExpenselineCheckpointMapper documentAuditResultExpenselineCheckpointMapper;
+
+    @Autowired
+    private EpmpendingFlowMapper epmpendingFlowMapper;
+
+    @Autowired
+    private DocumentAuditResultCheckpointTurnoverMapper checkpointTurnoverMapper;
+
+    @Autowired
+    private EpmpendingFlowServiceImpl epmpendingFlowService;
+
+    private static final Logger log = LoggerFactory.getLogger(DocumentAuditResultExpenselineCheckpointServiceImpl.class);
+
+    /**
+     * 查询审核结果2.1-校验点
+     *
+     * @param id 审核结果2.1-校验点主键
+     * @return 审核结果2.1-校验点
+     */
+    @Override
+    public DocumentAuditResultExpenselineCheckpoint selectDocumentAuditResultExpenselineCheckpointById(String id) {
+        return documentAuditResultExpenselineCheckpointMapper.selectDocumentAuditResultExpenselineCheckpointById(id);
+    }
+
+    /**
+     * 查询审核结果2.1-校验点列表
+     *
+     * @param documentAuditResultExpenselineCheckpoint 审核结果2.1-校验点
+     * @param isAll 是否全量查询
+     * @return 审核结果2.1-校验点
+     */
+    @Override
+    public List<DocumentAuditResultExpenselineCheckpoint> selectDocumentAuditResultExpenselineCheckpointList(DocumentAuditResultExpenselineCheckpoint documentAuditResultExpenselineCheckpoint, Boolean isAll) {
+        List<DocumentAuditResultExpenselineCheckpoint> checkpointList = new ArrayList<>();
+        String documentNumber = documentAuditResultExpenselineCheckpoint.getDocumentId();
+        // 初始，documentAuditResultExpenselineCheckpoint中只有documentNumber
+        // 全量查询
+        if (isAll!=null && isAll){
+            checkpointList = documentAuditResultExpenselineCheckpointMapper.selectDocumentAuditResultExpenselineCheckpointList(documentAuditResultExpenselineCheckpoint);
+        }
+        // 规则条件查询
+        else{
+            // 查询该documentNumber在flow表中的数据
+            LambdaQueryWrapper<EpmpendingFlow> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(EpmpendingFlow::getDocumentNumber,documentNumber)
+                    .orderByDesc(EpmpendingFlow::getCreateTime)
+                    .last("limit 1");
+            EpmpendingFlow epmpendingFlow = epmpendingFlowMapper.selectOne(wrapper);
+            // 一审、二审，checkResult=0
+            if ("1".equals(epmpendingFlow.getCurrentNodeId()) || "2".equals(epmpendingFlow.getCurrentNodeId())){
+                documentAuditResultExpenselineCheckpoint.setCheckResult(0L);
+                checkpointList = documentAuditResultExpenselineCheckpointMapper.selectDocumentAuditResultExpenselineCheckpointList(documentAuditResultExpenselineCheckpoint);
+            }
+            /*
+                退单节点，
+//                若只有一审，checkResult=0 && isPass=0
+                若有一审+二审，isPass=0
+             */
+            else if ("3".equals(epmpendingFlow.getCurrentNodeId()) && !epmpendingFlow.getInstanceFirst().isEmpty() && epmpendingFlow.getInstanceSecond().isEmpty()) {
+                documentAuditResultExpenselineCheckpoint.setCheckResult(0L);
+                documentAuditResultExpenselineCheckpoint.setIsPass(0L);
+                return documentAuditResultExpenselineCheckpointMapper.selectDocumentAuditResultExpenselineCheckpointList(documentAuditResultExpenselineCheckpoint);
+            }
+            else if ("3".equals(epmpendingFlow.getCurrentNodeId()) && !epmpendingFlow.getInstanceFirst().isEmpty() && !epmpendingFlow.getInstanceSecond().isEmpty()) {
+                documentAuditResultExpenselineCheckpoint.setIsPass(0L);
+                return documentAuditResultExpenselineCheckpointMapper.selectDocumentAuditResultExpenselineCheckpointList(documentAuditResultExpenselineCheckpoint);
+            }
+            // 都不在上面情况的（异常情况）,就直接全量查询吧
+            else{
+                checkpointList = documentAuditResultExpenselineCheckpointMapper.selectDocumentAuditResultExpenselineCheckpointList(documentAuditResultExpenselineCheckpoint);
+            }
+        }
+        // 当前单据处于哪个节点
+        if (!isAll){    // 如果是从任务池进入的单据，不处理checkpointTurnover
+            LambdaQueryWrapper<EpmpendingFlow> epmpendingFlowWrapper = new LambdaQueryWrapper<>();
+            epmpendingFlowWrapper.eq(EpmpendingFlow::getDocumentNumber, documentNumber)
+                    .orderByDesc(EpmpendingFlow::getCreateTime)
+                    .last("limit 1");
+            EpmpendingFlow epmpendingFlow = epmpendingFlowService.getOne(epmpendingFlowWrapper);
+
+            String currentNodeId = epmpendingFlow.getCurrentNodeId();
+            // 只有在退单节点，才要处理checkpointTurnover
+            if ("3".equals(currentNodeId) ){
+                // 处理所有的checkpoint的turnover记录
+                LambdaQueryWrapper<DocumentAuditResultCheckpointTurnover> checkpointTurnoverWrapper = new LambdaQueryWrapper<>();
+                checkpointTurnoverWrapper.eq(DocumentAuditResultCheckpointTurnover::getDocumentNumber, documentNumber);
+                List<DocumentAuditResultCheckpointTurnover> checkpointTurnoverList = checkpointTurnoverMapper.selectList(checkpointTurnoverWrapper);
+                /*
+                 * 过单意见、业务规范意见 不一致则区分一审、二审
+                 * 退单大类、退单小类、退单意见，直接前置节点即可，无需区分一审、二审 todo 其实这一步逻辑上不需要操作也一样
+                 */
+                for (DocumentAuditResultExpenselineCheckpoint item : checkpointList){
+                    // 一审
+                    DocumentAuditResultCheckpointTurnover auditFirst = null;
+                    // 二审
+                    DocumentAuditResultCheckpointTurnover auditSecond = null;
+                    // 本校验点对应的流转记录（只关心一审、二审）
+                    for (DocumentAuditResultCheckpointTurnover checkpointTurnover : checkpointTurnoverList) {
+                        if (item.getId().equals(checkpointTurnover.getCheckpointId())) {
+                            // 一审
+                            if ("1".equals(checkpointTurnover.getCurrentNodeId())){
+                                auditFirst = checkpointTurnover;
+                            }
+                            // 二审
+                            else if("2".equals(checkpointTurnover.getCurrentNodeId())){
+                                auditSecond = checkpointTurnover;
+                            }
+                        }
+                    }
+                    String passCommFinal = null;
+                    String backBigTypeFinal = null;
+                    String backSmallTypeFinal = null;
+                    String backCommFinal = null;
+                    String busStanCommFinal = null;
+                    if (auditFirst!=null && auditSecond!=null){     // 一审、二审都存在
+                        // 过单意见、业务规范意见 不一致则区分一审、二审
+                        String passCommFirst = auditFirst.getPassComm();
+                        String passCommSecond = auditSecond.getPassComm();
+                        String busStanCommFirst = auditFirst.getBusStanComm();
+                        String busStanCommSecond = auditSecond.getBusStanComm();
+                        if (StringUtils.equals(passCommFirst,passCommSecond)){
+                            passCommFinal = passCommFirst;
+                        }else{
+                            passCommFinal = String.format("一审: %s; 二审: %s;", passCommFirst, passCommSecond);
+                        }
+                        if (StringUtils.equals(passCommFirst,passCommSecond)){
+                            busStanCommFinal = busStanCommFirst;
+                        }else{
+                            busStanCommFinal = String.format("一审: %s; 二审: %s;", busStanCommFirst, busStanCommSecond);
+                        }
+                        // 退单大类、退单小类、退单意见，直接前置节点即可，无需区分一审、二审
+                        backBigTypeFinal = auditSecond.getBackBigType();
+                        backSmallTypeFinal = auditSecond.getBackSmallType();
+                        backCommFinal = auditSecond.getBackComm();
+                    }else if(auditFirst!=null && auditSecond==null) {  // 一审存在，二审不存在
+                        // 过单意见、业务规范意见 不一致则区分一审、二审
+                        passCommFinal = auditFirst.getPassComm();
+                        busStanCommFinal = auditFirst.getBusStanComm();
+                        // 退单大类、退单小类、退单意见，直接前置节点即可，无需区分一审、二审
+                        backBigTypeFinal = auditFirst.getBackBigType();
+                        backSmallTypeFinal = auditFirst.getBackSmallType();
+                        backCommFinal = auditFirst.getBackComm();
+                    }else if(auditFirst==null && auditSecond!=null){    // 一审不存在，二审存在
+                        // 过单意见、业务规范意见 不一致则区分一审、二审
+                        passCommFinal = auditSecond.getPassComm();
+                        busStanCommFinal = auditSecond.getBusStanComm();
+                        // 退单大类、退单小类、退单意见，直接前置节点即可，无需区分一审、二审
+                        backBigTypeFinal = auditSecond.getBackBigType();
+                        backSmallTypeFinal = auditSecond.getBackSmallType();
+                        backCommFinal = auditSecond.getBackComm();
+                    }else{      //一审、二审都不存在
+                        // do nothing
+                    }
+                    // 安装各final值
+                    if(item.getIsPass()!=null && item.getIsPass().equals(1L)){   // 通过, 安装 过单意见、业务规范意见
+                        if (StringUtils.isEmpty(item.getPassComm())){
+                            item.setPassComm(passCommFinal);
+                        }
+                        if (StringUtils.isEmpty(item.getBusStanComm())) {
+                            item.setBusStanComm(busStanCommFinal);
+                        }
+                    }else if(item.getIsPass()!=null && item.getIsPass().equals(0L)){ // 不通过， 安装 退单大类、退单小类、退单意见
+                        if (StringUtils.isEmpty(item.getBackBigType())) {
+                            item.setBackBigType(backBigTypeFinal);
+                        }
+                        if (StringUtils.isEmpty(item.getBackSmallType())) {
+                            item.setBackSmallType(backSmallTypeFinal);
+                        }
+                        if (StringUtils.isEmpty(item.getBackComm())) {
+                            item.setBackComm(backCommFinal);
+                        }
+                    }
+
+                }
+
+            }
+        }
+        return checkpointList;
+    }
+
+    /**
+     * 从List中获取指定id的子数组
+     * @author kongjie
+     */
+    List<DocumentAuditResultCheckpointTurnover> getCheckpointTurnoverListById(List<DocumentAuditResultCheckpointTurnover> checkpointTurnoverList, String id){
+        List<DocumentAuditResultCheckpointTurnover> tmpList = new ArrayList<>();
+        for (DocumentAuditResultCheckpointTurnover item : checkpointTurnoverList) {
+            if (id.equals(item.getId())) {
+                tmpList.add(item);
+            }
+        }
+        return tmpList;
+    }
+
+    /**
+     * 新增审核结果2.1-校验点
+     *
+     * @param documentAuditResultExpenselineCheckpoint 审核结果2.1-校验点
+     * @return 结果
+     */
+    @Override
+    public int insertDocumentAuditResultExpenselineCheckpoint(DocumentAuditResultExpenselineCheckpoint documentAuditResultExpenselineCheckpoint) {
+        documentAuditResultExpenselineCheckpoint.setCreateTime(DateUtils.getNowDate());
+        return documentAuditResultExpenselineCheckpointMapper.insertDocumentAuditResultExpenselineCheckpoint(documentAuditResultExpenselineCheckpoint);
+    }
+
+    /**
+     * 修改审核结果2.1-校验点
+     *
+     * @param documentAuditResultExpenselineCheckpoint 审核结果2.1-校验点
+     * @return 结果
+     */
+    @Override
+    public int updateDocumentAuditResultExpenselineCheckpoint(DocumentAuditResultExpenselineCheckpoint documentAuditResultExpenselineCheckpoint)
+    {
+        documentAuditResultExpenselineCheckpoint.setUpdateTime(DateUtils.getNowDate());
+        return documentAuditResultExpenselineCheckpointMapper.updateDocumentAuditResultExpenselineCheckpoint(documentAuditResultExpenselineCheckpoint);
+    }
+
+    /**
+     * 批量删除审核结果2.1-校验点
+     *
+     * @param ids 需要删除的审核结果2.1-校验点主键
+     * @return 结果
+     */
+    @Override
+    public int deleteDocumentAuditResultExpenselineCheckpointByIds(String[] ids)
+    {
+        return documentAuditResultExpenselineCheckpointMapper.deleteDocumentAuditResultExpenselineCheckpointByIds(ids);
+    }
+
+    /**
+     * 删除审核结果2.1-校验点信息
+     *
+     * @param id 审核结果2.1-校验点主键
+     * @return 结果
+     */
+    @Override
+    public int deleteDocumentAuditResultExpenselineCheckpointById(String id)
+    {
+        return documentAuditResultExpenselineCheckpointMapper.deleteDocumentAuditResultExpenselineCheckpointById(id);
+    }
+
+    /**
+     * 导入审核结果2.1-校验点数据
+     *
+     * @param updateSupport 是否更新支持，如果已存在，则进行更新数据
+     * @param operName 操作用户
+     * @return 结果
+     */
+    public String importDocumentAuditResultExpenselineCheckpoint(List<DocumentAuditResultExpenselineCheckpoint> dataList, boolean updateSupport, String operName)
+    {
+        if (StringUtils.isNull(dataList) || dataList.isEmpty())
+        {
+            throw new ServiceException("导入数据不能为空！");
+        }
+        int successNum = 0;
+        int failureNum = 0;
+        StringBuilder successMsg = new StringBuilder();
+        StringBuilder failureMsg = new StringBuilder();
+        //mp批量插入，使用事务
+        try{
+            super.saveBatch(dataList);
+            return "excel导入成功！";
+        }catch(Exception e){
+            return "excel导入失败！\n文件中存在格式不正确的数据，请修正后重新导入。";
+        }
+    }
+
+    @Override
+    public int updateProjectByExpenseLine(String documentId, String itemNo, String project) {
+        LambdaQueryWrapper<DocumentAuditResultExpenselineCheckpoint> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(DocumentAuditResultExpenselineCheckpoint::getDocumentId,documentId)
+                .eq(DocumentAuditResultExpenselineCheckpoint::getItemNo, itemNo);
+        DocumentAuditResultExpenselineCheckpoint updateItem = new DocumentAuditResultExpenselineCheckpoint();
+        // 批量修改校验点project
+        updateItem.setCheckProject(project);
+        return documentAuditResultExpenselineCheckpointMapper.update(updateItem, wrapper);
+    }
+
+    /**
+     * 查询 is_pass为null的数据
+     * @return
+     */
+    @Override
+    public List<DocumentAuditResultExpenselineCheckpoint> selectNoPassList(String documnetNumber) {
+        return documentAuditResultExpenselineCheckpointMapper.selectNoPassList(documnetNumber);
+    }
+
+    @Override
+    public boolean isAlreadyExists(String documentNumber, Integer pushTimes) {
+        LambdaQueryWrapper<DocumentAuditResultExpenselineCheckpoint> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(DocumentAuditResultExpenselineCheckpoint::getDocumentId, documentNumber)
+                .eq(DocumentAuditResultExpenselineCheckpoint::getPushTimes, pushTimes);
+        List<DocumentAuditResultExpenselineCheckpoint> dataList = documentAuditResultExpenselineCheckpointMapper.selectList(wrapper);
+        return (dataList!=null && !dataList.isEmpty());
+    }
+}

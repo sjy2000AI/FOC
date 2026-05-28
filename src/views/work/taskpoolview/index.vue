@@ -12,10 +12,10 @@
       <vxe-form-item title="优先级" field="documentLevel" :span="6" :item-render="{}">
         <template #default="{ data }">
           <vxe-select
-                  v-model="data.documentLevel"
-                  placeholder="请选择"
-                  clearable
-                  @keyup.enter="handleQuery"
+            v-model="data.documentLevel"
+            placeholder="请选择"
+            clearable
+            @keyup.enter="handleQuery"
           >
             <vxe-option label="1星" :value="1" />
             <vxe-option label="2星" :value="2" />
@@ -112,31 +112,31 @@
       <vxe-form-item title="到达任务池时间" field="taskDate" :span="12" :item-render="{}">
         <template #default="{ data }">
           <el-date-picker
-                  v-model="data.taskDateRange"
-                  type="datetimerange"
-                  start-placeholder="开始时间"
-                  end-placeholder="结束时间"
-                  format="YYYY-MM-DD HH:mm:ss"
-                  value-format="YYYY-MM-DD HH:mm:ss"
-                  date-format="YYYY-MM-DD"
-                  time-format="HH:mm:ss"
+            v-model="data.taskDateRange"
+            type="datetimerange"
+            start-placeholder="开始时间"
+            end-placeholder="结束时间"
+            format="YYYY-MM-DD HH:mm:ss"
+            value-format="YYYY-MM-DD HH:mm:ss"
+            date-format="YYYY-MM-DD"
+            time-format="HH:mm:ss"
           />
         </template>
       </vxe-form-item>
       <vxe-form-item title="节点状态" field="billFlag" :span="6" :item-render="{}">
         <template #default="{ data }">
           <vxe-select
-                  v-model="data.billFlag"
-                  placeholder="请选择"
-                  clearable
-                  filterable
-                  @keyup.enter="handleQuery"
+            v-model="data.billFlag"
+            placeholder="请选择"
+            clearable
+            filterable
+            @keyup.enter="handleQuery"
           >
             <vxe-option
-                    v-for="(option, index) in billFlagOptions"
-                    :key="index"
-                    :label="option.label"
-                    :value="option.value"
+              v-for="(option, index) in billFlagOptions"
+              :key="index"
+              :label="option.label"
+              :value="option.value"
             />
           </vxe-select>
         </template>
@@ -181,82 +181,83 @@
           </el-col>
           <el-col :span="1.5">
             <el-button
-                    type="danger"
-                    plain
-                    icon="Setting"
-                    :disabled="multiple"
-                    @click="onDoSplit"
-                    v-hasPermi="['work:epmpending:hawb']"
-            >分单</el-button
+              type="danger"
+              plain
+              icon="Setting"
+              :disabled="multiple"
+              @click="onDoSplit"
+              v-hasPermi="['work:epmpending:hawb']"
+              >分单</el-button
             >
           </el-col>
           <el-col :span="1.5">
             <el-button
-                    type="info"
-                    plain
-                    icon="Phone"
-                    :disabled="single"
-                    @click="onDoConfirmAuditSingle"
-                    v-hasPermi="['work:epmpending:notify']"
-            >单个通知</el-button>
+              type="info"
+              plain
+              icon="Phone"
+              :disabled="single"
+              @click="onDoConfirmAuditSingle"
+              v-hasPermi="['work:epmpending:notify']"
+              >单个通知</el-button
+            >
           </el-col>
           <el-col :span="1.5">
             <el-dropdown>
               <el-button type="primary" text
-              >更多按钮<el-icon class="el-icon--right"><arrow-down /></el-icon>
+                >更多按钮<el-icon class="el-icon--right"><arrow-down /></el-icon>
               </el-button>
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item>
                     <el-button
-                            type="primary"
-                            icon="Phone"
-                            @click="onDoConfirmAudit"
-                            text
-                            v-hasPermi="['work:epmpending:batchnotify']"
-                    >批量通知</el-button
+                      type="primary"
+                      icon="Phone"
+                      @click="onDoConfirmAudit"
+                      text
+                      v-hasPermi="['work:epmpending:batchnotify']"
+                      >批量通知</el-button
                     >
                   </el-dropdown-item>
                   <el-dropdown-item>
                     <el-button
-                            type="success"
-                            icon="Select"
-                            @click="onDoCommitEpmJob"
-                            text
-                            v-hasPermi="['work:epmpending:epmnotify']"
-                    >批量推送EPM</el-button
+                      type="success"
+                      icon="Select"
+                      @click="onDoCommitEpmJob"
+                      text
+                      v-hasPermi="['work:epmpending:epmnotify']"
+                      >批量推送EPM</el-button
                     >
                   </el-dropdown-item>
                   <el-dropdown-item>
                     <el-button
-                            type="warning"
-                            icon="EditPen"
-                            :disabled="single"
-                            @click="onConfigFlag"
-                            v-hasPermi="['work:epmpending:configBillFlag']"
-                            text
-                    >处理单据状态</el-button
+                      type="warning"
+                      icon="EditPen"
+                      :disabled="single"
+                      @click="onConfigFlag"
+                      v-hasPermi="['work:epmpending:configBillFlag']"
+                      text
+                      >处理单据状态</el-button
                     >
                   </el-dropdown-item>
                   <el-dropdown-item>
                     <el-button
-                            type="danger"
-                            icon="Warning"
-                            :disabled="single"
-                            @click="documentToManual"
-                            text
-                            v-hasPermi="['work:epmpending:tranToLabor']"
-                    >异常单据转人工</el-button
+                      type="danger"
+                      icon="Warning"
+                      :disabled="single"
+                      @click="documentToManual"
+                      text
+                      v-hasPermi="['work:epmpending:tranToLabor']"
+                      >异常单据转人工</el-button
                     >
                   </el-dropdown-item>
                   <el-dropdown-item>
                     <el-button
-                            type="info"
-                            icon="Connection"
-                            @click="onClockRepush"
-                            text
-                            v-hasPermi="['work:epmpending:suppleResult']"
-                    >补推审批结果</el-button
+                      type="info"
+                      icon="Connection"
+                      @click="onClockRepush"
+                      text
+                      v-hasPermi="['work:epmpending:suppleResult']"
+                      >补推审批结果</el-button
                     >
                   </el-dropdown-item>
                 </el-dropdown-menu>
@@ -443,61 +444,62 @@
           </template>
         </vxe-column>
         <vxe-column
-                v-else-if="column.prop === 'documentSpilitId'"
-                :field="column.prop"
-                :title="column.label"
-                :width="column.width"
-                :visible="column.visible"
-                :filters="filterOptions"
-                :filter-method="filterMethod"
-                :filter-reset-method="clearSelected"
-                align="center"
-                sortable
+          v-else-if="column.prop === 'documentSpilitId'"
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :visible="column.visible"
+          :filters="filterOptions"
+          :filter-method="filterMethod"
+          :filter-reset-method="clearSelected"
+          align="center"
+          sortable
         >
           <template #filter="{ $panel, column }">
             <el-input
-                    clearable
-                    v-for="(option, index) in column.filters"
-                    :key="index"
-                    v-model="option.data"
-                    @input="$panel.changeOption($event, !!option.data, option)"
-                    @keyup.enter="$panel.confirmFilter()"
-                    @change="clearSelected"
-                    placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
             <el-button
-                    type="primary"
-                    icon="Search"
-                    text
-                    size="small"
-                    @click="getDocumentSplit(row.documentSpilitId, row.documentRuleEngine)"
-            >分单规则</el-button>
+              type="primary"
+              icon="Search"
+              text
+              size="small"
+              @click="getDocumentSplit(row.documentSpilitId, row.documentRuleEngine)"
+              >分单规则</el-button
+            >
           </template>
         </vxe-column>
         <vxe-column
-                v-else-if="column.prop === 'billFlag'"
-                :field="column.prop"
-                :title="column.label"
-                :width="column.width"
-                :visible="column.visible"
-                :filters="filterOptions"
-                :filter-method="filterMethod"
-                :filter-reset-method="clearSelected"
-                align="center"
-                sortable
+          v-else-if="column.prop === 'billFlag'"
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :visible="column.visible"
+          :filters="filterOptions"
+          :filter-method="filterMethod"
+          :filter-reset-method="clearSelected"
+          align="center"
+          sortable
         >
           <template #filter="{ $panel, column }">
             <el-input
-                    clearable
-                    v-for="(option, index) in column.filters"
-                    :key="index"
-                    v-model="option.data"
-                    @input="$panel.changeOption($event, !!option.data, option)"
-                    @keyup.enter="$panel.confirmFilter()"
-                    @change="clearSelected"
-                    placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
@@ -512,65 +514,65 @@
           </template>
         </vxe-column>
         <vxe-column
-                v-else-if="column.prop === 'ownerName'"
-                :field="column.prop"
-                :title="column.label"
-                :width="column.width"
-                :visible="column.visible"
-                :filters="filterOptions"
-                :filter-method="filterMethod"
-                :filter-reset-method="clearSelected"
-                align="center"
-                sortable
+          v-else-if="column.prop === 'ownerName'"
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :visible="column.visible"
+          :filters="filterOptions"
+          :filter-method="filterMethod"
+          :filter-reset-method="clearSelected"
+          align="center"
+          sortable
         >
           <template #filter="{ $panel, column }">
             <el-input
-                    clearable
-                    v-for="(option, index) in column.filters"
-                    :key="index"
-                    v-model="option.data"
-                    @input="$panel.changeOption($event, !!option.data, option)"
-                    @keyup.enter="$panel.confirmFilter()"
-                    @change="clearSelected"
-                    placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
             <el-tag
-                    type="info"
-                    v-if="row.billFlag === '1' || row.billFlag === '2' || row.billFlag === '3'"
-            >未认领</el-tag
+              type="info"
+              v-if="row.billFlag === '1' || row.billFlag === '2' || row.billFlag === '3'"
+              >未认领</el-tag
             >
             <span v-if="row.billFlag === '4' || row.billFlag === '8'">{{ row.ownerName }}</span>
             <el-tag type="info" v-if="row.billFlag === '9'">流转完毕</el-tag>
           </template>
         </vxe-column>
         <vxe-column
-                v-else-if="column.prop === 'currentNodeIdDesc'"
-                :field="column.prop"
-                :title="column.label"
-                :width="column.width"
-                :visible="column.visible"
-                :filters="filterOptions"
-                :filter-method="filterMethod"
-                :filter-reset-method="clearSelected"
-                align="center"
-                sortable
+          v-else-if="column.prop === 'currentNodeIdDesc'"
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :visible="column.visible"
+          :filters="filterOptions"
+          :filter-method="filterMethod"
+          :filter-reset-method="clearSelected"
+          align="center"
+          sortable
         >
           <template #filter="{ $panel, column }">
             <el-input
-                    clearable
-                    v-for="(option, index) in column.filters"
-                    :key="index"
-                    v-model="option.data"
-                    @input="$panel.changeOption($event, !!option.data, option)"
-                    @keyup.enter="$panel.confirmFilter()"
-                    @change="clearSelected"
-                    placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
-            <el-tag type="info">{{row.currentNodeIdDesc}}</el-tag>
+            <el-tag type="info">{{ row.currentNodeIdDesc }}</el-tag>
           </template>
         </vxe-column>
         <vxe-column
@@ -1129,49 +1131,49 @@
 
     <!--处理bill_flag-->
     <vxe-modal
-            v-model="showBillFlag"
-            title="处理单据状态"
-            width="800"
-            resize
-            show-zoom
-            esc-closable
-            destroy-on-close
+      v-model="showBillFlag"
+      title="处理单据状态"
+      width="800"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
     >
       <vxe-form
-              title-colon
-              size="small"
-              :span="12"
-              title-align="right"
-              title-width="200"
-              :data="billForm"
-              :rules="billFormRules"
-              :loading="formLoading"
-              @submit="submitEvent"
-              @reset="resetEvent"
+        title-colon
+        size="small"
+        :span="12"
+        title-align="right"
+        title-width="200"
+        :data="billForm"
+        :rules="billFormRules"
+        :loading="formLoading"
+        @submit="submitEvent"
+        @reset="resetEvent"
       >
         <vxe-form-item title="单据号" field="documentNumber" :item-render="{}"> </vxe-form-item>
         <vxe-form-item title="推送轮次" field="pushTimes" :item-render="{}"> </vxe-form-item>
         <vxe-form-item
-                title="待办表单据状态"
-                title-width="120"
-                :item-render="{}"
-                :span="24"
+          title="待办表单据状态"
+          title-width="120"
+          :item-render="{}"
+          :span="24"
         ></vxe-form-item>
         <vxe-form-item title="待办表BillFlag" field="flowBillFlag" :item-render="{}">
           <template #default="{ data }">
             <vxe-input
-                    v-model="data.flowBillFlag"
-                    type="number"
-                    :disabled="flowBillFlagDisbled"
+              v-model="data.flowBillFlag"
+              type="number"
+              :disabled="flowBillFlagDisbled"
             ></vxe-input>
           </template>
         </vxe-form-item>
         <vxe-form-item title="待办表OwnerFlag" field="flowOwnerFlag" :item-render="{}">
           <template #default="{ data }">
             <vxe-input
-                    v-model="data.flowOwnerFlag"
-                    type="number"
-                    :disabled="flowOwnerFlagDisbled"
+              v-model="data.flowOwnerFlag"
+              type="number"
+              :disabled="flowOwnerFlagDisbled"
             ></vxe-input>
           </template>
         </vxe-form-item>
@@ -1191,10 +1193,10 @@
           </template>
         </vxe-form-item>
         <vxe-form-item
-                title="任务池单据状态"
-                title-width="120"
-                :item-render="{}"
-                :span="24"
+          title="任务池单据状态"
+          title-width="120"
+          :item-render="{}"
+          :span="24"
         ></vxe-form-item>
         <vxe-form-item title="任务池BillFlag" field="pendingBillFlag" :item-render="{}">
           <template #default="{ data }">
@@ -1227,23 +1229,23 @@
         <vxe-form-item title="待办表逻辑删除" field="flowIsDeleted" :item-render="{}">
           <template #default="{ data }">
             <vxe-switch
-                    v-model="data.flowIsDeleted"
-                    open-label="是"
-                    close-label="否"
-                    :open-value="1"
-                    :close-value="0"
-                    :disabled="flowIsDeletedDisbled"
+              v-model="data.flowIsDeleted"
+              open-label="是"
+              close-label="否"
+              :open-value="1"
+              :close-value="0"
+              :disabled="flowIsDeletedDisbled"
             ></vxe-switch>
           </template>
         </vxe-form-item>
         <vxe-form-item title="任务池表逻辑删除" field="pendingIsDeleted" :item-render="{}">
           <template #default="{ data }">
             <vxe-switch
-                    v-model="data.pendingIsDeleted"
-                    open-label="是"
-                    close-label="否"
-                    :open-value="1"
-                    :close-value="0"
+              v-model="data.pendingIsDeleted"
+              open-label="是"
+              close-label="否"
+              :open-value="1"
+              :close-value="0"
             ></vxe-switch>
           </template>
         </vxe-form-item>
@@ -1257,25 +1259,25 @@
 
     <!--补推审批结果-->
     <vxe-modal
-            v-model="showRepush"
-            title="补推审批结果"
-            width="800"
-            resize
-            show-zoom
-            esc-closable
-            destroy-on-close
+      v-model="showRepush"
+      title="补推审批结果"
+      width="800"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
     >
       <vxe-form
-              title-colon
-              size="small"
-              :span="12"
-              title-align="right"
-              title-width="100"
-              :data="repushForm"
-              :rules="repushFormRules"
-              :loading="repushLoading"
-              @submit="submitRepush"
-              @reset="resetRepush"
+        title-colon
+        size="small"
+        :span="12"
+        title-align="right"
+        title-width="100"
+        :data="repushForm"
+        :rules="repushFormRules"
+        :loading="repushLoading"
+        @submit="submitRepush"
+        @reset="resetRepush"
       >
         <vxe-form-item title="开始时间" field="startDate" :item-render="{}">
           <template #default="{ data }">
@@ -1299,67 +1301,66 @@
 
     <!--分单规则展示-->
     <vxe-modal
-            v-model="showSplit"
-            title="分单规则"
-            width="800"
-            resize
-            show-zoom
-            esc-closable
-            destroy-on-close
+      v-model="showSplit"
+      title="分单规则"
+      width="800"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
     >
       <el-card>
         <el-descriptions border column="2">
           <el-descriptions-item label="规则匹配情况:" :span="2">{{
-              currentRuleEngine
-            }}</el-descriptions-item>
+            currentRuleEngine
+          }}</el-descriptions-item>
           <el-descriptions-item label="流程类型:">{{ currentSplit.flowtype }}</el-descriptions-item>
           <el-descriptions-item label="业务类型:">{{
-              currentSplit.businesstype
-            }}</el-descriptions-item>
+            currentSplit.businesstype
+          }}</el-descriptions-item>
           <el-descriptions-item label="费用小类:">{{
-              currentSplit.costClass
-            }}</el-descriptions-item>
+            currentSplit.costClass
+          }}</el-descriptions-item>
           <el-descriptions-item label="销售组织:">{{ currentSplit.sellOrg }}</el-descriptions-item>
           <el-descriptions-item label="集团:">{{ currentSplit.groupName }}</el-descriptions-item>
           <el-descriptions-item label="系统:">{{ currentSplit.systemCode }}</el-descriptions-item>
           <el-descriptions-item label="客户:">{{ currentSplit.client }}</el-descriptions-item>
           <el-descriptions-item label="开票方式:">{{
-              currentSplit.invoiceMethodTxt
-            }}</el-descriptions-item>
+            currentSplit.invoiceMethodTxt
+          }}</el-descriptions-item>
           <el-descriptions-item label="风险等级:">{{
-              currentSplit.documentRisk
-            }}</el-descriptions-item>
+            currentSplit.documentRisk
+          }}</el-descriptions-item>
           <el-descriptions-item label="信用等级:">{{
-              currentSplit.applicantCredit
-            }}</el-descriptions-item>
+            currentSplit.applicantCredit
+          }}</el-descriptions-item>
           <el-descriptions-item label="智能审核结果:">{{
-              currentSplit.auditResultCvm
-            }}</el-descriptions-item>
+            currentSplit.auditResultCvm
+          }}</el-descriptions-item>
           <el-descriptions-item label="是否人工审核:">{{
-              currentSplit.auditIsPerson
-            }}</el-descriptions-item>
+            currentSplit.auditIsPerson
+          }}</el-descriptions-item>
           <el-descriptions-item label="优先级:">{{
-              currentSplit.documentLevel
-            }}</el-descriptions-item>
+            currentSplit.documentLevel
+          }}</el-descriptions-item>
           <el-descriptions-item label="单据类型编码:">{{
-              currentSplit.documentTypeCode
-            }}</el-descriptions-item>
+            currentSplit.documentTypeCode
+          }}</el-descriptions-item>
           <el-descriptions-item label="单据类型:">{{
-              currentSplit.documentTypeDesc
-            }}</el-descriptions-item>
+            currentSplit.documentTypeDesc
+          }}</el-descriptions-item>
           <el-descriptions-item label="一审:">{{
-              currentSplit.auditPostFirst
-            }}</el-descriptions-item>
+            currentSplit.auditPostFirst
+          }}</el-descriptions-item>
           <el-descriptions-item label="二审:">{{
-              currentSplit.auditPostSecond
-            }}</el-descriptions-item>
+            currentSplit.auditPostSecond
+          }}</el-descriptions-item>
           <el-descriptions-item label="退单:">{{
-              currentSplit.auditPostReject
-            }}</el-descriptions-item>
+            currentSplit.auditPostReject
+          }}</el-descriptions-item>
         </el-descriptions>
       </el-card>
     </vxe-modal>
-
   </div>
 </template>
 
@@ -1389,7 +1390,16 @@ import { getDept, listDept } from '@//api/system/dept'
 import { getToken } from '@//utils/auth'
 import { addEpmpendingDispatch, filterUsers } from '@//api/work/EpmpendingDispatch'
 import { listALl } from '@//api/system/user'
-import { transDocument, confirmAuditSingle, doAudit, commitEpmJob, handleDocumentToManual, repushDocument, getEpmpending, commitBillFlag} from '@/api/work/epmpending'
+import {
+  transDocument,
+  confirmAuditSingle,
+  doAudit,
+  commitEpmJob,
+  handleDocumentToManual,
+  repushDocument,
+  getEpmpending,
+  commitBillFlag
+} from '@/api/work/epmpending'
 import { doSplit, getDocumenSpilit } from '@//api/work/DocumenSpilit'
 import { getEpmpendingflow } from '@/api/work/epmpendingflow'
 
@@ -1576,7 +1586,7 @@ const data = reactive({
     documentRuleEngine: null,
     isCvm1: null,
     isCvm2: null,
-    applyDateRange:[],
+    applyDateRange: [],
     taskDateRange: []
   },
   formRules: {
@@ -1622,7 +1632,6 @@ function getDocumentSplit(documentSpilitId, ruleEngine) {
   })
 }
 
-
 const billFlagOptions = ref([
   { label: '1:已通知智能审核，待接收', value: '1' },
   { label: '2:已接收审核结果，待分单', value: '2' },
@@ -1630,7 +1639,7 @@ const billFlagOptions = ref([
   { label: '4:已被认领至待办', value: '4' },
   { label: '8:foc流转结束，待推送EPM', value: '8' },
   { label: '9:审批结果已推送EPM', value: '9' }
-]);
+])
 
 // 处理单据的flag
 const showBillFlag = ref(false)
@@ -1669,36 +1678,36 @@ const submitEvent = () => {
   formLoading.value = true
   if (billForm.flowIsDeleted === 1 || billForm.pendingIsDeleted === 1) {
     proxy.$modal
-            .confirm('确认删除单据?')
-            .then(() => {
-              commitBillFlag(billForm)
-                      .then(() => {
-                        formLoading.value = false
-                        VXETable.modal.message({ content: '提交成功', status: 'success' })
-                        showBillFlag.value = false
-                        getList()
-                      })
-                      .catch((error) => {
-                        formLoading.value = false
-                        VXETable.modal.confirm({ content: error, status: 'error' })
-                      })
-            })
-            .catch(() => {
-              formLoading.value = false
-              showBillFlag.value = false
-            })
+      .confirm('确认删除单据?')
+      .then(() => {
+        commitBillFlag(billForm)
+          .then(() => {
+            formLoading.value = false
+            VXETable.modal.message({ content: '提交成功', status: 'success' })
+            showBillFlag.value = false
+            getList()
+          })
+          .catch((error) => {
+            formLoading.value = false
+            VXETable.modal.confirm({ content: error, status: 'error' })
+          })
+      })
+      .catch(() => {
+        formLoading.value = false
+        showBillFlag.value = false
+      })
   } else {
     commitBillFlag(billForm)
-            .then(() => {
-              formLoading.value = false
-              VXETable.modal.message({ content: '提交成功', status: 'success' })
-              showBillFlag.value = false
-              getList()
-            })
-            .catch((error) => {
-              formLoading.value = false
-              VXETable.modal.confirm({ content: error, status: 'error' })
-            })
+      .then(() => {
+        formLoading.value = false
+        VXETable.modal.message({ content: '提交成功', status: 'success' })
+        showBillFlag.value = false
+        getList()
+      })
+      .catch((error) => {
+        formLoading.value = false
+        VXETable.modal.confirm({ content: error, status: 'error' })
+      })
   }
 }
 // 表单重置
@@ -1950,7 +1959,7 @@ function reset() {
     isDeleted: null,
     isCvm1: null,
     isCvm2: null,
-    applyDateRange:[],
+    applyDateRange: [],
     taskDateRange: []
   }
 }
@@ -2158,16 +2167,16 @@ function onDoSplit(row) {
   // 选中的id
   const id = row.id || checkedRows.value.map((item) => item.id)
   doSplit(id)
-          .then((response) => {
-            VXETable.modal.confirm({ status: 'success', content: response.msg })
-            getList()
-          })
-          .catch((error) => {
-            VXETable.modal.confirm({ status: 'error', content: error })
-          })
+    .then((response) => {
+      VXETable.modal.confirm({ status: 'success', content: response.msg })
+      getList()
+    })
+    .catch((error) => {
+      VXETable.modal.confirm({ status: 'error', content: error })
+    })
 }
 
-//单个通知按钮操作
+// 单个通知按钮操作
 function onDoConfirmAuditSingle(row) {
   for (let i = 0; i < checkedRows.value.length; i += 1) {
     const item = checkedRows.value[i]
@@ -2260,16 +2269,16 @@ const repushLoading = ref(false)
 function submitRepush() {
   repushLoading.value = true
   repushDocument(repushForm)
-          .then((response) => {
-            if (response.code === 200) {
-              VXETable.modal.message({ content: response.data, status: 'success' })
-              repushLoading.value = false
-              showRepush.value = false
-            }
-          })
-          .catch(() => {
-            repushLoading.value = false
-          })
+    .then((response) => {
+      if (response.code === 200) {
+        VXETable.modal.message({ content: response.data, status: 'success' })
+        repushLoading.value = false
+        showRepush.value = false
+      }
+    })
+    .catch(() => {
+      repushLoading.value = false
+    })
 }
 function resetRepush() {
   repushForm.startDate = null

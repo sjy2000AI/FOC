@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormConfirmationItemMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormConfirmationItem">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+            <result property="butxt" column="butxt" jdbcType="VARCHAR"/>
+            <result property="typeText" column="type_text" jdbcType="VARCHAR"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="name1" column="name1" jdbcType="VARCHAR"/>
+            <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+            <result property="sendToTxt" column="send_to_txt" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="zterm" column="zterm" jdbcType="VARCHAR"/>
+            <result property="budat" column="budat" jdbcType="VARCHAR"/>
+            <result property="bstnk" column="bstnk" jdbcType="VARCHAR"/>
+            <result property="bolnr" column="bolnr" jdbcType="VARCHAR"/>
+            <result property="ysdh" column="ysdh" jdbcType="VARCHAR"/>
+            <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+            <result property="dvbeln" column="dvbeln" jdbcType="VARCHAR"/>
+            <result property="wadatIst" column="wadat_ist" jdbcType="VARCHAR"/>
+            <result property="traid" column="traid" jdbcType="VARCHAR"/>
+            <result property="bezei" column="bezei" jdbcType="VARCHAR"/>
+            <result property="arktx" column="arktx" jdbcType="VARCHAR"/>
+            <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+            <result property="atktx1" column="atktx1" jdbcType="VARCHAR"/>
+            <result property="lfimg" column="lfimg" jdbcType="DECIMAL"/>
+            <result property="vrkme" column="vrkme" jdbcType="VARCHAR"/>
+            <result property="dj" column="dj" jdbcType="VARCHAR"/>
+            <result property="fse" column="fse" jdbcType="VARCHAR"/>
+            <result property="waers" column="waers" jdbcType="VARCHAR"/>
+            <result property="belnr" column="belnr" jdbcType="VARCHAR"/>
+            <result property="augbl" column="augbl" jdbcType="VARCHAR"/>
+            <result property="zvatdate" column="zvatdate" jdbcType="VARCHAR"/>
+            <result property="vatnum" column="vatnum" jdbcType="VARCHAR"/>
+            <result property="fldj" column="fldj" jdbcType="VARCHAR"/>
+            <result property="flze" column="flze" jdbcType="VARCHAR"/>
+            <result property="z003" column="z003" jdbcType="VARCHAR"/>
+            <result property="xkorg" column="xkorg" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,bukrs,
+        butxt,type_text,kunnr,
+        name1,send_to,send_to_txt,
+        kkber,zterm,budat,
+        bstnk,bolnr,ysdh,
+        vbeln,dvbeln,wadat_ist,
+        traid,bezei,arktx,
+        matnr,atktx1,lfimg,
+        vrkme,dj,fse,
+        waers,belnr,augbl,
+        zvatdate,vatnum,fldj,
+        flze,z003,xkorg,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+</mapper>

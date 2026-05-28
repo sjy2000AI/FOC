@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.WorkBussinessInfoMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.WorkBussinessInfo" id="WorkBussinessInfoResult">
+        <result property="id"    column="id"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="originAttachmentUrl"    column="origin_attachment_url"    />
+        <result property="originAttachmentName"    column="origin_attachment_name"    />
+        <result property="originAttachmentCreateAt"    column="origin_attachment_create_at"    />
+        <result property="originAttachmentCreateBy"    column="origin_attachment_create_by"    />
+        <result property="originAttachmentCreateByTxt"    column="origin_attachment_create_by_txt"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectWorkBussinessInfoVo">
+        select id, document_number, origin_attachment_url, origin_attachment_name, origin_attachment_create_at, origin_attachment_create_by, origin_attachment_create_by_txt, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_bussiness_info
+    </sql>
+
+    <select id="selectWorkBussinessInfoList" parameterType="cn.wilmar.work.domain.WorkBussinessInfo" resultMap="WorkBussinessInfoResult">
+        <include refid="selectWorkBussinessInfoVo"/>
+        <where>  
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectWorkBussinessInfoById" parameterType="String" resultMap="WorkBussinessInfoResult">
+        <include refid="selectWorkBussinessInfoVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertWorkBussinessInfo" parameterType="cn.wilmar.work.domain.WorkBussinessInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into work_bussiness_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">document_number,</if>
+            <if test="originAttachmentUrl != null">origin_attachment_url,</if>
+            <if test="originAttachmentName != null">origin_attachment_name,</if>
+            <if test="originAttachmentCreateAt != null">origin_attachment_create_at,</if>
+            <if test="originAttachmentCreateBy != null">origin_attachment_create_by,</if>
+            <if test="originAttachmentCreateByTxt != null">origin_attachment_create_by_txt,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="originAttachmentUrl != null">#{originAttachmentUrl},</if>
+            <if test="originAttachmentName != null">#{originAttachmentName},</if>
+            <if test="originAttachmentCreateAt != null">#{originAttachmentCreateAt},</if>
+            <if test="originAttachmentCreateBy != null">#{originAttachmentCreateBy},</if>
+            <if test="originAttachmentCreateByTxt != null">#{originAttachmentCreateByTxt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWorkBussinessInfo" parameterType="cn.wilmar.work.domain.WorkBussinessInfo">
+        update work_bussiness_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="originAttachmentUrl != null">origin_attachment_url = #{originAttachmentUrl},</if>
+            <if test="originAttachmentName != null">origin_attachment_name = #{originAttachmentName},</if>
+            <if test="originAttachmentCreateAt != null">origin_attachment_create_at = #{originAttachmentCreateAt},</if>
+            <if test="originAttachmentCreateBy != null">origin_attachment_create_by = #{originAttachmentCreateBy},</if>
+            <if test="originAttachmentCreateByTxt != null">origin_attachment_create_by_txt = #{originAttachmentCreateByTxt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWorkBussinessInfoById" parameterType="String">
+        delete from work_bussiness_info where id = #{id}
+    </delete>
+
+    <delete id="deleteWorkBussinessInfoByIds" parameterType="String">
+        delete from work_bussiness_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

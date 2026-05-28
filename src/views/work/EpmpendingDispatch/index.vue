@@ -59,8 +59,7 @@
     <!--工具栏-->
     <vxe-toolbar ref="toolbarRef">
       <template #buttons>
-        <el-row :gutter="10" class="mb8">
-        </el-row>
+        <el-row :gutter="10" class="mb8"> </el-row>
       </template>
       <template #tools>
         <!--导入-->
@@ -187,21 +186,27 @@
           align="center"
           sortable
         >
-          <template #filter="{ $panel,column }">
+          <template #filter="{ $panel, column }">
             <el-input
-                clearable
-                v-for="(option, index) in column.filters"
-                :key="index"
-                v-model="option.data"
-                @input="$panel.changeOption($event, !!option.data, option)"
-                @keyup.enter.native="$panel.confirmFilter()"
-                @change="clearSelected"
-                placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter.native="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
-            <el-tag type="success" v-if="row.fsscType === 'A' && (row.isUrgent === '1' || row.isUrgent === '2')">是</el-tag>
-            <el-tag type="warning" v-else-if="row.fsscType === 'A' && row.isUrgent === '0'">否</el-tag>
+            <el-tag
+              type="success"
+              v-if="row.fsscType === 'A' && (row.isUrgent === '1' || row.isUrgent === '2')"
+              >是</el-tag
+            >
+            <el-tag type="warning" v-else-if="row.fsscType === 'A' && row.isUrgent === '0'"
+              >否</el-tag
+            >
             <span type="warning" v-else-if="row.fsscType !== 'A'">-</span>
           </template>
         </vxe-column>
@@ -217,16 +222,16 @@
           align="center"
           sortable
         >
-          <template #filter="{ $panel,column }">
+          <template #filter="{ $panel, column }">
             <el-input
-                clearable
-                v-for="(option, index) in column.filters"
-                :key="index"
-                v-model="option.data"
-                @input="$panel.changeOption($event, !!option.data, option)"
-                @keyup.enter.native="$panel.confirmFilter()"
-                @change="clearSelected"
-                placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter.native="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
@@ -246,16 +251,16 @@
           align="center"
           sortable
         >
-          <template #filter="{ $panel,column }">
+          <template #filter="{ $panel, column }">
             <el-input
-                clearable
-                v-for="(option, index) in column.filters"
-                :key="index"
-                v-model="option.data"
-                @input="$panel.changeOption($event, !!option.data, option)"
-                @keyup.enter.native="$panel.confirmFilter()"
-                @change="clearSelected"
-                placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter.native="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
@@ -275,16 +280,16 @@
           align="center"
           sortable
         >
-          <template #filter="{ $panel,column }">
+          <template #filter="{ $panel, column }">
             <el-input
-                clearable
-                v-for="(option, index) in column.filters"
-                :key="index"
-                v-model="option.data"
-                @input="$panel.changeOption($event, !!option.data, option)"
-                @keyup.enter.native="$panel.confirmFilter()"
-                @change="clearSelected"
-                placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter.native="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
@@ -304,16 +309,16 @@
           align="center"
           sortable
         >
-          <template #filter="{ $panel,column }">
+          <template #filter="{ $panel, column }">
             <el-input
-                clearable
-                v-for="(option, index) in column.filters"
-                :key="index"
-                v-model="option.data"
-                @input="$panel.changeOption($event, !!option.data, option)"
-                @keyup.enter.native="$panel.confirmFilter()"
-                @change="clearSelected"
-                placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter.native="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
           <template #default="{ row }">
@@ -332,16 +337,16 @@
           align="center"
           sortable
         >
-          <template #filter="{ $panel,column }">
+          <template #filter="{ $panel, column }">
             <el-input
-                clearable
-                v-for="(option, index) in column.filters"
-                :key="index"
-                v-model="option.data"
-                @input="$panel.changeOption($event, !!option.data, option)"
-                @keyup.enter.native="$panel.confirmFilter()"
-                @change="clearSelected"
-                placeholder="按回车确认筛选"
+              clearable
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              @input="$panel.changeOption($event, !!option.data, option)"
+              @keyup.enter.native="$panel.confirmFilter()"
+              @change="clearSelected"
+              placeholder="按回车确认筛选"
             ></el-input>
           </template>
         </vxe-column>
@@ -658,7 +663,15 @@ import XEUtils from 'xe-utils'
 import draggable from 'vuedraggable'
 
 import { getlayout, saveLayoutDept, saveLayoutPersonal } from '@//api/system/layout'
-import { getCurrentInstance, nextTick, onBeforeUnmount, onMounted, reactive, ref, toRefs } from 'vue'
+import {
+  getCurrentInstance,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  reactive,
+  ref,
+  toRefs
+} from 'vue'
 import { getDept, listDept } from '@//api/system/dept'
 import { getToken } from '@//utils/auth'
 
@@ -745,7 +758,7 @@ const columnList = ref([
     prop: 'remark',
     width: '300',
     visible: true
-  },
+  }
 ])
 // 用户导入参数
 const upload = reactive({
@@ -885,8 +898,8 @@ const filterOptions = ref([{ data: '' }])
 const filterMethod = ({ option, row, column }) => {
   if (option.data) {
     return XEUtils.toValueString(row[column.field])
-        .toUpperCase()
-        .includes(option.data.toUpperCase())
+      .toUpperCase()
+      .includes(option.data.toUpperCase())
   }
   return true
 }
@@ -904,8 +917,7 @@ const clearSelected = (column) => {
   // 清空选择框
   try {
     column.options[0].data = ''
-  } catch (e) {
-  }
+  } catch (e) {}
   tableRef.value.clearCheckboxRow()
 }
 
@@ -1117,25 +1129,25 @@ function submitFileForm() {
 const tableHeight = ref(500)
 const calculateFirstSectionHeight = () => {
   // 获取当前窗口的高度
-  const windowHeight = window.innerHeight;
+  const windowHeight = window.innerHeight
   // 偏移量，即需要减去的像素值
-  const offset = 250;
-  //转换为字符串，并添加单位 'px'，将
-  tableHeight.value = `${windowHeight - offset}px`;
-  //打印高度
-  console.log(tableHeight.value);
+  const offset = 250
+  // 转换为字符串，并添加单位 'px'，将
+  tableHeight.value = `${windowHeight - offset}px`
+  // 打印高度
+  console.log(tableHeight.value)
 }
 
 onMounted(() => {
   // 调用 calculateFirstSectionHeight 函数来计算并更新第一部分的 高
-  calculateFirstSectionHeight();
+  calculateFirstSectionHeight()
   // 使用 window.addEventListener 监听窗口大小变化事件，在窗口大小发生变化时自动重新计算和更新第一部分的高度。
-  window.addEventListener('resize', calculateFirstSectionHeight);
+  window.addEventListener('resize', calculateFirstSectionHeight)
 })
 
 onBeforeUnmount(() => {
   // 取消监听窗口大小变化事件，以避免出现内存泄漏。
-  window.removeEventListener('resize', calculateFirstSectionHeight);
+  window.removeEventListener('resize', calculateFirstSectionHeight)
 })
 
 getList()

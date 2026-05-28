@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysDeptMapper">
+
+    <resultMap type="com.ruoyi.system.api.domain.SysDept" id="SysDeptResult">
+        <id property="id" column="id"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="ancestors" column="ancestors"/>
+        <result property="deptName" column="dept_name"/>
+        <result property="deptShortName" column="dept_short_name"/>
+        <result property="deptLevel" column="dept_level"/>
+        <result property="deptLevelTxt" column="dept_level_txt"/>
+        <result property="orderNum" column="order_num"/>
+        <result property="leader" column="leader"/>
+        <result property="leaderName" column="leader_name"/>
+        <result property="phone" column="phone"/>
+        <result property="email" column="email"/>
+        <result property="datasource" column="datasource"/>
+        <result property="status" column="status"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="parentName" column="parent_name"/>
+        <result property="hasChildren" column="has_children"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectDeptVo">
+        select d.id,
+               d.dept_id,
+               d.parent_id,
+               d.ancestors,
+               d.dept_name,
+               d.dept_short_name,
+               d.dept_level,
+               d.dept_level_txt,
+               d.order_num,
+               d.leader,
+               u.user_name                                                                               as leader_name,
+               d.phone,
+               d.email,
+               d.status,
+               d.del_flag,
+               d.datasource,
+               d.create_by,
+               d.create_time,
+               d.update_by,
+               d.update_time,
+               (select count(0) from sys_dept sd where sd.parent_id = d.dept_id and sd.status = '0') > 0 as has_children
+        from sys_dept d
+                 left join sys_hr_user u on u.user_id = d.leader
+    </sql>
+
+    <select id="selectDeptList" parameterType="com.ruoyi.system.api.domain.SysDept" resultMap="SysDeptResult">
+        <include refid="selectDeptVo"/>
+        where 1=1
+        <if test="deptId != null and deptId != ''">
+            AND d.dept_id = #{deptId}
+        </if>
+        <if test="parentId != null and parentId != ''">
+            AND d.parent_id = #{parentId}
+        </if>
+        <if test="deptName != null and deptName != ''">
+            AND d.dept_name like concat('%', #{deptName}, '%')
+        </if>
+        <if test="deptLevel != null and deptLevel != ''">
+            AND d.dept_level = #{deptLevel}
+        </if>
+        <if test="status != null and status != ''">
+            AND d.status = #{status}
+        </if>
+        <!-- 数据范围过滤 -->
+        ${params.dataScope}
+        order by d.parent_id, d.order_num
+    </select>
+
+    <select id="selectDeptListByRoleId" resultType="java.lang.String">
+        select d.dept_id
+        from sys_dept d
+        left join sys_role_dept rd on d.dept_id = rd.dept_id
+        where rd.role_id = #{roleId}
+        <if test="deptCheckStrictly">
+            and d.dept_id not in (select d.parent_id from sys_dept d inner join sys_role_dept rd on d.dept_id =
+            rd.dept_id and rd.role_id = #{roleId})
+        </if>
+        order by d.parent_id, d.order_num
+    </select>
+
+    <select id="selectDeptById" parameterType="java.lang.String" resultMap="SysDeptResult">
+        <include refid="selectDeptVo"/>
+        where d.dept_id = #{deptId}
+    </select>
+
+    <select id="checkDeptExistUser" parameterType="java.lang.String" resultType="int">
+        select count(1)
+        from sys_hr_user
+        where dept_id = #{deptId}
+          and is_deleted = 0
+    </select>
+
+    <select id="hasChildByDeptId" parameterType="java.lang.String" resultType="int">
+        select count(1)
+        from sys_dept
+        where status = '0'
+          and parent_id = #{deptId}
+        limit 1
+    </select>
+
+    <select id="selectChildrenDeptById" parameterType="java.lang.String" resultMap="SysDeptResult">
+        select *
+        from sys_dept
+        where find_in_set(#{deptId}, ancestors)
+    </select>
+
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        insert into sys_dept(
+        dept_id,
+        parent_id,
+        dept_name,
+        dept_short_name,
+        dept_level,
+        dept_level_txt,
+        leader,
+        phone,
+        email,
+        status,
+        datasource,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        )values
+        <foreach collection="depts" separator="," item="item">
+            (
+            #{item.deptId},
+            #{item.parentId},
+            #{item.deptName},
+            #{item.deptShortName},
+            #{item.deptLevel},
+            #{item.deptLevelTxt},
+            #{item.leader},
+            #{item.phone},
+            #{item.email},
+            #{item.status},
+            #{item.datasource},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        dept_id = values(dept_id),
+        parent_id = values(parent_id),
+        dept_name = values(dept_name),
+        dept_short_name = values(dept_short_name),
+        dept_level = values(dept_level),
+        dept_level_txt = values(dept_level_txt),
+        leader = values(leader),
+        phone = values(phone),
+        email = values(email),
+        status = values(status),
+        datasource = values(datasource),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <select id="selectNormalChildrenDeptById" parameterType="java.lang.Long" resultType="int">
+        select count(*)
+        from sys_dept
+        where status = 0
+          and find_in_set(#{deptId}, ancestors)
+    </select>
+
+    <select id="checkDeptNameUnique" resultMap="SysDeptResult">
+        <include refid="selectDeptVo"/>
+        where d.dept_name=#{deptName} and d.parent_id = #{parentId} and d.status = '0' limit 1
+    </select>
+    <insert id="insertDept" parameterType="com.ruoyi.system.api.domain.SysDept">
+        insert into sys_dept(
+        <if test="deptId != null and deptId != ''">dept_id,</if>
+        <if test="parentId != null and parentId != ''">parent_id,</if>
+        <if test="deptName != null and deptName != ''">dept_name,</if>
+        <if test="deptShortName != null and deptShortName != ''">dept_short_name,</if>
+        <if test="deptLevel != null and deptLevel != ''">dept_level,</if>
+        <if test="deptLevelTxt != null and deptLevelTxt != ''">dept_level_txt,</if>
+        <if test="ancestors != null and ancestors != ''">ancestors,</if>
+        <if test="orderNum != null">order_num,</if>
+        <if test="leader != null and leader != ''">leader,</if>
+        <if test="phone != null and phone != ''">phone,</if>
+        <if test="email != null and email != ''">email,</if>
+        <if test="status != null">status,</if>
+        <if test="datasource != null and datasource != ''">datasource,</if>
+        <if test="createBy != null and createBy != ''">create_by,</if>
+        create_time
+        )values(
+        <if test="deptId != null and deptId != ''">#{deptId},</if>
+        <if test="parentId != null and parentId != ''">#{parentId},</if>
+        <if test="deptName != null and deptName != ''">#{deptName},</if>
+        <if test="deptShortName != null and deptShortName != ''">#{deptShortName},</if>
+        <if test="deptLevel != null and deptLevel != ''">#{deptLevel},</if>
+        <if test="deptLevelTxt != null and deptLevelTxt != ''">#{deptLevelTxt},</if>
+        <if test="ancestors != null and ancestors != ''">#{ancestors},</if>
+        <if test="orderNum != null">#{orderNum},</if>
+        <if test="leader != null and leader != ''">#{leader},</if>
+        <if test="phone != null and phone != ''">#{phone},</if>
+        <if test="email != null and email != ''">#{email},</if>
+        <if test="status != null">#{status},</if>
+        <if test="datasource != null  and datasource != ''">#{datasource},</if>
+        <if test="createBy != null and createBy != ''">#{createBy},</if>
+        sysdate()
+        )
+    </insert>
+
+    <update id="updateDept" parameterType="com.ruoyi.system.api.domain.SysDept">
+        update sys_dept
+        <set>
+            <if test="parentId != null and parentId != 0">parent_id = #{parentId},</if>
+            <if test="deptName != null and deptName != ''">dept_name = #{deptName},</if>
+            <if test="deptShortName != null and deptShortName != ''">dept_short_name = #{deptShortName},</if>
+            <if test="deptLevel != null and deptLevel != ''">dept_level = #{deptLevel},</if>
+            <if test="deptLevelTxt != null and deptLevelTxt != ''">dept_level_txt = #{deptLevelTxt},</if>
+            <if test="ancestors != null and ancestors != ''">ancestors = #{ancestors},</if>
+            <if test="orderNum != null">order_num = #{orderNum},</if>
+            <if test="leader != null">leader = #{leader},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="datasource != null  and datasource != ''">datasource = #{datasource},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where dept_id = #{deptId}
+    </update>
+
+    <update id="updateDeptChildren" parameterType="java.util.List">
+        update sys_dept set ancestors =
+        <foreach collection="depts" item="item" index="index"
+                 separator=" " open="case dept_id" close="end">
+            when #{item.deptId} then #{item.ancestors}
+        </foreach>
+        where dept_id in
+        <foreach collection="depts" item="item" index="index"
+                 separator="," open="(" close=")">
+            #{item.deptId}
+        </foreach>
+    </update>
+
+    <update id="updateDeptStatusNormal" parameterType="java.lang.Long">
+        update sys_dept set status = '0' where dept_id in
+        <foreach collection="array" item="deptId" open="(" separator="," close=")">
+            #{deptId}
+        </foreach>
+    </update>
+
+    <delete id="deleteDeptById" parameterType="java.lang.Long">
+        update sys_dept
+        set status = '1'
+        where dept_id = #{deptId}
+    </delete>
+
+    <select id="getFullPathDeptByRoleId" resultMap="SysDeptResult">
+        WITH RECURSIVE RoleDept AS (SELECT srd.dept_id
+                                    FROM sys_role_dept srd
+                                    WHERE srd.role_id = #{roleId}
+                                    UNION ALL
+                                    SELECT sd.parent_id
+                                    FROM sys_dept sd
+                                             INNER JOIN RoleDept rd ON sd.dept_id = rd.dept_id
+                                    WHERE sd.parent_id != #{parentId})
+        SELECT sd.dept_id, sd.dept_name, sd.parent_id
+        FROM sys_dept sd
+        WHERE sd.dept_id IN (SELECT dept_id FROM RoleDept)
+
+    </select>
+
+</mapper>

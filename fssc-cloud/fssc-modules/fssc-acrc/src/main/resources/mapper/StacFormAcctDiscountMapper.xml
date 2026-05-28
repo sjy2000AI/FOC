@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormAcctDiscountMapper">
+
+    <resultMap id="hkZkResultMap" type="cn.wilmar.acrc.domain.StacFormAcctDiscount">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="grp" column="grp" jdbcType="VARCHAR"/>
+            <result property="gsdm" column="gsdm" jdbcType="VARCHAR"/>
+            <result property="gsmc" column="gsmc" jdbcType="VARCHAR"/>
+            <result property="mdmc" column="mdmc" jdbcType="VARCHAR"/>
+            <result property="sudf" column="sudf" jdbcType="VARCHAR"/>
+            <result property="sodf" column="sodf" jdbcType="VARCHAR"/>
+            <result property="fkrq" column="fkrq" jdbcType="TIMESTAMP"/>
+            <result property="zkdh" column="zkdh" jdbcType="VARCHAR"/>
+            <result property="zkmc" column="zkmc" jdbcType="VARCHAR"/>
+            <result property="hsje" column="hsje" jdbcType="DECIMAL"/>
+            <result property="bz" column="bz" jdbcType="VARCHAR"/>
+            <result property="zqzh" column="zqzh" jdbcType="VARCHAR"/>
+            <result property="djbh" column="djbh" jdbcType="VARCHAR"/>
+            <result property="jhfkr" column="jhfkr" jdbcType="TIMESTAMP"/>
+            <result property="jsdh" column="jsdh" jdbcType="VARCHAR"/>
+            <result property="fkbh" column="fkbh" jdbcType="VARCHAR"/>
+            <result property="sapno" column="sapno" jdbcType="VARCHAR"/>
+            <result property="uuid" column="uuid" jdbcType="VARCHAR"/>
+            <result property="sapWrbtrvat" column="sap_wrbtrvat" jdbcType="DECIMAL"/>
+            <result property="gxbj" column="gxbj" jdbcType="VARCHAR"/>
+            <result property="dele" column="dele" jdbcType="VARCHAR"/>
+            <result property="scbj" column="scbj" jdbcType="VARCHAR"/>
+            <result property="cspch" column="cspch" jdbcType="VARCHAR"/>
+            <result property="portal" column="portal" jdbcType="VARCHAR"/>
+            <result property="delUser" column="del_user" jdbcType="VARCHAR"/>
+            <result property="delUsernm" column="del_usernm" jdbcType="VARCHAR"/>
+            <result property="delat" column="delat" jdbcType="TIMESTAMP"/>
+            <result property="delPortal" column="del_portal" jdbcType="VARCHAR"/>
+            <result property="delReason" column="del_reason" jdbcType="VARCHAR"/>
+            <result property="porUser" column="por_user" jdbcType="VARCHAR"/>
+            <result property="porUsernm" column="por_usernm" jdbcType="VARCHAR"/>
+            <result property="porDate" column="por_date" jdbcType="TIMESTAMP"/>
+            <result property="createtime" column="createtime" jdbcType="TIMESTAMP"/>
+            <result property="sourceSysId" column="source_sys_id" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="hkZk_Column_List">
+        id,grp,gsdm,
+        gsmc,mdmc,sudf,
+        sodf,fkrq,zkdh,
+        zkmc,hsje,bz,
+        zqzh,djbh,jhfkr,
+        jsdh,fkbh,sapno,
+        uuid,sap_wrbtrvat,gxbj,
+        dele,scbj,cspch,
+        portal,del_user,del_usernm,
+        delat,del_portal,del_reason,
+        por_user,por_usernm,por_date,
+        createtime,source_sys_id
+    </sql>
+    <update id="updateBatch" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            update stac_form_acct_discount
+            <set>
+                grp = #{item.grp},
+                gsdm = #{item.gsdm},
+                gsmc = #{item.gsmc},
+                mdmc = #{item.mdmc},
+                sudf = #{item.sudf},
+                sodf = #{item.sodf},
+                fkrq = #{item.fkrq},
+                zkdh = #{item.zkdh},
+                zkmc = #{item.zkmc},
+                hsje = #{item.hsje},
+                bz = #{item.bz},
+                zqzh = #{item.zqzh},
+                djbh = #{item.djbh},
+                jhfkr = #{item.jhfkr},
+                jsdh = #{item.jsdh},
+                fkbh = #{item.fkbh},
+                sapno = #{item.sapno},
+                gxbj = #{item.gxbj},
+                dele = #{item.dele},
+                scbj = #{item.scbj},
+                cspch = #{item.cspch},
+                createtime = #{item.createtime},
+                source_sys_id = #{item.sourceSysId}
+            </set>
+                where uuid = #{item.uuid}
+        </foreach>
+    </update>
+</mapper>

@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcMarketGrossProfitMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcMarketGrossProfit">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="yearMonth" column="`year_month`" jdbcType="VARCHAR"/>
+        <result property="companyCode" column="company_code" jdbcType="VARCHAR"/>
+        <result property="companyName" column="company_name" jdbcType="VARCHAR"/>
+        <result property="branchCode" column="branch_code" jdbcType="VARCHAR"/>
+        <result property="branchName" column="branch_name" jdbcType="VARCHAR"/>
+        <result property="factoryCode" column="factory_code" jdbcType="VARCHAR"/>
+        <result property="factoryName" column="factory_name" jdbcType="VARCHAR"/>
+        <result property="factoryCode5Digit" column="factory_code_5digit" jdbcType="VARCHAR"/>
+        <result property="businessCode" column="business_code" jdbcType="VARCHAR"/>
+        <result property="businessName" column="business_name" jdbcType="VARCHAR"/>
+        <result property="customerCode" column="customer_code" jdbcType="VARCHAR"/>
+        <result property="customerName" column="customer_name" jdbcType="VARCHAR"/>
+        <result property="materialCode" column="material_code" jdbcType="VARCHAR"/>
+        <result property="materialName" column="material_name" jdbcType="VARCHAR"/>
+        <result property="productLineCode" column="product_line_code" jdbcType="VARCHAR"/>
+        <result property="productLineName" column="product_line_name" jdbcType="VARCHAR"/>
+        <result property="productCategoryCode" column="product_category_code" jdbcType="VARCHAR"/>
+        <result property="productCategoryName" column="product_category_name" jdbcType="VARCHAR"/>
+        <result property="standardLineCode" column="standard_line_code" jdbcType="VARCHAR"/>
+        <result property="standardLineName" column="standard_line_name" jdbcType="VARCHAR"/>
+        <result property="projectTeamCode" column="project_team_code" jdbcType="VARCHAR"/>
+        <result property="projectTeamName" column="project_team_name" jdbcType="VARCHAR"/>
+        <result property="materialMajorClassCode" column="material_major_class_code" jdbcType="VARCHAR"/>
+        <result property="materialMajorClassName" column="material_major_class_name" jdbcType="VARCHAR"/>
+        <result property="materialMidClassCode" column="material_mid_class_code" jdbcType="VARCHAR"/>
+        <result property="materialMidClassName" column="material_mid_class_name" jdbcType="VARCHAR"/>
+        <result property="materialSubClassCode" column="material_sub_class_code" jdbcType="VARCHAR"/>
+        <result property="materialSubClassName" column="material_sub_class_name" jdbcType="VARCHAR"/>
+        <result property="materialSubSubClassCode" column="material_sub_sub_class_code" jdbcType="VARCHAR"/>
+        <result property="materialSubSubClassName" column="material_sub_sub_class_name" jdbcType="VARCHAR"/>
+        <result property="brandCode" column="brand_code" jdbcType="VARCHAR"/>
+        <result property="brandName" column="brand_name" jdbcType="VARCHAR"/>
+        <result property="businessLineCode" column="business_line_code" jdbcType="VARCHAR"/>
+        <result property="businessLineName" column="business_line_name" jdbcType="VARCHAR"/>
+        <result property="salesOfficeCode" column="sales_office_code" jdbcType="VARCHAR"/>
+        <result property="salesOfficeName" column="sales_office_name" jdbcType="VARCHAR"/>
+        <result property="customerGroupCode" column="customer_group_code" jdbcType="VARCHAR"/>
+        <result property="customerGroupName" column="customer_group_name" jdbcType="VARCHAR"/>
+        <result property="customerMidClassCode" column="customer_mid_class_code" jdbcType="VARCHAR"/>
+        <result property="customerMidClassName" column="customer_mid_class_name" jdbcType="VARCHAR"/>
+        <result property="customerMainAccountCode" column="customer_main_account_code" jdbcType="VARCHAR"/>
+        <result property="customerMainAccountName" column="customer_main_account_name" jdbcType="VARCHAR"/>
+        <result property="orderReasonCode" column="order_reason_code" jdbcType="VARCHAR"/>
+        <result property="orderReasonName" column="order_reason_name" jdbcType="VARCHAR"/>
+        <result property="invoiceTypeCode" column="invoice_type_code" jdbcType="VARCHAR"/>
+        <result property="invoiceTypeName" column="invoice_type_name" jdbcType="VARCHAR"/>
+        <result property="y601PriceSource" column="y601_price_source" jdbcType="VARCHAR"/>
+        <result property="y601PriceSourceOrderNum" column="y601_price_source_order_num" jdbcType="VARCHAR"/>
+        <result property="groupBenefitsGroupBuying" column="group_benefits_group_buying" jdbcType="VARCHAR"/>
+        <result property="orderChannel" column="order_channel" jdbcType="VARCHAR"/>
+        <result property="salesQuantityBasicUnit" column="sales_quantity_basic_unit" jdbcType="DECIMAL"/>
+        <result property="salesQuantity" column="sales_quantity" jdbcType="DECIMAL"/>
+        <result property="salesIncome" column="sales_income" jdbcType="DECIMAL"/>
+        <result property="taxAmount" column="tax_amount" jdbcType="DECIMAL"/>
+        <result property="totalPrice" column="total_price" jdbcType="DECIMAL"/>
+        <result property="salesCost" column="sales_cost" jdbcType="DECIMAL"/>
+        <result property="factoryCost" column="factory_cost" jdbcType="DECIMAL"/>
+        <result property="extractionFinalPricedFactoryCost" column="extraction_final_priced_factory_cost"
+                jdbcType="DECIMAL"/>
+        <result property="packagedOilFinalPricedFactoryCost" column="packaged_oil_final_priced_factory_cost"
+                jdbcType="DECIMAL"/>
+        <result property="customerFixedPricePr60" column="customer_fixed_price_PR60" jdbcType="DECIMAL"/>
+        <result property="customerDiscountK601" column="customer_discount_K601" jdbcType="DECIMAL"/>
+        <result property="customerDiscountY601" column="customer_discount_Y601" jdbcType="DECIMAL"/>
+        <result property="customerDiscountX601" column="customer_discount_X601" jdbcType="DECIMAL"/>
+        <result property="customerDiscountX604" column="customer_discount_X604" jdbcType="DECIMAL"/>
+        <result property="customerMaterialDiscountRateK602" column="customer_material_discount_rate_K602"
+                jdbcType="DECIMAL"/>
+        <result property="customerMaterialDiscountRateY602" column="customer_material_discount_rate_Y602"
+                jdbcType="DECIMAL"/>
+        <result property="customerDiscountY604" column="customer_discount_Y604" jdbcType="DECIMAL"/>
+        <result property="customerDiscountK604" column="customer_discount_K604" jdbcType="DECIMAL"/>
+        <result property="customerPromotionReductionK701" column="customer_promotion_reduction_K701"
+                jdbcType="DECIMAL"/>
+        <result property="customerPromotionReductionY701b" column="customer_promotion_reduction_Y701B"
+                jdbcType="DECIMAL"/>
+        <result property="customerPriceIncreaseK801" column="customer_price_increase_K801" jdbcType="DECIMAL"/>
+        <result property="customerPriceIncreaseY801" column="customer_price_increase_Y801" jdbcType="DECIMAL"/>
+        <result property="customerPriceIncreaseK802" column="customer_price_increase_K802" jdbcType="DECIMAL"/>
+        <result property="customerPriceIncreaseY802" column="customer_price_increase_Y802" jdbcType="DECIMAL"/>
+        <result property="collectShippingPointFreightIncreaseYd01" column="collect_shipping_point_freight_increase_YD01"
+                jdbcType="DECIMAL"/>
+        <result property="shippingPointFreightIncreaseKd01" column="shipping_point_freight_increase_KD01"
+                jdbcType="DECIMAL"/>
+        <result property="customerDiscountRateK603" column="customer_discount_rate_K603" jdbcType="DECIMAL"/>
+        <result property="customerDiscountRateY603" column="customer_discount_rate_Y603" jdbcType="DECIMAL"/>
+        <result property="settlementCostPriceAfterProfitDeductZyxk"
+                column="settlement_cost_price_after_profit_deduct_ZYXK" jdbcType="DECIMAL"/>
+        <result property="settlementBasePricePi60" column="settlement_base_price_PI60" jdbcType="DECIMAL"/>
+        <result property="factoryDirectShippingFreightKd00" column="factory_direct_shipping_freight_KD00"
+                jdbcType="DECIMAL"/>
+        <result property="factoryUndertakeGiftPercentK100" column="factory_undertake_gift_percent_K100"
+                jdbcType="DECIMAL"/>
+        <result property="marketingCompanyUndertakeGiftPercentY100"
+                column="marketing_company_undertake_gift_percent_Y100" jdbcType="DECIMAL"/>
+        <result property="distributorPriceIncreaseKd11" column="distributor_price_increase_KD11" jdbcType="DECIMAL"/>
+        <result property="customerSelfPickupDeductFreightK501" column="customer_self_pickup_deduct_freight_K501"
+                jdbcType="DECIMAL"/>
+        <result property="materialPriceIncreaseY201" column="material_price_increase_Y201" jdbcType="DECIMAL"/>
+        <result property="dealerManagementDiscountY101" column="dealer_management_discount_Y101" jdbcType="DECIMAL"/>
+        <result property="basicPromotionExpenseAmountY901" column="basic_promotion_expense_amount_Y901"
+                jdbcType="DECIMAL"/>
+        <result property="factoryDiscountKd18" column="factory_discount_KD18" jdbcType="DECIMAL"/>
+        <result property="modernChannelRewardDiscountX902" column="modern_channel_reward_discount_X902"
+                jdbcType="DECIMAL"/>
+        <result property="traditionalChannelRewardAmountY903" column="traditional_channel_reward_amount_Y903"
+                jdbcType="DECIMAL"/>
+        <result property="dataAccuracyRewardAmountY904" column="data_accuracy_reward_amount_Y904" jdbcType="DECIMAL"/>
+        <result property="integratedOilGroupRewardAmountY905" column="integrated_oil_group_reward_amount_Y905"
+                jdbcType="DECIMAL"/>
+        <result property="professionalOilGroupRewardAmountY906" column="professional_oil_group_reward_amount_Y906"
+                jdbcType="DECIMAL"/>
+        <result property="oilSupportRiceNoodleDailyChemRewardAmountY907"
+                column="oil_support_rice_noodle_daily_chem_reward_amount_Y907" jdbcType="DECIMAL"/>
+        <result property="dealerRewardAmountY908" column="dealer_reward_amount_Y908" jdbcType="DECIMAL"/>
+        <result property="standardTransferWarehouseFreightKd05" column="standard_transfer_warehouse_freight_KD05"
+                jdbcType="DECIMAL"/>
+        <result property="preRestoreDealerPromotionDiscountPriceY909"
+                column="pre_restore_dealer_promotion_discount_price_Y909" jdbcType="DECIMAL"/>
+        <result property="postAdjustmentDealerPromotionDiscountPriceY909"
+                column="post_adjustment_dealer_promotion_discount_price_Y909" jdbcType="DECIMAL"/>
+        <result property="deltaTimestamp" column="delta_timestamp" jdbcType="TIMESTAMP"/>
+        <result property="salesOrganization" column="sales_organization" jdbcType="VARCHAR"/>
+
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        select id,
+               `year_month`,
+               company_code,
+               company_name,
+               branch_code,
+               branch_name,
+               factory_code,
+               factory_name,
+               factory_code_5digit,
+               business_code,
+               business_name,
+               customer_code,
+               customer_name,
+               material_code,
+               material_name,
+               product_line_code,
+               product_line_name,
+               product_category_code,
+               product_category_name,
+               standard_line_code,
+               standard_line_name,
+               project_team_code,
+               project_team_name,
+               material_major_class_code,
+               material_major_class_name,
+               material_mid_class_code,
+               material_mid_class_name,
+               material_sub_class_code,
+               material_sub_class_name,
+               material_sub_sub_class_code,
+               material_sub_sub_class_name,
+               brand_code,
+               brand_name,
+               business_line_code,
+               business_line_name,
+               sales_office_code,
+               sales_office_name,
+               customer_group_code,
+               customer_group_name,
+               customer_mid_class_code,
+               customer_mid_class_name,
+               customer_main_account_code,
+               customer_main_account_name,
+               order_reason_code,
+               order_reason_name,
+               invoice_type_code,
+               invoice_type_name,
+               y601_price_source,
+               y601_price_source_order_num,
+               group_benefits_group_buying,
+               order_channel,
+               sales_quantity_basic_unit,
+               sales_quantity,
+               sales_income,
+               tax_amount,
+               total_price,
+               sales_cost,
+               factory_cost,
+               extraction_final_priced_factory_cost,
+               packaged_oil_final_priced_factory_cost,
+               customer_fixed_price_PR60,
+               customer_discount_K601,
+               customer_discount_Y601,
+               customer_discount_X601,
+               customer_discount_X604,
+               customer_material_discount_rate_K602,
+               customer_material_discount_rate_Y602,
+               customer_discount_Y604,
+               customer_discount_K604,
+               customer_promotion_reduction_K701,
+               customer_promotion_reduction_Y701B,
+               customer_price_increase_K801,
+               customer_price_increase_Y801,
+               customer_price_increase_K802,
+               customer_price_increase_Y802,
+               collect_shipping_point_freight_increase_YD01,
+               shipping_point_freight_increase_KD01,
+               customer_discount_rate_K603,
+               customer_discount_rate_Y603,
+               settlement_cost_price_after_profit_deduct_ZYXK,
+               settlement_base_price_PI60,
+               factory_direct_shipping_freight_KD00,
+               factory_undertake_gift_percent_K100,
+               marketing_company_undertake_gift_percent_Y100,
+               distributor_price_increase_KD11,
+               customer_self_pickup_deduct_freight_K501,
+               material_price_increase_Y201,
+               dealer_management_discount_Y101,
+               basic_promotion_expense_amount_Y901,
+               factory_discount_KD18,
+               modern_channel_reward_discount_X902,
+               traditional_channel_reward_amount_Y903,
+               data_accuracy_reward_amount_Y904,
+               integrated_oil_group_reward_amount_Y905,
+               professional_oil_group_reward_amount_Y906,
+               oil_support_rice_noodle_daily_chem_reward_amount_Y907,
+               dealer_reward_amount_Y908,
+               standard_transfer_warehouse_freight_KD05,
+               pre_restore_dealer_promotion_discount_price_Y909,
+               post_adjustment_dealer_promotion_discount_price_Y909,
+               delta_timestamp,
+               sales_organization
+        from acrc_market_gross_profit
+    </sql>
+
+    <insert id="saveBatch" parameterType="java.util.List">
+        INSERT INTO acrc_market_gross_profit (
+        `year_month`,
+        company_code,
+        company_name,
+        branch_code,
+        branch_name,
+        factory_code,
+        factory_name,
+        factory_code_5digit,
+        business_code,
+        business_name,
+        customer_code,
+        customer_name,
+        material_code,
+        material_name,
+        product_line_code,
+        product_line_name,
+        product_category_code,
+        product_category_name,
+        standard_line_code,
+        standard_line_name,
+        project_team_code,
+        project_team_name,
+        material_major_class_code,
+        material_major_class_name,
+        material_mid_class_code,
+        material_mid_class_name,
+        material_sub_class_code,
+        material_sub_class_name,
+        material_sub_sub_class_code,
+        material_sub_sub_class_name,
+        brand_code,
+        brand_name,
+        business_line_code,
+        business_line_name,
+        sales_office_code,
+        sales_office_name,
+        customer_group_code,
+        customer_group_name,
+        customer_mid_class_code,
+        customer_mid_class_name,
+        customer_main_account_code,
+        customer_main_account_name,
+        order_reason_code,
+        order_reason_name,
+        invoice_type_code,
+        invoice_type_name,
+        y601_price_source,
+        y601_price_source_order_num,
+        group_benefits_group_buying,
+        order_channel,
+        sales_quantity_basic_unit,
+        sales_quantity,
+        sales_income,
+        tax_amount,
+        total_price,
+        sales_cost,
+        factory_cost,
+        extraction_final_priced_factory_cost,
+        packaged_oil_final_priced_factory_cost,
+        customer_fixed_price_PR60,
+        customer_discount_K601,
+        customer_discount_Y601,
+        customer_discount_X601,
+        customer_discount_X604,
+        customer_material_discount_rate_K602,
+        customer_material_discount_rate_Y602,
+        customer_discount_Y604,
+        customer_discount_K604,
+        customer_promotion_reduction_K701,
+        customer_promotion_reduction_Y701B,
+        customer_price_increase_K801,
+        customer_price_increase_Y801,
+        customer_price_increase_K802,
+        customer_price_increase_Y802,
+        collect_shipping_point_freight_increase_YD01,
+        shipping_point_freight_increase_KD01,
+        customer_discount_rate_K603,
+        customer_discount_rate_Y603,
+        settlement_cost_price_after_profit_deduct_ZYXK,
+        settlement_base_price_PI60,
+        factory_direct_shipping_freight_KD00,
+        factory_undertake_gift_percent_K100,
+        marketing_company_undertake_gift_percent_Y100,
+        distributor_price_increase_KD11,
+        customer_self_pickup_deduct_freight_K501,
+        material_price_increase_Y201,
+        dealer_management_discount_Y101,
+        basic_promotion_expense_amount_Y901,
+        factory_discount_KD18,
+        modern_channel_reward_discount_X902,
+        traditional_channel_reward_amount_Y903,
+        data_accuracy_reward_amount_Y904,
+        integrated_oil_group_reward_amount_Y905,
+        professional_oil_group_reward_amount_Y906,
+        oil_support_rice_noodle_daily_chem_reward_amount_Y907,
+        dealer_reward_amount_Y908,
+        standard_transfer_warehouse_freight_KD05,
+        pre_restore_dealer_promotion_discount_price_Y909,
+        post_adjustment_dealer_promotion_discount_price_Y909,
+        delta_timestamp,
+        sales_organization
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.yearMonth},
+            #{item.companyCode},
+            #{item.companyName},
+            #{item.branchCode},
+            #{item.branchName},
+            #{item.factoryCode},
+            #{item.factoryName},
+            #{item.factoryCode5Digit},
+            #{item.businessCode},
+            #{item.businessName},
+            #{item.customerCode},
+            #{item.customerName},
+            #{item.materialCode},
+            #{item.materialName},
+            #{item.productLineCode},
+            #{item.productLineName},
+            #{item.productCategoryCode},
+            #{item.productCategoryName},
+            #{item.standardLineCode},
+            #{item.standardLineName},
+            #{item.projectTeamCode},
+            #{item.projectTeamName},
+            #{item.materialMajorClassCode},
+            #{item.materialMajorClassName},
+            #{item.materialMidClassCode},
+            #{item.materialMidClassName},
+            #{item.materialSubClassCode},
+            #{item.materialSubClassName},
+            #{item.materialSubSubClassCode},
+            #{item.materialSubSubClassName},
+            #{item.brandCode},
+            #{item.brandName},
+            #{item.businessLineCode},
+            #{item.businessLineName},
+            #{item.salesOfficeCode},
+            #{item.salesOfficeName},
+            #{item.customerGroupCode},
+            #{item.customerGroupName},
+            #{item.customerMidClassCode},
+            #{item.customerMidClassName},
+            #{item.customerMainAccountCode},
+            #{item.customerMainAccountName},
+            #{item.orderReasonCode},
+            #{item.orderReasonName},
+            #{item.invoiceTypeCode},
+            #{item.invoiceTypeName},
+            #{item.y601PriceSource},
+            #{item.y601PriceSourceOrderNum},
+            #{item.groupBenefitsGroupBuying},
+            #{item.orderChannel},
+            #{item.salesQuantityBasicUnit},
+            #{item.salesQuantity},
+            #{item.salesIncome},
+            #{item.taxAmount},
+            #{item.totalPrice},
+            #{item.salesCost},
+            #{item.factoryCost},
+            #{item.extractionFinalPricedFactoryCost},
+            #{item.packagedOilFinalPricedFactoryCost},
+            #{item.customerFixedPricePr60},
+            #{item.customerDiscountK601},
+            #{item.customerDiscountY601},
+            #{item.customerDiscountX601},
+            #{item.customerDiscountX604},
+            #{item.customerMaterialDiscountRateK602},
+            #{item.customerMaterialDiscountRateY602},
+            #{item.customerDiscountY604},
+            #{item.customerDiscountK604},
+            #{item.customerPromotionReductionK701},
+            #{item.customerPromotionReductionY701b},
+            #{item.customerPriceIncreaseK801},
+            #{item.customerPriceIncreaseY801},
+            #{item.customerPriceIncreaseK802},
+            #{item.customerPriceIncreaseY802},
+            #{item.collectShippingPointFreightIncreaseYd01},
+            #{item.shippingPointFreightIncreaseKd01},
+            #{item.customerDiscountRateK603},
+            #{item.customerDiscountRateY603},
+            #{item.settlementCostPriceAfterProfitDeductZyxk},
+            #{item.settlementBasePricePi60},
+            #{item.factoryDirectShippingFreightKd00},
+            #{item.factoryUndertakeGiftPercentK100},
+            #{item.marketingCompanyUndertakeGiftPercentY100},
+            #{item.distributorPriceIncreaseKd11},
+            #{item.customerSelfPickupDeductFreightK501},
+            #{item.materialPriceIncreaseY201},
+            #{item.dealerManagementDiscountY101},
+            #{item.basicPromotionExpenseAmountY901},
+            #{item.factoryDiscountKd18},
+            #{item.modernChannelRewardDiscountX902},
+            #{item.traditionalChannelRewardAmountY903},
+            #{item.dataAccuracyRewardAmountY904},
+            #{item.integratedOilGroupRewardAmountY905},
+            #{item.professionalOilGroupRewardAmountY906},
+            #{item.oilSupportRiceNoodleDailyChemRewardAmountY907},
+            #{item.dealerRewardAmountY908},
+            #{item.standardTransferWarehouseFreightKd05},
+            #{item.preRestoreDealerPromotionDiscountPriceY909},
+            #{item.postAdjustmentDealerPromotionDiscountPriceY909},
+            #{item.deltaTimestamp},
+            #{item.salesOrganization}
+            )
+        </foreach>
+    </insert>
+
+</mapper>

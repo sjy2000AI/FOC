@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysInterfaceLogMapper">
+
+    <resultMap id="SysInterfaceLogResult" type="com.ruoyi.system.api.domain.SysInterfaceLog">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="interfaceName" column="interface_name" jdbcType="VARCHAR"/>
+        <result property="interfaceDesc" column="interface_desc" jdbcType="VARCHAR"/>
+        <result property="interfaceType" column="interface_type" jdbcType="VARCHAR"/>
+        <result property="transId" column="trans_id" jdbcType="VARCHAR"/>
+        <result property="targetSysId" column="target_sys_id" jdbcType="VARCHAR"/>
+        <result property="sourceSysId" column="source_sys_id" jdbcType="VARCHAR"/>
+        <result property="url" column="url" jdbcType="VARCHAR"/>
+        <result property="requestMethod" column="request_method" jdbcType="VARCHAR"/>
+        <result property="requestBody" column="request_body" jdbcType="OTHER"/>
+        <result property="responseResult" column="response_result" jdbcType="OTHER"/>
+        <result property="direction" column="direction" jdbcType="TINYINT"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="errorMsg" column="error_msg" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="costTime" column="cost_time" jdbcType="BIGINT"/>
+        <result property="requestHeader" column="request_header" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="SysInterfaceLogSelectList">
+        select ID,
+               interface_name,
+               interface_desc,
+               interface_type,
+               trans_id,
+               target_sys_id,
+               source_sys_id,
+               url,
+               request_method,
+               request_body,
+               response_result,
+               direction,
+               status,
+               error_msg,
+               create_time,
+               cost_time,
+               request_header
+        from sys_interface_log
+    </sql>
+</mapper>

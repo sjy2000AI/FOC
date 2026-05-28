@@ -20,7 +20,7 @@ export function listAllRpaconfig() {
 // 查询RPA配置详细
 export function getRpaconfig(configId) {
   return request({
-    url: '/fop-system/rpaconfig/' + configId,
+    url: `/fop-system/rpaconfig/${configId}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addRpaconfig(data) {
   return request({
     url: '/fop-system/rpaconfig',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,18 +39,17 @@ export function updateRpaconfig(data) {
   return request({
     url: '/fop-system/rpaconfig',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除RPA配置
 export function delRpaconfig(configId) {
   return request({
-    url: '/fop-system/rpaconfig/' + configId,
+    url: `/fop-system/rpaconfig/${configId}`,
     method: 'delete'
   })
 }
-
 
 export function listSelect() {
   return request({
@@ -58,4 +57,3 @@ export function listSelect() {
     method: 'get'
   })
 }
-

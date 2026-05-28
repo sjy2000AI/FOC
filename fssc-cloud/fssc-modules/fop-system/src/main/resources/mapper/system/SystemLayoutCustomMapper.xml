@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.SystemLayoutCustomMapper">
+    
+    <resultMap type="cn.wilmar.system.domain.SystemLayoutCustom" id="SystemLayoutCustomResult">
+        <result property="id"    column="id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="layoutName"    column="layout_name"    />
+        <result property="layoutLevel"    column="layout_level"    />
+        <result property="layoutColumnList"    column="layout_column_list"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectSystemLayoutCustomVo">
+        select id, user_name, dept_id, layout_name, layout_level, layout_column_list, create_by, create_time, update_by, update_time, remark, is_deleted from system_layout_custom
+    </sql>
+
+    <select id="selectSystemLayoutCustomList" parameterType="cn.wilmar.system.domain.SystemLayoutCustom" resultMap="SystemLayoutCustomResult">
+        <include refid="selectSystemLayoutCustomVo"/>
+        <where>  
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="deptId != null "> and dept_id = #{deptId}</if>
+            <if test="layoutName != null  and layoutName != ''"> and layout_name like concat('%', #{layoutName}, '%')</if>
+            <if test="layoutLevel != null  and layoutLevel != ''"> and layout_level = #{layoutLevel}</if>
+            <if test="layoutColumnList != null  and layoutColumnList != ''"> and layout_column_list = #{layoutColumnList}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectSystemLayoutCustomById" parameterType="String" resultMap="SystemLayoutCustomResult">
+        <include refid="selectSystemLayoutCustomVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertSystemLayoutCustom" parameterType="cn.wilmar.system.domain.SystemLayoutCustom" useGeneratedKeys="true" keyProperty="id">
+        insert into system_layout_custom
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userName != null">user_name,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="layoutName != null">layout_name,</if>
+            <if test="layoutLevel != null">layout_level,</if>
+            <if test="layoutColumnList != null">layout_column_list,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userName != null">#{userName},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="layoutName != null">#{layoutName},</if>
+            <if test="layoutLevel != null">#{layoutLevel},</if>
+            <if test="layoutColumnList != null">#{layoutColumnList},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSystemLayoutCustom" parameterType="cn.wilmar.system.domain.SystemLayoutCustom">
+        update system_layout_custom
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="layoutName != null">layout_name = #{layoutName},</if>
+            <if test="layoutLevel != null">layout_level = #{layoutLevel},</if>
+            <if test="layoutColumnList != null">layout_column_list = #{layoutColumnList},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSystemLayoutCustomById" parameterType="String">
+        delete from system_layout_custom where id = #{id}
+    </delete>
+
+    <delete id="deleteSystemLayoutCustomByIds" parameterType="String">
+        delete from system_layout_custom where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

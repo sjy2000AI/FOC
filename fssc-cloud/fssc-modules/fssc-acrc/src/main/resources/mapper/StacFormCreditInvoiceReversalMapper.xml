@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormCreditInvoiceReversalMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacFormCreditInvoiceReversal">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="itemNum" column="item_num" jdbcType="INTEGER"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="currAmount" column="curr_amount" jdbcType="DECIMAL"/>
+            <result property="originalInvoice" column="original_invoice" jdbcType="VARCHAR"/>
+            <result property="confirmationCode" column="confirmation_code" jdbcType="VARCHAR"/>
+            <result property="confirmationMsg" column="confirmation_msg" jdbcType="VARCHAR"/>
+            <result property="confirmationStatus" column="confirmation_status" jdbcType="VARCHAR"/>
+            <result property="invoiceMsg" column="invoice_msg" jdbcType="VARCHAR"/>
+            <result property="creditInvoice" column="credit_invoice" jdbcType="VARCHAR"/>
+            <result property="tax" column="tax" jdbcType="DECIMAL"/>
+            <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+            <result property="vtwegTxt" column="vtweg_txt" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="kkberTxt" column="kkber_txt" jdbcType="VARCHAR"/>
+            <result property="prodLine" column="prod_line" jdbcType="VARCHAR"/>
+            <result property="prodLineTxt" column="prod_line_txt" jdbcType="VARCHAR"/>
+            <result property="csCode" column="cs_code" jdbcType="VARCHAR"/>
+            <result property="csText" column="cs_text" jdbcType="VARCHAR"/>
+            <result property="csYear" column="cs_year" jdbcType="VARCHAR"/>
+            <result property="csType" column="cs_type" jdbcType="VARCHAR"/>
+            <result property="orderChannel" column="order_channel" jdbcType="VARCHAR"/>
+            <result property="sysInvoice" column="sys_invoice" jdbcType="VARCHAR"/>
+            <result property="invoiceItem" column="invoice_item" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,item_num,
+        mrtl,mrtl_txt,curr_amount,
+        original_invoice,confirmation_code,confirmation_msg,
+        confirmation_status,invoice_msg,credit_invoice,
+        tax,send_to,bu,vtweg,vtweg_txt,kkber,
+        kkber_txt,prod_line,prod_line_txt,
+        cs_code,cs_text,cs_year,cs_type,order_channel,
+        sys_invoice,invoice_item,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+    <update id="handleItemNum">
+        update stac_form_credit_invoice_reversal t
+            JOIN (
+                SELECT id, ROW_NUMBER() OVER (PARTITION BY business_id ORDER BY id) AS rn
+                FROM stac_form_credit_invoice_reversal
+                where business_id = #{businessId}
+            ) temp ON t.id = temp.id
+        set t.item_num = temp.rn
+    </update>
+    <update id="updateCreditInvoice">
+        <foreach collection="hanleData" item="item" separator=";" index="index">
+            update stac_form_credit_invoice_reversal
+            set credit_invoice = #{item.creditInvoice}
+            where sys_invoice = #{item.sysInvoice} and invoice_item = #{item.invoiceItem}
+        </foreach>
+    </update>
+</mapper>

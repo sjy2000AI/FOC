@@ -12,7 +12,11 @@
         </div>
         <div v-if="item.trend" class="trend">
           <div class="trend-wrap" :class="trendWrapClass(item)">
-            <span v-if="getArrow(item)" class="trend-icon" :class="getArrow(item) === '↑' ? 'trend-up' : 'trend-down'">
+            <span
+              v-if="getArrow(item)"
+              class="trend-icon"
+              :class="getArrow(item) === '↑' ? 'trend-up' : 'trend-down'"
+            >
               {{ getArrow(item) }}
             </span>
             <div class="trend-text" :class="{ neutral: !getArrow(item) }">

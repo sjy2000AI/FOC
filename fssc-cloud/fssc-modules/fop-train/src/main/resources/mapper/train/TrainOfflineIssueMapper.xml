@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainOfflineIssueMapper">
+
+    <resultMap type="cn.wilmar.train.domain.TrainOfflineIssue" id="TrainOfflineIssueResult">
+        <result property="id"    column="id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="trainId"    column="train_id"    />
+        <result property="trainDate"    column="train_date"    />
+        <result property="trainPlace"    column="train_place"    />
+        <result property="happenTime"    column="happen_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="trainTime"    column="train_time"    />
+        <result property="subject"    column="subject"    />
+        <result property="nature"    column="nature"    />
+        <result property="lecturer"    column="lecturer"    />
+        <result property="trainCompany"    column="train_company"    />
+        <result property="trainDept"    column="train_dept"    />
+        <result property="trainGroup"    column="train_group"    />
+        <result property="object"    column="object"    />
+        <result property="testForm"    column="test_form"    />
+        <result property="state"    column="state"    />
+        <result property="trainFile"    column="train_file"    />
+        <result property="trainRemark"    column="train_remark"    />
+        <result property="trainLevel"    column="train_level"    />
+        <result property="loopSource"        column="loop_source"        />
+        <result property="processNumber"     column="process_number"     />
+        <result property="documentRisk"      column="document_risk"      />
+        <result property="documentType"      column="document_type"      />
+        <result property="costClass"         column="cost_class"         />
+        <result property="issueDesc"         column="issue_desc"         />
+        <result property="loopIssueMajorType" column="loop_issue_major_type" />
+        <result property="loopIssueMidType"  column="loop_issue_mid_type"  />
+        <result property="loopIssueMinorType" column="loop_issue_minor_type" />
+        <result property="isQualityAccident"   column="is_quality_accident"   />
+        <result property="checkPoint"        column="check_point"        />
+        <result property="estFinishDate"        column="est_finish_date"        />
+    </resultMap>
+
+    <sql id="selectTrainOfflineIssueVo">
+        select
+            id, create_by, create_time, update_by, update_time, remark, is_deleted,
+            train_id, train_date, train_place, happen_time, end_time, train_time, subject, nature, lecturer,
+            train_company, train_dept, train_group, object, test_form, state, train_file, train_remark, train_level,
+            loop_source, process_number, document_risk, document_type, cost_class, issue_desc,
+            loop_issue_major_type, loop_issue_mid_type, loop_issue_minor_type,
+            is_quality_accident, check_point, est_finish_date
+        from train_offline_issue
+    </sql>
+
+    <select id="selectTrainOfflineIssueList" parameterType="cn.wilmar.train.domain.TrainOfflineIssue" resultMap="TrainOfflineIssueResult">
+        <include refid="selectTrainOfflineIssueVo"/>
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                issue_desc LIKE CONCAT('%', #{keyword}, '%')         <!-- 培训主题 -->
+                OR loop_issue_minor_type LIKE CONCAT('%', #{keyword}, '%') <!-- 子标题 -->
+                )
+            </if>
+            <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''"> and est_finish_date between #{beginDatetime} and #{endDatetime}</if>
+            <if test="subject != null  and subject != ''"> and subject like concat('%',#{subject},'%')</if>
+            <if test="lecturer != null  and lecturer != ''"> and lecturer like concat('%',#{lecturer},'%')</if>
+            <if test="trainCompany != null  and trainCompany != ''"> and train_company like concat('%',#{trainCompany},'%')</if>
+            <if test="trainDept != null  and trainDept != ''"> and train_dept like concat('%',#{trainDept},'%')</if>
+            <if test="trainGroup != null  and trainGroup != ''"> and train_group like concat('%',#{trainGroup},'%')</if>
+            <if test="state != null  and state != ''"> and state = #{state}</if>
+            <if test="documentType != null  and documentType != ''"> and document_type = #{documentType}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="trainDateSort != null  and trainDateSort != ''">
+                order by train_date
+                <choose>
+                    <when test="trainDateSort == 'asc' or trainDateSort == 'ASC'">asc</when>
+                    <when test="trainDateSort == 'desc' or trainDateSort == 'DESC'">desc</when>
+                    <otherwise>desc</otherwise>
+                </choose>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectTrainOfflineIssueById" parameterType="String" resultMap="TrainOfflineIssueResult">
+        <include refid="selectTrainOfflineIssueVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectTrainOfflineIssueByTrainId" parameterType="String" resultMap="TrainOfflineIssueResult">
+        <include refid="selectTrainOfflineIssueVo"/>
+        where train_id = #{id}
+    </select>
+
+
+    <insert id="insertTrainOfflineIssue" parameterType="cn.wilmar.train.domain.TrainOfflineIssue" useGeneratedKeys="true" keyProperty="id">
+        insert into train_offline_issue
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="trainId != null">train_id,</if>
+            <if test="trainDate != null">train_date,</if>
+            <if test="trainPlace != null">train_place,</if>
+            <if test="happenTime != null">happen_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="trainTime != null">train_time,</if>
+            <if test="subject != null">subject,</if>
+            <if test="nature != null">nature,</if>
+            <if test="lecturer != null">lecturer,</if>
+            <if test="trainCompany != null">train_company,</if>
+            <if test="trainDept != null">train_dept,</if>
+            <if test="trainGroup != null">train_group,</if>
+            <if test="object != null">object,</if>
+            <if test="testForm != null">test_form,</if>
+            <if test="state != null">state,</if>
+            <if test="trainFile != null">train_file,</if>
+            <if test="trainRemark != null">train_remark,</if>
+            <if test="trainLevel != null">train_level,</if>
+            <if test="loopSource != null">loop_source,</if>
+            <if test="processNumber != null">process_number,</if>
+            <if test="documentRisk != null">document_risk,</if>
+            <if test="documentType != null">document_type,</if>
+            <if test="costClass != null">cost_class,</if>
+            <if test="issueDesc != null">issue_desc,</if>
+            <if test="loopIssueMajorType != null">loop_issue_major_type,</if>
+            <if test="loopIssueMidType != null">loop_issue_mid_type,</if>
+            <if test="loopIssueMinorType != null">loop_issue_minor_type,</if>
+            <if test="isQualityAccident != null">is_quality_accident,</if>
+            <if test="checkPoint != null">check_point,</if>
+            <if test="estFinishDate != null">est_finish_date,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="trainId != null">#{trainId},</if>
+            <if test="trainDate != null">#{trainDate},</if>
+            <if test="trainPlace != null">#{trainPlace},</if>
+            <if test="happenTime != null">#{happenTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="trainTime != null">#{trainTime},</if>
+            <if test="subject != null">#{subject},</if>
+            <if test="nature != null">#{nature},</if>
+            <if test="lecturer != null">#{lecturer},</if>
+            <if test="trainCompany != null">#{trainCompany},</if>
+            <if test="trainDept != null">#{trainDept},</if>
+            <if test="trainGroup != null">#{trainGroup},</if>
+            <if test="object != null">#{object},</if>
+            <if test="testForm != null">#{testForm},</if>
+            <if test="state != null">#{state},</if>
+            <if test="trainFile != null">#{trainFile},</if>
+            <if test="trainRemark != null">#{trainRemark},</if>
+            <if test="trainLevel != null">#{trainLevel},</if>
+            <if test="loopSource != null">#{loopSource},</if>
+            <if test="processNumber != null">#{processNumber},</if>
+            <if test="documentRisk != null">#{documentRisk},</if>
+            <if test="documentType != null">#{documentType},</if>
+            <if test="costClass != null">#{costClass},</if>
+            <if test="issueDesc != null">#{issueDesc},</if>
+            <if test="loopIssueMajorType != null">#{loopIssueMajorType},</if>
+            <if test="loopIssueMidType != null">#{loopIssueMidType},</if>
+            <if test="loopIssueMinorType != null">#{loopIssueMinorType},</if>
+            <if test="isQualityAccident != null">#{isQualityAccident},</if>
+            <if test="checkPoint != null">#{checkPoint},</if>
+            <if test="estFinishDate != null">#{estFinishDate},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTrainOfflineIssue" parameterType="cn.wilmar.train.domain.TrainOfflineIssue">
+        update train_offline_issue
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="trainId != null">train_id = #{trainId},</if>
+            <if test="trainDate != null">train_date = #{trainDate},</if>
+            <if test="trainPlace != null">train_place = #{trainPlace},</if>
+            <if test="happenTime != null">happen_time = #{happenTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="trainTime != null">train_time = #{trainTime},</if>
+            <if test="subject != null">subject = #{subject},</if>
+            <if test="nature != null">nature = #{nature},</if>
+            <if test="lecturer != null">lecturer = #{lecturer},</if>
+            <if test="trainCompany != null">train_company = #{trainCompany},</if>
+            <if test="trainDept != null">train_dept = #{trainDept},</if>
+            <if test="trainGroup != null">train_group = #{trainGroup},</if>
+            <if test="object != null">object = #{object},</if>
+            <if test="testForm != null">test_form = #{testForm},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="trainFile != null">train_file = #{trainFile},</if>
+            <if test="trainRemark != null">train_remark = #{trainRemark},</if>
+            <if test="trainLevel != null">train_level = #{trainLevel},</if>
+            <if test="loopSource != null">loop_source = #{loopSource},</if>
+            <if test="processNumber != null">process_number = #{processNumber},</if>
+            <if test="documentRisk != null">document_risk = #{documentRisk},</if>
+            <if test="documentType != null">document_type = #{documentType},</if>
+            <if test="costClass != null">cost_class = #{costClass},</if>
+            <if test="issueDesc != null">issue_desc = #{issueDesc},</if>
+            <if test="loopIssueMajorType != null">loop_issue_major_type = #{loopIssueMajorType},</if>
+            <if test="loopIssueMidType != null">loop_issue_mid_type = #{loopIssueMidType},</if>
+            <if test="loopIssueMinorType != null">loop_issue_minor_type = #{loopIssueMinorType},</if>
+            <if test="isQualityAccident != null">is_quality_accident = #{isQualityAccident},</if>
+            <if test="checkPoint != null">check_point = #{checkPoint},</if>
+            <if test="estFinishDate != null">est_finish_date = #{estFinishDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTrainOfflineIssueById" parameterType="Long">
+        delete from train_offline_issue where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainOfflineIssueByIds" parameterType="String">
+        delete from train_offline_issue where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="addFile">
+        insert into train_offline_issue_info(
+            offline_id,
+            url,
+            create_time,
+            create_by
+        )values(
+                   #{offlineId},
+                   #{url},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+
+    <delete id="delFile">
+        update train_offline_issue_info set is_deleted = '1' where id = #{id}
+    </delete>
+
+    <select id="getFileDatas" resultType="cn.wilmar.train.domain.TrainOfflineIssueInfo">
+        select * from train_offline_issue_info where offline_id = #{id1} and is_deleted ='0'
+    </select>
+
+    <insert id="batchInsertIssueTime" parameterType="java.util.List">
+        INSERT INTO train_offline_issue_time
+        (id, related_id, train_remark, lecturer, happen_time, end_time, train_place,
+        create_by, create_time,train_id,subject)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.id}, #{item.relatedId}, #{item.trainRemark}, #{item.lecturer},
+            #{item.happenTime}, #{item.endTime}, #{item.trainPlace},
+            #{item.createBy}, #{item.createTime},#{item.trainId},#{item.subject}
+            )
+        </foreach>
+    </insert>
+
+    <!-- 批量插入用户关联表 -->
+    <insert id="batchInsertIssueUser" parameterType="java.util.List">
+        INSERT INTO train_offline_issue_user
+        (id, related_id, user_code, nick_name, user_name, course_label,
+        create_by, create_time,my_company,my_dept,my_team)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.id}, #{item.relatedId},  #{item.userCode},
+            #{item.nickName}, #{item.userName}, #{item.courseLabel},
+            #{item.createBy}, #{item.createTime}, #{item.myCompany}, #{item.myDept}, #{item.myTeam}
+            )
+        </foreach>
+    </insert>
+
+    <!-- 1. 查询旧场次ID -->
+    <select id="selectIssueTimeIdsByRealtedId" resultType="java.lang.String">
+        SELECT id FROM train_offline_issue_time WHERE related_id = #{realtedId} AND is_deleted = 0
+    </select>
+
+    <!-- 2. 根据场次ID列表删除用户关联（最准确，直接用场次ID） -->
+    <delete id="deleteIssueUserByIssueTimeIds">
+        DELETE FROM train_offline_issue_user
+        WHERE related_id IN
+        <foreach collection="issueTimeIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+
+    <delete id="deleteIssueTimeByRealtedId">
+        DELETE FROM train_offline_issue_time WHERE related_id = #{realtedId}
+    </delete>
+
+    <select id="selectIssueTimeByRealtedId" resultMap="TrainOfflineIssueTimeResult">
+        SELECT
+            id, related_id, train_remark, lecturer, happen_time, end_time,
+            train_place, create_by, create_time, is_deleted
+        FROM train_offline_issue_time
+        WHERE related_id = #{realtedId}
+          AND is_deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectParticipantBySessionIdAndType" resultType="cn.wilmar.train.domain.TrainParticipant">
+        SELECT
+            u.user_code AS userCode,
+            u.nick_name AS nickName,
+            u.user_name AS userName
+        FROM train_offline_issue_user u
+        WHERE u.related_id = #{sessionId}
+          AND u.course_label = #{courseLabel}
+          AND u.is_deleted = 0
+    </select>
+
+    <!-- 2. 场次实体的ResultMap（根据实际字段调整） -->
+    <resultMap id="TrainOfflineIssueTimeResult" type="cn.wilmar.train.domain.TrainOfflineIssueTime">
+        <id property="id" column="id"/>
+        <result property="relatedId" column="related_id"/>
+        <result property="trainRemark" column="train_remark"/>
+        <result property="lecturer" column="lecturer"/>
+        <result property="happenTime" column="happen_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="trainPlace" column="train_place"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+    </resultMap>
+
+    <insert id="batchInsertNoticeTask" parameterType="java.util.List">
+        INSERT INTO train_notice_task (
+        train_id, title, content, remind_type,
+        plan_send_time, notice_type, target_user_ids, send_status, submit_time, create_by
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.trainId},#{item.title},#{item.content},#{item.remindType},
+            #{item.planSendTime},#{item.noticeType},#{item.targetUserIds},#{item.sendStatus},#{item.submitTime},#{item.createBy})
+        </foreach>
+    </insert>
+
+    <select id="selectPendingNoticeTask" resultType="cn.wilmar.train.domain.TrainNoticeTask">
+        SELECT id, train_id as trainId, title, content, remind_type as remindType,
+               plan_send_time as planSendTime, notice_type as noticeType,
+               target_user_ids as targetUserIds, send_status as sendStatus,
+               submit_time as submitTime, create_by as createBy
+        FROM train_notice_task
+        WHERE send_status = '0'
+          AND remind_type = #{remindType}
+          AND plan_send_time &lt;= #{now}
+        ORDER BY plan_send_time ASC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectPendingNoticeTaskInWindow" resultType="cn.wilmar.train.domain.TrainNoticeTask">
+        SELECT id, train_id as trainId, title, content, remind_type as remindType,
+               plan_send_time as planSendTime, notice_type as noticeType,
+               target_user_ids as targetUserIds, send_status as sendStatus,
+               submit_time as submitTime, create_by as createBy
+        FROM train_notice_task
+        WHERE send_status = '0'
+          AND remind_type = #{remindType}
+          AND plan_send_time &gt;= #{startTime}
+          AND plan_send_time &lt;= #{endTime}
+        ORDER BY plan_send_time ASC
+        LIMIT #{limit}
+    </select>
+
+    <update id="updateNoticeTaskSendStatus">
+        UPDATE train_notice_task
+        SET send_status = #{sendStatus}
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+</mapper>

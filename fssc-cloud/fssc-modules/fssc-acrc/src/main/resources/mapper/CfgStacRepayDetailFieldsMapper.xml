@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.CfgStacRepayDetailFieldsMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.CfgStacRepayDetailFields">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="ruleId" column="config_id" jdbcType="VARCHAR"/>
+        <result property="configId" column="config_id" jdbcType="VARCHAR"/>
+        <result property="configName" column="config_name" jdbcType="VARCHAR"/>
+        <result property="configContent" column="config_content" jdbcType="VARCHAR"/>
+        <result property="required" column="required" jdbcType="TINYINT"/>
+        <result property="deleteFlag" column="delete_flag" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,ruleId, config_id,config_name,
+        config_content,required,delete_flag,create_by,create_time,
+        update_by,update_time
+    </sql>
+</mapper>

@@ -1,0 +1,14 @@
+cn.wilmar.common.rabbitmq.config.RabbitmqAcrcBatchConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqAcrcRuleCaConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqCustomerDataConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqDeleteDraftConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqMuleIBroadcastDataConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqNotifyFocConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqSapIdocStatusConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqStacProcConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqSyncCustDataConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqSyncPayDataConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqWorkAuditResultConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqWorkflowCompleteConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqAcrcNotifyAcctConfig
+cn.wilmar.common.rabbitmq.config.RabbitmqKmisAndMdpMasterConfig

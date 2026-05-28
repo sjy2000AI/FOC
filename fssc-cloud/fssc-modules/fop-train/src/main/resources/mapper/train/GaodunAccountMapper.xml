@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.GaodunAccountMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.GaodunAccount" id="GaodunAccountResult">
+        <result property="id"    column="id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="liaisonName"    column="liaison_name"    />
+        <result property="gaodunAuth"    column="gaodun_auth"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectGaodunAccountVo">
+        select id, user_name, liaison_name, gaodun_auth, create_by, create_time, update_by, update_time, remark, is_deleted from train_gaodun_account
+    </sql>
+
+    <select id="selectGaodunAccountList" parameterType="cn.wilmar.train.domain.GaodunAccount" resultMap="GaodunAccountResult">
+        <include refid="selectGaodunAccountVo"/>
+        <where>  
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="liaisonName != null  and liaisonName != ''"> and liaison_name like concat('%', #{liaisonName}, '%')</if>
+            <if test="gaodunAuth != null  and gaodunAuth != ''"> and gaodun_auth = #{gaodunAuth}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectGaodunAccountById" parameterType="String" resultMap="GaodunAccountResult">
+        <include refid="selectGaodunAccountVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertGaodunAccount" parameterType="cn.wilmar.train.domain.GaodunAccount" useGeneratedKeys="true" keyProperty="id">
+        insert into train_gaodun_account
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userName != null">user_name,</if>
+            <if test="liaisonName != null">liaison_name,</if>
+            <if test="gaodunAuth != null">gaodun_auth,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userName != null">#{userName},</if>
+            <if test="liaisonName != null">#{liaisonName},</if>
+            <if test="gaodunAuth != null">#{gaodunAuth},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateGaodunAccount" parameterType="cn.wilmar.train.domain.GaodunAccount">
+        update train_gaodun_account
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="liaisonName != null">liaison_name = #{liaisonName},</if>
+            <if test="gaodunAuth != null">gaodun_auth = #{gaodunAuth},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteGaodunAccountById" parameterType="String">
+        delete from train_gaodun_account where id = #{id}
+    </delete>
+
+    <delete id="deleteGaodunAccountByIds" parameterType="String">
+        delete from train_gaodun_account where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

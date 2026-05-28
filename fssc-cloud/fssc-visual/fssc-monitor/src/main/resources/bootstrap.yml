@@ -1,0 +1,39 @@
+# Tomcat
+server:
+  port: 9100
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: fssc-monitor
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+  boot:
+    admin:
+      context-path: /admin
+
+# 3. 应用标识
+app:
+  id: ${APOLLO_APP_ID:APP078}
+
+# 4. Apollo配置（注意：连接配置现在必须放在 `bootstrap` 下）
+apollo:
+  # Apollo服务器地址，从原‘configService’键移动到此
+  configService: ${APOLLO_CONFIG_SERVICE:https://apollo-config-dev.wilmar.cn}
+  cluster: ${APOLLO_CLUSTER:default}
+  bootstrap:
+    # 其他原有的Apollo开关和参数
+    enabled: ${APOLLO_BOOTSTRAP_ENABLED:true}
+    namespaces: ${APOLLO_NAMESPACE:application,fssc-monitor.yaml}
+    eagerLoad:
+      enabled: ${APOLLO_EAGER_LOAD_ENABLED:true}
+  # 缓存等其他配置
+  cacheDir: ${APOLLO_CACHE_DIR:/home/fssc}
+  cache-enabled: ${APOLLO_CACHE_ENABLED:true}
+  refresh-interval: ${APOLLO_REFRESH_INTERVAL:300000}
+  autoUpdateInjectedSpringProperties: ${APOLLO_AUTO_UPDATE_INJECTED_SPRING_PROPERTIES:true}

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapSoHeadMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapSoHead">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+        <result property="erdat" column="erdat" jdbcType="DATE"/>
+        <result property="erzet" column="erzet" jdbcType="VARCHAR"/>
+        <result property="ernam" column="ernam" jdbcType="VARCHAR"/>
+        <result property="audat" column="audat" jdbcType="DATE"/>
+        <result property="vbtyp" column="vbtyp" jdbcType="VARCHAR"/>
+        <result property="auart" column="auart" jdbcType="VARCHAR"/>
+        <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+        <result property="vkorgTxt" column="vkorg_txt" jdbcType="VARCHAR"/>
+        <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+        <result property="vtwegTxt" column="vtweg_txt" jdbcType="VARCHAR"/>
+        <result property="spart" column="spart" jdbcType="VARCHAR"/>
+        <result property="spartTxt" column="spart_txt" jdbcType="VARCHAR"/>
+        <result property="vkgrp" column="vkgrp" jdbcType="VARCHAR"/>
+        <result property="knumv" column="knumv" jdbcType="VARCHAR"/>
+        <result property="vdatu" column="vdatu" jdbcType="DATE"/>
+        <result property="vsbed" column="vsbed" jdbcType="VARCHAR"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="kostl" column="kostl" jdbcType="VARCHAR"/>
+        <result property="zvalif" column="zvalif" jdbcType="DATE"/>
+        <result property="zvalit" column="zvalit" jdbcType="DATE"/>
+        <result property="numb6" column="numb6" jdbcType="VARCHAR"/>
+        <result property="zzshzt" column="zzshzt" jdbcType="VARCHAR"/>
+        <result property="zzsys" column="zzsys" jdbcType="VARCHAR"/>
+        <result property="gbstk" column="gbstk" jdbcType="VARCHAR"/>
+        <result property="lfstk" column="lfstk" jdbcType="VARCHAR"/>
+        <result property="inco1" column="inco1" jdbcType="VARCHAR"/>
+        <result property="bstkd" column="bstkd" jdbcType="VARCHAR"/>
+        <result property="vsart" column="vsart" jdbcType="VARCHAR"/>
+        <result property="zmark" column="zmark" jdbcType="VARCHAR"/>
+        <result property="zdingj" column="zdingj" jdbcType="VARCHAR"/>
+        <result property="zdate" column="zdate" jdbcType="DATE"/>
+        <result property="hpdate" column="hpdate" jdbcType="DATE"/>
+        <result property="hprate" column="hprate" jdbcType="DECIMAL"/>
+        <result property="zpiece" column="zpiece" jdbcType="VARCHAR"/>
+        <result property="zlossf" column="zlossf" jdbcType="VARCHAR"/>
+        <result property="zloss" column="zloss" jdbcType="DECIMAL"/>
+        <result property="delflg" column="delflg" jdbcType="TINYINT"/>
+        <result property="stsma" column="stsma" jdbcType="VARCHAR"/>
+        <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+        <result property="hcustcodeSap" column="hcustcode_sap" jdbcType="VARCHAR"/>
+        <result property="konda" column="konda" jdbcType="VARCHAR"/>
+        <result property="transportcodeSap" column="transportcode_sap" jdbcType="VARCHAR"/>
+        <result property="purchNoS" column="purch_no_s" jdbcType="VARCHAR"/>
+        <result property="zywx" column="zywx" jdbcType="VARCHAR"/>
+        <result property="wtype" column="wtype" jdbcType="VARCHAR"/>
+        <result property="wtypeTxt" column="wtype_txt" jdbcType="VARCHAR"/>
+        <result property="vbelnS" column="vbeln_s" jdbcType="VARCHAR"/>
+        <result property="billtype" column="billtype" jdbcType="VARCHAR"/>
+        <result property="zdjgdje" column="zdjgdje" jdbcType="VARCHAR"/>
+        <result property="lifsk" column="lifsk" jdbcType="VARCHAR"/>
+        <result property="cscode" column="cscode" jdbcType="VARCHAR"/>
+        <result property="cstext" column="cstext" jdbcType="VARCHAR"/>
+        <result property="mydd" column="mydd" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vbeln,erdat,
+        erzet,ernam,audat,
+        vbtyp,auart,vkorg,
+        vkorg_txt,vtweg,vtweg_txt,
+        spart,spart_txt,vkgrp,
+        knumv,vdatu,vsbed,
+        kunnr,kostl,zvalif,
+        zvalit,numb6,zzshzt,
+        zzsys,gbstk,lfstk,
+        inco1,bstkd,vsart,
+        zmark,zdingj,zdate,
+        hpdate,hprate,zpiece,
+        zlossf,zloss,delflg,
+        stsma,kkber,hcustcode_sap,
+        konda,transportcode_sap,purch_no_s,
+        zywx,wtype,wtype_txt,
+        vbeln_s,billtype,zdjgdje,
+        lifsk,cscode,cstext,mydd,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_so_head(
+        vbeln,erdat,
+        erzet,ernam,audat,
+        vbtyp,auart,vkorg,
+        vkorg_txt,vtweg,vtweg_txt,
+        spart,spart_txt,vkgrp,
+        knumv,vdatu,vsbed,
+        kunnr,kostl,zvalif,
+        zvalit,numb6,zzshzt,
+        zzsys,gbstk,lfstk,
+        inco1,bstkd,vsart,
+        zmark,zdingj,zdate,
+        hpdate,hprate,zpiece,
+        zlossf,zloss,delflg,
+        stsma,kkber,hcustcode_sap,
+        konda,transportcode_sap,purch_no_s,
+        zywx,wtype,wtype_txt,
+        vbeln_s,billtype,zdjgdje,
+        lifsk,cscode,cstext,mydd,
+        create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vbeln},#{item.erdat},
+            #{item.erzet},#{item.ernam},#{item.audat},
+            #{item.vbtyp},#{item.auart},#{item.vkorg},
+            #{item.vkorgTxt},#{item.vtweg},#{item.vtwegTxt},
+            #{item.spart},#{item.spartTxt},#{item.vkgrp},
+            #{item.knumv},#{item.vdatu},#{item.vsbed},
+            #{item.kunnr},#{item.kostl},#{item.zvalif},
+            #{item.zvalit},#{item.numb6},#{item.zzshzt},
+            #{item.zzsys},#{item.gbstk},#{item.lfstk},
+            #{item.inco1},#{item.bstkd},#{item.vsart},
+            #{item.zmark},#{item.zdingj},#{item.zdate},
+            #{item.hpdate},#{item.hprate},#{item.zpiece},
+            #{item.zlossf},#{item.zloss},#{item.delflg},
+            #{item.stsma},#{item.kkber},#{item.hcustcodeSap},
+            #{item.konda},#{item.transportcodeSap},#{item.purchNoS},
+            #{item.zywx},#{item.wtype},#{item.wtypeTxt},
+            #{item.vbelnS},#{item.billtype},#{item.zdjgdje},
+            #{item.lifsk},#{item.cscode},#{item.cstext},#{item.mydd},
+            #{item.createBy}, sysdate(),
+            #{item.updateBy}, sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        vbeln = values(vbeln),
+        erdat = values(erdat),
+        erzet = values(erzet),
+        ernam = values(ernam),
+        audat = values(audat),
+        vbtyp = values(vbtyp),
+        auart = values(auart),
+        vkorg = values(vkorg),
+        vkorg_txt = values(vkorg_txt),
+        vtweg = values(vtweg),
+        vtweg_txt = values(vtweg_txt),
+        spart = values(spart),
+        spart_txt = values(spart_txt),
+        vkgrp = values(vkgrp),
+        knumv = values(knumv),
+        vdatu = values(vdatu),
+        vsbed = values(vsbed),
+        kunnr = values(kunnr),
+        kostl = values(kostl),
+        zvalif = values(zvalif),
+        zvalit = values(zvalit),
+        numb6 = values(numb6),
+        zzshzt = values(zzshzt),
+        zzsys = values(zzsys),
+        gbstk = values(gbstk),
+        lfstk = values(lfstk),
+        inco1 = values(inco1),
+        bstkd = values(bstkd),
+        vsart = values(vsart),
+        zmark = values(zmark),
+        zdingj = values(zdingj),
+        zdate = values(zdate),
+        hpdate = values(hpdate),
+        hprate = values(hprate),
+        zpiece = values(zpiece),
+        zlossf = values(zlossf),
+        zloss = values(zloss),
+        delflg = values(delflg),
+        stsma = values(stsma),
+        kkber = values(kkber),
+        hcustcode_sap = values(hcustcode_sap),
+        konda = values(konda),
+        transportcode_sap = values(transportcode_sap),
+        purch_no_s = values(purch_no_s),
+        zywx = values(zywx),
+        wtype = values(wtype),
+        wtype_txt = values(wtype_txt),
+        vbeln_s = values(vbeln_s),
+        billtype = values(billtype),
+        zdjgdje = values(zdjgdje),
+        lifsk = values(lifsk),
+        cscode = values(cscode),
+        cstext = values(cstext),
+        mydd = values(mydd),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

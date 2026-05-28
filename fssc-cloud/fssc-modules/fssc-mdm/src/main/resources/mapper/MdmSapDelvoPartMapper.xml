@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapDelvoPartMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapDelvoPart">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+        <result property="parvw" column="parvw" jdbcType="VARCHAR"/>
+        <result property="parid" column="parid" jdbcType="VARCHAR"/>
+        <result property="name1" column="name1" jdbcType="VARCHAR"/>
+        <result property="name2" column="name2" jdbcType="VARCHAR"/>
+        <result property="street" column="street" jdbcType="VARCHAR"/>
+        <result property="city1" column="city1" jdbcType="VARCHAR"/>
+        <result property="country" column="country" jdbcType="VARCHAR"/>
+        <result property="region" column="region" jdbcType="VARCHAR"/>
+        <result property="postCode1" column="post_code1" jdbcType="VARCHAR"/>
+        <result property="faxNumber" column="fax_number" jdbcType="VARCHAR"/>
+        <result property="telNumber" column="tel_number" jdbcType="VARCHAR"/>
+        <result property="city2" column="city2" jdbcType="VARCHAR"/>
+        <result property="regionTxt" column="region_txt" jdbcType="VARCHAR"/>
+        <result property="strSuppl1" column="str_suppl1" jdbcType="VARCHAR"/>
+        <result property="strSuppl2" column="str_suppl2" jdbcType="VARCHAR"/>
+        <result property="name4" column="name4" jdbcType="VARCHAR"/>
+        <result property="homeCity" column="home_city" jdbcType="VARCHAR"/>
+        <result property="knref" column="knref" jdbcType="VARCHAR"/>
+        <result property="delflg" column="delflg" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vbeln,parvw,parid,
+        name1,name2,street,
+        city1,country,region,
+        post_code1,fax_number,tel_number,
+        city2,region_txt,str_suppl1,
+        str_suppl2,name4,home_city,
+        knref,delflg,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_delvo_part(
+        vbeln,parvw,parid,
+        name1,name2,street,
+        city1,country,region,
+        post_code1,fax_number,tel_number,
+        city2,region_txt,str_suppl1,
+        str_suppl2,name4,home_city,
+        knref,delflg,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vbeln},#{item.parvw},#{item.parid},
+            #{item.name1},#{item.name2},#{item.street},
+            #{item.city1},#{item.country},#{item.region},
+            #{item.postCode1},#{item.faxNumber},#{item.telNumber},
+            #{item.city2},#{item.regionTxt},#{item.strSuppl1},
+            #{item.strSuppl2},#{item.name4},#{item.homeCity},
+            #{item.knref},#{item.delflg},#{item.createBy},sysdate(),
+            #{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        vbeln = values(vbeln),
+        parvw = values(parvw),
+        parid = values(parid),
+        name1 = values(name1),
+        name2 = values(name2),
+        street = values(street),
+        city1 = values(city1),
+        country = values(country),
+        region = values(region),
+        post_code1 = values(post_code1),
+        fax_number = values(fax_number),
+        tel_number = values(tel_number),
+        city2 = values(city2),
+        region_txt = values(region_txt),
+        str_suppl1 = values(str_suppl1),
+        str_suppl2 = values(str_suppl2),
+        name4 = values(name4),
+        home_city = values(home_city),
+        knref = values(knref),
+        delflg = values(delflg),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <update id="updateDelFlag" parameterType="com.ruoyi.system.api.domain.MdmSapDelvoHead">
+        <foreach collection="list" item="item" separator=";">
+            update mdm_sap_delvo_part
+            <set>
+                delflg= #{delFlag}
+            </set>
+            where vbeln = #{item.vbeln}
+        </foreach>
+    </update>
+
+</mapper>

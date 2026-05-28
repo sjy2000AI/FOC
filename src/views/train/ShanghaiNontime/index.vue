@@ -1,244 +1,241 @@
 <template>
   <div class="app-container">
-      <!--查询表单-->
-      <vxe-form
-        :data="queryParams"
-        v-show="showSearch"
-        title-align="right"
-        title-width="100"
-        @submit="handleQuery"
-        @reset="resetQuery"
-      >
-        <vxe-form-item title="人员编号" field="rybh"  :item-render="{}">
-          <template #default="{ data }">
+    <!--查询表单-->
+    <vxe-form
+      :data="queryParams"
+      v-show="showSearch"
+      title-align="right"
+      title-width="100"
+      @submit="handleQuery"
+      @reset="resetQuery"
+    >
+      <vxe-form-item title="人员编号" field="rybh" :item-render="{}">
+        <template #default="{ data }">
+          <vxe-input
+            v-model="data.rybh"
+            placeholder="请输入"
+            clearable
+            style="width: 200px"
+            @keyup.enter="handleQuery"
+          />
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="申请开始日期" field="beginDatetime" :item-render="{}">
+        <vxe-input
+          v-model="queryParams.beginDatetime"
+          placeholder="日期选择"
+          type="datetime"
+          clearable
+          style="width: 200px"
+        ></vxe-input>
+      </vxe-form-item>
+      <vxe-form-item title="申请结束日期" field="endDatetime" :item-render="{}">
+        <vxe-input
+          v-model="queryParams.endDatetime"
+          placeholder="日期选择"
+          type="datetime"
+          clearable
+          style="width: 200px"
+        ></vxe-input>
+      </vxe-form-item>
+      <vxe-form-item>
+        <template #default>
+          <vxe-button type="submit" status="primary">搜索</vxe-button>
+          <vxe-button type="reset">重置</vxe-button>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item>
+        <template #default>
+          <el-button type="success" @click="getDatas" style="margin-left: 5px">请求信息</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+    <!--工具栏-->
+    <vxe-toolbar ref="toolbarRef">
+      <template #tools>
+        <!--刷新-->
+        <el-tooltip effect="dark" content="刷新" placement="top">
+          <vxe-button class="tool-item" circle icon="vxe-icon-refresh" @click="handleQuery()" />
+        </el-tooltip>
+        <!--隐藏搜索-->
+        <el-tooltip effect="dark" :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top">
+          <vxe-button
+            class="tool-item"
+            circle
+            icon="vxe-icon-search"
+            @click="showSearch = !showSearch"
+          />
+        </el-tooltip>
+        <!--排序-->
+        <el-tooltip effect="dark" :content="'排序配置'" placement="top">
+          <vxe-button class="tool-item" circle icon="vxe-icon-sort" @click="onClickSort" />
+        </el-tooltip>
+        <!--列显隐-->
+        <el-tooltip effect="dark" content="列布局配置" placement="top">
+          <span>
+            <el-popover title="列布局配置" :width="200" placement="left" trigger="click">
+              <div class="checkbox_overflow">
+                <!-- 单列拖拽 -->
+                <draggable
+                  v-model="columnList"
+                  item-key="prop"
+                  @change="getEend"
+                  chosen-class="chosen"
+                  force-fallback="true"
+                  animation="300"
+                  dragClass="dragClass"
+                  ghostClass="ghostClass"
+                  chosenClass="chosenClass"
+                >
+                  <template #item="{ element }">
+                    <el-row type="flex" justify="center" align="middle" class="item">
+                      <el-col :span="2">
+                        <el-icon><Rank /></el-icon>
+                      </el-col>
+                      <el-col :span="22">
+                        <vxe-checkbox
+                          v-model="element.visible"
+                          :content="element.label"
+                          size="default"
+                          :checked-value="true"
+                          :unchecked-value="false"
+                          class="checkbox_item"
+                        ></vxe-checkbox>
+                      </el-col>
+                    </el-row>
+                  </template>
+                </draggable>
+              </div>
+              <el-row justify="end">
+                <el-button type="warning" size="small" @click="handleLayoutSet">配置模板</el-button>
+                <el-button type="primary" size="small" @click="personalLayout">保存</el-button>
+              </el-row>
+              <!--触发按钮-->
+              <template #reference>
+                <vxe-button
+                  class="tool-item"
+                  circle
+                  icon="vxe-icon-custom-column"
+                  style="float: right"
+                ></vxe-button>
+              </template>
+            </el-popover>
+          </span>
+        </el-tooltip>
+      </template>
+    </vxe-toolbar>
+    <!--表格-->
+    <vxe-table
+      border
+      round
+      height="600"
+      ref="tableRef"
+      align="center"
+      :loading="loading"
+      :data="nontimeList"
+      :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
+      :column-config="{ resizable: true, isHover: true }"
+      :row-config="{ isHover: true }"
+      :scroll-y="{ enabled: true }"
+      @checkbox-change="checkboxChange"
+      @sort-change="sortChange"
+      @checkbox-all="selectAllCheckboxChange"
+      :seq-config="{ startIndex: rowIndex }"
+    >
+      <vxe-column type="checkbox" width="50"></vxe-column>
+      <vxe-column type="seq" width="50"></vxe-column>
+      <template v-for="column of columnList">
+        <vxe-column
+          v-if="column.prop === 'lcbh'"
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :visible="column.visible"
+          align="center"
+        >
+          <template #filter="{ column }">
             <vxe-input
-              v-model="data.rybh"
+              type="text"
+              v-for="(option, index) in column.filters"
+              v-model="option.data"
+              @change="confirmFilterEvent(option)"
               placeholder="请输入"
               clearable
-              style="width: 200px"
-              @keyup.enter="handleQuery"
-            />
+            ></vxe-input>
           </template>
-        </vxe-form-item>
-        <vxe-form-item title="申请开始日期" field="beginDatetime" :item-render="{}">
-          <vxe-input
-                  v-model="queryParams.beginDatetime"
-                  placeholder="日期选择"
-                  type="datetime"
-                  clearable
-                  style="width: 200px"
-          ></vxe-input>
-        </vxe-form-item>
-        <vxe-form-item title="申请结束日期" field="endDatetime" :item-render="{}">
-          <vxe-input
-                  v-model="queryParams.endDatetime"
-                  placeholder="日期选择"
-                  type="datetime"
-                  clearable
-                  style="width: 200px"
-          ></vxe-input>
-        </vxe-form-item>
-        <vxe-form-item>
-          <template #default>
-            <vxe-button type="submit" status="primary">搜索</vxe-button>
-            <vxe-button type="reset">重置</vxe-button>
+          <template #default="{ row }">
+            <vxe-button type="text" class="blue-text-button" @click="tan(row.id)">{{
+              row.lcbh
+            }}</vxe-button>
           </template>
-        </vxe-form-item>
-        <vxe-form-item>
-          <template #default>
-            <el-button type="success" @click="getDatas"  style="margin-left: 5px">请求信息</el-button>
+        </vxe-column>
+        <vxe-column
+          v-else-if="column.prop === 'sqrq'"
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :key="column.datetime"
+          :visible="column.visible"
+          align="center"
+          sortable
+        >
+          <template #filter="{ $panel, column }">
+            <vxe-input
+              type="text"
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              clearable
+              @input="$panel.changeOption($event, !!option.data, option)"
+            ></vxe-input>
           </template>
-        </vxe-form-item>
-      </vxe-form>
-      <!--工具栏-->
-      <vxe-toolbar ref="toolbarRef">
-        <template #tools>
-          <!--刷新-->
-          <el-tooltip effect="dark" content="刷新" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-refresh" @click="handleQuery()" />
-          </el-tooltip>
-          <!--隐藏搜索-->
-          <el-tooltip effect="dark" :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top">
-            <vxe-button
-              class="tool-item"
-              circle
-              icon="vxe-icon-search"
-              @click="showSearch = !showSearch"
-            />
-          </el-tooltip>
-          <!--排序-->
-          <el-tooltip effect="dark" :content="'排序配置'" placement="top">
-            <vxe-button class="tool-item" circle icon="vxe-icon-sort" @click="onClickSort" />
-          </el-tooltip>
-          <!--列显隐-->
-          <el-tooltip effect="dark" content="列布局配置" placement="top">
-            <span>
-              <el-popover title="列布局配置" :width="200" placement="left" trigger="click">
-                <div class="checkbox_overflow">
-                  <!-- 单列拖拽 -->
-                  <draggable
-                    v-model="columnList"
-                    item-key="prop"
-                    @change="getEend"
-                    chosen-class="chosen"
-                    force-fallback="true"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass"
-                  >
-                    <template #item="{ element }">
-                      <el-row type="flex" justify="center" align="middle" class="item">
-                        <el-col :span="2">
-                          <el-icon><Rank /></el-icon>
-                        </el-col>
-                        <el-col :span="22">
-                          <vxe-checkbox
-                            v-model="element.visible"
-                            :content="element.label"
-                            size="default"
-                            :checked-value="true"
-                            :unchecked-value="false"
-                            class="checkbox_item"
-                          ></vxe-checkbox>
-                        </el-col>
-                      </el-row>
-                    </template>
-                  </draggable>
-                </div>
-                <el-row justify="end">
-                  <el-button type="warning" size="small" @click="handleLayoutSet"
-                    >配置模板</el-button
-                  >
-                  <el-button type="primary" size="small" @click="personalLayout">保存</el-button>
-                </el-row>
-                <!--触发按钮-->
-                <template #reference>
-                  <vxe-button
-                    class="tool-item"
-                    circle
-                    icon="vxe-icon-custom-column"
-                    style="float: right"
-                  ></vxe-button>
-                </template>
-              </el-popover>
-            </span>
-          </el-tooltip>
-        </template>
-      </vxe-toolbar>
-      <!--表格-->
-      <vxe-table
-        border
-        round
-        height="600"
-        ref="tableRef"
-        align="center"
-        :loading="loading"
-        :data="nontimeList"
-        :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
-        :column-config="{ resizable: true, isHover: true }"
-        :row-config="{ isHover: true }"
-        :scroll-y="{ enabled: true }"
-        @checkbox-change="checkboxChange"
-        @sort-change="sortChange"
-        @checkbox-all="selectAllCheckboxChange"
-        :seq-config="{ startIndex: rowIndex }"
-      >
-        <vxe-column type="checkbox" width="50"></vxe-column>
-        <vxe-column type="seq" width="50"></vxe-column>
-        <template v-for="column of columnList">
-          <vxe-column
-            v-if="column.prop === 'lcbh'"
-            :field="column.prop"
-            :title="column.label"
-            :width="column.width"
-            :visible="column.visible"
-            align="center"
-          >
-            <template #filter="{ column }">
-              <vxe-input
-                type="text"
-                v-for="(option, index) in column.filters"
-                v-model="option.data"
-                @change="confirmFilterEvent(option)"
-                placeholder="请输入"
-                clearable
-              ></vxe-input>
-            </template>
-            <template #default="{ row }">
-              <vxe-button type="text" class="blue-text-button" @click="tan(row.id)">{{
-                row.lcbh
-              }}</vxe-button>
-            </template>
-          </vxe-column>
-          <vxe-column
-            v-else-if="column.prop === 'sqrq'"
-            :field="column.prop"
-            :title="column.label"
-            :width="column.width"
-            :key="column.datetime"
-            :visible="column.visible"
-            align="center"
-            sortable
-          >
-            <template #filter="{ $panel, column }">
-              <vxe-input
-                type="text"
-                v-for="(option, index) in column.filters"
-                :key="index"
-                v-model="option.data"
-                clearable
-                @input="$panel.changeOption($event, !!option.data, option)"
-              ></vxe-input>
-            </template>
-            <template #default="{ row }">
-              <span>{{ parseTime(row.sqrq, '{y}-{m}-{d}') }}</span>
-            </template>
-          </vxe-column>
-          <vxe-column
-            v-else
-            :field="column.prop"
-            :title="column.label"
-            :width="column.width"
-            :visible="column.visible"
-            align="center"
-          >
-            <template #filter="{ column }">
-              <vxe-input
-                type="text"
-                v-for="(option, index) in column.filters"
-                v-model="option.data"
-                @change="confirmFilterEvent(option)"
-                placeholder="请输入"
-                clearable
-              ></vxe-input>
-            </template>
-          </vxe-column>
-        </template>
-      </vxe-table>
-      <!--分页-->
-      <vxe-pager
-        background
-        v-model:current-page="queryParams.pageNum"
-        v-model:page-size="queryParams.pageSize"
-        :total="total"
-        @page-change="getList"
-        :page-sizes="[20, 50, 100, 500, 1000, 5000, 10000]"
-        :layouts="[
-          'Home',
-          'PrevJump',
-          'PrevPage',
-          'JumpNumber',
-          'NextPage',
-          'NextJump',
-          'End',
-          'Sizes',
-          'FullJump',
-          'Total'
-        ]"
-      >
-      </vxe-pager>
-
+          <template #default="{ row }">
+            <span>{{ parseTime(row.sqrq, '{y}-{m}-{d}') }}</span>
+          </template>
+        </vxe-column>
+        <vxe-column
+          v-else
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :visible="column.visible"
+          align="center"
+        >
+          <template #filter="{ column }">
+            <vxe-input
+              type="text"
+              v-for="(option, index) in column.filters"
+              v-model="option.data"
+              @change="confirmFilterEvent(option)"
+              placeholder="请输入"
+              clearable
+            ></vxe-input>
+          </template>
+        </vxe-column>
+      </template>
+    </vxe-table>
+    <!--分页-->
+    <vxe-pager
+      background
+      v-model:current-page="queryParams.pageNum"
+      v-model:page-size="queryParams.pageSize"
+      :total="total"
+      @page-change="getList"
+      :page-sizes="[20, 50, 100, 500, 1000, 5000, 10000]"
+      :layouts="[
+        'Home',
+        'PrevJump',
+        'PrevPage',
+        'JumpNumber',
+        'NextPage',
+        'NextJump',
+        'End',
+        'Sizes',
+        'FullJump',
+        'Total'
+      ]"
+    >
+    </vxe-pager>
 
     <!-- 添加或修改对话框 -->
     <vxe-modal
@@ -1022,9 +1019,9 @@ function getDatas() {
   getNon(data.queryParams.beginDatetime, data.queryParams.endDatetime).then((r) => {
     proxy.$modal.notifySuccess('请求成功，30s后自动刷新')
   })
-    setTimeout(() => {
-        getList()
-    }, 30000)
+  setTimeout(() => {
+    getList()
+  }, 30000)
 }
 
 function resetOrderByParam() {

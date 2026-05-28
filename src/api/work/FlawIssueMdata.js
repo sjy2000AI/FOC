@@ -12,7 +12,7 @@ export function listFlawIssueMdata(query) {
 // 查询瑕疵问题类别主数据详细
 export function getFlawIssueMdata(id) {
   return request({
-    url: '/work/FlawIssueMdata/' + id,
+    url: `/work/FlawIssueMdata/${id}`,
     method: 'get'
   })
 }
@@ -22,7 +22,7 @@ export function addFlawIssueMdata(data) {
   return request({
     url: '/work/FlawIssueMdata',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -31,14 +31,14 @@ export function updateFlawIssueMdata(data) {
   return request({
     url: '/work/FlawIssueMdata',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除瑕疵问题类别主数据
 export function delFlawIssueMdata(id) {
   return request({
-    url: '/work/FlawIssueMdata/' + id,
+    url: `/work/FlawIssueMdata/${id}`,
     method: 'delete'
   })
 }

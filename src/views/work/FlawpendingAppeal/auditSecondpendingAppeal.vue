@@ -817,12 +817,13 @@ const isCvm1 = ref()
 const isCvm2 = ref()
 // 瑕疵责任节点动态下拉选项数组
 const flawNodeOptions = ref([])
-const { work_flaw_appeal_type, work_flaw_import_type, evaluator_result, suggest_bill } = proxy.useDict(
-  'work_flaw_appeal_type',
-  'work_flaw_import_type',
-  'evaluator_result',
-  'suggest_bill'
-)
+const { work_flaw_appeal_type, work_flaw_import_type, evaluator_result, suggest_bill } =
+  proxy.useDict(
+    'work_flaw_appeal_type',
+    'work_flaw_import_type',
+    'evaluator_result',
+    'suggest_bill'
+  )
 // 用户导入参数
 const upload = reactive({
   // 是否显示弹出层（用户导入）

@@ -28,7 +28,7 @@ export function listAllPerformanceMark() {
 // 查询绩效指标配置详细
 export function getPerformanceMark(id) {
   return request({
-    url: '/work/performanceMark/' + id,
+    url: `/work/performanceMark/${id}`,
     method: 'get'
   })
 }
@@ -38,7 +38,7 @@ export function addPerformanceMarkNow(data) {
   return request({
     url: '/work/performanceMark/now',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -47,7 +47,7 @@ export function addPerformanceMark(data) {
   return request({
     url: '/work/performanceMark',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -56,7 +56,7 @@ export function updatePerformanceMark(data) {
   return request({
     url: '/work/performanceMark',
     method: 'put',
-    data: data
+    data
   })
 }
 
@@ -65,15 +65,14 @@ export function cancelPerformanceMark(data) {
   return request({
     url: '/work/performanceMark/cancel',
     method: 'put',
-    data: data
+    data
   })
 }
-
 
 // 删除绩效指标配置
 export function delPerformanceMark(id) {
   return request({
-    url: '/work/performanceMark/' + id,
+    url: `/work/performanceMark/${id}`,
     method: 'delete'
   })
 }

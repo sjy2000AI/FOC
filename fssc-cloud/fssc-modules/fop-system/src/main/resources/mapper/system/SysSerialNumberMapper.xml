@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.SysSerialNumberMapper">
+    
+    <resultMap type="cn.wilmar.system.domain.SysSerialNumber" id="SysSerialNumberResult">
+        <result property="id"    column="id"    />
+        <result property="ruleId"    column="rule_id"    />
+        <result property="ruleModle"    column="rule_modle"    />
+        <result property="codePrefix"    column="code_prefix"    />
+        <result property="dateFormat"    column="date_format"    />
+        <result property="initNumber"    column="init_number"    />
+        <result property="serialNumber"    column="serial_number"    />
+        <result property="charSplitter"    column="char_splitter"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectSysSerialNumberVo">
+        select id, rule_id, rule_modle, code_prefix, date_format, init_number, serial_number, char_splitter, create_by, create_time, update_by, update_time, remark, is_deleted, version from sys_serial_number
+    </sql>
+
+    <select id="selectSysSerialNumberList" parameterType="cn.wilmar.system.domain.SysSerialNumber" resultMap="SysSerialNumberResult">
+        <include refid="selectSysSerialNumberVo"/>
+        <where>  
+            <if test="ruleModle != null  and ruleModle != ''"> and rule_modle = #{ruleModle}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectSysSerialNumberById" parameterType="Long" resultMap="SysSerialNumberResult">
+        <include refid="selectSysSerialNumberVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertSysSerialNumber" parameterType="cn.wilmar.system.domain.SysSerialNumber" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_serial_number
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ruleId != null">rule_id,</if>
+            <if test="ruleModle != null and ruleModle != ''">rule_modle,</if>
+            <if test="codePrefix != null">code_prefix,</if>
+            <if test="dateFormat != null">date_format,</if>
+            <if test="initNumber != null">init_number,</if>
+            <if test="serialNumber != null">serial_number,</if>
+            <if test="charSplitter != null">char_splitter,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ruleId != null">#{ruleId},</if>
+            <if test="ruleModle != null and ruleModle != ''">#{ruleModle},</if>
+            <if test="codePrefix != null">#{codePrefix},</if>
+            <if test="dateFormat != null">#{dateFormat},</if>
+            <if test="initNumber != null">#{initNumber},</if>
+            <if test="serialNumber != null">#{serialNumber},</if>
+            <if test="charSplitter != null">#{charSplitter},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysSerialNumber" parameterType="cn.wilmar.system.domain.SysSerialNumber">
+        update sys_serial_number
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="ruleId != null">rule_id = #{ruleId},</if>
+            <if test="ruleModle != null and ruleModle != ''">rule_modle = #{ruleModle},</if>
+            <if test="codePrefix != null">code_prefix = #{codePrefix},</if>
+            <if test="dateFormat != null">date_format = #{dateFormat},</if>
+            <if test="initNumber != null">init_number = #{initNumber},</if>
+            <if test="serialNumber != null">serial_number = #{serialNumber},</if>
+            <if test="charSplitter != null">char_splitter = #{charSplitter},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysSerialNumberById" parameterType="Long">
+        delete from sys_serial_number where id = #{id}
+    </delete>
+
+    <delete id="deleteSysSerialNumberByIds" parameterType="String">
+        delete from sys_serial_number where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,200 @@
+pipeline {
+    // 默认在 main,uat 二个分支上才触发
+    agent {
+        node {
+            label 'dev_liunx_arm'
+        }
+    }
+    environment {
+        COMMIT_ID = sh(returnStdout: true, script: "git log -n 1 --pretty=format:'%h'").trim()
+        COMMIT_MESSAGE = sh(returnStdout: true, script: "git log --pretty=format:“%s” ${COMMIT_ID} -1").trim()
+        COMMITTER_NAME = sh(returnStdout: true, script: "git log --pretty=format:“%an” ${COMMIT_ID} -1").trim()
+    }
+    parameters {
+        choice(name: 'ImageModuleName', choices: ['fssc-auth','fop-auth','fssc-gateway','fssc-visual/fssc-monitor','fssc-modules/fssc-flowable','fssc-modules/fssc-file','fssc-modules/fssc-gen','fssc-modules/fssc-job','fssc-modules/fssc-system','fssc-modules/fop-system','fssc-modules/fssc-acrc','fssc-modules/fssc-diff','fssc-modules/fssc-report','fssc-modules/fop-work','fssc-modules/fop-train'], description: '')
+        string(name: 'qiweiMachineUrl', defaultValue: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=a65a7034-0672-4024-a16e-28a9476d0c51', description: '错误时接收通知企微机器人的地址')
+        string(name: 'errToMail', defaultValue: 'liwanfeng@cn.wilmar-intl.com', description: '错误时接收通知邮件地址')
+        string(name: 'projectUrl', defaultValue: 'https://fscc-sit.wilmar.cn/api/#target=out', description:
+                '构建成功后直接打开测试的地址')
+        string(name: 'projectName', defaultValue: '财务运营中心培训模块', description: '项目名称，用于提示')
+        string(name: 'sitK8sCluster', defaultValue: '/opt/devops/k8s/config/wcstest1-awseks-c1.yaml', description:
+                '测试集群的配置文件地址-是放在jenkins主机上的地址')
+        string(name: 'uatK8sCluster', defaultValue: '/opt/devops/k8s/config/wcstest1-awseks-c1.yaml', description:
+                '测试集群的配置文件地址-是放在jenkins主机上的地址')
+    }
+
+    triggers {
+        // 每2分钟
+        pollSCM('H/2 * * * *')
+    }
+    stages {
+        // 编译 JAVA 代码
+        stage('Build java && build image') {
+            when {
+                beforeAgent true
+                anyOf {
+                    branch 'master'; branch 'uat'
+                }
+                anyOf {
+                    triggeredBy cause: "UserIdCause", detail: "admin"; triggeredBy cause: "UserIdCause", detail: "zhanliangliang"
+                    changelog '.*yyds-fop-train.*'
+                }
+            }
+            steps {
+                sh 'id'
+                // 注意在分支合并时不要合并本行
+                sh 'mvn -U -B -DskipTests clean package -Ddockerfile.skip'
+            }
+        }
+
+        // 上传 image
+        stage('Push Image') {
+            when {
+                anyOf {
+                    branch 'master'; branch 'uat'
+                }
+                anyOf {
+                    triggeredBy cause: "UserIdCause", detail: "admin"; triggeredBy cause: "UserIdCause", detail: "zhanliangliang"
+                    changelog '.*yyds-fop-train.*'
+                }
+            }
+
+            steps {
+                sh "pwd"
+                sh "echo wcs.fssc202503!! | docker login --username fssc --password-stdin docker-devops.wilmar.cn"
+                sh "mvn dockerfile:build dockerfile:push -f fssc-modules/fop-train/pom.xml"
+            }
+        }
+
+        // 发布到K8S
+        stage('发布到K8S-SIT') {
+            when {
+                anyOf {
+                    branch 'master'
+                }
+                anyOf {
+                    triggeredBy cause: "UserIdCause", detail: "admin"; triggeredBy cause: "UserIdCause", detail: "zhanliangliang"
+                    changelog '.*yyds-fop-train.*'
+                }
+            }
+            steps {
+                sh "id"
+                sh """
+                echo ${params.ImageModuleName}
+                echo ${ImageModuleName}
+                echo '------------start---------------'
+                echo "${env.COMMIT_MESSAGE}"
+
+                echo '-------------end--------------'
+                echo "${ImageModuleName}"
+                echo "${sitK8sCluster}."
+                /usr/bin/kubectl rollout restart deployment fop-modules-train -n fssc-sit --kubeconfig ${params.sitK8sCluster}
+
+                """
+            }
+        }
+        // 发布到K8S
+        stage('发布到K8S-UAT') {
+            when {
+                anyOf {
+                    branch 'uat'
+                }
+                anyOf {
+                    triggeredBy cause: "UserIdCause", detail: "admin"; triggeredBy cause: "UserIdCause", detail: "zhanliangliang"
+                    changelog '.*yyds-fop-train.*'
+                }
+            }
+            steps {
+                sh "id"
+                sh """
+                echo ${params.ImageModuleName}
+                echo ${ImageModuleName}
+                echo '------------start---------------'
+                echo "${env.COMMIT_MESSAGE}"
+
+                echo '-------------end--------------'
+                echo "${ImageModuleName}"
+                echo "${uatK8sCluster}."
+                /usr/bin/kubectl rollout restart deployment fop-modules-train -n fssc-uat --kubeconfig ${params.uatK8sCluster}
+
+                """
+            }
+        }
+         stage("发布通知") {
+             when {
+                 anyOf {
+                     branch 'master'; branch 'uat'
+                 }
+                 anyOf {
+                     triggeredBy cause: "UserIdCause", detail: "admin"; triggeredBy cause: "UserIdCause", detail: "zhanliangliang"
+                     changelog '.*yyds-fop-train.*'
+                 }
+             }
+             steps {
+                 sh """
+                    curl '${params.qiweiMachineUrl}' \
+                       -H 'Content-`Type: application/json' \
+                       -d '
+                       {
+                            "msgtype": "markdown",
+                            "markdown": {
+                                "content": "<font color='green'>**发布构建成功**</font>\n
+                                 >更新内容: ${env.COMMIT_MESSAGE}
+                                 >项目: ${params.projectName}
+                                 >构建: ${currentBuild.fullDisplayName}
+                                 >分支: **${env.BRANCH_NAME}**
+                                 >提交者: ${env.COMMITTER_NAME}
+                                 >COMMIT_ID: ${env.COMMIT_ID}
+                                 >构建耗时: ${currentBuild.durationString}
+                                 >TAG: ${env.TAG_NAME}
+                                 >构建服务器: ${env.NODE_NAME}
+                                 >测试地址: [点击开始测试](${params.projectUrl})
+                                "
+                            }
+                       }'
+                    """
+             }
+         }
+        // 清理 image
+        stage('Clean Image') {
+            when {
+                anyOf {
+                    branch 'master'; branch 'uat'
+                }
+                anyOf {
+                    changelog '.*yyds-fop-train.*'
+                    triggeredBy cause: "UserIdCause", detail: "admin"; triggeredBy cause: "UserIdCause", detail: "zhanliangliang"
+                }
+            }
+            steps {
+                sh "docker image prune -f"
+            }
+        }
+    }
+    post {
+        // 失败提示
+        failure {
+            sh """
+                curl '${params.qiweiMachineUrl}' \
+                   -H 'Content-Type: application/json' \
+                   -d '
+                   {
+                        "msgtype": "markdown",
+                        "markdown": {
+                            "content": "<font color='warning'>**Jenkins 自动构建失败**</font>:\n
+                            > 更新内容: ${env.COMMIT_MESSAGE}
+                            > 项目： ${params.projectName}
+                            > 分支: **${env.BRANCH_NAME}**
+                            > 构建耗时: ${currentBuild.durationString}
+                            > 构建： ${currentBuild.fullDisplayName}
+                            > 构建服务器: ${env.NODE_NAME}
+                            > 明细：[请点我](${env.BUILD_URL}#target=out)"
+                        }
+                   }'
+                """
+            mail to: "${params.errToMail}",
+                    subject: "发布构建失败: ${currentBuild.fullDisplayName}",
+                    body: "Something is wrong with ${env.BUILD_URL}"
+        }
+    }
+}

@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormSettlementDataMapper">
+
+    <resultMap id="SettlementDataMap" type="cn.wilmar.acrc.domain.AcrcFormSettlementData">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="grp" column="grp" jdbcType="VARCHAR"/>
+        <result property="gsdm" column="gsdm" jdbcType="VARCHAR"/>
+        <result property="gsmc" column="gsmc" jdbcType="VARCHAR"/>
+        <result property="djbh" column="djbh" jdbcType="VARCHAR"/>
+        <result property="hsje" column="hsje" jdbcType="DECIMAL"/>
+        <result property="mdmc" column="mdmc" jdbcType="VARCHAR"/>
+        <result property="sudf" column="sudf" jdbcType="VARCHAR"/>
+        <result property="sodf" column="sodf" jdbcType="VARCHAR"/>
+        <result property="stlx" column="stlx" jdbcType="VARCHAR"/>
+        <result property="strq" column="strq" jdbcType="TIMESTAMP"/>
+        <result property="cgddh" column="cgddh" jdbcType="VARCHAR"/>
+        <result property="shh" column="shh" jdbcType="VARCHAR"/>
+        <result property="spbm" column="spbm" jdbcType="VARCHAR"/>
+        <result property="spms" column="spms" jdbcType="VARCHAR"/>
+        <result property="wlh" column="wlh" jdbcType="VARCHAR"/>
+        <result property="wlms" column="wlms" jdbcType="VARCHAR"/>
+        <result property="mcsl" column="mcsl" jdbcType="DECIMAL"/>
+        <result property="jsxs" column="jsxs" jdbcType="DECIMAL"/>
+        <result property="mcdj" column="mcdj" jdbcType="VARCHAR"/>
+        <result property="jsxj" column="jsxj" jdbcType="DECIMAL"/>
+        <result property="sl" column="sl" jdbcType="VARCHAR"/>
+        <result property="kd" column="kd" jdbcType="VARCHAR"/>
+        <result property="zqws" column="zqws" jdbcType="DECIMAL"/>
+        <result property="zhws" column="zhws" jdbcType="DECIMAL"/>
+        <result property="zqhs" column="zqhs" jdbcType="DECIMAL"/>
+        <result property="zhhs" column="zhhs" jdbcType="DECIMAL"/>
+        <result property="bz" column="bz" jdbcType="VARCHAR"/>
+        <result property="sapSo" column="sap_so" jdbcType="VARCHAR"/>
+        <result property="sapTo" column="sap_to" jdbcType="VARCHAR"/>
+        <result property="zqzh" column="zqzh" jdbcType="VARCHAR"/>
+        <result property="gxbj" column="gxbj" jdbcType="VARCHAR"/>
+        <result property="uuid" column="uuid" jdbcType="VARCHAR"/>
+        <result property="dele" column="dele" jdbcType="VARCHAR"/>
+        <result property="scbj" column="scbj" jdbcType="VARCHAR"/>
+        <result property="cspch" column="cspch" jdbcType="VARCHAR"/>
+        <result property="uploadBy" column="upload_by" jdbcType="VARCHAR"/>
+        <result property="uploadByTxt" column="upload_by_txt" jdbcType="VARCHAR"/>
+        <result property="uploadTime" column="upload_time" jdbcType="TIMESTAMP"/>
+        <result property="sourceSysId" column="source_sys_id" jdbcType="VARCHAR"/>
+        <result property="basePrice" column="base_price" jdbcType="DECIMAL"/>
+        <result property="jldw" column="jldw" jdbcType="VARCHAR"/>
+        <result property="ddlx" column="ddlx" jdbcType="VARCHAR"/>
+        <result property="shsl" column="shsl" jdbcType="DECIMAL"/>
+        <result property="isAcct" column="is_acct" jdbcType="TINYINT"/>
+        <result property="barCode" column="bar_code" jdbcType="VARCHAR"/>
+        <result property="operationType" column="operation_type" jdbcType="VARCHAR"/>
+        <result property="bu" column="bu" jdbcType="VARCHAR"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="sysCode" column="sys_code" jdbcType="VARCHAR"/>
+        <result property="sysTxt" column="sys_txt" jdbcType="VARCHAR"/>
+        <result property="buTxt" column="bu_txt" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="selectSettlementDataVo">
+        select id,
+               grp,
+               gsdm,
+               gsmc,
+               djbh,
+               hsje,
+               mdmc,
+               sudf,
+               sodf,
+               stlx,
+               strq,
+               cgddh,
+               shh,
+               spbm,
+               spms,
+               wlh,
+               wlms,
+               mcsl,
+               jsxs,
+               mcdj,
+               jsxj,
+               sl,
+               kd,
+               zqws,
+               zhws,
+               zqhs,
+               zhhs,
+               bz,
+               sap_so,
+               sap_to,
+               zqzh,
+               gxbj,
+               uuid,
+               dele,
+               scbj,
+               cspch,
+               upload_by,
+               upload_by_txt,
+               upload_time,
+               source_sys_id,
+               base_price,
+               jldw,
+               ddlx,
+               shsl,
+               is_acct,
+               bar_code,
+               operation_type,
+               bu,
+               batch_no,
+               sys_code,
+               sys_txt,
+               bu_txt,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from acrc_form_settlement_data
+    </sql>
+
+    <sql id="Settlement_Data_List">
+        id
+        ,grp,gsdm,
+        gsmc,djbh,hsje,
+        mdmc,sudf,sodf,
+        stlx,strq,cgddh,
+        shh,spbm,spms,
+        wlh,wlms,mcsl,
+        jsxs,mcdj,jsxj,
+        sl,kd,zqws,
+        zhws,zqhs,zhhs,
+        bz,sap_so,sap_to,
+        zqzh,gxbj,uuid,
+        dele,scbj,cspch,
+        upload_by,upload_by_txt,upload_time,
+        source_sys_id,base_price,jldw,
+        ddlx,shsl,is_acct,
+        bar_code,operation_type,batch_no,bu,
+        sys_code,sys_txt,bu_txt,create_by,
+        create_time,update_by,update_time
+    </sql>
+    <!--
+    <select id="getSettlementData" parameterType="cn.wilmar.acrc.domain.AcrcFormSettlementData"
+            resultMap="SettlementDataMap">
+        <include refid="selectSettlementDataVo"/>
+    </select>
+    -->
+
+    <!--#{}取得值是从java实体类中取的，所以要是java实体类属性字段-->
+    <update id="updateBatch" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            update acrc_form_settlement_data
+            <set>
+                grp= #{item.grp},
+                gsdm= #{item.gsdm},
+                gsmc= #{item.gsmc},
+                djbh= #{item.djbh},
+                hsje= #{item.hsje},
+                mdmc= #{item.mdmc},
+                sudf= #{item.sudf},
+                sodf= #{item.sodf},
+                stlx= #{item.stlx},
+                strq= #{item.strq},
+                cgddh= #{item.cgddh},
+                shh= #{item.shh},
+                spbm= #{item.spbm},
+                spms= #{item.spms},
+                wlh= #{item.wlh},
+                wlms= #{item.wlms},
+                mcsl= #{item.mcsl},
+                jsxs= #{item.jsxs},
+                mcdj= #{item.mcdj},
+                jsxj= #{item.jsxj},
+                sl= #{item.sl},
+                kd= #{item.kd},
+                zqws= #{item.zqws},
+                zhws= #{item.zhws},
+                zqhs= #{item.zqhs},
+                zhhs= #{item.zhhs},
+                bz= #{item.bz},
+                sap_so= #{item.sapSo},
+                sap_to= #{item.sapTo},
+                zqzh= #{item.zqzh},
+                gxbj= #{item.gxbj},
+                dele= #{item.dele},
+                scbj= #{item.scbj},
+                cspch= #{item.cspch},
+                upload_by= #{item.uploadBy},
+                upload_by_txt= #{item.uploadByTxt},
+                upload_time= #{item.uploadTime},
+                source_sys_id= #{item.sourceSysId},
+                base_price= #{item.basePrice},
+                jldw= #{item.jldw},
+                ddlx= #{item.ddlx},
+                shsl= #{item.shsl},
+                bar_code= #{item.barCode},
+                operation_type= #{item.operationType},
+                bu = #{item.bu},
+                batch_no = #{item.batchNo},
+                sys_code = #{item.sysCode},
+                sys_txt = #{item.sysTxt},
+                bu_txt = #{item.buTxt},
+                update_time= sysdate()
+            </set>
+            where uuid = #{item.uuid}
+        </foreach>
+    </update>
+
+    <update id="updateAcctFlag" parameterType="cn.wilmar.acrc.api.domain.AcrcFormMarketData">
+        <foreach collection="list" item="item" separator=";">
+            update acrc_form_settlement_data
+            <set>
+                is_acct= #{isAcct}
+            </set>
+            where uuid = #{item.slNo}
+        </foreach>
+    </update>
+
+    <insert id="saveAcctBatch" parameterType="java.util.List">
+        insert into acrc_form_settlement_data
+            (
+            grp, gsdm, gsmc, djbh, hsje, mdmc, sudf, sodf, stlx, strq, cgddh,
+            shh, spbm, spms, wlh, wlms, mcsl, jsxs, mcdj, jsxj, sl,
+            kd, zqws, zhws, zqhs, zhhs, bz, sap_so, sap_to, zqzh, gxbj,
+            dele, scbj, cspch, upload_by, upload_by_txt, upload_time, source_sys_id, base_price, jldw, ddlx,
+            shsl, is_acct, bar_code, operation_type, bu, batch_no, uuid, sys_code, sys_txt, bu_txt,
+            create_by, create_time, update_by, update_time
+            )
+        values
+        <foreach collection="list" item="item" separator="," >
+            (
+            #{item.grp},
+            #{item.gsdm},
+            #{item.gsmc},
+            #{item.djbh},
+            #{item.hsje},
+            #{item.mdmc},
+            #{item.sudf},
+            #{item.sodf},
+            #{item.stlx},
+            #{item.strq},
+            #{item.cgddh},
+            #{item.shh},
+            #{item.spbm},
+            #{item.spms},
+            #{item.wlh},
+            #{item.wlms},
+            #{item.mcsl},
+            #{item.jsxs},
+            #{item.mcdj},
+            #{item.jsxj},
+            #{item.sl},
+            #{item.kd},
+            #{item.zqws},
+            #{item.zhws},
+            #{item.zqhs},
+            #{item.zhhs},
+            #{item.bz},
+            #{item.sapSo},
+            #{item.sapTo},
+            #{item.zqzh},
+            #{item.gxbj},
+            #{item.dele},
+            #{item.scbj},
+            #{item.cspch},
+            #{item.uploadBy},
+            #{item.uploadByTxt},
+            #{item.uploadTime},
+            #{item.sourceSysId},
+            #{item.basePrice},
+            #{item.jldw},
+            #{item.ddlx},
+            #{item.shsl},
+            #{item.isAcct},
+            #{item.barCode},
+            #{item.operationType},
+            #{item.bu},
+            #{item.batchNo},
+            #{item.uuid},
+            #{item.sysCode},
+            #{item.sysTxt},
+            #{item.buTxt},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+    </insert>
+</mapper>

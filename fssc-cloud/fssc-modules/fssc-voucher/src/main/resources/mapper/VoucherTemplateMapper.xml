@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherTemplateMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherTemplate" id="VoucherTemplateResult">
+        <result property="id" column="id"/>
+        <result property="templateName" column="template_name"/>
+        <result property="templateDesc" column="template_desc"/>
+        <result property="accountingSys" column="accounting_sys"/>
+        <result property="voucherType" column="voucher_type"/>
+        <result property="flowScope" column="flow_scope"/>
+        <result property="templateStatus" column="template_status"/>
+        <result property="enabled" column="enabled"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <collection property="voucherTemplateUseScopeList" ofType="cn.wilmar.voucher.domain.VoucherTemplateUseScope"
+                    column="id" select="cn.wilmar.voucher.mapper.VoucherTemplateUseScopeMapper.selectByTemplateId"/>
+
+    </resultMap>
+
+    <sql id="selectVoucherTemplateVo">
+        SELECT id, template_name, template_desc, accounting_sys, voucher_type, flow_scope, template_status, enabled, create_by, update_by, create_time, update_time
+        FROM voucher_template
+    </sql>
+
+    <select id="selectByCondition" parameterType="cn.wilmar.voucher.domain.VoucherTemplate" resultMap="VoucherTemplateResult">
+        <include refid="selectVoucherTemplateVo"/>
+        <where>
+            <if test="templateName != null and templateName != ''">
+                AND template_name LIKE CONCAT('%', #{templateName}, '%')
+            </if>
+            <if test="templateDesc != null and templateDesc != ''">
+                AND template_desc LIKE CONCAT('%', #{templateDesc}, '%')
+            </if>
+            <if test="accountingSys != null and accountingSys != ''">
+                AND accounting_sys = #{accountingSys}
+            </if>
+            <if test="voucherType != null and voucherType != ''">
+                AND voucher_type = #{voucherType}
+            </if>
+            <if test="flowScope != null and flowScope != ''">
+                AND flow_scope LIKE CONCAT('%', #{flowScope}, '%')
+            </if>
+            <if test="templateStatus != null">
+                AND template_status = #{templateStatus}
+            </if>
+            <if test="enabled != null">
+                AND enabled = #{enabled}
+            </if>
+            <if test="flowScopeList != null">
+                AND (
+                <foreach collection="flowScopeList" separator="OR" item="scope">
+                    FIND_IN_SET(#{scope}, flow_scope)
+                </foreach>
+                )
+            </if>
+            <if test="companyCodeList != null">
+                AND exists (
+                SELECT 1
+                FROM voucher_template_use_scope
+                WHERE template_id = voucher_template.id
+                AND accounting_code IN
+                <foreach collection="companyCodeList" item="code" separator="," close=")" open="(">
+                    #{code}
+                </foreach>
+                )
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+</mapper>

@@ -23,7 +23,14 @@
         </div>
 
         <!-- 参照按钮：用 margin-left: auto 推到最右侧 -->
-        <el-button class="refer-btn" @click="openMyapplyModal = true;getMyapplyList()" :disabled="isViewOnly">
+        <el-button
+          class="refer-btn"
+          @click="
+            openMyapplyModal = true
+            getMyapplyList()
+          "
+          :disabled="isViewOnly"
+        >
           参照
         </el-button>
       </div>
@@ -190,7 +197,7 @@
               </el-form-item>
             </el-col>
             <el-col :span="13">
-              <el-form-item label="第一节点驳回原因" v-if="!!form.rejectionReason" >
+              <el-form-item label="第一节点驳回原因" v-if="!!form.rejectionReason">
                 <el-input
                   v-model="form.rejectionReason"
                   type="textarea"
@@ -231,14 +238,18 @@
             <el-button
               type="danger"
               plain
-              @click="() => { showRejectSection = true; showReviewSection = false; }"
+              @click="
+                () => {
+                  showRejectSection = true
+                  showReviewSection = false
+                }
+              "
               v-if="!isViewOnly && !showRejectSection"
             >
               驳回
             </el-button>
           </el-row>
         </div>
-
 
         <!-- ========== 核心修改：建议内容区域，默认不展开 ========== -->
         <div class="form-section" v-if="showSuggestContent">
@@ -443,9 +454,9 @@
       <span class="dialog-footer">
         <el-button
           @click="
-          openMyapplyModal = false;
-          selectedMyapply = null;
-          myapplySearchKey = '';
+            openMyapplyModal = false
+            selectedMyapply = null
+            myapplySearchKey = ''
           "
           :disabled="isViewOnly"
         >
@@ -502,7 +513,7 @@ import {
   ElCheckbox,
   ElCheckboxGroup
 } from 'element-plus'
-import {  agreeProcess, rejectProcess } from '@//api/work/flawpending'
+import { agreeProcess, rejectProcess } from '@//api/work/flawpending'
 import VXETable from 'vxe-table'
 import {
   updateMyapply,
@@ -583,7 +594,7 @@ const form = reactive({
   changeType: null,
   profitType: null,
   systemRelated: [],
-  billFlag:null,
+  billFlag: null,
   exterSysname: null,
   coursewareName: null,
   isInterVersion: null,
@@ -665,7 +676,7 @@ const safeDecodeBase64Uri = (base64Str) => {
     return decodeURIComponent(
       Array.prototype.map
         .call(decodedStr, (c) => {
-          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+          return `%${`00${c.charCodeAt(0).toString(16)}`.slice(-2)}`
         })
         .join('')
     )
@@ -773,7 +784,7 @@ const initFromCopyData = async (suggestionNumber) => {
       rejectionReason: originData.rejectionReason || '',
       focDays: originData.focDays,
       companyDays: originData.companyDays,
-      billFlag:originData.billFlag
+      billFlag: originData.billFlag
     })
 
     // ========== 修复：替换错误的 Base64 解码逻辑 ==========
@@ -784,8 +795,8 @@ const initFromCopyData = async (suggestionNumber) => {
     const { taskId, taskNodeId, taskNodeName } = route.query
     // 赋值给flowTodoInfo.value，保持原有字段名映射
     flowTodoInfo.value = {
-      taskId: taskId || '',        // 路由参数taskId对应原taskId
-      nodeId: taskNodeId || '',    // 路由参数taskNodeId对应原nodeId
+      taskId: taskId || '', // 路由参数taskId对应原taskId
+      nodeId: taskNodeId || '', // 路由参数taskNodeId对应原nodeId
       nodeName: taskNodeName || '' // 路由参数taskNodeName对应原nodeName
     }
     console.log('从路由获取的待办信息：', flowTodoInfo.value)
@@ -828,7 +839,7 @@ async function submitRealForm() {
       form.systemRelated = form.systemRelated.join(',')
     }
     form.billFlag = form.billFlag ?? 0
-    console.log("111",form.billFlag)
+    console.log('111', form.billFlag)
     form.sign = '1'
     // ========== 修复：替换错误的 Base64 编码逻辑 ==========
     form.background = safeEncodeBase64Uri(form.background)
@@ -853,7 +864,6 @@ async function submitRealForm() {
         createByTxt: nickName.value,
         createTime: formatCurrentTime()
       }
-
 
       // 5. 调用OA流程接口（根据action判断是否调用）
       try {
@@ -886,7 +896,7 @@ async function submitRealForm() {
 
       // 6. 延迟跳转页面（修复：URL编码）
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           // 修复：编码URL，处理非法字符
           const safeUrl = encodeURI(decodeURIComponent(currentUrl))
@@ -897,7 +907,7 @@ async function submitRealForm() {
         }
       }, 2000)
     } else {
-      ElMessage.error(`表单提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`表单提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('提交错误：', error)
@@ -976,7 +986,7 @@ async function submitRejectForm() {
 
       // 6. 延迟跳转页面（修复：URL编码）
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           // 修复：编码URL，处理非法字符
           const safeUrl = encodeURI(decodeURIComponent(currentUrl))
@@ -986,7 +996,7 @@ async function submitRejectForm() {
         }
       }, 1500)
     } else {
-      ElMessage.error(`驳回提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`驳回提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('驳回提交错误：', error)
@@ -1022,7 +1032,7 @@ function confirmDelete() {
         form.deletedReason = ''
         router.push({ path: '/work/mysuggest/myapply' })
       } else {
-        ElMessage.error('作废失败：' + response.msg)
+        ElMessage.error(`作废失败：${response.msg}`)
       }
     })
     .catch((error) => {
@@ -1122,7 +1132,7 @@ const getMyapplyList = async () => {
     myapplyList.value = response.rows || []
     myapplyTotal.value = response.total || 0
   } catch (error) {
-    ElMessage.error('获取申请单列表失败：' + (error.message || '网络错误'))
+    ElMessage.error(`获取申请单列表失败：${error.message || '网络错误'}`)
     myapplyList.value = []
     myapplyTotal.value = 0
   } finally {

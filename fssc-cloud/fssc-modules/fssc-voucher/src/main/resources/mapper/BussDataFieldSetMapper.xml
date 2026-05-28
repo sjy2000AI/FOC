@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.BussDataFieldSetMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.BussDataFieldSet" id="BussDataFieldSetResult">
+        <result property="id" column="id"/>
+        <result property="fieldId" column="field_id"/>
+        <result property="fieldName" column="field_name"/>
+        <result property="fieldType" column="field_type"/>
+        <result property="fieldPosition" column="field_position"/>
+        <result property="fieldDataSource" column="field_data_source"/>
+        <result property="fieldDataSourceType" column="field_data_source_type"/>
+        <result property="sort" column="sort"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectBussDataFieldSetVo">
+        SELECT id, field_id, field_name, field_type, field_position, field_data_source, field_data_source_type, sort, create_by, update_by, create_time, update_time
+        FROM buss_data_field_set
+    </sql>
+</mapper>

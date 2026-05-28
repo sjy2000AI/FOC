@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormRvDetailMapper">
+
+    <resultMap id="stacRvResultMap" type="cn.wilmar.acrc.domain.StacFormRvDetail">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="rvId" column="rv_id" jdbcType="INTEGER"/>
+            <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="vkorgTxt" column="vkorg_txt" jdbcType="VARCHAR"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="kunnrTxt" column="kunnr_txt" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="xblnr" column="xblnr" jdbcType="VARCHAR"/>
+            <result property="jzdat" column="jzdat" jdbcType="TIMESTAMP"/>
+            <result property="jzdatYear" column="jzdat_year" jdbcType="VARCHAR"/>
+            <result property="budat" column="budat" jdbcType="TIMESTAMP"/>
+            <result property="wrbtrrv" column="wrbtrrv" jdbcType="DECIMAL"/>
+            <result property="amount" column="amount" jdbcType="DECIMAL"/>
+            <result property="bankrefid" column="bankrefid" jdbcType="VARCHAR"/>
+            <result property="belnr" column="belnr" jdbcType="VARCHAR"/>
+            <result property="buzei" column="buzei" jdbcType="VARCHAR"/>
+            <result property="accno" column="accno" jdbcType="VARCHAR"/>
+            <result property="sgtxt" column="sgtxt" jdbcType="VARCHAR"/>
+            <result property="inforSources" column="infor_sources" jdbcType="VARCHAR"/>
+            <result property="cam" column="cam" jdbcType="VARCHAR"/>
+            <result property="waers" column="waers" jdbcType="VARCHAR"/>
+            <result property="gjahr" column="gjahr" jdbcType="VARCHAR"/>
+            <result property="umskz" column="umskz" jdbcType="VARCHAR"/>
+            <result property="remarks" column="remarks" jdbcType="VARCHAR"/>
+            <result property="stacStatus" column="stac_status" jdbcType="VARCHAR"/>
+            <result property="fsscChack" column="fssc_chack" jdbcType="TINYINT"/>
+            <result property="busChack" column="bus_chack" jdbcType="TINYINT"/>
+            <result property="originalBusId" column="original_bus_id" jdbcType="VARCHAR"/>
+            <result property="subProcBusid" column="sub_proc_busid" jdbcType="VARCHAR"/>
+            <result property="originalId" column="original_id" jdbcType="BIGINT"/>
+            <result property="toeccLinenum" column="toecc_linenum" jdbcType="VARCHAR"/>
+            <result property="attachmentId" column="attachment_id" jdbcType="VARCHAR"/>
+            <result property="attachmentNum" column="attachment_num" jdbcType="SMALLINT"/>
+            <result property="groupNo" column="group_no" jdbcType="VARCHAR"/>
+            <result property="partStac" column="part_stac" jdbcType="VARCHAR"/>
+            <result property="partStacReason" column="part_stac_reason" jdbcType="VARCHAR"/>
+            <result property="mtchDataType" column="mtch_data_type" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="stacRv_Column_List">
+        id,business_id,rv_id,
+        bukrs,vkorg,vkorg_txt,kunnr,kunnr_txt,bu,
+        kkber,xblnr,jzdat,jzdat_year,
+        budat,wrbtrrv,amount,
+        bankrefid,belnr,buzei,
+        accno,sgtxt,infor_sources,
+        cam, waers, gjahr, umskz,
+        stac_status,fssc_chack,
+        bus_chack,original_bus_id,sub_proc_busid,original_id,
+        toecc_linenum,attachment_id, attachment_num,group_no,
+        part_stac,part_stac_reason,mtch_data_type,
+        create_by,
+        create_time,update_by,update_time
+    </sql>
+
+    <update id="updateRvRriginalId">
+        <foreach collection="list" item="s" separator=";">
+            update
+                stac_form_rv_detail
+            SET
+                original_id = #{s.originalId}
+            where
+                id = #{s.id}
+        </foreach>
+    </update>
+
+    <!-- 批量更新 -->
+    <update id="updateSubProcBusid">
+        <foreach collection="list" item="s" separator=";">
+            update  stac_form_rv_detail SET
+                sub_proc_busid = #{s.subProcBusid}
+            where
+                business_id = #{s.businessId} AND
+                belnr = #{s.belnr} AND
+                buzei = #{s.buzei} AND
+                jzdat_year = #{s.jzdatYear}
+        </foreach>
+    </update>
+
+    <update id="updateRvDetailAttchInfo">
+        <foreach collection="list" item="s" separator=";">
+            update
+                stac_form_rv_detail
+            SET
+                attachment_id = #{s.attachmentId},
+                attachment_num = #{s.attachmentNum}
+            where
+                id = #{s.id}
+        </foreach>
+    </update>
+
+    <update id="updateRvDetailRemarks">
+        <foreach collection="list" item="s" separator=";">
+            update
+            stac_form_rv_detail
+            SET
+            remarks = #{s.remarks}
+            where
+            id = #{s.id}
+        </foreach>
+    </update>
+
+    <update id="batchUpdateBelnr">
+        <foreach collection="list" item="item" index="index" open="" close="" separator=";">
+            UPDATE stac_form_rv_detail
+            SET buzei = #{item.buzei}
+            WHERE business_id = #{item.businessId} AND xblnr = #{item.xblnr}
+        </foreach>
+    </update>
+</mapper>

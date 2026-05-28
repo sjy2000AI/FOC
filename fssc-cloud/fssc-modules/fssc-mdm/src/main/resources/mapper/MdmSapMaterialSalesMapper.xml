@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapMaterialSalesMapper">
+
+    <select id="getByVkOrg" parameterType="map" resultMap="cn.wilmar.mdm.mapper.MdmSapMaterialHeadMapper.BaseResultMap">
+        select
+            h.*
+            from mdm_sap_material_head h
+        inner join mdm_sap_material_sales s on s.material_code = h.matnr
+        where s.vkorg like concat('%',#{vkorg},'%')
+    </select>
+</mapper>

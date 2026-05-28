@@ -6,54 +6,56 @@
       <span style="font-size: 15px; color: #f56c6c; margin-left: 5px">{{ errorMsg }}</span>
     </el-card>
     <!--单据抬头-->
-      <el-card style="margin-bottom: 10px">
-          <table>
-              <tr>
-                  <td class="header">单号</td>
-                  <td class="value"><el-link type="primary" @click="getSsoUrl(headerInfo.documentNumber)">{{
-                      headerInfo.documentNumber
-                      }}</el-link></td>
-                  <td class="header">公司</td>
-                  <td class="value">{{ headerInfo.companyCode }}</td>
-                  <td class="header">费用(投入)小类</td>
-                  <td class="value" colspan="3">{{ headerInfo.totalCostType }}</td>
-              </tr>
-              <tr>
-                  <td class="header">申请人</td>
-                  <td class="value">{{ headerInfo.applicantDesc }}</td>
-                  <td class="header">申请人级别</td>
-                  <td class="value">{{ headerInfo.applicantLevel }}</td>
-                  <td class="header">提单人</td>
-                  <td class="value">{{ headerInfo.submitterDesc }}</td>
-                  <td class="header">提单人联系方式</td>
-                  <td class="value">{{ headerInfo.createByContact }}</td>
-              </tr>
-              <tr>
-                  <td class="header">事由</td>
-                  <td class="value" colspan="7" style="text-align: left;">{{ headerInfo.reason }}</td>
-              </tr>
-          </table>
-      </el-card>
+    <el-card style="margin-bottom: 10px">
+      <table>
+        <tr>
+          <td class="header">单号</td>
+          <td class="value">
+            <el-link type="primary" @click="getSsoUrl(headerInfo.documentNumber)">{{
+              headerInfo.documentNumber
+            }}</el-link>
+          </td>
+          <td class="header">公司</td>
+          <td class="value">{{ headerInfo.companyCode }}</td>
+          <td class="header">费用(投入)小类</td>
+          <td class="value" colspan="3">{{ headerInfo.totalCostType }}</td>
+        </tr>
+        <tr>
+          <td class="header">申请人</td>
+          <td class="value">{{ headerInfo.applicantDesc }}</td>
+          <td class="header">申请人级别</td>
+          <td class="value">{{ headerInfo.applicantLevel }}</td>
+          <td class="header">提单人</td>
+          <td class="value">{{ headerInfo.submitterDesc }}</td>
+          <td class="header">提单人联系方式</td>
+          <td class="value">{{ headerInfo.createByContact }}</td>
+        </tr>
+        <tr>
+          <td class="header">事由</td>
+          <td class="value" colspan="7" style="text-align: left">{{ headerInfo.reason }}</td>
+        </tr>
+      </table>
+    </el-card>
     <vxe-grid
-            ref="xGrid2"
-            v-bind="gridOptions2"
-            v-on="gridEvents"
-            @custom="customEvent"
-            :custom-config="{ storage: true }"
-            id="toolbar"
-            class="mytable-scrollbar"
-            style="z-index: 0"
+      ref="xGrid2"
+      v-bind="gridOptions2"
+      v-on="gridEvents"
+      @custom="customEvent"
+      :custom-config="{ storage: true }"
+      id="toolbar"
+      class="mytable-scrollbar"
+      style="z-index: 0"
     >
       <template #checkResultDefault="{ row }">
         <svg-icon
-                v-if="row.checkResult === 1"
-                icon-class="pass"
-                style="width: 25px; height: 25px"
+          v-if="row.checkResult === 1"
+          icon-class="pass"
+          style="width: 25px; height: 25px"
         />
         <svg-icon
-                v-else-if="row.checkResult === 0"
-                icon-class="nopass"
-                style="width: 25px; height: 25px"
+          v-else-if="row.checkResult === 0"
+          icon-class="nopass"
+          style="width: 25px; height: 25px"
         />
         <el-tag v-else-if="!row.checkResult" type="info">非智能审核</el-tag>
       </template>
@@ -62,9 +64,12 @@
         <el-tag v-else-if="!row.checkResult" type="info">非智能审核</el-tag>
       </template>
       <template #checkPointDefault="{ row }">
-        <el-link v-if="row.checkPoint"
-                 type="primary" :underline="false"
-                 @click="handleToSubAudit(row)">
+        <el-link
+          v-if="row.checkPoint"
+          type="primary"
+          :underline="false"
+          @click="handleToSubAudit(row)"
+        >
           {{ row.checkPoint }}
         </el-link>
         <el-tag v-else-if="!row.checkResult" type="info">非智能审核</el-tag>
@@ -107,10 +112,10 @@
 
       <template #toolbar_buttons>
         <vxe-button icon="el-icon-plus" @click="importExcel()" status="primary"
-        >导入Excel</vxe-button
+          >导入Excel</vxe-button
         >
         <vxe-button icon="vxe-icon--download" @click="exportExcel()" status="primary"
-        >导出模板</vxe-button
+          >导出模板</vxe-button
         >
       </template>
     </vxe-grid>
@@ -123,7 +128,8 @@
           icon="DataAnalysis"
           @click="goBackToOriginalPage"
           v-if="isFromQualitySampling"
-        >抽检记录</el-button>
+          >抽检记录</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -132,15 +138,13 @@
           icon="DataAnalysis"
           @click="goBackToOriginalPage"
           v-if="isFromFlawpending"
-        >瑕疵分析/申诉</el-button>
+          >瑕疵分析/申诉</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button
-                type="success"
-                plain
-                icon="Link"
-                @click="toRawAuditPage()"
-        >原始审核界面</el-button>
+        <el-button type="success" plain icon="Link" @click="toRawAuditPage()"
+          >原始审核界面</el-button
+        >
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Paperclip" @click="onClickTurnOver">
@@ -151,44 +155,44 @@
 
     <!--单据流转记录-->
     <vxe-modal
-            v-model="showTurnover"
-            title="单据流转记录"
-            width="1000"
-            resize
-            show-zoom
-            destroy-on-close
-            show-overflow
-            height="400"
+      v-model="showTurnover"
+      title="单据流转记录"
+      width="1000"
+      resize
+      show-zoom
+      destroy-on-close
+      show-overflow
+      height="400"
     >
       <el-table :data="turnOverList" v-loading="turnOverloading" size="small" highlight-current-row>
         <el-table-column type="index" width="50" />
         <el-table-column
-                label="节点名称"
-                prop="bussNodeNameDesc"
-                align="center"
-                show-overflow-tooltip
-                width="200"
+          label="节点名称"
+          prop="bussNodeNameDesc"
+          align="center"
+          show-overflow-tooltip
+          width="200"
         />
         <el-table-column
-                label="审批人"
-                prop="approver"
-                align="center"
-                show-overflow-tooltip
-                width="100"
+          label="审批人"
+          prop="approver"
+          align="center"
+          show-overflow-tooltip
+          width="100"
         />
         <el-table-column
-                label="授权人"
-                prop="authorizer"
-                align="center"
-                show-overflow-tooltip
-                width="100"
+          label="授权人"
+          prop="authorizer"
+          align="center"
+          show-overflow-tooltip
+          width="100"
         />
         <el-table-column
-                label="审批结果"
-                prop="approveRes"
-                align="center"
-                show-overflow-tooltip
-                width="150"
+          label="审批结果"
+          prop="approveRes"
+          align="center"
+          show-overflow-tooltip
+          width="150"
         >
           <template #default="scope">
             <span v-if="scope.row.approveRes === 'Y'">同意</span>
@@ -201,18 +205,18 @@
           </template>
         </el-table-column>
         <el-table-column
-                label="审批意见"
-                prop="approveComment"
-                align="center"
-                show-overflow-tooltip
-                width=""
+          label="审批意见"
+          prop="approveComment"
+          align="center"
+          show-overflow-tooltip
+          width=""
         />
         <el-table-column
-                label="审批时间"
-                prop="approveTime"
-                align="center"
-                show-overflow-tooltip
-                width=""
+          label="审批时间"
+          prop="approveTime"
+          align="center"
+          show-overflow-tooltip
+          width=""
         />
       </el-table>
     </vxe-modal>
@@ -237,7 +241,7 @@ import {
   reactive,
   ref,
   toRefs
-} from "vue";
+} from 'vue'
 import { useRoute } from 'vue-router'
 import { getTurnOverByDocumentNumber } from '@//api/work/EpmpendingTurnover'
 import {
@@ -245,13 +249,14 @@ import {
   commitAuditResultToEpm,
   getAccTreatEpmUrl,
   getCvm1ResultUrl,
-  getDocuEpmUrl
+  getDocuEpmUrl,
+  getEpmpendingByDocumentNumber
 } from '@//api/work/epmpending'
 import { getPassBackDrop } from '@//api/work/ApprovalFlow'
 import useResultOcrStore from '@//store/modules/resultOcr'
 import { setStartTime } from '@//api/work/epmpendingflow'
-import { getEpmpendingByDocumentNumber } from '@//api/work/epmpending'
-import { encryptData } from '@//utils/cryptoUtils';
+
+import { encryptData } from '@//utils/cryptoUtils'
 
 // 抬头信息
 const documentId = ref()
@@ -366,7 +371,7 @@ const foldButtonName = ref('展开')
 const foldButtonIcon = ref('vxe-icon-fullscreen')
 const isFromPoolBoolean = ref(false)
 
-//跳回原页面
+// 跳回原页面
 const props = defineProps({
   fromUrl: {
     type: String,
@@ -376,23 +381,23 @@ const props = defineProps({
 
 // 判断来源页面类型的变量
 const isFromQualitySampling = ref(false) // 是否来自质量抽检页面
-const isFromFlawpending = ref(false)     // 是否来自瑕疵分析/申诉页面
+const isFromFlawpending = ref(false) // 是否来自瑕疵分析/申诉页面
 
 // 解析fromUrl，判断来源类型
 const analyzeFromUrl = () => {
-  if (!props.fromUrl) return;
+  if (!props.fromUrl) return
 
   // 解码URL（避免编码后的关键字无法识别）
-  const decodedFromUrl = decodeURIComponent(props.fromUrl);
+  const decodedFromUrl = decodeURIComponent(props.fromUrl)
 
   // 判断是否包含质量抽检关键字
   if (decodedFromUrl.includes('qualitySampling')) {
-    isFromQualitySampling.value = true;
+    isFromQualitySampling.value = true
   }
 
   // 判断是否包含瑕疵分析关键字
   if (decodedFromUrl.includes('Flawpending')) {
-    isFromFlawpending.value = true;
+    isFromFlawpending.value = true
   }
 }
 
@@ -411,7 +416,7 @@ const headerInfo = reactive({
   totalCostType: null,
   // 提单人、申请人、申请人级别、提单人联系方式
   submitterDesc: null,
-  applicantDesc: null,
+  applicantDesc: null
 })
 
 const isExists1 = ref(false)
@@ -465,14 +470,14 @@ const gridOptions2 = reactive({
         icon: foldButtonIcon,
         type: 'text',
         tooltip: true,
-        disabled: isFromPoolBoolean,
+        disabled: isFromPoolBoolean
       },
       {
         code: 'reboot',
         name: '重置',
         icon: 'vxe-icon-warning-triangle',
         type: 'text',
-        tooltip: true,
+        tooltip: true
       }
     ],
     export: true,
@@ -547,7 +552,7 @@ const gridOptions2 = reactive({
           return {
             backgroundColor: '#fff7e6'
           }
-        }*/
+        } */
   },
   columns: [
     { type: 'seq', width: 60, fixed: 'left' },
@@ -597,7 +602,7 @@ const gridOptions2 = reactive({
           title: '一审',
           width: 100,
           slots: { default: 'isPassDefault1' },
-          visible: isExists1.value,
+          visible: isExists1.value
         },
         {
           field: 'isPass2',
@@ -605,7 +610,7 @@ const gridOptions2 = reactive({
           title: '二审',
           width: 100,
           slots: { default: 'isPassDefault2' },
-          visible: isExists2.value,
+          visible: isExists2.value
         },
         {
           field: 'isPass3',
@@ -613,8 +618,8 @@ const gridOptions2 = reactive({
           title: '退单',
           width: 100,
           slots: { default: 'isPassDefault3' },
-          visible: isExists3.value,
-        },
+          visible: isExists3.value
+        }
       ]
     },
     {
@@ -626,7 +631,7 @@ const gridOptions2 = reactive({
           title: '一审',
           editRender: {},
           width: 200,
-          visible: isExists1,
+          visible: isExists1
         },
         {
           field: 'passComm2',
@@ -634,7 +639,7 @@ const gridOptions2 = reactive({
           title: '二审',
           editRender: {},
           width: 200,
-          visible: isExists2,
+          visible: isExists2
         },
         {
           field: 'passComm3',
@@ -642,8 +647,8 @@ const gridOptions2 = reactive({
           title: '退单',
           editRender: {},
           width: 200,
-          visible: isExists3,
-        },
+          visible: isExists3
+        }
       ]
     },
     {
@@ -655,7 +660,7 @@ const gridOptions2 = reactive({
           title: '一审',
           editRender: {},
           width: 200,
-          visible: isExists1,
+          visible: isExists1
         },
         {
           field: 'backBigType2',
@@ -663,7 +668,7 @@ const gridOptions2 = reactive({
           title: '二审',
           editRender: {},
           width: 200,
-          visible: isExists2,
+          visible: isExists2
         },
         {
           field: 'backBigType3',
@@ -671,8 +676,8 @@ const gridOptions2 = reactive({
           title: '退单',
           editRender: {},
           width: 200,
-          visible: isExists3,
-        },
+          visible: isExists3
+        }
       ]
     },
     {
@@ -684,7 +689,7 @@ const gridOptions2 = reactive({
           title: '一审',
           editRender: {},
           width: 200,
-          visible: isExists1,
+          visible: isExists1
         },
         {
           field: 'backSmallType2',
@@ -692,7 +697,7 @@ const gridOptions2 = reactive({
           title: '二审',
           editRender: {},
           width: 200,
-          visible: isExists2,
+          visible: isExists2
         },
         {
           field: 'backSmallType3',
@@ -700,8 +705,8 @@ const gridOptions2 = reactive({
           title: '退单',
           editRender: {},
           width: 200,
-          visible: isExists3,
-        },
+          visible: isExists3
+        }
       ]
     },
     {
@@ -713,7 +718,7 @@ const gridOptions2 = reactive({
           title: '一审',
           editRender: {},
           width: 200,
-          visible: isExists1,
+          visible: isExists1
         },
         {
           field: 'backComm2',
@@ -721,7 +726,7 @@ const gridOptions2 = reactive({
           title: '二审',
           editRender: {},
           width: 200,
-          visible: isExists2,
+          visible: isExists2
         },
         {
           field: 'backComm3',
@@ -729,8 +734,8 @@ const gridOptions2 = reactive({
           title: '退单',
           editRender: {},
           width: 200,
-          visible: isExists3,
-        },
+          visible: isExists3
+        }
       ]
     },
     {
@@ -742,7 +747,7 @@ const gridOptions2 = reactive({
           title: '一审',
           editRender: {},
           width: 200,
-          visible: isExists1,
+          visible: isExists1
         },
         {
           field: 'busStanComm2',
@@ -750,7 +755,7 @@ const gridOptions2 = reactive({
           title: '二审',
           editRender: {},
           width: 200,
-          visible: isExists2,
+          visible: isExists2
         },
         {
           field: 'busStanComm3',
@@ -758,11 +763,11 @@ const gridOptions2 = reactive({
           title: '退单',
           editRender: {},
           width: 200,
-          visible: isExists3,
-        },
+          visible: isExists3
+        }
       ]
-    },
-  ],
+    }
+  ]
 })
 
 const gridEvents = {
@@ -822,40 +827,40 @@ const gridEvents = {
     const $grid = xGrid2.value
     if ($grid) {
       switch (code) {
-              // 自定义折叠
+        // 自定义折叠
         case 'myFold': {
           // 打开笼罩层
           proxy.$modal.loading('正在加载中...')
           saveBatchNoCheck(false)
-                  .then((response) => {
-                    isAllQuery.value = !isAllQuery.value
-                    // 重新加载数据
-                    getList()
-                            .then((response) => {
-                              $grid.reloadData(response)
-                              // 修改按钮名称
-                              foldButtonName.value = isAllQuery.value === true ? '折叠' : '展开'
-                              // 修改按钮图标
-                              foldButtonIcon.value =
-                                      isAllQuery.value === true ? 'vxe-icon-minimize' : 'vxe-icon-fullscreen'
-                              // 关闭笼罩层
-                              proxy.$modal.closeLoading()
-                            })
-                            .catch(() => {
-                              // 关闭笼罩层
-                              proxy.$modal.closeLoading()
-                            })
-                  })
-                  .catch(() => {
-                    // 关闭笼罩层
-                    proxy.$modal.closeLoading()
-                  })
+            .then((response) => {
+              isAllQuery.value = !isAllQuery.value
+              // 重新加载数据
+              getList()
+                .then((response) => {
+                  $grid.reloadData(response)
+                  // 修改按钮名称
+                  foldButtonName.value = isAllQuery.value === true ? '折叠' : '展开'
+                  // 修改按钮图标
+                  foldButtonIcon.value =
+                    isAllQuery.value === true ? 'vxe-icon-minimize' : 'vxe-icon-fullscreen'
+                  // 关闭笼罩层
+                  proxy.$modal.closeLoading()
+                })
+                .catch(() => {
+                  // 关闭笼罩层
+                  proxy.$modal.closeLoading()
+                })
+            })
+            .catch(() => {
+              // 关闭笼罩层
+              proxy.$modal.closeLoading()
+            })
           break
         }
-        case 'reboot':{
+        case 'reboot': {
           localStorage.removeItem('isSubOpened')
           localStorage.removeItem('rowData')
-          break;
+          break
         }
       }
     }
@@ -884,13 +889,13 @@ function getList() {
       const list = response.rows
       total.value = response.total
       list.forEach((item) => {
-        if (item.isTurnover1 === true){
+        if (item.isTurnover1 === true) {
           isExists1.value = true
         }
-        if (item.isTurnover2 === true){
+        if (item.isTurnover2 === true) {
           isExists2.value = true
         }
-        if (item.isTurnover3 === true){
+        if (item.isTurnover3 === true) {
           isExists3.value = true
         }
       })
@@ -944,7 +949,7 @@ function getList() {
               title: '一审',
               width: 100,
               slots: { default: 'isPassDefault1' },
-              visible: isExists1.value,
+              visible: isExists1.value
             },
             {
               field: 'isPass2',
@@ -952,7 +957,7 @@ function getList() {
               title: '二审',
               width: 100,
               slots: { default: 'isPassDefault2' },
-              visible: isExists2.value,
+              visible: isExists2.value
             },
             {
               field: 'isPass3',
@@ -960,8 +965,8 @@ function getList() {
               title: '退单',
               width: 100,
               slots: { default: 'isPassDefault3' },
-              visible: isExists3.value,
-            },
+              visible: isExists3.value
+            }
           ]
         },
         {
@@ -973,7 +978,7 @@ function getList() {
               title: '一审',
               editRender: {},
               width: 200,
-              visible: isExists1.value,
+              visible: isExists1.value
             },
             {
               field: 'passComm2',
@@ -981,7 +986,7 @@ function getList() {
               title: '二审',
               editRender: {},
               width: 200,
-              visible: isExists2.value,
+              visible: isExists2.value
             },
             {
               field: 'passComm3',
@@ -989,8 +994,8 @@ function getList() {
               title: '退单',
               editRender: {},
               width: 200,
-              visible: isExists3.value,
-            },
+              visible: isExists3.value
+            }
           ]
         },
         {
@@ -1002,7 +1007,7 @@ function getList() {
               title: '一审',
               editRender: {},
               width: 200,
-              visible: isExists1.value,
+              visible: isExists1.value
             },
             {
               field: 'backBigType2',
@@ -1010,7 +1015,7 @@ function getList() {
               title: '二审',
               editRender: {},
               width: 200,
-              visible: isExists2.value,
+              visible: isExists2.value
             },
             {
               field: 'backBigType3',
@@ -1018,8 +1023,8 @@ function getList() {
               title: '退单',
               editRender: {},
               width: 200,
-              visible: isExists3.value,
-            },
+              visible: isExists3.value
+            }
           ]
         },
         {
@@ -1031,7 +1036,7 @@ function getList() {
               title: '一审',
               editRender: {},
               width: 200,
-              visible: isExists1.value,
+              visible: isExists1.value
             },
             {
               field: 'backSmallType2',
@@ -1039,7 +1044,7 @@ function getList() {
               title: '二审',
               editRender: {},
               width: 200,
-              visible: isExists2.value,
+              visible: isExists2.value
             },
             {
               field: 'backSmallType3',
@@ -1047,8 +1052,8 @@ function getList() {
               title: '退单',
               editRender: {},
               width: 200,
-              visible: isExists3.value,
-            },
+              visible: isExists3.value
+            }
           ]
         },
         {
@@ -1060,7 +1065,7 @@ function getList() {
               title: '一审',
               editRender: {},
               width: 200,
-              visible: isExists1.value,
+              visible: isExists1.value
             },
             {
               field: 'backComm2',
@@ -1068,7 +1073,7 @@ function getList() {
               title: '二审',
               editRender: {},
               width: 200,
-              visible: isExists2.value,
+              visible: isExists2.value
             },
             {
               field: 'backComm3',
@@ -1076,8 +1081,8 @@ function getList() {
               title: '退单',
               editRender: {},
               width: 200,
-              visible: isExists3.value,
-            },
+              visible: isExists3.value
+            }
           ]
         },
         {
@@ -1089,7 +1094,7 @@ function getList() {
               title: '一审',
               editRender: {},
               width: 200,
-              visible: isExists1.value,
+              visible: isExists1.value
             },
             {
               field: 'busStanComm2',
@@ -1097,7 +1102,7 @@ function getList() {
               title: '二审',
               editRender: {},
               width: 200,
-              visible: isExists2.value,
+              visible: isExists2.value
             },
             {
               field: 'busStanComm3',
@@ -1105,11 +1110,11 @@ function getList() {
               title: '退单',
               editRender: {},
               width: 200,
-              visible: isExists3.value,
-            },
+              visible: isExists3.value
+            }
           ]
-        },
-      ];
+        }
+      ]
       gridOptions2.columns = columnOption
       resolve(list)
       loading3.value = false
@@ -1131,8 +1136,8 @@ function setTaiTou() {
     headerInfo.totalCostType = res.data.totalCostType
     headerInfo.submitterDesc = res.data.submitterDesc
     headerInfo.applicantDesc = res.data.applicantDesc
-    headerInfo.applicantLevel=res.data.applicantLevel
-    headerInfo.createByContact=res.data.createByContact
+    headerInfo.applicantLevel = res.data.applicantLevel
+    headerInfo.createByContact = res.data.createByContact
   })
 }
 
@@ -1228,19 +1233,19 @@ function saveBatch() {
       }
       // 驳回状态，三个项目必填
       if (
-              item.isPass === 0 &&
-              (XEUtils.isEmpty(item.backBigType) ||
-                      XEUtils.isEmpty(item.backSmallType) ||
-                      XEUtils.isEmpty(item.backComm))
+        item.isPass === 0 &&
+        (XEUtils.isEmpty(item.backBigType) ||
+          XEUtils.isEmpty(item.backSmallType) ||
+          XEUtils.isEmpty(item.backComm))
       ) {
         passFlag = false
         errorItem = item
       }
       // 通过状态，两个项目必填其一
       else if (
-              item.isPass === 1 &&
-              XEUtils.isEmpty(item.passComm) &&
-              XEUtils.isEmpty(item.busStanComm)
+        item.isPass === 1 &&
+        XEUtils.isEmpty(item.passComm) &&
+        XEUtils.isEmpty(item.busStanComm)
       ) {
         passFlag = false
         errorItem = item
@@ -1275,10 +1280,10 @@ function onClickTurnOver() {
   showTurnover.value = true
   turnOverloading.value = true
   getTurnOverByDocumentNumber(documentId.value, pushTimes.value, isFromPool.value).then(
-          (response) => {
-            turnOverList.value = response.data
-            turnOverloading.value = false
-          }
+    (response) => {
+      turnOverList.value = response.data
+      turnOverloading.value = false
+    }
   )
 }
 
@@ -1329,20 +1334,20 @@ const bussStandList = ref([])
 const filterBussStandList = ref()
 function initPassBackDrop() {
   getPassBackDrop({ documentNumber: myDocumemtId.value, pushTimes: pushTimes.value }).then(
-          (response) => {
-            // 组装
-            response.data.forEach((item) => {
-              if (XEUtils.isEqual(item.approvalOpinionType, '过单意见')) {
-                passList.value.push(item)
-              } else if (XEUtils.isEqual(item.approvalOpinionType, '退单意见')) {
-                backList.value.push(item)
-              } else if (XEUtils.isEqual(item.approvalOpinionType, '业务规范意见')) {
-                bussStandList.value.push(item)
-              }
-            })
-            // 退单大类去重
-            filterBackList.value = uniqueArrayByProperty(backList.value, 'approvalOpinionClass')
-          }
+    (response) => {
+      // 组装
+      response.data.forEach((item) => {
+        if (XEUtils.isEqual(item.approvalOpinionType, '过单意见')) {
+          passList.value.push(item)
+        } else if (XEUtils.isEqual(item.approvalOpinionType, '退单意见')) {
+          backList.value.push(item)
+        } else if (XEUtils.isEqual(item.approvalOpinionType, '业务规范意见')) {
+          bussStandList.value.push(item)
+        }
+      })
+      // 退单大类去重
+      filterBackList.value = uniqueArrayByProperty(backList.value, 'approvalOpinionClass')
+    }
   )
 }
 // 列表去重（根据）
@@ -1362,64 +1367,66 @@ const backList_2 = ref([]) // 退单意见级联
 
 // 处理二级审核界面
 function handleToSubAudit(row) {
-    const dataToEncrypt = {
+  const dataToEncrypt = {
+    documentId: row.documentId,
+    itemNo: row.itemNo,
+    pushTimes: pushTimes.value,
+    checkpointId: row.id,
+    isFromPool: isFromPool.value
+  }
+  const encryptedData = encryptData(dataToEncrypt)
+  const url = `/work/audit-ocr/index?encryptedData=${encryptedData}`
+  if (localStorage.getItem('isSubOpened') && localStorage.getItem('isSubOpened') === 'true') {
+    // 不是第一次打开，直接改localStorage即可
+    localStorage.setItem(
+      'rowData',
+      JSON.stringify({
         documentId: row.documentId,
         itemNo: row.itemNo,
         pushTimes: pushTimes.value,
         checkpointId: row.id,
         isFromPool: isFromPool.value
-    };
-    const encryptedData = encryptData(dataToEncrypt);
-    const url = `/work/audit-ocr/index?encryptedData=${encryptedData}`;
-  if (localStorage.getItem('isSubOpened') && localStorage.getItem('isSubOpened') === 'true') {
-    // 不是第一次打开，直接改localStorage即可
-    localStorage.setItem(
-            'rowData',
-            JSON.stringify({
-              documentId: row.documentId,
-              itemNo: row.itemNo,
-              pushTimes: pushTimes.value,
-              checkpointId: row.id,
-              isFromPool: isFromPool.value
-            })
+      })
     )
   }
   // 是第一次打开，需要href
   else {
-      window.open(url, '_blank');
+    window.open(url, '_blank')
     localStorage.setItem('isSubOpened', 'true')
     localStorage.setItem(
-            'rowData',
-            JSON.stringify({
-              documentId: row.documentId,
-              itemNo: row.itemNo,
-              pushTimes: pushTimes.value,
-              checkpointId: row.id,
-              isFromPool: isFromPool.value
-            })
+      'rowData',
+      JSON.stringify({
+        documentId: row.documentId,
+        itemNo: row.itemNo,
+        pushTimes: pushTimes.value,
+        checkpointId: row.id,
+        isFromPool: isFromPool.value
+      })
     )
   }
 }
 
 const toRawAuditPage = () => {
-  window.open(`/work/audit-result/index/${rawEpmpending.value.pushTimes}/${rawEpmpending.value.documentNumber}/${rawEpmpending.value.isCvm1}/${rawEpmpending.value.isCvm2}/1`)
+  window.open(
+    `/work/audit-result/index/${rawEpmpending.value.pushTimes}/${rawEpmpending.value.documentNumber}/${rawEpmpending.value.isCvm1}/${rawEpmpending.value.isCvm2}/1`
+  )
 }
 
 const calculateFirstSectionHeight = () => {
   // 获取当前窗口的高度
-  const windowHeight = window.innerHeight;
+  const windowHeight = window.innerHeight
   // 偏移量，即需要减去的像素值
-  const offset = 300;
+  const offset = 300
   // 转换为字符串，并添加单位 'px'，将
-  tableHeight.value = `${windowHeight - offset}px`;
+  tableHeight.value = `${windowHeight - offset}px`
   gridOptions2.height = tableHeight.value
 }
 
 onMounted(() => {
   // 调用 calculateFirstSectionHeight 函数来计算并更新第一部分的 高
-  calculateFirstSectionHeight();
+  calculateFirstSectionHeight()
   // 使用 window.addEventListener 监听窗口大小变化事件，在窗口大小发生变化时自动重新计算和更新第一部分的高度。
-  window.addEventListener('resize', calculateFirstSectionHeight);
+  window.addEventListener('resize', calculateFirstSectionHeight)
 })
 
 onMounted(() => {
@@ -1434,7 +1441,7 @@ onMounted(() => {
   }
 
   // 获取单据信息
-  getEpmpendingByDocumentNumber(myDocumemtId.value, pushTimes.value).then((res)=>{
+  getEpmpendingByDocumentNumber(myDocumemtId.value, pushTimes.value).then((res) => {
     rawEpmpending.value = res.data
   })
 
@@ -1445,11 +1452,10 @@ onMounted(() => {
   initPassBackDrop()
 
   // 解析来源URL
-  analyzeFromUrl();
+  analyzeFromUrl()
 
   // 添加监听器: 页面关闭时
   window.addEventListener('beforeunload', handleBeforeUnload, false)
-
 })
 
 onBeforeUnmount(() => {
@@ -1460,7 +1466,6 @@ onBeforeUnmount(() => {
   // 删除监听器: 页面关闭时
   window.removeEventListener('beforeunload', handleBeforeUnload, false)
 })
-
 </script>
 
 <style lang="scss" scoped>
@@ -1535,15 +1540,15 @@ table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-
 }
-th, td {
+th,
+td {
   border: 1.5px solid #ebeef5;
   padding: 8px;
   text-align: center;
 }
 .header {
-  background-color: #F5F7FA;
+  background-color: #f5f7fa;
   font-weight: bold;
   width: 120px;
 }

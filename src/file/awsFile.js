@@ -14,19 +14,19 @@ export async function getCvmAwsUrl(fileKey) {
   })
 }
 export function getFileUrl(query) {
-    return request({
-        url: '/file/aws-s3/previews',
-        method: 'get',
-        params: query
-    })
+  return request({
+    url: '/file/aws-s3/previews',
+    method: 'get',
+    params: query
+  })
 }
 
 // 下载电子档案
 export function filedownload(data) {
-    return request({
-        url: '/file/aws-s3/download',
-        responseType: 'blob',
-        method: 'post',
-        data
-    })
+  return request({
+    url: '/file/aws-s3/download',
+    responseType: 'blob',
+    method: 'post',
+    data
+  })
 }

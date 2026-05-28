@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.WorkNpendingMapper">
+
+    <resultMap type="cn.wilmar.work.domain.WorkNpending" id="WorkNpendingResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="systemId"    column="system_id"    />
+        <result property="systemName"    column="system_name"    />
+        <result property="pendingNum"    column="pending_num"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="systemUrl"    column="system_url"    />
+    </resultMap>
+
+    <sql id="selectWorkNpendingVo">
+        select t1.id, t1.user_id, t1.system_id, t1.system_name, t1.pending_num, t1.create_by, t1.create_time, t1.update_by, t1.update_time, t1.remark, t1.is_deleted,
+               t2.system_url
+        from work_npending t1
+        left join `fop-cloud-sit`.sys_systeminfo t2 on t1.system_id = t2.id
+    </sql>
+
+    <select id="selectWorkNpendingList" parameterType="cn.wilmar.work.domain.WorkNpending" resultMap="WorkNpendingResult">
+        <include refid="selectWorkNpendingVo"/>
+        <where>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="systemName != null  and systemName != ''"> and system_name like concat('%', #{systemName}, '%')</if>
+            <if test="pendingNum != null "> and pending_num = #{pendingNum}</if>
+        </where>
+    </select>
+
+    <select id="selectWorkNpendingById" parameterType="Long" resultMap="WorkNpendingResult">
+        <include refid="selectWorkNpendingVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertWorkNpending" parameterType="cn.wilmar.work.domain.WorkNpending" useGeneratedKeys="true" keyProperty="id">
+        insert into work_npending
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="systemId != null">system_id,</if>
+            <if test="systemName != null and systemName != ''">system_name,</if>
+            <if test="pendingNum != null">pending_num,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="systemId != null">#{systemId},</if>
+            <if test="systemName != null and systemName != ''">#{systemName},</if>
+            <if test="pendingNum != null">#{pendingNum},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWorkNpending" parameterType="cn.wilmar.work.domain.WorkNpending">
+        update work_npending
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="systemId != null">system_id = #{systemId},</if>
+            <if test="systemName != null and systemName != ''">system_name = #{systemName},</if>
+            <if test="pendingNum != null">pending_num = #{pendingNum},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWorkNpendingById" parameterType="Long">
+        delete from work_npending where id = #{id}
+    </delete>
+
+    <delete id="deleteWorkNpendingByIds" parameterType="String">
+        delete from work_npending where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

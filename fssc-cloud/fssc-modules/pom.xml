@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.wilmar</groupId>
+        <artifactId>fssc</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>fssc-system</module>
+        <module>fssc-gen</module>
+        <module>fssc-job</module>
+        <module>fssc-file</module>
+        <module>fop-work</module>
+        <module>fop-system</module>
+        <module>fop-train</module>
+        <module>fssc-flowable</module>
+        <module>fssc-acrc</module>
+        <module>fssc-diff</module>
+        <module>fssc-report</module>
+        <module>fssc-reimb</module>
+        <module>fssc-mdm</module>
+        <module>fssc-voucher</module>
+    </modules>
+
+    <artifactId>fssc-modules</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        fssc-modules 所有业务模块
+    </description>
+
+</project>

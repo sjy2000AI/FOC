@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormBillItemMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.DiffFormBillItem">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="itemIndex" column="item_index" jdbcType="DECIMAL"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="slNo" column="sl_no" jdbcType="VARCHAR"/>
+        <result property="expenseName" column="expense_name" jdbcType="VARCHAR"/>
+        <result property="convertCostName" column="convert_cost_name" jdbcType="VARCHAR"/>
+        <result property="updateCostName" column="update_cost_name" jdbcType="VARCHAR"/>
+        <result property="buckleAmount" column="buckle_amount" jdbcType="DECIMAL"/>
+        <result property="batchAmount" column="batch_amount" jdbcType="DECIMAL"/>
+        <result property="splitAmount" column="split_amount" jdbcType="DECIMAL"/>
+        <result property="deductionType" column="deduction_type" jdbcType="VARCHAR"/>
+        <result property="bear" column="bear" jdbcType="VARCHAR"/>
+        <result property="tax" column="tax" jdbcType="DECIMAL"/>
+        <result property="upateTax" column="upate_tax" jdbcType="DECIMAL"/>
+        <result property="refundType" column="refund_type" jdbcType="VARCHAR"/>
+        <result property="diffApprove" column="diff_approve" jdbcType="TINYINT"/>
+        <result property="diffApproveBid" column="diff_approve_bid" jdbcType="VARCHAR"/>
+        <result property="actNo" column="act_no" jdbcType="VARCHAR"/>
+        <result property="actDetailNo" column="act_detail_no" jdbcType="VARCHAR"/>
+        <result property="epmBusinessId" column="epm_business_id" jdbcType="VARCHAR"/>
+        <result property="epmStatus" column="epm_status" jdbcType="VARCHAR"/>
+        <result property="updateEpmBid" column="update_epm_bid" jdbcType="VARCHAR"/>
+        <result property="reasonType" column="reason_type" jdbcType="VARCHAR"/>
+        <result property="relatedEnterpriseBid" column="related_enterprise_bid" jdbcType="VARCHAR"/>
+        <result property="saleTo" column="sale_to" jdbcType="VARCHAR"/>
+        <result property="saleToTxt" column="sale_to_txt" jdbcType="VARCHAR"/>
+        <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+        <result property="costProdLine" column="cost_prod_line" jdbcType="VARCHAR"/>
+        <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+        <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+        <result property="costTax" column="cost_tax" jdbcType="DECIMAL"/>
+        <result property="expenseNo" column="expense_no" jdbcType="VARCHAR"/>
+        <result property="comments" column="comments" jdbcType="VARCHAR"/>
+        <result property="contractStartDate" column="contract_start_date" jdbcType="DATE"/>
+        <result property="contractEndDate" column="contract_end_date" jdbcType="DATE"/>
+        <result property="offsetAmountCorrect" column="offset_amount_correct" jdbcType="TINYINT"/>
+        <result property="marketOnceDeduction" column="market_once_deduction" jdbcType="TINYINT"/>
+        <result property="dataHandleType" column="data_handle_type" jdbcType="TINYINT"/>
+        <result property="splitOriginalIndex" column="split_original_index" jdbcType="DECIMAL"/>
+        <result property="busiReason" column="busi_reason" jdbcType="VARCHAR"/>
+        <result property="busiReasonTxt" column="busi_reason_txt" jdbcType="VARCHAR"/>
+        <result property="orderReason" column="order_reason" jdbcType="VARCHAR"/>
+        <result property="orderReasonTxt" column="order_reason_txt" jdbcType="VARCHAR"/>
+        <result property="cancelStatus" column="cancel_status" jdbcType="TINYINT"/>
+        <result property="hasSplit" column="has_split" jdbcType="BOOLEAN"/>
+        <result property="groupNo" column="group_no" jdbcType="INTEGER"/>
+        <result property="buckleAmountNoTax" column="buckle_amount_notax" jdbcType="DECIMAL"/>
+        <result property="contractFeeFlag" column="contract_fee_flag" jdbcType="TINYINT"/>
+        <result property="contractTermsId" column="contract_terms_id" jdbcType="VARCHAR"/>
+        <result property="contractTermsType" column="contract_terms_type" jdbcType="VARCHAR"/>
+        <result property="contractDeductibleAmount" column="contract_deductible_amount" jdbcType="DECIMAL"/>
+        <result property="costSubType" column="cost_subtype" jdbcType="VARCHAR"/>
+        <result property="costSubTypeTxt" column="cost_subtype_txt" jdbcType="VARCHAR"/>
+        <result property="mappingFlag" column="mapping_flag" jdbcType="TINYINT"/>
+        <result property="contractTermsSubId" column="contract_terms_sub_id" jdbcType="VARCHAR"/>
+        <result property="orderId" column="order_id" jdbcType="VARCHAR"/>
+        <result property="attachNum" column="attach_num" jdbcType="SMALLINT"/>
+        <result property="fileBussType" column="file_buss_type" jdbcType="VARCHAR"/>
+        <result property="simplify" column="simplify" jdbcType="VARCHAR"/>
+        <result property="costCategory" column="cost_category" jdbcType="VARCHAR"/>
+        <result property="resolvedAmount" column="resolved_amount" jdbcType="DECIMAL"/>
+        <result property="resolvedFlag" column="resolved_flag" jdbcType="TINYINT"/>
+        <result property="cscode" column="cscode" jdbcType="VARCHAR"/>
+        <result property="brand" column="brand" jdbcType="VARCHAR"/>
+        <result property="mrtlMidClss" column="mrtl_mid_clss" jdbcType="VARCHAR"/>
+        <result property="contractCxVoucher" column="contract_cx_voucher" jdbcType="VARCHAR"/>
+        <result property="contractId" column="contract_id" jdbcType="VARCHAR"/>
+        <result property="contractTermsTxt" column="contract_terms_txt" jdbcType="VARCHAR"/>
+        <result property="contractCostType" column="contract_cost_type" jdbcType="VARCHAR"/>
+        <result property="rebateTier" column="rebate_tier" jdbcType="DECIMAL"/>
+        <result property="rebateRate" column="rebate_rate" jdbcType="DECIMAL"/>
+        <result property="rebateNeedConfirm" column="rebate_need_confirm" jdbcType="VARCHAR"/>
+        <result property="contractAppYear" column="contract_app_year" jdbcType="VARCHAR"/>
+        <result property="periodEmptyFlag" column="period_empty_flag" jdbcType="TINYINT"/>
+        <result property="overDeductibleFlag" column="over_deductible_flag" jdbcType="TINYINT"/>
+        <result property="manualReimbFlag" column="manual_reimb_flag" jdbcType="TINYINT"/>
+        <result property="manualLoanFlag" column="manual_loan_flag" jdbcType="TINYINT"/>
+        <result property="resolvedDate" column="resolved_date" jdbcType="TIMESTAMP"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="BaseSelect">
+        select id,
+               business_id,
+               item_index,
+               batch_no,
+               sl_no,
+               expense_name,
+               convert_cost_name,
+               update_cost_name,
+               buckle_amount,
+               batch_amount,
+               split_amount,
+               deduction_type,
+               bear,
+               tax,
+               upate_tax,
+               refund_type,
+               diff_approve,
+               diff_approve_bid,
+               act_no,
+               act_detail_no,
+               epm_business_id,
+               epm_status,
+               update_epm_bid,
+               reason_type,
+               related_enterprise_bid,
+               sale_to,
+               sale_to_txt,
+               doc_no,
+               cost_prod_line,
+               mrtl,
+               mrtl_txt,
+               cost_tax,
+               expense_no,
+               comments,
+               contract_start_date,
+               contract_end_date,
+               offset_amount_correct,
+               market_once_deduction,
+               data_handle_type,
+               split_original_index,
+               busi_reason,
+               busi_reason_txt,
+               order_reason,
+               order_reason_txt,
+               cancel_status,
+               has_split,
+               group_no,
+               buckle_amount_notax,
+               contract_fee_flag,
+               contract_terms_id,
+               contract_terms_type,
+               contract_deductible_amount,
+               cost_subtype,
+               cost_subtype_txt,
+               mapping_flag,
+               contract_terms_sub_id,
+               order_id,
+               attach_num,
+               file_buss_type,
+               simplify,
+               cost_category,
+               resolved_amount,
+               resolved_flag,
+               cscode,
+               brand,
+               mrtl_mid_clss,
+               contract_cx_voucher,
+               contract_id,
+               contract_terms_txt,
+               contract_cost_type,
+               rebate_tier,
+               rebate_rate,
+               rebate_need_confirm,
+               contract_app_year,
+               period_empty_flag,
+               over_deductible_flag,
+               manual_reimb_flag,
+               manual_loan_flag,
+               resolved_date,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from diff_form_bill_item
+    </sql>
+    <sql id="OtherBillItemSelectList">
+        select b.*
+        from diff_form_bill_item b
+                 join comm_ccp_head c on c.business_id = b.business_id
+        join diff_form_batch_head h on h.business_id = b.business_id
+    </sql>
+    <select id="getOtherItemList" resultMap="BaseResultMap"
+            parameterType="cn.wilmar.acrc.domain.vo.DiffFormOtherBillItemVO">
+        <!-- 数据范围：与本单相同销售组织+事业部+客户编码的其他票折流程费用明细行项目（非本流程）
+        ①是否错扣=非错扣，且费用投入小类包含与本流程所选数据提炼出的费用投入小类
+        ②是否错扣≠非错扣，且处理方式=费用报销的行，扣费差异审批流程“流程状态”为已审批
+        ③解决状态≠已解决
+          -->
+        <include refid="OtherBillItemSelectList"/>
+        <where>
+            c.sales_org = #{salesOrg} and c.bu = #{bu} and c.customer = #{customer} and b.resolved_flag = 0 and
+            b.business_id != #{businessId} and h.approve_flag = 1
+            and (b.deduction_type = '99' or (b.deduction_type != '99' and b.refund_type = '02'))
+<!--            <if test="costSubType != null and costSubType != ''">-->
+<!--                and b.cost_subtype = #{costSubType}-->
+<!--            </if>-->
+            <if test="diffApproveBid != null and diffApproveBid != ''">
+                and b.diff_approve_bid = #{diffApproveBid}
+            </if>
+            <if test="expenseName != null and expenseName != ''">
+                and b.expense_name like concat('%',#{expenseName},'%')
+            </if>
+            <if test="otherBusinessId != null and otherBusinessId != ''">
+                and b.business_id = #{otherBusinessId}
+            </if>
+        </where>
+    </select>
+
+    <select id="getRelateReturnItemList" resultMap="BaseResultMap"
+            parameterType="cn.wilmar.acrc.api.domain.CommCcpHead">
+        <!-- 数据范围：与本单相同销售组织+客户编码票折流程费用明细行项目
+        ①处理方式=结算单返还，扣费差异审批流程“流程状态”为已审批
+          -->
+        <include refid="OtherBillItemSelectList"/>
+        <where>
+            c.sales_org = #{salesOrg}  and c.customer = #{customer}
+            and b.refund_type = '03'
+            <if test="bu != null and bu != ''">
+                and c.bu = #{bu}
+            </if>
+            <if test="businessId != null and businessId != ''">
+                and b.business_id = #{businessId}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormSettlementInvoiceMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormSettlementInvoice">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="pBusinessLineId" column="p_business_line_id" jdbcType="VARCHAR"/>
+            <result property="lineNo" column="line_no" jdbcType="VARCHAR"/>
+            <result property="invoiceRequisitionNo" column="invoice_requisition_no" jdbcType="VARCHAR"/>
+            <result property="invoiceStatus" column="invoice_status" jdbcType="VARCHAR"/>
+            <result property="invoiceNo" column="invoice_no" jdbcType="VARCHAR"/>
+            <result property="invoiceCode" column="invoice_code" jdbcType="VARCHAR"/>
+            <result property="invoiceType" column="invoice_type" jdbcType="VARCHAR"/>
+            <result property="invoiceCategory" column="invoice_category" jdbcType="VARCHAR"/>
+            <result property="paperDrewDate" column="paper_drew_date" jdbcType="TIMESTAMP"/>
+            <result property="taxRate" column="tax_rate" jdbcType="DECIMAL"/>
+            <result property="taxAmt" column="tax_amt" jdbcType="DECIMAL"/>
+            <result property="amtWithoutTax" column="amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="amtWithTax" column="amt_with_tax" jdbcType="VARCHAR"/>
+            <result property="previousSettlementNo" column="previous_settlement_no" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,p_business_line_id,
+        line_no,invoice_requisition_no,invoice_status,
+        invoice_no,invoice_code,invoice_type,
+        invoice_category,paper_drew_date,tax_rate,
+        tax_amt,amt_without_tax,amt_with_tax,
+        previous_settlement_no,remark,create_by,
+        create_time,update_by,update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_settlement_invoice(
+        p_business_id,p_business_line_id,
+        line_no,invoice_requisition_no,invoice_status,
+        invoice_no,invoice_code,invoice_type,
+        invoice_category,paper_drew_date,tax_rate,
+        tax_amt,amt_without_tax,amt_with_tax,
+        previous_settlement_no,remark,create_by,
+        create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.pBusinessLineId},
+            #{item.lineNo},
+            #{item.invoiceRequisitionNo},
+            #{item.invoiceStatus},
+            #{item.invoiceNo},
+            #{item.invoiceCode},
+            #{item.invoiceType},
+            #{item.invoiceCategory},
+            #{item.paperDrewDate},
+            #{item.taxRate},
+            #{item.taxAmt},
+            #{item.amtWithoutTax},
+            #{item.amtWithTax},
+            #{item.previousSettlementNo},
+            #{item.remark},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        p_business_line_id = values(p_business_line_id),
+        line_no = values(line_no),
+        invoice_requisition_no = values(invoice_requisition_no),
+        invoice_status = values(invoice_status),
+        invoice_no = values(invoice_no),
+        invoice_code = values(invoice_code),
+        invoice_type = values(invoice_type),
+        invoice_category = values(invoice_category),
+        paper_drew_date = values(paper_drew_date),
+        tax_rate = values(tax_rate),
+        tax_amt = values(tax_amt),
+        amt_without_tax = values(amt_without_tax),
+        amt_with_tax = values(amt_with_tax),
+        previous_settlement_no = values(previous_settlement_no),
+        remark = values(remark),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

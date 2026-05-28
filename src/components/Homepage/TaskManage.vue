@@ -78,16 +78,16 @@ const mode = computed(() => {
 const emit = defineEmits(['click'])
 
 const routeMap = {
-  '瑕疵待办': '/work/mywork/myTodo/auditFlawpending',
-  '作业待办': '/work/mywork/myTodo/epmpending',
-  '流程异常待办': '/work/mywork/myTodo/processPending',
-  '培训中心待办': '/work/mywork/myTodo/trainPending',
-  '质量抽检待办': '/work/mywork/myTodo/qualitySamplingPending',
+  瑕疵待办: '/work/mywork/myTodo/auditFlawpending',
+  作业待办: '/work/mywork/myTodo/epmpending',
+  流程异常待办: '/work/mywork/myTodo/processPending',
+  培训中心待办: '/work/mywork/myTodo/trainPending',
+  质量抽检待办: '/work/mywork/myTodo/qualitySamplingPending',
   '': '/work/mywork/myTodo/ApplyNomIndex',
-  '上线企业申诉待办': '/work/mywork/myTodo/FocCompany',
-  '瑕疵审批待办': '/work/mywork/myTodo/leaderflawpending',
-  '专项待办': '/work/mywork/myTodo/noepmpending/worklist',
-  '检核待办': 'https://bpa.wilmar.cn/#/webRoot/webPlatform/webNonePage'
+  上线企业申诉待办: '/work/mywork/myTodo/FocCompany',
+  瑕疵审批待办: '/work/mywork/myTodo/leaderflawpending',
+  专项待办: '/work/mywork/myTodo/noepmpending/worklist',
+  检核待办: 'https://bpa.wilmar.cn/#/webRoot/webPlatform/webNonePage'
 }
 
 function handleClick() {

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormSpreadBatchMapper">
+
+    <resultMap id="DiffFormSpreadBatchMap" type="cn.wilmar.acrc.domain.DiffFormSpreadBatch">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+            <result property="batchId" column="batch_id" jdbcType="BIGINT"/>
+            <result property="dataType" column="data_type" jdbcType="TINYINT"/>
+            <result property="groupNo" column="group_no" jdbcType="INTEGER"/>
+            <result property="groupId" column="group_id" jdbcType="VARCHAR"/>
+            <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+            <result property="vtwegTxt" column="vtweg_txt" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="kkberTxt" column="kkber_txt" jdbcType="VARCHAR"/>
+            <result property="prodLine" column="prod_line" jdbcType="VARCHAR"/>
+            <result property="prodLineTxt" column="prod_line_txt" jdbcType="VARCHAR"/>
+            <result property="sysInvoice" column="sys_invoice" jdbcType="VARCHAR"/>
+            <result property="invoiceItem" column="invoice_item" jdbcType="VARCHAR"/>
+            <result property="invoiceType" column="invoice_type" jdbcType="VARCHAR"/>
+            <result property="slNo" column="sl_no" jdbcType="VARCHAR"/>
+            <result property="mtchKey" column="mtch_key" jdbcType="VARCHAR"/>
+            <result property="matchState" column="match_state" jdbcType="VARCHAR"/>
+            <result property="diffAmt" column="diff_amt" jdbcType="DECIMAL"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="custTxt" column="cust_txt" jdbcType="VARCHAR"/>
+            <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+            <result property="sendToTxt" column="send_to_txt" jdbcType="VARCHAR"/>
+            <result property="store" column="store" jdbcType="VARCHAR"/>
+            <result property="poNo" column="po_no" jdbcType="VARCHAR"/>
+            <result property="newPoNo" column="new_po_no" jdbcType="VARCHAR"/>
+            <result property="salesOrder" column="sales_order" jdbcType="VARCHAR"/>
+            <result property="salesOrderItem" column="sales_order_item" jdbcType="VARCHAR"/>
+            <result property="bolNo" column="bol_no" jdbcType="VARCHAR"/>
+            <result property="bolNoItem" column="bol_no_item" jdbcType="VARCHAR"/>
+            <result property="mrNo" column="mr_no" jdbcType="VARCHAR"/>
+            <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="mrtlClassCode" column="mrtl_class_code" jdbcType="VARCHAR"/>
+            <result property="mrtlClass" column="mrtl_class" jdbcType="VARCHAR"/>
+            <result property="goods" column="goods" jdbcType="VARCHAR"/>
+            <result property="barCode" column="bar_code" jdbcType="VARCHAR"/>
+            <result property="salesUnit" column="sales_unit" jdbcType="VARCHAR"/>
+            <result property="salesAmt" column="sales_amt" jdbcType="DECIMAL"/>
+            <result property="batchUnit" column="batch_unit" jdbcType="VARCHAR"/>
+            <result property="batchAmt" column="batch_amt" jdbcType="DECIMAL"/>
+            <result property="spec" column="spec" jdbcType="VARCHAR"/>
+            <result property="boxNum" column="box_num" jdbcType="DECIMAL"/>
+            <result property="tonNum" column="ton_num" jdbcType="DECIMAL"/>
+            <result property="minUnitNum" column="min_unit_num" jdbcType="DECIMAL"/>
+            <result property="bolUnitNum" column="bol_unit_num" jdbcType="DECIMAL"/>
+            <result property="tonAmt" column="ton_amt" jdbcType="DECIMAL"/>
+            <result property="unit" column="unit" jdbcType="VARCHAR"/>
+            <result property="tax" column="tax" jdbcType="DECIMAL"/>
+            <result property="deductPoint" column="deduct_point" jdbcType="DECIMAL"/>
+            <result property="discountAmount" column="discount_amount" jdbcType="DECIMAL"/>
+            <result property="unitPrice" column="unit_price" jdbcType="DECIMAL"/>
+            <result property="currency" column="currency" jdbcType="VARCHAR"/>
+            <result property="shipType" column="ship_type" jdbcType="VARCHAR"/>
+            <result property="shipCond" column="ship_cond" jdbcType="VARCHAR"/>
+            <result property="priceGrp" column="price_grp" jdbcType="VARCHAR"/>
+            <result property="plant" column="plant" jdbcType="VARCHAR"/>
+            <result property="shipPoint" column="ship_point" jdbcType="VARCHAR"/>
+            <result property="incoterms1" column="incoterms1" jdbcType="VARCHAR"/>
+            <result property="pgiDate" column="pgi_date" jdbcType="DATE"/>
+            <result property="zdfDate" column="zdf_date" jdbcType="DATE"/>
+            <result property="rrDate" column="rr_date" jdbcType="DATE"/>
+            <result property="invoiceDate" column="invoice_date" jdbcType="DATE"/>
+            <result property="priceBefDiscExtax" column="price_bef_disc_extax" jdbcType="DECIMAL"/>
+            <result property="priceAftDiscExtax" column="price_aft_disc_extax" jdbcType="DECIMAL"/>
+            <result property="priceBefDisc" column="price_bef_disc" jdbcType="DECIMAL"/>
+            <result property="priceAftDisc" column="price_aft_disc" jdbcType="DECIMAL"/>
+            <result property="cscode" column="cscode" jdbcType="VARCHAR"/>
+            <result property="cstext" column="cstext" jdbcType="VARCHAR"/>
+            <result property="mydd" column="mydd" jdbcType="VARCHAR"/>
+            <result property="docAmt" column="doc_amt" jdbcType="DECIMAL"/>
+            <result property="mtchReason" column="mtch_reason" jdbcType="VARCHAR"/>
+            <result property="comments" column="comments" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="dataTypeFlag" column="data_type_flag" jdbcType="VARCHAR"/>
+            <result property="packUnitNum" column="pack_unit_num" jdbcType="DECIMAL"/>
+            <result property="kmein" column="kmein" jdbcType="VARCHAR"/>
+            <result property="convertFactor" column="convert_factor" jdbcType="DECIMAL"/>
+            <result property="acctConvertFactor" column="acct_convert_factor" jdbcType="DECIMAL"/>
+    </resultMap>
+
+    <sql id="Diff_Form_Spread_Batch_Column_List">
+        id,business_id,batch_no,
+        batch_id,data_type,group_no,
+        group_id,vtweg,vtweg_txt,
+        kkber,kkber_txt,prod_line,
+        prod_line_txt,sys_invoice,invoice_item,
+        invoice_type,sl_no,mtch_key,
+        match_state,diff_amt,cust,
+        cust_txt,send_to,send_to_txt,
+        store,po_no,new_po_no,
+        sales_order,sales_order_item,
+        bol_no,bol_no_item,
+        mr_no,doc_no,mrtl,
+        mrtl_txt,mrtl_class_code,mrtl_class,
+        goods,bar_code,sales_unit,sales_amt,
+        batch_unit,batch_amt,spec,ton_amt,
+        unit,tax,deduct_point,
+        discount_amount,unit_price,currency,
+        ship_type,ship_cond,price_grp,
+        plant,ship_point,incoterms1,
+        pgi_date,zdf_date,rr_date,
+        invoice_date,price_bef_disc_extax,price_aft_disc_extax,
+        price_bef_disc,price_aft_disc,cscode,
+        cstext,mydd,doc_amt,
+        mtch_reason,comments,create_by,
+        create_time,update_by,update_time,
+        data_type_flag,pack_unit_num,
+        kmein,convert_factor,acct_convert_factor
+    </sql>
+</mapper>

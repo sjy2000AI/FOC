@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormMatchUpdateMapper">
+
+    <resultMap id="MatchUpdateResultMap" type="cn.wilmar.acrc.domain.DiffFormMatchUpdate">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+            <result property="batchId" column="batch_id" jdbcType="BIGINT"/>
+            <result property="dataType" column="data_type" jdbcType="TINYINT"/>
+            <result property="sysInvoice" column="sys_invoice" jdbcType="VARCHAR"/>
+            <result property="invoiceItem" column="invoice_item" jdbcType="VARCHAR"/>
+            <result property="slNo" column="sl_no" jdbcType="VARCHAR"/>
+            <result property="mtchKey" column="mtch_key" jdbcType="VARCHAR"/>
+            <result property="matchState" column="match_state" jdbcType="VARCHAR"/>
+            <result property="tallyStatus" column="tally_status" jdbcType="VARCHAR"/>
+            <result property="diffAmt" column="diff_amt" jdbcType="DECIMAL"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="custTxt" column="cust_txt" jdbcType="VARCHAR"/>
+            <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+            <result property="sendToTxt" column="send_to_txt" jdbcType="VARCHAR"/>
+            <result property="store" column="store" jdbcType="VARCHAR"/>
+            <result property="poNo" column="po_no" jdbcType="VARCHAR"/>
+            <result property="newPoNo" column="new_po_no" jdbcType="VARCHAR"/>
+            <result property="salesOrder" column="sales_order" jdbcType="VARCHAR"/>
+            <result property="bolNo" column="bol_no" jdbcType="VARCHAR"/>
+            <result property="bolNoItem" column="bol_no_item" jdbcType="VARCHAR"/>
+            <result property="mrNo" column="mr_no" jdbcType="VARCHAR"/>
+            <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="goods" column="goods" jdbcType="VARCHAR"/>
+            <result property="barCode" column="bar_code" jdbcType="VARCHAR"/>
+            <result property="salesUnit" column="sales_unit" jdbcType="VARCHAR"/>
+            <result property="salesAmt" column="sales_amt" jdbcType="DECIMAL"/>
+            <result property="spec" column="spec" jdbcType="VARCHAR"/>
+            <result property="tonAmt" column="ton_amt" jdbcType="DECIMAL"/>
+            <result property="unit" column="unit" jdbcType="VARCHAR"/>
+            <result property="tax" column="tax" jdbcType="DECIMAL"/>
+            <result property="deductPoint" column="deduct_point" jdbcType="DECIMAL"/>
+            <result property="discountAmount" column="discount_amount" jdbcType="DECIMAL"/>
+            <result property="unitPrice" column="unit_price" jdbcType="DECIMAL"/>
+            <result property="pgiDate" column="pgi_date" jdbcType="DATE"/>
+            <result property="zdfDate" column="zdf_date" jdbcType="DATE"/>
+            <result property="rrDate" column="rr_date" jdbcType="DATE"/>
+            <result property="invoiceDate" column="invoice_date" jdbcType="DATE"/>
+            <result property="priceBefDiscExtax" column="price_bef_disc_extax" jdbcType="DECIMAL"/>
+            <result property="priceAftDiscExtax" column="price_aft_disc_extax" jdbcType="DECIMAL"/>
+            <result property="priceBefDisc" column="price_bef_disc" jdbcType="DECIMAL"/>
+            <result property="priceAftDisc" column="price_aft_disc" jdbcType="DECIMAL"/>
+            <result property="cscode" column="cscode" jdbcType="VARCHAR"/>
+            <result property="cstext" column="cstext" jdbcType="VARCHAR"/>
+            <result property="docAmt" column="doc_amt" jdbcType="DECIMAL"/>
+            <result property="mtchReason" column="mtch_reason" jdbcType="VARCHAR"/>
+            <result property="mtchReasonTxt" column="mtch_reason_txt" jdbcType="VARCHAR"/>
+            <result property="comments" column="comments" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Match_Update_Column_List">
+        id,business_id,batch_no,batch_id,data_type,
+        sys_invoice,invoice_item,sl_no,
+        mtch_key,match_state,tally_status,
+        diff_amt,cust,cust_txt,send_to,
+        send_to_txt,store,po_no,
+        new_po_no,sales_order,bol_no,
+        bol_no_item,mr_no,doc_no,
+        mrtl,mrtl_txt,goods,
+        bar_code,sales_unit,sales_amt,
+        spec,ton_amt,unit,
+        tax,deduct_point,discount_amount,
+        unit_price,pgi_date,zdf_date,
+        rr_date,invoice_date,price_bef_disc_extax,
+        price_aft_disc_extax,price_bef_disc,price_aft_disc,
+        cscode,cstext,doc_amt,
+        mtch_reason,mtch_reason_txt,comments,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+
+    <insert id="confirmUpdateData" parameterType="String">
+        insert into diff_form_match_all
+            (business_id,batch_no,batch_id,data_type,sys_invoice,invoice_item,sl_no,mtch_key,match_state,tally_status,
+             diff_amt,cust,cust_txt,send_to,send_to_txt,store,po_no,new_po_no,sales_order,bol_no,bol_no_item,mr_no,
+             doc_no,mrtl,mrtl_txt,goods,bar_code,sales_unit,sales_amt,spec,ton_amt,unit,tax,deduct_point,
+             discount_amount,unit_price,pgi_date,zdf_date,rr_date,invoice_date,price_bef_disc_extax,
+             price_aft_disc_extax,price_bef_disc,price_aft_disc,cscode,cstext,doc_amt,mtch_reason,mtch_reason_txt,
+             comments,create_by,create_time,update_by,update_time)
+        select business_id,batch_no,batch_id,data_type,sys_invoice,invoice_item,sl_no,mtch_key,match_state,tally_status,
+               diff_amt,cust,cust_txt,send_to,send_to_txt,store,po_no,new_po_no,sales_order,bol_no,bol_no_item,mr_no,
+               doc_no,mrtl,mrtl_txt,goods,bar_code,sales_unit,sales_amt,spec,ton_amt,unit,tax,deduct_point,
+               discount_amount,unit_price,pgi_date,zdf_date,rr_date,invoice_date,price_bef_disc_extax,
+               price_aft_disc_extax,price_bef_disc,price_aft_disc,cscode,cstext,doc_amt,mtch_reason,mtch_reason_txt,
+               comments,create_by,create_time,update_by,update_time
+        from diff_form_match_update where business_id=#{businessId}
+        on duplicate key update
+            sys_invoice = VALUES(sys_invoice),invoice_item = VALUES(invoice_item),sl_no = VALUES(sl_no),
+            mtch_key = VALUES(mtch_key),match_state = VALUES(match_state),tally_status = VALUES(tally_status),
+            diff_amt = VALUES(diff_amt),cust = VALUES(cust),cust_txt = VALUES(cust_txt),send_to = VALUES(send_to),
+            send_to_txt = VALUES(send_to_txt),store = VALUES(store),po_no = VALUES(po_no),
+            new_po_no = VALUES(new_po_no),sales_order = VALUES(sales_order),bol_no = VALUES(bol_no),
+            bol_no_item = VALUES(bol_no_item),mr_no = VALUES(mr_no),doc_no = VALUES(doc_no),
+            mrtl = VALUES(mrtl),mrtl_txt = VALUES(mrtl_txt),goods = VALUES(goods),
+            bar_code = VALUES(bar_code),sales_unit = VALUES(sales_unit),sales_amt = VALUES(sales_amt),
+            spec = VALUES(spec),ton_amt = VALUES(ton_amt),unit = VALUES(unit),
+            tax = VALUES(tax),deduct_point = VALUES(deduct_point),discount_amount = VALUES(discount_amount),
+            unit_price = VALUES(unit_price),pgi_date = VALUES(pgi_date),zdf_date = VALUES(zdf_date),
+            rr_date = VALUES(rr_date),invoice_date = VALUES(invoice_date),price_bef_disc_extax = VALUES(price_bef_disc_extax),
+            price_aft_disc_extax = VALUES(price_aft_disc_extax),price_bef_disc = VALUES(price_bef_disc),price_aft_disc = VALUES(price_aft_disc),
+            cscode = VALUES(cscode),cstext = VALUES(cstext),doc_amt = VALUES(doc_amt),mtch_reason = VALUES(mtch_reason),
+            mtch_reason_txt = VALUES(mtch_reason_txt),comments = VALUES(comments),update_by = VALUES(update_by)
+    </insert>
+</mapper>

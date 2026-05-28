@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormSettlementMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormSettlement">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationCode" column="s_sales_organization_code" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationName" column="s_sales_organization_name" jdbcType="VARCHAR"/>
+            <result property="sCompanyCode" column="s_company_code" jdbcType="VARCHAR"/>
+            <result property="sCompanyName" column="s_company_name" jdbcType="VARCHAR"/>
+            <result property="collectionAccount" column="collection_account" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerId" column="purchase_retailer_id" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerName" column="purchase_retailer_name" jdbcType="VARCHAR"/>
+            <result property="pDataMd5" column="p_data_md5" jdbcType="VARCHAR"/>
+            <result property="versionNo" column="version_no" jdbcType="VARCHAR"/>
+            <result property="transState" column="trans_state" jdbcType="VARCHAR"/>
+            <result property="pDeleteFlag" column="p_delete_flag" jdbcType="TINYINT"/>
+            <result property="collectionDate" column="collection_date" jdbcType="TIMESTAMP"/>
+            <result property="settlementNo" column="settlement_no" jdbcType="VARCHAR"/>
+            <result property="refPaymentNo" column="ref_payment_no" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeNo" column="purchase_business_type_no" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeName" column="purchase_business_type_name" jdbcType="VARCHAR"/>
+            <result property="regionCode" column="region_code" jdbcType="VARCHAR"/>
+            <result property="regionName" column="region_name" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreCode" column="purchase_store_code" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreGln" column="purchase_store_gln" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreName" column="purchase_store_name" jdbcType="VARCHAR"/>
+            <result property="documentType" column="document_type" jdbcType="VARCHAR"/>
+            <result property="documentStatus" column="document_status" jdbcType="VARCHAR"/>
+            <result property="invoiceStatus" column="invoice_status" jdbcType="VARCHAR"/>
+            <result property="approveStatus" column="approve_status" jdbcType="VARCHAR"/>
+            <result property="paymentStatus" column="payment_status" jdbcType="VARCHAR"/>
+            <result property="verifyStatus" column="verify_status" jdbcType="VARCHAR"/>
+            <result property="sellerCompanyCode" column="seller_company_code" jdbcType="VARCHAR"/>
+            <result property="sellerCompanyName" column="seller_company_name" jdbcType="VARCHAR"/>
+            <result property="sellerCode" column="seller_code" jdbcType="VARCHAR"/>
+            <result property="sellerName" column="seller_name" jdbcType="VARCHAR"/>
+            <result property="debitAmt" column="debit_amt" jdbcType="DECIMAL"/>
+            <result property="invoicedDeductionAmt" column="invoiced_deduction_amt" jdbcType="DECIMAL"/>
+            <result property="payableAmtWithTax" column="payable_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="innerDiscountWithTax" column="inner_discount_with_tax" jdbcType="DECIMAL"/>
+            <result property="innerDiscountWithoutTax" column="inner_discount_without_tax" jdbcType="DECIMAL"/>
+            <result property="outterDiscountWithTax" column="outter_discount_with_tax" jdbcType="DECIMAL"/>
+            <result property="outterDiscountWithoutTax" column="outter_discount_without_tax" jdbcType="DECIMAL"/>
+            <result property="totalAmtWithTax" column="total_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="totalAmtWithoutTax" column="total_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="totalAmtTax" column="total_amt_tax" jdbcType="DECIMAL"/>
+            <result property="sujestInvoicedAmtWithTax" column="sujest_invoiced_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="sujestInvoicedAmtWithoutTax" column="sujest_invoiced_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="sujestInvoicedTax" column="sujest_invoiced_tax" jdbcType="DECIMAL"/>
+            <result property="invoicedAmtWithTax" column="invoiced_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="expAmtWithTax" column="exp_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="expAmtWithoutTax" column="exp_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="goodsAmtWithTax" column="goods_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="goodsAmtWithoutTax" column="goods_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="goodsAmtTax" column="goods_amt_tax" jdbcType="DECIMAL"/>
+            <result property="settlementDate" column="settlement_date" jdbcType="TIMESTAMP"/>
+            <result property="settlementDateFrom" column="settlement_date_from" jdbcType="TIMESTAMP"/>
+            <result property="settlementDateTo" column="settlement_date_to" jdbcType="TIMESTAMP"/>
+            <result property="creationDate" column="creation_date" jdbcType="TIMESTAMP"/>
+            <result property="approveDate" column="approve_date" jdbcType="TIMESTAMP"/>
+            <result property="createdBy" column="created_by" jdbcType="VARCHAR"/>
+            <result property="approvedBy" column="approved_by" jdbcType="VARCHAR"/>
+            <result property="invoiceConfirmBy" column="invoice_confirm_by" jdbcType="VARCHAR"/>
+            <result property="invoiceConfirmTime" column="invoice_confirm_time" jdbcType="TIMESTAMP"/>
+            <result property="invoiceCreatedBy" column="invoice_created_by" jdbcType="VARCHAR"/>
+            <result property="invoiceCreatedTime" column="invoice_created_time" jdbcType="TIMESTAMP"/>
+            <result property="currencyCode" column="currency_code" jdbcType="VARCHAR"/>
+            <result property="currency" column="currency" jdbcType="VARCHAR"/>
+            <result property="settlementCode" column="settlement_code" jdbcType="VARCHAR"/>
+            <result property="settlementName" column="settlement_name" jdbcType="VARCHAR"/>
+            <result property="payCondtCode" column="pay_condt_code" jdbcType="VARCHAR"/>
+            <result property="payCondtName" column="pay_condt_name" jdbcType="VARCHAR"/>
+            <result property="schedulePayDate" column="schedule_pay_date" jdbcType="TIMESTAMP"/>
+            <result property="contractNo" column="contract_no" jdbcType="VARCHAR"/>
+            <result property="payDate" column="pay_date" jdbcType="TIMESTAMP"/>
+            <result property="payAmtWithTax" column="pay_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="previousSettlementList" column="previous_settlement_list" jdbcType="VARCHAR"/>
+            <result property="pInventedFlag" column="p_invented_flag" jdbcType="DECIMAL"/>
+            <result property="pIncloudInvoiceDetailFlag" column="p_incloud_invoice_detail_flag" jdbcType="DECIMAL"/>
+            <result property="attribute1" column="attribute1" jdbcType="VARCHAR"/>
+            <result property="attribute2" column="attribute2" jdbcType="VARCHAR"/>
+            <result property="attribute3" column="attribute3" jdbcType="VARCHAR"/>
+            <result property="signatureStatus" column="signature_status" jdbcType="VARCHAR"/>
+            <result property="signatureTime" column="signature_time" jdbcType="TIMESTAMP"/>
+            <result property="signatureType" column="signature_type" jdbcType="VARCHAR"/>
+            <result property="rtvAmtWithTax" column="rtv_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="rtvAmtWithoutTax" column="rtv_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="adjAmtWithTax" column="adj_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="adjAmtWithoutTax" column="adj_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,s_sales_organization_code,
+        s_sales_organization_name,s_company_code,s_company_name,
+        collection_account,purchase_retailer_id,purchase_retailer_name,
+        p_data_md5,version_no,trans_state,
+        p_delete_flag,collection_date,settlement_no,
+        ref_payment_no,purchase_business_type_no,purchase_business_type_name,
+        region_code,region_name,purchase_store_code,
+        purchase_store_gln,purchase_store_name,document_type,
+        document_status,invoice_status,approve_status,
+        payment_status,verify_status,seller_company_code,
+        seller_company_name,seller_code,seller_name,
+        debit_amt,invoiced_deduction_amt,payable_amt_with_tax,
+        inner_discount_with_tax,inner_discount_without_tax,outter_discount_with_tax,
+        outter_discount_without_tax,total_amt_with_tax,total_amt_without_tax,
+        total_amt_tax,sujest_invoiced_amt_with_tax,sujest_invoiced_amt_without_tax,
+        sujest_invoiced_tax,invoiced_amt_with_tax,exp_amt_with_tax,
+        exp_amt_without_tax,goods_amt_with_tax,goods_amt_without_tax,
+        goods_amt_tax,settlement_date,settlement_date_from,
+        settlement_date_to,creation_date,approve_date,
+        created_by,approved_by,invoice_confirm_by,
+        invoice_confirm_time,invoice_created_by,invoice_created_time,
+        currency_code,currency,settlement_code,
+        settlement_name,pay_condt_code,pay_condt_name,
+        schedule_pay_date,contract_no,pay_date,
+        pay_amt_with_tax,remark,previous_settlement_list,
+        p_invented_flag,p_incloud_invoice_detail_flag,attribute1,
+        attribute2,attribute3,signature_status,
+        signature_time,signature_type,rtv_amt_with_tax,
+        rtv_amt_without_tax,adj_amt_with_tax,adj_amt_without_tax,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_settlement(
+        p_business_id,s_sales_organization_code,
+        s_sales_organization_name,s_company_code,s_company_name,
+        collection_account,purchase_retailer_id,purchase_retailer_name,
+        p_data_md5,version_no,trans_state,
+        p_delete_flag,collection_date,settlement_no,
+        ref_payment_no,purchase_business_type_no,purchase_business_type_name,
+        region_code,region_name,purchase_store_code,
+        purchase_store_gln,purchase_store_name,document_type,
+        document_status,invoice_status,approve_status,
+        payment_status,verify_status,seller_company_code,
+        seller_company_name,seller_code,seller_name,
+        debit_amt,invoiced_deduction_amt,payable_amt_with_tax,
+        inner_discount_with_tax,inner_discount_without_tax,outter_discount_with_tax,
+        outter_discount_without_tax,total_amt_with_tax,total_amt_without_tax,
+        total_amt_tax,sujest_invoiced_amt_with_tax,sujest_invoiced_amt_without_tax,
+        sujest_invoiced_tax,invoiced_amt_with_tax,exp_amt_with_tax,
+        exp_amt_without_tax,goods_amt_with_tax,goods_amt_without_tax,
+        goods_amt_tax,settlement_date,settlement_date_from,
+        settlement_date_to,creation_date,approve_date,
+        created_by,approved_by,invoice_confirm_by,
+        invoice_confirm_time,invoice_created_by,invoice_created_time,
+        currency_code,currency,settlement_code,
+        settlement_name,pay_condt_code,pay_condt_name,
+        schedule_pay_date,contract_no,pay_date,
+        pay_amt_with_tax,remark,previous_settlement_list,
+        p_invented_flag,p_incloud_invoice_detail_flag,attribute1,
+        attribute2,attribute3,signature_status,
+        signature_time,signature_type,rtv_amt_with_tax,
+        rtv_amt_without_tax,adj_amt_with_tax,adj_amt_without_tax,
+        create_by,create_time,update_by,
+        update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.sSalesOrganizationCode},
+            #{item.sSalesOrganizationName},
+            #{item.sCompanyCode},
+            #{item.sCompanyName},
+            #{item.collectionAccount},
+            #{item.purchaseRetailerId},
+            #{item.purchaseRetailerName},
+            #{item.pDataMd5},
+            #{item.versionNo},
+            #{item.transState},
+            #{item.pDeleteFlag},
+            #{item.collectionDate},
+            #{item.settlementNo},
+            #{item.refPaymentNo},
+            #{item.purchaseBusinessTypeNo},
+            #{item.purchaseBusinessTypeName},
+            #{item.regionCode},
+            #{item.regionName},
+            #{item.purchaseStoreCode},
+            #{item.purchaseStoreGln},
+            #{item.purchaseStoreName},
+            #{item.documentType},
+            #{item.documentStatus},
+            #{item.invoiceStatus},
+            #{item.approveStatus},
+            #{item.paymentStatus},
+            #{item.verifyStatus},
+            #{item.sellerCompanyCode},
+            #{item.sellerCompanyName},
+            #{item.sellerCode},
+            #{item.sellerName},
+            #{item.debitAmt},
+            #{item.invoicedDeductionAmt},
+            #{item.payableAmtWithTax},
+            #{item.innerDiscountWithTax},
+            #{item.innerDiscountWithoutTax},
+            #{item.outterDiscountWithTax},
+            #{item.outterDiscountWithoutTax},
+            #{item.totalAmtWithTax},
+            #{item.totalAmtWithoutTax},
+            #{item.totalAmtTax},
+            #{item.sujestInvoicedAmtWithTax},
+            #{item.sujestInvoicedAmtWithoutTax},
+            #{item.sujestInvoicedTax},
+            #{item.invoicedAmtWithTax},
+            #{item.expAmtWithTax},
+            #{item.expAmtWithoutTax},
+            #{item.goodsAmtWithTax},
+            #{item.goodsAmtWithoutTax},
+            #{item.goodsAmtTax},
+            #{item.settlementDate},
+            #{item.settlementDateFrom},
+            #{item.settlementDateTo},
+            #{item.creationDate},
+            #{item.approveDate},
+            #{item.createdBy},
+            #{item.approvedBy},
+            #{item.invoiceConfirmBy},
+            #{item.invoiceConfirmTime},
+            #{item.invoiceCreatedBy},
+            #{item.invoiceCreatedTime},
+            #{item.currencyCode},
+            #{item.currency},
+            #{item.settlementCode},
+            #{item.settlementName},
+            #{item.payCondtCode},
+            #{item.payCondtName},
+            #{item.schedulePayDate},
+            #{item.contractNo},
+            #{item.payDate},
+            #{item.payAmtWithTax},
+            #{item.remark},
+            #{item.previousSettlementList},
+            #{item.pInventedFlag},
+            #{item.pIncloudInvoiceDetailFlag},
+            #{item.attribute1},
+            #{item.attribute2},
+            #{item.attribute3},
+            #{item.signatureStatus},
+            #{item.signatureTime},
+            #{item.signatureType},
+            #{item.rtvAmtWithTax},
+            #{item.rtvAmtWithoutTax},
+            #{item.adjAmtWithTax},
+            #{item.adjAmtWithoutTax},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        s_sales_organization_code = values(s_sales_organization_code),
+        s_sales_organization_name = values(s_sales_organization_name),
+        s_company_code = values(s_company_code),
+        s_company_name = values(s_company_name),
+        collection_account = values(collection_account),
+        purchase_retailer_id = values(purchase_retailer_id),
+        purchase_retailer_name = values(purchase_retailer_name),
+        p_data_md5 = values(p_data_md5),
+        version_no = values(version_no),
+        trans_state = values(trans_state),
+        p_delete_flag = values(p_delete_flag),
+        collection_date = values(collection_date),
+        settlement_no = values(settlement_no),
+        ref_payment_no = values(ref_payment_no),
+        purchase_business_type_no = values(purchase_business_type_no),
+        purchase_business_type_name = values(purchase_business_type_name),
+        region_code = values(region_code),
+        region_name = values(region_name),
+        purchase_store_code = values(purchase_store_code),
+        purchase_store_gln = values(purchase_store_gln),
+        purchase_store_name = values(purchase_store_name),
+        document_type = values(document_type),
+        document_status = values(document_status),
+        invoice_status = values(invoice_status),
+        approve_status = values(approve_status),
+        payment_status = values(payment_status),
+        verify_status = values(verify_status),
+        seller_company_code = values(seller_company_code),
+        seller_company_name = values(seller_company_name),
+        seller_code = values(seller_code),
+        seller_name = values(seller_name),
+        debit_amt = values(debit_amt),
+        invoiced_deduction_amt = values(invoiced_deduction_amt),
+        payable_amt_with_tax = values(payable_amt_with_tax),
+        inner_discount_with_tax = values(inner_discount_with_tax),
+        inner_discount_without_tax = values(inner_discount_without_tax),
+        outter_discount_with_tax = values(outter_discount_with_tax),
+        outter_discount_without_tax = values(outter_discount_without_tax),
+        total_amt_with_tax = values(total_amt_with_tax),
+        total_amt_without_tax = values(total_amt_without_tax),
+        total_amt_tax = values(total_amt_tax),
+        sujest_invoiced_amt_with_tax = values(sujest_invoiced_amt_with_tax),
+        sujest_invoiced_amt_without_tax = values(sujest_invoiced_amt_without_tax),
+        sujest_invoiced_tax = values(sujest_invoiced_tax),
+        invoiced_amt_with_tax = values(invoiced_amt_with_tax),
+        exp_amt_with_tax = values(exp_amt_with_tax),
+        exp_amt_without_tax = values(exp_amt_without_tax),
+        goods_amt_with_tax = values(goods_amt_with_tax),
+        goods_amt_without_tax = values(goods_amt_without_tax),
+        goods_amt_tax = values(goods_amt_tax),
+        settlement_date = values(settlement_date),
+        settlement_date_from = values(settlement_date_from),
+        settlement_date_to = values(settlement_date_to),
+        creation_date = values(creation_date),
+        approve_date = values(approve_date),
+        created_by = values(created_by),
+        approved_by = values(approved_by),
+        invoice_confirm_by = values(invoice_confirm_by),
+        invoice_confirm_time = values(invoice_confirm_time),
+        invoice_created_by = values(invoice_created_by),
+        invoice_created_time = values(invoice_created_time),
+        currency_code = values(currency_code),
+        currency = values(currency),
+        settlement_code = values(settlement_code),
+        settlement_name = values(settlement_name),
+        pay_condt_code = values(pay_condt_code),
+        pay_condt_name = values(pay_condt_name),
+        schedule_pay_date = values(schedule_pay_date),
+        contract_no = values(contract_no),
+        pay_date = values(pay_date),
+        pay_amt_with_tax = values(pay_amt_with_tax),
+        remark = values(remark),
+        previous_settlement_list = values(previous_settlement_list),
+        p_invented_flag = values(p_invented_flag),
+        p_incloud_invoice_detail_flag = values(p_incloud_invoice_detail_flag),
+        attribute1 = values(attribute1),
+        attribute2 = values(attribute2),
+        attribute3 = values(attribute3),
+        signature_status = values(signature_status),
+        signature_time = values(signature_time),
+        signature_type = values(signature_type),
+        rtv_amt_with_tax = values(rtv_amt_with_tax),
+        rtv_amt_without_tax = values(rtv_amt_without_tax),
+        adj_amt_with_tax = values(adj_amt_with_tax),
+        adj_amt_without_tax = values(adj_amt_without_tax),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

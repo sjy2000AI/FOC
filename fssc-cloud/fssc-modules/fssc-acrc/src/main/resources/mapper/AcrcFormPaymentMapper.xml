@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormPaymentMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormPayment">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationCode" column="s_sales_organization_code" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationName" column="s_sales_organization_name" jdbcType="VARCHAR"/>
+            <result property="sSoldToCode" column="s_sold_to_code" jdbcType="VARCHAR"/>
+            <result property="sSoldToName" column="s_sold_to_name" jdbcType="VARCHAR"/>
+            <result property="sCompanyCode" column="s_company_code" jdbcType="VARCHAR"/>
+            <result property="sCompanyName" column="s_company_name" jdbcType="VARCHAR"/>
+            <result property="collectionAccount" column="collection_account" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerId" column="purchase_retailer_id" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerName" column="purchase_retailer_name" jdbcType="VARCHAR"/>
+            <result property="versionNo" column="version_no" jdbcType="VARCHAR"/>
+            <result property="pDataMd5" column="p_data_md5" jdbcType="VARCHAR"/>
+            <result property="transState" column="trans_state" jdbcType="VARCHAR"/>
+            <result property="pDeleteFlag" column="p_delete_flag" jdbcType="TINYINT"/>
+            <result property="collectionDate" column="collection_date" jdbcType="TIMESTAMP"/>
+            <result property="paymentNo" column="payment_no" jdbcType="VARCHAR"/>
+            <result property="paymentType" column="payment_type" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeNo" column="purchase_business_type_no" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeName" column="purchase_business_type_name" jdbcType="VARCHAR"/>
+            <result property="regionCode" column="region_code" jdbcType="VARCHAR"/>
+            <result property="regionName" column="region_name" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreCode" column="purchase_store_code" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreName" column="purchase_store_name" jdbcType="VARCHAR"/>
+            <result property="docStatus" column="doc_status" jdbcType="VARCHAR"/>
+            <result property="paymentDate" column="payment_date" jdbcType="TIMESTAMP"/>
+            <result property="settlementSequence" column="settlement_sequence" jdbcType="VARCHAR"/>
+            <result property="creationDate" column="creation_date" jdbcType="TIMESTAMP"/>
+            <result property="paymentMethod" column="payment_method" jdbcType="VARCHAR"/>
+            <result property="paymentBank" column="payment_bank" jdbcType="VARCHAR"/>
+            <result property="paymentAccount" column="payment_account" jdbcType="VARCHAR"/>
+            <result property="refund" column="refund" jdbcType="VARCHAR"/>
+            <result property="deadline" column="deadline" jdbcType="TIMESTAMP"/>
+            <result property="billNo" column="bill_no" jdbcType="VARCHAR"/>
+            <result property="billIssueDate" column="bill_issue_date" jdbcType="TIMESTAMP"/>
+            <result property="randomPassword" column="random_password" jdbcType="VARCHAR"/>
+            <result property="paymentResults" column="payment_results" jdbcType="VARCHAR"/>
+            <result property="receiverCompanyTaxNo" column="receiver_company_tax_no" jdbcType="VARCHAR"/>
+            <result property="receiverCompanyCode" column="receiver_company_code" jdbcType="VARCHAR"/>
+            <result property="receiverCompanyName" column="receiver_company_name" jdbcType="VARCHAR"/>
+            <result property="payCompanyCode" column="pay_company_code" jdbcType="VARCHAR"/>
+            <result property="payCompanyName" column="pay_company_name" jdbcType="VARCHAR"/>
+            <result property="payCompanyTaxNo" column="pay_company_tax_no" jdbcType="VARCHAR"/>
+            <result property="payAmount" column="pay_amount" jdbcType="DECIMAL"/>
+            <result property="pSourceFrom" column="p_source_from" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="attribute1" column="attribute1" jdbcType="VARCHAR"/>
+            <result property="attribute2" column="attribute2" jdbcType="VARCHAR"/>
+            <result property="attribute3" column="attribute3" jdbcType="VARCHAR"/>
+            <result property="refPurchaseSettlementNo" column="ref_purchase_settlement_no" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,s_sales_organization_code,
+        s_sales_organization_name,s_sold_to_code,s_sold_to_name,
+        s_company_code,s_company_name,collection_account,
+        purchase_retailer_id,purchase_retailer_name,version_no,
+        p_data_md5,trans_state,p_delete_flag,
+        collection_date,payment_no,payment_type,
+        purchase_business_type_no,purchase_business_type_name,region_code,
+        region_name,purchase_store_code,purchase_store_name,
+        doc_status,payment_date,settlement_sequence,
+        creation_date,payment_method,payment_bank,
+        payment_account,refund,deadline,
+        bill_no,bill_issue_date,random_password,
+        payment_results,receiver_company_tax_no,receiver_company_code,
+        receiver_company_name,pay_company_code,pay_company_name,
+        pay_company_tax_no,pay_amount,p_source_from,
+        remark,attribute1,attribute2,
+        attribute3,ref_purchase_settlement_no,create_by,
+        create_time,update_by,update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_payment(
+        p_business_id,s_sales_organization_code,
+        s_sales_organization_name,s_sold_to_code,s_sold_to_name,
+        s_company_code,s_company_name,collection_account,
+        purchase_retailer_id,purchase_retailer_name,version_no,
+        p_data_md5,trans_state,p_delete_flag,
+        collection_date,payment_no,payment_type,
+        purchase_business_type_no,purchase_business_type_name,region_code,
+        region_name,purchase_store_code,purchase_store_name,
+        doc_status,payment_date,settlement_sequence,
+        creation_date,payment_method,payment_bank,
+        payment_account,refund,deadline,
+        bill_no,bill_issue_date,random_password,
+        payment_results,receiver_company_tax_no,receiver_company_code,
+        receiver_company_name,pay_company_code,pay_company_name,
+        pay_company_tax_no,pay_amount,p_source_from,
+        remark,attribute1,attribute2,
+        attribute3,ref_purchase_settlement_no,create_by,
+        create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.sSalesOrganizationCode},
+            #{item.sSalesOrganizationName},
+            #{item.sSoldToCode},
+            #{item.sSoldToName},
+            #{item.sCompanyCode},
+            #{item.sCompanyName},
+            #{item.collectionAccount},
+            #{item.purchaseRetailerId},
+            #{item.purchaseRetailerName},
+            #{item.versionNo},
+            #{item.pDataMd5},
+            #{item.transState},
+            #{item.pDeleteFlag},
+            #{item.collectionDate},
+            #{item.paymentNo},
+            #{item.paymentType},
+            #{item.purchaseBusinessTypeNo},
+            #{item.purchaseBusinessTypeName},
+            #{item.regionCode},
+            #{item.regionName},
+            #{item.purchaseStoreCode},
+            #{item.purchaseStoreName},
+            #{item.docStatus},
+            #{item.paymentDate},
+            #{item.settlementSequence},
+            #{item.creationDate},
+            #{item.paymentMethod},
+            #{item.paymentBank},
+            #{item.paymentAccount},
+            #{item.refund},
+            #{item.deadline},
+            #{item.billNo},
+            #{item.billIssueDate},
+            #{item.randomPassword},
+            #{item.paymentResults},
+            #{item.receiverCompanyTaxNo},
+            #{item.receiverCompanyCode},
+            #{item.receiverCompanyName},
+            #{item.payCompanyCode},
+            #{item.payCompanyName},
+            #{item.payCompanyTaxNo},
+            #{item.payAmount},
+            #{item.pSourceFrom},
+            #{item.remark},
+            #{item.attribute1},
+            #{item.attribute2},
+            #{item.attribute3},
+            #{item.refPurchaseSettlementNo},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        s_sales_organization_code = values(s_sales_organization_code),
+        s_sales_organization_name = values(s_sales_organization_name),
+        s_sold_to_code = values(s_sold_to_code),
+        s_sold_to_name = values(s_sold_to_name),
+        s_company_code = values(s_company_code),
+        s_company_name = values(s_company_name),
+        collection_account = values(collection_account),
+        purchase_retailer_id = values(purchase_retailer_id),
+        purchase_retailer_name = values(purchase_retailer_name),
+        version_no = values(version_no),
+        p_data_md5 = values(p_data_md5),
+        trans_state = values(trans_state),
+        p_delete_flag = values(p_delete_flag),
+        collection_date = values(collection_date),
+        payment_no = values(payment_no),
+        payment_type = values(payment_type),
+        purchase_business_type_no = values(purchase_business_type_no),
+        purchase_business_type_name = values(purchase_business_type_name),
+        region_code = values(region_code),
+        region_name = values(region_name),
+        purchase_store_code = values(purchase_store_code),
+        purchase_store_name = values(purchase_store_name),
+        doc_status = values(doc_status),
+        payment_date = values(payment_date),
+        settlement_sequence = values(settlement_sequence),
+        creation_date = values(creation_date),
+        payment_method = values(payment_method),
+        payment_bank = values(payment_bank),
+        payment_account = values(payment_account),
+        refund = values(refund),
+        deadline = values(deadline),
+        bill_no = values(bill_no),
+        bill_issue_date = values(bill_issue_date),
+        random_password = values(random_password),
+        payment_results = values(payment_results),
+        receiver_company_tax_no = values(receiver_company_tax_no),
+        receiver_company_code = values(receiver_company_code),
+        receiver_company_name = values(receiver_company_name),
+        pay_company_code = values(pay_company_code),
+        pay_company_name = values(pay_company_name),
+        pay_company_tax_no = values(pay_company_tax_no),
+        pay_amount = values(pay_amount),
+        p_source_from = values(p_source_from),
+        remark = values(remark),
+        attribute1 = values(attribute1),
+        attribute2 = values(attribute2),
+        attribute3 = values(attribute3),
+        ref_purchase_settlement_no = values(ref_purchase_settlement_no),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

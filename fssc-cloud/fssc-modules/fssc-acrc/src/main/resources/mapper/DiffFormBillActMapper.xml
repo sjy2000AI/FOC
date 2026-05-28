@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormBillActMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.DiffFormBillAct">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="itemIndex" column="item_index" jdbcType="DECIMAL"/>
+            <result property="actNo" column="act_no" jdbcType="VARCHAR"/>
+            <result property="actDetailNo" column="act_detail_no" jdbcType="VARCHAR"/>
+            <result property="appDepartment" column="app_department" jdbcType="VARCHAR"/>
+            <result property="applicant" column="applicant" jdbcType="VARCHAR"/>
+            <result property="sysTxt" column="sys_txt" jdbcType="VARCHAR"/>
+            <result property="actAmount" column="act_amount" jdbcType="DECIMAL"/>
+            <result property="lastAmount" column="last_amount" jdbcType="DECIMAL"/>
+            <result property="actCurrAmount" column="act_curr_amount" jdbcType="DECIMAL"/>
+            <result property="bigBudgetId" column="big_budget_id" jdbcType="VARCHAR"/>
+            <result property="bigBudgetTxt" column="big_budget_txt" jdbcType="VARCHAR"/>
+            <result property="middleBudgetId" column="middle_budget_id" jdbcType="VARCHAR"/>
+            <result property="middleBudgetTxt" column="middle_budget_txt" jdbcType="VARCHAR"/>
+            <result property="littleBudgetId" column="little_budget_id" jdbcType="VARCHAR"/>
+            <result property="littleBudgetTxt" column="little_budget_txt" jdbcType="VARCHAR"/>
+            <result property="productLine" column="product_line" jdbcType="VARCHAR"/>
+            <result property="productLineTxt" column="product_line_txt" jdbcType="VARCHAR"/>
+            <result property="brand" column="brand" jdbcType="VARCHAR"/>
+            <result property="variety" column="variety" jdbcType="VARCHAR"/>
+            <result property="specifications" column="specifications" jdbcType="VARCHAR"/>
+            <result property="channel" column="channel" jdbcType="VARCHAR"/>
+            <result property="projGroupTxt" column="proj_group_txt" jdbcType="VARCHAR"/>
+            <result property="actStartDate" column="act_start_date" jdbcType="DATE"/>
+            <result property="actEndDate" column="act_end_date" jdbcType="DATE"/>
+            <result property="actContent" column="act_content" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,item_index,
+        act_no,act_detail_no,app_department,
+        applicant,sys_txt,act_amount,
+        last_amount,act_curr_amount,big_budget_id,
+        big_budget_txt,middle_budget_id,middle_budget_txt,
+        little_budget_id,little_budget_txt,product_line,
+        product_line_txt,brand,variety,
+        specifications,channel,proj_group_txt,
+        act_start_date,act_end_date,act_content,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+</mapper>

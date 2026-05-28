@@ -20,7 +20,7 @@ export function listAllUpload() {
 // 查询培训记录详细
 export function getUpload(id) {
   return request({
-    url: '/train/upload/' + id,
+    url: `/train/upload/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addUpload(data) {
   return request({
     url: '/train/upload',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateUpload(data) {
   return request({
     url: '/train/upload',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除培训记录
 export function delUpload(id) {
   return request({
-    url: '/train/upload/' + id,
+    url: `/train/upload/${id}`,
     method: 'delete'
   })
 }

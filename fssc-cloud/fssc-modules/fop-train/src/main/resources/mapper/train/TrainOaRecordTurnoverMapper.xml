@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainOaRecordTurnoverMapper">
+
+    <resultMap type="cn.wilmar.train.domain.TrainOaRecordTurnover" id="TrainOaRecordTurnoverResult">
+        <result property="id"    column="id"    />
+        <result property="recordId"    column="record_id"    />
+        <result property="changeType"    column="change_type"    />
+        <result property="changeName"    column="change_name"    />
+        <result property="oldValue"    column="old_value"    />
+        <result property="newValue"    column="new_value"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectTrainOaRecordTurnoverVo">
+        select id, record_id, change_type,change_name, old_value, new_value, create_time, create_by, create_name,update_time, update_by, remark, is_deleted from train_oa_record_turnover
+    </sql>
+
+    <select id="selectTrainOaRecordTurnoverList" parameterType="cn.wilmar.train.domain.TrainOaRecordTurnover" resultMap="TrainOaRecordTurnoverResult">
+        <include refid="selectTrainOaRecordTurnoverVo"/>
+        <where>
+            <if test="recordId != null "> and record_id = #{recordId}</if>
+            <if test="changeType != null  and changeType != ''"> and change_type = #{changeType}</if>
+            <if test="changeName != null  and changeName != ''"> and change_name like concat('%', #{changeName}, '%')</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+            <if test="createBy != null  and createBy != ''"> and create_by = #{createBy}</if>
+            <if test="createName != null  and createName != ''"> and create_name = #{createName}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="createTimeSort != null  and createTimeSort != ''">
+                order by create_time
+                <choose>
+                    <!-- 仅允许合法的排序方向（不区分大小写） -->
+                    <when test="createTimeSort == 'asc' or createTimeSort == 'ASC'">asc</when>
+                    <when test="createTimeSort == 'desc' or createTimeSort == 'DESC'">desc</when>
+                    <!-- 非法值默认按升序排序 -->
+                    <otherwise>asc</otherwise>
+                </choose>
+            </if>
+        </where>
+    </select>
+
+</mapper>

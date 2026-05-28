@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.WorkDocumenMdataMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.WorkDocumenMdata" id="WorkDocumenMdataResult">
+        <result property="id"    column="id"    />
+        <result property="documentTypeCode"    column="document_type_code"    />
+        <result property="epmTypeCode"    column="epm_raw_code"    />
+        <result property="documentTypeDesc"    column="document_type_desc"    />
+        <result property="documentTeam"    column="document_team"    />
+        <result property="documentDept"    column="document_dept"    />
+        <result property="loopDetail"    column="loop_detail"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="fetchDocuParam"    column="fetch_docu_param"    />
+        <result property="pendingParam"    column="pending_param"    />
+        <result property="sortKeyOne"    column="sort_key_one"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectWorkDocumenMdataVo">
+        select id,
+               document_type_code,
+               epm_raw_code,
+               document_type_desc,
+               document_team,
+               document_dept,
+               loop_detail,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark,
+               is_deleted,
+               fetch_docu_param,
+               pending_param,
+               sort_key_one,
+               version
+        from work_documen_mdata
+    </sql>
+
+    <select id="selectWorkDocumenMdataList" parameterType="cn.wilmar.work.domain.WorkDocumenMdata" resultMap="WorkDocumenMdataResult">
+        <include refid="selectWorkDocumenMdataVo"/>
+        <where>  
+            <if test="documentTypeCode != null  and documentTypeCode != ''"> and document_type_code = #{documentTypeCode}</if>
+            <if test="epmTypeCode != null  and epmTypeCode != ''"> and epm_raw_code = #{epmTypeCode}</if>
+            <if test="documentTypeDesc != null  and documentTypeDesc != ''"> and document_type_desc = #{documentTypeDesc}</if>
+            <if test="documentTeam != null  and documentTeam != ''"> and document_team = #{documentTeam}</if>
+            <if test="documentDept != null  and documentDept != ''"> and document_dept = #{documentDept}</if>
+            <if test="loopDetail != null  and loopDetail != ''"> and loop_detail = #{loopDetail}</if>
+            <if test="fetchDocuParam != null "> and fetch_docu_param = #{fetchDocuParam}</if>
+            <if test="pendingParam != null "> and pending_param = #{pendingParam}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        order by create_time desc
+    </select>
+    
+    <select id="selectWorkDocumenMdataById" parameterType="String" resultMap="WorkDocumenMdataResult">
+        <include refid="selectWorkDocumenMdataVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectWorkDocumenMdataByCode" parameterType="String" resultMap="WorkDocumenMdataResult">
+        <include refid="selectWorkDocumenMdataVo"/>
+        where document_type_code = #{documentTypeCode} and is_deleted='0'
+    </select>
+        
+    <insert id="insertWorkDocumenMdata" parameterType="cn.wilmar.work.domain.WorkDocumenMdata" useGeneratedKeys="true" keyProperty="id">
+        insert into work_documen_mdata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentTypeCode != null">document_type_code,</if>
+            <if test="documentTypeDesc != null">document_type_desc,</if>
+            <if test="documentTeam != null">document_team,</if>
+            <if test="documentDept != null">document_dept,</if>
+            <if test="loopDetail != null">loop_detail,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="fetchDocuParam != null">fetch_docu_param,</if>
+            <if test="pendingParam != null">pending_param,</if>
+            <if test="sortKeyOne != null">sort_key_one,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentTypeCode != null">#{documentTypeCode},</if>
+            <if test="documentTypeDesc != null">#{documentTypeDesc},</if>
+            <if test="documentTeam != null">#{documentTeam},</if>
+            <if test="documentDept != null">#{documentDept},</if>
+            <if test="loopDetail != null">#{loopDetail},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="fetchDocuParam != null">#{fetchDocuParam},</if>
+            <if test="pendingParam != null">#{pendingParam},</if>
+            <if test="sortKeyOne != null">#{sortKeyOne},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWorkDocumenMdata" parameterType="cn.wilmar.work.domain.WorkDocumenMdata">
+        update work_documen_mdata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentTypeCode != null">document_type_code = #{documentTypeCode},</if>
+            <if test="documentTypeDesc != null">document_type_desc = #{documentTypeDesc},</if>
+            <if test="documentTeam != null">document_team = #{documentTeam},</if>
+            <if test="documentDept != null">document_dept = #{documentDept},</if>
+            <if test="loopDetail != null">loop_detail = #{loopDetail},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="fetchDocuParam != null">fetch_docu_param = #{fetchDocuParam},</if>
+            <if test="pendingParam != null">pending_param = #{pendingParam},</if>
+            <if test="sortKeyOne != null">sort_key_one = #{sortKeyOne},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWorkDocumenMdataById" parameterType="String">
+        delete from work_documen_mdata where id = #{id}
+    </delete>
+
+    <delete id="deleteWorkDocumenMdataByIds" parameterType="String">
+        delete from work_documen_mdata where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

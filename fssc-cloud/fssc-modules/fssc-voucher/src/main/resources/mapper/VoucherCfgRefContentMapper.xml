@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherCfgRefContentMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherCfgRefContent" id="VoucherCfgRefContentResult">
+        <result property="id" column="id"/>
+        <result property="refId" column="ref_id"/>
+        <result property="refContent" column="ref_content"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectVoucherCfgRefContentVo">
+        SELECT id, ref_id, ref_content, create_by, update_by, create_time, update_time
+        FROM voucher_cfg_ref_content
+    </sql>
+
+    <select id="selectList" parameterType="cn.wilmar.voucher.domain.VoucherCfgRefContent" resultMap="VoucherCfgRefContentResult">
+        <include refid="selectVoucherCfgRefContentVo"/>
+        <where>
+            <if test="id != null">
+                AND id = #{id}
+            </if>
+            <if test="refId != null">
+                AND ref_id = #{refId}
+            </if>
+            <if test="searchValue != null and searchValue != ''">
+                AND (
+                json_extract(ref_content,'$.source[*].fieldValue') like concat('%',#{searchValue},'%') or json_extract(ref_content,'$.source[*].valueName') like concat('%',#{searchValue},'%')
+                or
+                json_extract(ref_content,'$.target[*].fieldValue') like concat('%',#{searchValue},'%') or json_extract(ref_content,'$.target[*].valueName') like concat('%',#{searchValue},'%')
+                )
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormReductionHeadMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.DiffFormReductionHead">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="diffBillBusinessId" column="diff_bill_business_id" jdbcType="VARCHAR"/>
+            <result property="totalBuckleDiffAmount" column="total_buckle_diff_amount" jdbcType="DECIMAL"/>
+            <result property="totalBuckleDiffAmountPercentage" column="total_buckle_diff_amount_percentage" jdbcType="DECIMAL"/>
+            <result property="batchAmount" column="batch_amount" jdbcType="DECIMAL"/>
+            <result property="totalBuckleAmount" column="total_buckle_amount" jdbcType="DECIMAL"/>
+            <result property="totalBuckleIncorrectAmount" column="total_buckle_incorrect_amount" jdbcType="DECIMAL"/>
+            <result property="totalBuckleIncorrectAmountPercentage" column="total_buckle_incorrect_amount_percentage" jdbcType="DECIMAL"/>
+            <result property="totalBuckleTempAmount" column="total_buckle_temp_amount" jdbcType="DECIMAL"/>
+            <result property="totalBuckleTempAmountPercentage" column="total_buckle_temp_amount_percentage" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,diff_bill_business_id,
+        total_buckle_diff_amount,total_buckle_diff_amount_percentage,batch_amount,
+        total_buckle_amount,total_buckle_incorrect_amount,total_buckle_incorrect_amount_percentage,
+        total_buckle_temp_amount,total_buckle_temp_amount_percentage,create_by,
+        create_time,update_by,update_time
+    </sql>
+</mapper>

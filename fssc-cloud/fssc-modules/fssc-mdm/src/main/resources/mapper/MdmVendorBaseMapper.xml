@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmVendorBaseMapper">
+
+    <!-- MdmVendorBase 结果映射 -->
+    <resultMap type="cn.wilmar.mdm.domain.MdmVendorBase" id="MdmVendorBaseResult">
+        <result property="id" column="id"/>
+        <result property="vendorCode" column="vendor_code"/>
+        <result property="vendorName" column="vendor_name"/>
+        <result property="vendorNameLine1" column="vendor_name_line1"/>
+        <result property="vendorNameLine2" column="vendor_name_line2"/>
+        <result property="vendorNameLine3" column="vendor_name_line3"/>
+        <result property="vendorNameLine4" column="vendor_name_line4"/>
+        <result property="accountGroup" column="account_group"/>
+        <result property="accountGroupName" column="account_group_name"/>
+        <result property="telephone" column="telephone"/>
+        <result property="faxNumber" column="fax_number"/>
+        <result property="region" column="region"/>
+        <result property="regionDescription" column="region_description"/>
+        <result property="streetAddress" column="street_address"/>
+        <result property="customerNumber" column="customer_number"/>
+        <result property="createdDate" column="created_date"/>
+        <result property="country" column="country"/>
+        <result property="countryDescription" column="country_description"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="searchTerm" column="search_term"/>
+        <result property="postalCode" column="postal_code"/>
+        <result property="cityByPostalCode" column="city_by_postal_code"/>
+        <result property="deletionFlag" column="deletion_flag"/>
+        <result property="vatNumber" column="vat_number"/>
+        <result property="accountingBlocked" column="accounting_blocked"/>
+        <result property="purchasingBlocked" column="purchasing_blocked"/>
+        <result property="tradingPartner" column="trading_partner"/>
+        <result property="groupCode" column="group_code"/>
+        <result property="relatedPartyPlatformFlag" column="related_party_platform_flag"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="serial" column="serial"/>
+        <!-- BaseEntity 字段 -->
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 基础列定义 -->
+    <sql id="BaseColumns">
+        id,
+        vendor_code,
+        vendor_name,
+        vendor_name_line1,
+        vendor_name_line2,
+        vendor_name_line3,
+        vendor_name_line4,
+        account_group,
+        account_group_name,
+        telephone,
+        fax_number,
+        region,
+        region_description,
+        street_address,
+        customer_number,
+        created_date,
+        country,
+        country_description,
+        created_by,
+        search_term,
+        postal_code,
+        city_by_postal_code,
+        deletion_flag,
+        vat_number,
+        accounting_blocked,
+        purchasing_blocked,
+        trading_partner,
+        group_code,
+        related_party_platform_flag,
+        del_flag,
+        serial,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+    </sql>
+
+    <!-- 批量保存或更新 -->
+    <insert id="batchSaveOrUpdate">
+        INSERT INTO mdm_vendor_base (
+        vendor_code,
+        vendor_name,
+        vendor_name_line1,
+        vendor_name_line2,
+        vendor_name_line3,
+        vendor_name_line4,
+        account_group,
+        account_group_name,
+        telephone,
+        fax_number,
+        region,
+        region_description,
+        street_address,
+        customer_number,
+        created_date,
+        country,
+        country_description,
+        created_by,
+        search_term,
+        postal_code,
+        city_by_postal_code,
+        deletion_flag,
+        vat_number,
+        accounting_blocked,
+        purchasing_blocked,
+        trading_partner,
+        group_code,
+        related_party_platform_flag,
+        del_flag,
+        serial,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.vendorCode},
+            #{item.vendorName},
+            #{item.vendorNameLine1},
+            #{item.vendorNameLine2},
+            #{item.vendorNameLine3},
+            #{item.vendorNameLine4},
+            #{item.accountGroup},
+            #{item.accountGroupName},
+            #{item.telephone},
+            #{item.faxNumber},
+            #{item.region},
+            #{item.regionDescription},
+            #{item.streetAddress},
+            #{item.customerNumber},
+            #{item.createdDate},
+            #{item.country},
+            #{item.countryDescription},
+            #{item.createdBy},
+            #{item.searchTerm},
+            #{item.postalCode},
+            #{item.cityByPostalCode},
+            #{item.deletionFlag},
+            #{item.vatNumber},
+            #{item.accountingBlocked},
+            #{item.purchasingBlocked},
+            #{item.tradingPartner},
+            #{item.groupCode},
+            #{item.relatedPartyPlatformFlag},
+            #{item.delFlag},
+            #{item.serial},
+            #{item.createBy},
+            #{item.createTime},
+            #{item.updateBy},
+            #{item.updateTime}
+            )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        vendor_name = VALUES(vendor_name),
+        vendor_name_line1 = VALUES(vendor_name_line1),
+        vendor_name_line2 = VALUES(vendor_name_line2),
+        vendor_name_line3 = VALUES(vendor_name_line3),
+        vendor_name_line4 = VALUES(vendor_name_line4),
+        account_group = VALUES(account_group),
+        account_group_name = VALUES(account_group_name),
+        telephone = VALUES(telephone),
+        fax_number = VALUES(fax_number),
+        region = VALUES(region),
+        region_description = VALUES(region_description),
+        street_address = VALUES(street_address),
+        customer_number = VALUES(customer_number),
+        created_date = VALUES(created_date),
+        country = VALUES(country),
+        country_description = VALUES(country_description),
+        created_by = VALUES(created_by),
+        search_term = VALUES(search_term),
+        postal_code = VALUES(postal_code),
+        city_by_postal_code = VALUES(city_by_postal_code),
+        deletion_flag = VALUES(deletion_flag),
+        vat_number = VALUES(vat_number),
+        accounting_blocked = VALUES(accounting_blocked),
+        purchasing_blocked = VALUES(purchasing_blocked),
+        trading_partner = VALUES(trading_partner),
+        group_code = VALUES(group_code),
+        related_party_platform_flag = VALUES(related_party_platform_flag),
+        del_flag = VALUES(del_flag),
+        serial = VALUES(serial),
+        update_by = VALUES(update_by),
+        update_time = VALUES(update_time)
+    </insert>
+</mapper>

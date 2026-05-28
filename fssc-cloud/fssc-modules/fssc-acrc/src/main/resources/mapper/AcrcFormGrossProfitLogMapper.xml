@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormGrossProfitLogMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormGrossProfitLog">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+        <result property="companyCode" column="company_code" jdbcType="VARCHAR"/>
+        <result property="materialCode" column="material_code" jdbcType="VARCHAR"/>
+        <result property="productGroup" column="product_group" jdbcType="CHAR"/>
+        <result property="productGroupTxt" column="product_group_txt" jdbcType="VARCHAR"/>
+        <result property="projectTeam" column="project_team" jdbcType="VARCHAR"/>
+        <result property="projectTeamTxt" column="project_team_txt" jdbcType="VARCHAR"/>
+        <result property="usedAmount" column="used_amount" jdbcType="DECIMAL"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        select id,
+               batch_no,
+               company_code,
+               material_code,
+               product_group,
+               product_group_txt,
+               project_team,
+               project_team_txt,
+               used_amount,
+               status,
+               business_id,
+               create_by,
+               update_by,
+               create_time,
+               update_time
+        from acrc_form_gross_profit_log
+    </sql>
+    <insert id="saveOrUpdate" parameterType="cn.wilmar.acrc.domain.AcrcFormGrossProfitLog">
+        insert into acrc_form_gross_profit_log (batch_no, company_code,
+                                                material_code, product_group, product_group_txt,
+                                                project_team, project_team_txt, used_amount,
+                                                status, business_id, create_by, update_by,
+                                                create_time, update_time)
+        values (#{item.batchNo}, #{item.companyCode},
+                #{item.materialCode}, #{item.productGroup}, #{item.productGroupTxt},
+                #{item.projectTeam}, #{item.projectTeamTxt}, #{item.usedAmount},
+                #{item.status}, #{item.businessId}, #{item.createBy}, #{item.updateBy},
+                sysdate(), sysdate())
+        on duplicate key update used_amount = values(used_amount),
+                                update_time = sysdate(),
+                                update_by   = values(update_by)
+    </insert>
+    <select id="sumGrossProfit" parameterType="cn.wilmar.acrc.domain.AcrcFormGrossProfitLog"
+            resultType="java.math.BigDecimal">
+        select sum(used_amount)
+        from acrc_form_gross_profit_log
+        where company_code = #{companyCode}
+          and material_code = #{materialCode}
+          and product_group = #{productGroup}
+          and project_team = #{projectTeam}
+          and status = 0
+    </select>
+</mapper>

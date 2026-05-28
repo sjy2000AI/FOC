@@ -10,7 +10,7 @@ export function listSuggestCourseware(query) {
 
 export function getSuggestCourseware(id) {
   return request({
-    url: '/work/suggestCourseware/' + id,
+    url: `/work/suggestCourseware/${id}`,
     method: 'get'
   })
 }
@@ -33,7 +33,7 @@ export function updateSuggestCourseware(data) {
 
 export function delSuggestCourseware(ids) {
   return request({
-    url: '/work/suggestCourseware/' + ids,
+    url: `/work/suggestCourseware/${ids}`,
     method: 'delete'
   })
 }

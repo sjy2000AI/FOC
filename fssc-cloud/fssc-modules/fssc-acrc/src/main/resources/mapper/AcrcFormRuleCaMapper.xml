@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormRuleCaMapper">
+
+    <resultMap id="RuleCaResultMap" type="cn.wilmar.acrc.api.domain.AcrcFormRuleCa">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <id property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <id property="kkber" column="kkber" jdbcType="VARCHAR"/>
+        <result property="kkberTxt" column="kkber_txt" jdbcType="VARCHAR"/>
+        <result property="kunnrAttr" column="kunnr_attr" jdbcType="VARCHAR"/>
+        <result property="kunnrAttrTxt" column="kunnr_attr_txt" jdbcType="VARCHAR"/>
+        <result property="avCredit" column="av_credit" jdbcType="VARCHAR"/>
+        <result property="inforSources" column="infor_sources" jdbcType="VARCHAR"/>
+        <result property="triggerProcess" column="trigger_process" jdbcType="VARCHAR"/>
+        <result property="cam" column="cam" jdbcType="VARCHAR"/>
+        <result property="camAttachmentId" column="cam_attachment_id" jdbcType="VARCHAR"/>
+        <result property="camAttachmentNum" column="cam_attachment_num" jdbcType="SMALLINT"/>
+        <result property="stacWaitTime" column="stac_wait_time" jdbcType="DECIMAL"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Rule_Ca_Column_List">
+        id,business_id,kkber,
+        kkber_txt,kunnr_attr,kunnr_attr_txt,
+        infor_sources,trigger_process,cam,
+        cam_attachment_id,cam_attachment_num,stac_wait_time,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+    <update id="updateRuleAvCreditById" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            update acrc_form_rule_ca
+            set av_credit = #{item.avCredit},
+                cam = #{item.cam},
+                infor_sources = #{item.inforSources}
+            where id = #{item.id}
+        </foreach>
+    </update>
+
+    <select id="getRuleAvCreditDtoList" resultType="cn.wilmar.acrc.domain.dto.RuleAvCreditDto">
+        select
+        t1.business_id, t1.bukrs, t1.sales_org, t1.customer, t1.bu, t1.rule_status, t2.id, t2.kkber, t2.av_credit, t2.cam, t2.infor_sources
+        from acrc_form_rule_basis t1
+        join acrc_form_rule_ca t2 on t1.business_id=t2.business_id
+        where
+        <foreach collection="list" item="item" index="index" open="(" separator="or" close=")">
+            (
+                t1.sales_org = #{item.vkorg}
+                and t1.customer = #{item.kunnr}
+                and t1.bu = #{item.yline}
+                and t2.kkber = #{item.kkber}
+            )
+        </foreach>
+
+        and t1.rule_status in('A', 'C')
+    </select>
+</mapper>

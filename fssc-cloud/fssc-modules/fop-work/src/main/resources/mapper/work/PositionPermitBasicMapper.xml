@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PositionPermitBasicMapper">
+
+    <resultMap type="cn.wilmar.work.domain.PositionPermitBasic" id="PositionPermitBasicResult">
+        <result property="id" column="id"/>
+        <result property="userCode" column="user_code"/>
+        <result property="postCode" column="post_code"/>
+        <result property="billType" column="bill_type"/>
+        <result property="firstGetDate" column="first_get_date"/>
+        <result property="lastUpdateDate" column="last_update_date"/>
+        <result property="maturityCalcStartDate" column="maturity_calc_start_date"/>
+        <result property="invalidDate" column="invalid_date"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+    </resultMap>
+
+    <select id="selectByUserCode" resultMap="PositionPermitBasicResult">
+        select
+            id, user_code, post_code, bill_type,
+            first_get_date, last_update_date, maturity_calc_start_date, invalid_date,
+            create_by, create_time, update_by, update_time, is_deleted
+        from work_position_permit_basic
+        where is_deleted = '0'
+          and user_code = #{userCode}
+        order by create_time desc
+    </select>
+
+</mapper>
+

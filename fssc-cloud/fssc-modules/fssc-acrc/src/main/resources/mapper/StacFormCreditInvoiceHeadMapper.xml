@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormCreditInvoiceHeadMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacFormCreditInvoiceHead">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="deductionTotalAmount" column="deduction_total_amount" jdbcType="DECIMAL"/>
+        <result property="reversalTotalAmount" column="reversal_total_amount" jdbcType="DECIMAL"/>
+        <result property="loanTotalAmount" column="loan_total_amount" jdbcType="DECIMAL"/>
+        <result property="contractTotalAmount" column="contract_total_amount" jdbcType="DECIMAL"/>
+        <result property="jdxjzBelnr" column="jdxjz_belnr" jdbcType="VARCHAR"/>
+        <result property="sellerApplyCreditInvoice" column="seller_apply_credit_invoice" jdbcType="INTEGER"/>
+        <result property="selectMaterialSuccessFlag" column="select_material_success_flag" jdbcType="INTEGER"/>
+        <result property="loanIntegrityFlag" column="loan_integrity_flag" jdbcType="INTEGER"/>
+        <result property="completeLoanFlag" column="complete_loan_flag" jdbcType="INTEGER"/>
+        <result property="applyCreditInvoiceResultFlag" column="apply_credit_invoice_result_flag" jdbcType="INTEGER"/>
+        <result property="confirmInvoiceResultFlag" column="confirm_invoice_result_flag" jdbcType="INTEGER"/>
+        <result property="invoiceResultFlag" column="invoice_result_flag" jdbcType="INTEGER"/>
+        <result property="voucherSuccessFlag" column="voucher_success_flag" jdbcType="INTEGER"/>
+        <result property="clearSuccessFlag" column="clear_success_flag" jdbcType="INTEGER"/>
+        <result property="sellerTaxNo" column="seller_tax_no" jdbcType="VARCHAR"/>
+        <result property="buyerTaxNo" column="buyer_tax_no" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,deduction_total_amount,
+        reversal_total_amount,loan_total_amount,contract_total_amount,
+        jdxjz_belnr,seller_apply_credit_invoice,select_material_success_flag,
+        loan_integrity_flag,complete_loan_flag,
+        apply_credit_invoice_result_flag,confirm_invoice_result_flag,invoice_result_flag,
+        voucher_success_flag,clear_success_flag,
+        seller_tax_no,buyer_tax_no,
+        create_by,create_time,
+        update_by,update_time
+    </sql>
+    <update id="countBusinessAmount">
+        update stac_form_credit_invoice_head
+        set deduction_total_amount = (select sum(deduction_amount_incl_tax)
+                                      from stac_form_credit_invoice_deduction
+                                      where business_id = #{businessId}),
+            reversal_total_amount  = (select sum(curr_amount)
+                                      from stac_form_credit_invoice_reversal
+                                      where business_id = #{businessId}),
+            loan_total_amount      = (select sum(price_bef_disc)
+                                      from stac_form_credit_invoice_loan
+                                      where business_id = #{businessId}),
+            contract_total_amount  = (select sum(cx_amount)
+                                      from stac_form_credit_invoice_contract_fee
+                                      where business_id = #{businessId})
+        where business_id = #{businessId}
+    </update>
+</mapper>

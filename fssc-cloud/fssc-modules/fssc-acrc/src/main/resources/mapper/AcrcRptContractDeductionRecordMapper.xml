@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcRptContractDeductionRecordMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcRptContractDeductionRecord">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="contractTermsId" column="contract_terms_id" jdbcType="VARCHAR"/>
+            <result property="contractTermsSubId" column="contract_terms_sub_id" jdbcType="VARCHAR"/>
+            <result property="orderId" column="order_id" jdbcType="VARCHAR"/>
+            <result property="achievementRate" column="achievement_rate" jdbcType="DECIMAL"/>
+            <result property="accruedAmount" column="accrued_amount" jdbcType="DECIMAL"/>
+            <result property="deductionAmount" column="deduction_amount" jdbcType="DECIMAL"/>
+            <result property="startDate" column="start_date" jdbcType="TIMESTAMP"/>
+            <result property="endDate" column="end_date" jdbcType="TIMESTAMP"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="kdgrp" column="kdgrp" jdbcType="VARCHAR"/>
+            <result property="ktext" column="ktext" jdbcType="VARCHAR"/>
+            <result property="contractTermsType" column="contract_terms_type" jdbcType="VARCHAR"/>
+            <result property="contractTermsTxt" column="contract_terms_txt" jdbcType="VARCHAR"/>
+            <result property="costType" column="cost_type" jdbcType="VARCHAR"/>
+            <result property="costTypeTxt" column="cost_type_txt" jdbcType="VARCHAR"/>
+            <result property="deductType" column="deduct_type" jdbcType="VARCHAR"/>
+            <result property="deductTypeTxt" column="deduct_type_txt" jdbcType="VARCHAR"/>
+            <result property="rebateNeedConfirm" column="rebate_need_confirm" jdbcType="VARCHAR"/>
+            <result property="amountUnits" column="amount_units" jdbcType="DECIMAL"/>
+            <result property="rebateTier1" column="rebate_tier1" jdbcType="DECIMAL"/>
+            <result property="rebateRate1" column="rebate_rate1" jdbcType="DECIMAL"/>
+            <result property="rebateTier2" column="rebate_tier2" jdbcType="DECIMAL"/>
+            <result property="rebateRate2" column="rebate_rate2" jdbcType="DECIMAL"/>
+            <result property="rebateTier3" column="rebate_tier3" jdbcType="DECIMAL"/>
+            <result property="rebateRate3" column="rebate_rate3" jdbcType="DECIMAL"/>
+            <result property="rebateTier4" column="rebate_tier4" jdbcType="DECIMAL"/>
+            <result property="rebateRate4" column="rebate_rate4" jdbcType="DECIMAL"/>
+            <result property="rebateTier5" column="rebate_tier5" jdbcType="DECIMAL"/>
+            <result property="rebateRate5" column="rebate_rate5" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,contract_terms_id,contract_terms_sub_id,order_id,achievement_rate,
+        accrued_amount,deduction_amount,start_date,end_date,
+        vkorg,kdgrp,ktext,contract_terms_type,contract_terms_txt,
+        cost_type,cost_type_txt,deduct_type,deduct_type_txt,
+        rebate_need_confirm,amount_units,rebate_tier1,rebate_rate1,
+        rebate_tier2,rebate_rate2,rebate_tier3,rebate_rate3,
+        rebate_tier4,rebate_rate4,rebate_tier5,rebate_rate5,
+        create_by,create_time,update_by,update_time
+    </sql>
+    <insert id="batchSaveOrUpdate" parameterType="java.util.List">
+        INSERT INTO acrc_rpt_contract_deduction_record (
+        contract_terms_id,
+        contract_terms_sub_id,
+        order_id,
+        achievement_rate,
+        accrued_amount,
+        deduction_amount,
+        start_date,
+        end_date,
+        vkorg,
+        kdgrp,
+        ktext,
+        contract_terms_type,
+        contract_terms_txt,
+        cost_type,
+        cost_type_txt,
+        deduct_type,
+        deduct_type_txt,
+        rebate_need_confirm,
+        amount_units,
+        rebate_tier1,
+        rebate_rate1,
+        rebate_tier2,
+        rebate_rate2,
+        rebate_tier3,
+        rebate_rate3,
+        rebate_tier4,
+        rebate_rate4,
+        rebate_tier5,
+        rebate_rate5,
+        create_by,
+        create_time,
+        update_by,
+        update_time
+        ) VALUES
+        <foreach collection="input" item="item" separator=",">
+            (
+            #{item.contractTermsId},
+            #{item.contractTermsSubId},
+            #{item.orderId},
+            #{item.achievementRate},
+            #{item.accruedAmount},
+            #{item.deductionAmount},
+            #{item.startDate},
+            #{item.endDate},
+            #{item.vkorg},
+            #{item.kdgrp},
+            #{item.ktext},
+            #{item.contractTermsType},
+            #{item.contractTermsTxt},
+            #{item.costType},
+            #{item.costTypeTxt},
+            #{item.deductType},
+            #{item.deductTypeTxt},
+            #{item.rebateNeedConfirm},
+            #{item.amountUnits},
+            #{item.rebateTier1},
+            #{item.rebateRate1},
+            #{item.rebateTier2},
+            #{item.rebateRate2},
+            #{item.rebateTier3},
+            #{item.rebateRate3},
+            #{item.rebateTier4},
+            #{item.rebateRate4},
+            #{item.rebateTier5},
+            #{item.rebateRate5},
+            #{item.createBy},
+            NOW(),
+            #{item.updateBy},
+            NOW()
+            )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        achievement_rate = VALUES(achievement_rate),
+        accrued_amount = VALUES(accrued_amount),
+        deduction_amount = VALUES(deduction_amount),
+        start_date = VALUES(start_date),
+        end_date = VALUES(end_date),
+        vkorg = VALUES(vkorg),
+        kdgrp = VALUES(kdgrp),
+        ktext = VALUES(ktext),
+        contract_terms_type = VALUES(contract_terms_type),
+        contract_terms_txt = VALUES(contract_terms_txt),
+        cost_type = VALUES(cost_type),
+        cost_type_txt = VALUES(cost_type_txt),
+        deduct_type = VALUES(deduct_type),
+        deduct_type_txt = VALUES(deduct_type_txt),
+        rebate_need_confirm = VALUES(rebate_need_confirm),
+        amount_units = VALUES(amount_units),
+        rebate_tier1 = VALUES(rebate_tier1),
+        rebate_rate1 = VALUES(rebate_rate1),
+        rebate_tier2 = VALUES(rebate_tier2),
+        rebate_rate2 = VALUES(rebate_rate2),
+        rebate_tier3 = VALUES(rebate_tier3),
+        rebate_rate3 = VALUES(rebate_rate3),
+        rebate_tier4 = VALUES(rebate_tier4),
+        rebate_rate4 = VALUES(rebate_rate4),
+        rebate_tier5 = VALUES(rebate_tier5),
+        rebate_rate5 = VALUES(rebate_rate5),
+        update_by = VALUES(update_by),
+        update_time = NOW()
+    </insert>
+    <select id="searchContractDeductionRecordPage" resultType="cn.wilmar.acrc.domain.dto.ContractDeductionDto">
+        SELECT
+            vkorg AS sales_org,
+            CONCAT(kdgrp, '-', ktext) AS sys,
+            contract_terms_id,
+            contract_terms_sub_id,
+            order_id,
+            contract_terms_type,
+            contract_terms_txt,
+            cost_type_txt as contract_cost_type,
+            deduct_type AS deduction_method,
+            deduct_type_txt AS deduction_method_txt,
+            achievement_rate,
+            accrued_amount,
+            deduction_amount,
+            (accrued_amount - deduction_amount) AS remaining_deduction_amount,
+            start_date,
+            end_date,
+            rebate_need_confirm
+        FROM acrc_rpt_contract_deduction_record
+        WHERE 1 = 1
+        <!-- 销售组织 vkorg IN 条件 -->
+        <if test="filter.salesOrgList != null and !filter.salesOrgList.isEmpty()">
+            AND vkorg IN
+            <foreach collection="filter.salesOrgList" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <!-- 系统编码 kdgrp IN 条件 -->
+        <if test="filter.sysList != null and !filter.sysList.isEmpty()">
+            AND kdgrp IN
+            <foreach collection="filter.sysList" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <!-- 合同条款编号 模糊匹配 -->
+        <if test="filter.contractTermsId != null and filter.contractTermsId != ''">
+            AND contract_terms_id LIKE CONCAT('%', #{filter.contractTermsId}, '%')
+        </if>
+        <!-- 内部审批编号 模糊匹配 -->
+        <if test="filter.orderId != null and filter.orderId != ''">
+            AND order_id LIKE CONCAT('%', #{filter.orderId}, '%')
+        </if>
+        <!-- 日期区间：合同有效期 start_date ~ end_date -->
+        <if test="filter.startDate != null">
+            AND end_date >= #{filter.startDate}
+        </if>
+        <if test="filter.endDate != null">
+            AND start_date &gt;= #{filter.endDate}
+        </if>
+        order by vkorg, contract_terms_id, contract_terms_sub_id, order_id
+    </select>
+</mapper>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherDataInfoMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherDataInfo" id="VoucherDataInfoResult">
+        <result property="id" column="id"/>
+        <result property="voucherCode" column="voucher_code"/>
+        <result property="voucherName" column="voucher_name"/>
+        <result property="voucherType" column="voucher_type"/>
+        <result property="voucherStatus" column="voucher_status"/>
+        <result property="errMsg" column="err_msg"/>
+        <result property="accountingVoucherNo" column="accounting_voucher_no"/>
+        <result property="creator" column="creator"/>
+        <result property="accountingDate" column="accounting_date"/>
+        <result property="accountingSys" column="accounting_sys"/>
+        <result property="voucherContent" column="voucher_content"/>
+        <result property="businessId" column="business_id"/>
+        <result property="businessName" column="business_name"/>
+        <result property="businessApplicationDate" column="business_application_date"/>
+        <result property="templateId" column="template_id"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="uuid" column="uuid"/>
+        <result property="companyCode" column="company_code"/>
+        <result property="voucherYear" column="voucher_year"/>
+    </resultMap>
+
+    <sql id="selectVoucherDataInfoVo">
+        select id,
+               voucher_code,
+               voucher_name,
+               voucher_type,
+               voucher_status,
+               err_msg,
+               accounting_voucher_no,
+               creator,
+               accounting_date,
+               accounting_sys,
+               voucher_content,
+               business_id,
+               business_name,
+               business_application_date,
+               template_id,
+               create_by,
+               update_by,
+               create_time,
+               update_time,
+               uuid,
+               company_code,
+               voucher_year
+        from voucher_data_info
+    </sql>
+
+    <select id="selectVoucherDataInfoList" parameterType="cn.wilmar.voucher.domain.VoucherDataInfo"
+            resultMap="VoucherDataInfoResult">
+        <include refid="selectVoucherDataInfoVo"/>
+        <where>
+            <if test="voucherType != null  and voucherType != ''">and voucher_type = #{voucherType}</if>
+            <if test="voucherStatus != null  and voucherStatus != ''">and voucher_status = #{voucherStatus}</if>
+            <if test="accountingVoucherNo != null  and accountingVoucherNo != ''">and accounting_voucher_no =
+                #{accountingVoucherNo}
+            </if>
+            <if test="creator != null  and creator != ''">and creator = #{creator}</if>
+            <if test="accountingDate != null">and accounting_date = #{accountingDate}</if>
+            <if test="accountingSys != null  and accountingSys != ''">and accounting_sys = #{accountingSys}</if>
+            <if test="businessId != null  and businessId != ''">and business_id = #{businessId}</if>
+            <if test="businessName != null  and businessName != ''">and business_name like concat('%', #{businessName},
+                '%')
+            </if>
+            <if test="businessApplicationDate != null">and business_application_date = #{businessApplicationDate}</if>
+            <if test="templateId != null">and template_id = #{templateId}</if>
+            <if test="businessApplicationDateStart != null">and business_application_date >=
+                #{businessApplicationDateStart}
+            </if>
+            <if test="businessApplicationDateEnd != null">and business_application_date &lt;=
+                #{businessApplicationDateEnd}
+            </if>
+            <if test="accountingDateStart != null">and accounting_date >= #{accountingDateStart}</if>
+            <if test="accountingDateEnd != null">and accounting_date &lt;= #{accountingDateEnd}</if>
+            <if test="ids != null">and id in
+                <foreach item="id" collection="ids" separator="," open="(" close=")" index="">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="uuid != null  and uuid != ''">and uuid = #{uuid}</if>
+            <if test="companyCode != null  and companyCode != ''">and company_code = #{companyCode}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="countList" parameterType="cn.wilmar.voucher.domain.VoucherDataInfo" resultType="long">
+        select count(*)
+        from voucher_data_info
+        <where>
+            <if test="voucherType != null  and voucherType != ''">and voucher_type = #{voucherType}</if>
+            <if test="voucherStatus != null  and voucherStatus != ''">and voucher_status = #{voucherStatus}</if>
+            <if test="accountingVoucherNo != null  and accountingVoucherNo != ''">and accounting_voucher_no =
+                #{accountingVoucherNo}
+            </if>
+            <if test="creator != null  and creator != ''">and creator = #{creator}</if>
+            <if test="accountingDate != null">and accounting_date = #{accountingDate}</if>
+            <if test="accountingSys != null  and accountingSys != ''">and accounting_sys = #{accountingSys}</if>
+            <if test="businessId != null  and businessId != ''">and business_id = #{businessId}</if>
+            <if test="businessName != null  and businessName != ''">and business_name like concat('%', #{businessName},
+                '%')
+            </if>
+            <if test="businessApplicationDate != null">and business_application_date = #{businessApplicationDate}</if>
+            <if test="templateId != null">and template_id = #{templateId}</if>
+            <if test="businessApplicationDateStart != null">and business_application_date >=
+                #{businessApplicationDateStart}
+            </if>
+            <if test="businessApplicationDateEnd != null">and business_application_date &lt;=
+                #{businessApplicationDateEnd}
+            </if>
+            <if test="accountingDateStart != null">and accounting_date >= #{accountingDateStart}</if>
+            <if test="accountingDateEnd != null">and accounting_date &lt;= #{accountingDateEnd}</if>
+            <if test="ids != null">and id in
+                <foreach item="id" collection="ids" separator="," open="(" close=")" index="">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="uuid != null  and uuid != ''">and uuid = #{uuid}</if>
+            <if test="companyCode != null  and companyCode != ''">and company_code = #{companyCode}</if>
+        </where>
+    </select>
+
+    <select id="countByStatus" resultType="cn.wilmar.voucher.dto.CodeName">
+        select voucher_status as code, count(1) as name
+        from voucher_data_info
+        group by voucher_status
+    </select>
+</mapper>

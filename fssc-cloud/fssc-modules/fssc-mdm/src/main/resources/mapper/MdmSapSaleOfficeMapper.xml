@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapSaleOfficeMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.mdm.api.domain.MdmSapSaleOffice">
+        <id property="id" column="id"/>
+        <result property="saleOffice" column="sale_office"/>
+        <result property="saleOfficeTxt" column="sale_office_txt"/>
+        <result property="deleteFlag" column="delete_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        select id,
+               sale_office,
+               sale_office_txt,
+               delete_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_sap_sale_office
+    </sql>
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        insert into mdm_sap_sale_office (sale_office, sale_office_txt, delete_flag, create_by, create_time, update_by,
+        update_time)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.saleOffice}, #{item.saleOfficeTxt}, #{item.deleteFlag}, #{item.createBy}, sysdate(),
+            #{item.updateBy}, sysdate())
+        </foreach>
+        on duplicate key update
+        sale_office_txt = values(sale_office_txt),
+        delete_flag = values(delete_flag),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

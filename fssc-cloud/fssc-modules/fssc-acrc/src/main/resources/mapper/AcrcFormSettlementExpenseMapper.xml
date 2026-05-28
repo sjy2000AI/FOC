@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormSettlementExpenseMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormSettlementExpense">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="pBusinessLineId" column="p_business_line_id" jdbcType="VARCHAR"/>
+            <result property="sSoldToCode" column="s_sold_to_code" jdbcType="VARCHAR"/>
+            <result property="sSoldToName" column="s_sold_to_name" jdbcType="VARCHAR"/>
+            <result property="sShipToCode" column="s_ship_to_code" jdbcType="VARCHAR"/>
+            <result property="sShipToName" column="s_ship_to_name" jdbcType="VARCHAR"/>
+            <result property="sCompanyCode" column="s_company_code" jdbcType="VARCHAR"/>
+            <result property="sCompanyName" column="s_company_name" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationCode" column="s_sales_organization_code" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationName" column="s_sales_organization_name" jdbcType="VARCHAR"/>
+            <result property="sItemDesc" column="s_item_desc" jdbcType="VARCHAR"/>
+            <result property="sItemCode" column="s_item_code" jdbcType="VARCHAR"/>
+            <result property="sBarcode" column="s_barcode" jdbcType="VARCHAR"/>
+            <result property="sPackageSize" column="s_package_size" jdbcType="VARCHAR"/>
+            <result property="sPackageQty" column="s_package_qty" jdbcType="DECIMAL"/>
+            <result property="sPackageUnitPriceWithoutTax" column="s_package_unit_price_without_tax" jdbcType="DECIMAL"/>
+            <result property="sPackageUnitPriceWithTax" column="s_package_unit_price_with_tax" jdbcType="DECIMAL"/>
+            <result property="sUnit" column="s_unit" jdbcType="VARCHAR"/>
+            <result property="sQty" column="s_qty" jdbcType="DECIMAL"/>
+            <result property="sUnitPriceWithoutTax" column="s_unit_price_without_tax" jdbcType="DECIMAL"/>
+            <result property="sUnitPriceWithTax" column="s_unit_price_with_tax" jdbcType="DECIMAL"/>
+            <result property="sAmountWithTax" column="s_amount_with_tax" jdbcType="DECIMAL"/>
+            <result property="sAmountWithoutTax" column="s_amount_without_tax" jdbcType="DECIMAL"/>
+            <result property="sTaxRate" column="s_tax_rate" jdbcType="DECIMAL"/>
+            <result property="collectionAccount" column="collection_account" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerId" column="purchase_retailer_id" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerName" column="purchase_retailer_name" jdbcType="VARCHAR"/>
+            <result property="pDataLineMd5" column="p_data_line_md5" jdbcType="VARCHAR"/>
+            <result property="versionNo" column="version_no" jdbcType="VARCHAR"/>
+            <result property="transState" column="trans_state" jdbcType="VARCHAR"/>
+            <result property="pDeleteFlag" column="p_delete_flag" jdbcType="TINYINT"/>
+            <result property="settlementNo" column="settlement_no" jdbcType="VARCHAR"/>
+            <result property="settlementSubNo" column="settlement_sub_no" jdbcType="VARCHAR"/>
+            <result property="paymentNo" column="payment_no" jdbcType="VARCHAR"/>
+            <result property="expenseDocumentNo" column="expense_document_no" jdbcType="VARCHAR"/>
+            <result property="manualDocumentNo" column="manual_document_no" jdbcType="VARCHAR"/>
+            <result property="previousSettlementNo" column="previous_settlement_no" jdbcType="VARCHAR"/>
+            <result property="lineNo" column="line_no" jdbcType="VARCHAR"/>
+            <result property="documentType" column="document_type" jdbcType="VARCHAR"/>
+            <result property="documentTypeName" column="document_type_name" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeNo" column="purchase_business_type_no" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeName" column="purchase_business_type_name" jdbcType="VARCHAR"/>
+            <result property="regionCode" column="region_code" jdbcType="VARCHAR"/>
+            <result property="regionName" column="region_name" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreCode" column="purchase_store_code" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreGln" column="purchase_store_gln" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreName" column="purchase_store_name" jdbcType="VARCHAR"/>
+            <result property="sellerCode" column="seller_code" jdbcType="VARCHAR"/>
+            <result property="sellerName" column="seller_name" jdbcType="VARCHAR"/>
+            <result property="taxRate" column="tax_rate" jdbcType="DECIMAL"/>
+            <result property="expenseType" column="expense_type" jdbcType="VARCHAR"/>
+            <result property="expenseName" column="expense_name" jdbcType="VARCHAR"/>
+            <result property="expSumAmtWithTax" column="exp_sum_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="expSumAmtWithoutTax" column="exp_sum_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="expSumTaxAmt" column="exp_sum_tax_amt" jdbcType="DECIMAL"/>
+            <result property="settlementSumAmtWithTax" column="settlement_sum_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="settlementSumAmtWithoutTax" column="settlement_sum_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="settlementSumTaxAmt" column="settlement_sum_tax_amt" jdbcType="DECIMAL"/>
+            <result property="paySumAmtWithTax" column="pay_sum_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="paySumAmtWithoutTax" column="pay_sum_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="paySumTaxAmt" column="pay_sum_tax_amt" jdbcType="DECIMAL"/>
+            <result property="expenseAmtWithTax" column="expense_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="expenseAmtWithoutTax" column="expense_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="expenseTaxAmt" column="expense_tax_amt" jdbcType="DECIMAL"/>
+            <result property="salesAmtWithTax" column="sales_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="salesAmtWithoutTax" column="sales_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="expenseDesc" column="expense_desc" jdbcType="VARCHAR"/>
+            <result property="poDate" column="po_date" jdbcType="TIMESTAMP"/>
+            <result property="businessOccurrenceDate" column="business_occurrence_date" jdbcType="TIMESTAMP"/>
+            <result property="settlementDate" column="settlement_date" jdbcType="TIMESTAMP"/>
+            <result property="paymentMethod" column="payment_method" jdbcType="VARCHAR"/>
+            <result property="contractNo" column="contract_no" jdbcType="VARCHAR"/>
+            <result property="protocolNo" column="protocol_no" jdbcType="VARCHAR"/>
+            <result property="categoryCode" column="category_code" jdbcType="VARCHAR"/>
+            <result property="categoryDesc" column="category_desc" jdbcType="VARCHAR"/>
+            <result property="itemCode" column="item_code" jdbcType="VARCHAR"/>
+            <result property="barcode" column="barcode" jdbcType="VARCHAR"/>
+            <result property="itemDesc" column="item_desc" jdbcType="VARCHAR"/>
+            <result property="standards" column="standards" jdbcType="VARCHAR"/>
+            <result property="goodsTaxNo" column="goods_tax_no" jdbcType="VARCHAR"/>
+            <result property="unit" column="unit" jdbcType="VARCHAR"/>
+            <result property="qty" column="qty" jdbcType="DECIMAL"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="attribute1" column="attribute1" jdbcType="VARCHAR"/>
+            <result property="attribute2" column="attribute2" jdbcType="VARCHAR"/>
+            <result property="attribute3" column="attribute3" jdbcType="VARCHAR"/>
+            <result property="purchasePriceWithTax" column="purchase_price_with_tax" jdbcType="DECIMAL"/>
+            <result property="purchasePriceWithoutTax" column="purchase_price_without_tax" jdbcType="DECIMAL"/>
+            <result property="adjustmentPriceWithTax" column="adjustment_Price_With_Tax" jdbcType="DECIMAL"/>
+            <result property="adjustmentPriceWithoutTax" column="adjustment_Price_Without_Tax" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,p_business_line_id,
+        s_sold_to_code,s_sold_to_name,s_ship_to_code,
+        s_ship_to_name,s_company_code,s_company_name,
+        s_sales_organization_code,s_sales_organization_name,s_item_desc,
+        s_item_code,s_barcode,s_package_size,
+        s_package_qty,s_package_unit_price_without_tax,s_package_unit_price_with_tax,
+        s_unit,s_qty,s_unit_price_without_tax,
+        s_unit_price_with_tax,s_amount_with_tax,s_amount_without_tax,
+        s_tax_rate,collection_account,purchase_retailer_id,
+        purchase_retailer_name,p_data_line_md5,version_no,
+        trans_state,p_delete_flag,settlement_no,
+        settlement_sub_no,payment_no,expense_document_no,
+        manual_document_no,previous_settlement_no,line_no,
+        document_type,document_type_name,purchase_business_type_no,
+        purchase_business_type_name,region_code,region_name,
+        purchase_store_code,purchase_store_gln,purchase_store_name,
+        seller_code,seller_name,tax_rate,
+        expense_type,expense_name,exp_sum_amt_with_tax,
+        exp_sum_amt_without_tax,exp_sum_tax_amt,settlement_sum_amt_with_tax,
+        settlement_sum_amt_without_tax,settlement_sum_tax_amt,pay_sum_amt_with_tax,
+        pay_sum_amt_without_tax,pay_sum_tax_amt,expense_amt_with_tax,
+        expense_amt_without_tax,expense_tax_amt,sales_amt_with_tax,
+        sales_amt_without_tax,expense_desc,po_date,
+        business_occurrence_date,settlement_date,payment_method,
+        contract_no,protocol_no,category_code,
+        category_desc,item_code,barcode,
+        item_desc,standards,goods_tax_no,
+        unit,qty,remark,
+        attribute1,attribute2,attribute3,
+        purchase_price_with_tax,purchase_price_without_tax,adjustment_Price_With_Tax,
+        adjustment_Price_Without_Tax,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_settlement_expense(
+        p_business_id,p_business_line_id,
+        s_sold_to_code,s_sold_to_name,s_ship_to_code,
+        s_ship_to_name,s_company_code,s_company_name,
+        s_sales_organization_code,s_sales_organization_name,s_item_desc,
+        s_item_code,s_barcode,s_package_size,
+        s_package_qty,s_package_unit_price_without_tax,s_package_unit_price_with_tax,
+        s_unit,s_qty,s_unit_price_without_tax,
+        s_unit_price_with_tax,s_amount_with_tax,s_amount_without_tax,
+        s_tax_rate,collection_account,purchase_retailer_id,
+        purchase_retailer_name,p_data_line_md5,version_no,
+        trans_state,p_delete_flag,settlement_no,
+        settlement_sub_no,payment_no,expense_document_no,
+        manual_document_no,previous_settlement_no,line_no,
+        document_type,document_type_name,purchase_business_type_no,
+        purchase_business_type_name,region_code,region_name,
+        purchase_store_code,purchase_store_gln,purchase_store_name,
+        seller_code,seller_name,tax_rate,
+        expense_type,expense_name,exp_sum_amt_with_tax,
+        exp_sum_amt_without_tax,exp_sum_tax_amt,settlement_sum_amt_with_tax,
+        settlement_sum_amt_without_tax,settlement_sum_tax_amt,pay_sum_amt_with_tax,
+        pay_sum_amt_without_tax,pay_sum_tax_amt,expense_amt_with_tax,
+        expense_amt_without_tax,expense_tax_amt,sales_amt_with_tax,
+        sales_amt_without_tax,expense_desc,po_date,
+        business_occurrence_date,settlement_date,payment_method,
+        contract_no,protocol_no,category_code,
+        category_desc,item_code,barcode,
+        item_desc,standards,goods_tax_no,
+        unit,qty,remark,
+        attribute1,attribute2,attribute3,
+        purchase_price_with_tax,purchase_price_without_tax,adjustment_Price_With_Tax,
+        adjustment_Price_Without_Tax,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.pBusinessLineId},
+            #{item.sSoldToCode},
+            #{item.sSoldToName},
+            #{item.sShipToCode},
+            #{item.sShipToName},
+            #{item.sCompanyCode},
+            #{item.sCompanyName},
+            #{item.sSalesOrganizationCode},
+            #{item.sSalesOrganizationName},
+            #{item.sItemDesc},
+            #{item.sItemCode},
+            #{item.sBarcode},
+            #{item.sPackageSize},
+            #{item.sPackageQty},
+            #{item.sPackageUnitPriceWithoutTax},
+            #{item.sPackageUnitPriceWithTax},
+            #{item.sUnit},
+            #{item.sQty},
+            #{item.sUnitPriceWithoutTax},
+            #{item.sUnitPriceWithTax},
+            #{item.sAmountWithTax},
+            #{item.sAmountWithoutTax},
+            #{item.sTaxRate},
+            #{item.collectionAccount},
+            #{item.purchaseRetailerId},
+            #{item.purchaseRetailerName},
+            #{item.pDataLineMd5},
+            #{item.versionNo},
+            #{item.transState},
+            #{item.pDeleteFlag},
+            #{item.settlementNo},
+            #{item.settlementSubNo},
+            #{item.paymentNo},
+            #{item.expenseDocumentNo},
+            #{item.manualDocumentNo},
+            #{item.previousSettlementNo},
+            #{item.lineNo},
+            #{item.documentType},
+            #{item.documentTypeName},
+            #{item.purchaseBusinessTypeNo},
+            #{item.purchaseBusinessTypeName},
+            #{item.regionCode},
+            #{item.regionName},
+            #{item.purchaseStoreCode},
+            #{item.purchaseStoreGln},
+            #{item.purchaseStoreName},
+            #{item.sellerCode},
+            #{item.sellerName},
+            #{item.taxRate},
+            #{item.expenseType},
+            #{item.expenseName},
+            #{item.expSumAmtWithTax},
+            #{item.expSumAmtWithoutTax},
+            #{item.expSumTaxAmt},
+            #{item.settlementSumAmtWithTax},
+            #{item.settlementSumAmtWithoutTax},
+            #{item.settlementSumTaxAmt},
+            #{item.paySumAmtWithTax},
+            #{item.paySumAmtWithoutTax},
+            #{item.paySumTaxAmt},
+            #{item.expenseAmtWithTax},
+            #{item.expenseAmtWithoutTax},
+            #{item.expenseTaxAmt},
+            #{item.salesAmtWithTax},
+            #{item.salesAmtWithoutTax},
+            #{item.expenseDesc},
+            #{item.poDate},
+            #{item.businessOccurrenceDate},
+            #{item.settlementDate},
+            #{item.paymentMethod},
+            #{item.contractNo},
+            #{item.protocolNo},
+            #{item.categoryCode},
+            #{item.categoryDesc},
+            #{item.itemCode},
+            #{item.barcode},
+            #{item.itemDesc},
+            #{item.standards},
+            #{item.goodsTaxNo},
+            #{item.unit},
+            #{item.qty},
+            #{item.remark},
+            #{item.attribute1},
+            #{item.attribute2},
+            #{item.attribute3},
+            #{item.purchasePriceWithTax},
+            #{item.purchasePriceWithoutTax},
+            #{item.adjustmentPriceWithTax},
+            #{item.adjustmentPriceWithoutTax},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        p_business_line_id = values(p_business_line_id),
+        s_sold_to_code = values(s_sold_to_code),
+        s_sold_to_name = values(s_sold_to_name),
+        s_ship_to_code = values(s_ship_to_code),
+        s_ship_to_name = values(s_ship_to_name),
+        s_company_code = values(s_company_code),
+        s_company_name = values(s_company_name),
+        s_sales_organization_code = values(s_sales_organization_code),
+        s_sales_organization_name = values(s_sales_organization_name),
+        s_item_desc = values(s_item_desc),
+        s_item_code = values(s_item_code),
+        s_barcode = values(s_barcode),
+        s_package_size = values(s_package_size),
+        s_package_qty = values(s_package_qty),
+        s_package_unit_price_without_tax = values(s_package_unit_price_without_tax),
+        s_package_unit_price_with_tax = values(s_package_unit_price_with_tax),
+        s_unit = values(s_unit),
+        s_qty = values(s_qty),
+        s_unit_price_without_tax = values(s_unit_price_without_tax),
+        s_unit_price_with_tax = values(s_unit_price_with_tax),
+        s_amount_with_tax = values(s_amount_with_tax),
+        s_amount_without_tax = values(s_amount_without_tax),
+        s_tax_rate = values(s_tax_rate),
+        collection_account = values(collection_account),
+        purchase_retailer_id = values(purchase_retailer_id),
+        purchase_retailer_name = values(purchase_retailer_name),
+        p_data_line_md5 = values(p_data_line_md5),
+        version_no = values(version_no),
+        trans_state = values(trans_state),
+        p_delete_flag = values(p_delete_flag),
+        settlement_no = values(settlement_no),
+        settlement_sub_no = values(settlement_sub_no),
+        payment_no = values(payment_no),
+        expense_document_no = values(expense_document_no),
+        manual_document_no = values(manual_document_no),
+        previous_settlement_no = values(previous_settlement_no),
+        line_no = values(line_no),
+        document_type = values(document_type),
+        document_type_name = values(document_type_name),
+        purchase_business_type_no = values(purchase_business_type_no),
+        purchase_business_type_name = values(purchase_business_type_name),
+        region_code = values(region_code),
+        region_name = values(region_name),
+        purchase_store_code = values(purchase_store_code),
+        purchase_store_gln = values(purchase_store_gln),
+        purchase_store_name = values(purchase_store_name),
+        seller_code = values(seller_code),
+        seller_name = values(seller_name),
+        tax_rate = values(tax_rate),
+        expense_type = values(expense_type),
+        expense_name = values(expense_name),
+        exp_sum_amt_with_tax = values(exp_sum_amt_with_tax),
+        exp_sum_amt_without_tax = values(exp_sum_amt_without_tax),
+        exp_sum_tax_amt = values(exp_sum_tax_amt),
+        settlement_sum_amt_with_tax = values(settlement_sum_amt_with_tax),
+        settlement_sum_amt_without_tax = values(settlement_sum_amt_without_tax),
+        settlement_sum_tax_amt = values(settlement_sum_tax_amt),
+        pay_sum_amt_with_tax = values(pay_sum_amt_with_tax),
+        pay_sum_amt_without_tax = values(pay_sum_amt_without_tax),
+        pay_sum_tax_amt = values(pay_sum_tax_amt),
+        expense_amt_with_tax = values(expense_amt_with_tax),
+        expense_amt_without_tax = values(expense_amt_without_tax),
+        expense_tax_amt = values(expense_tax_amt),
+        sales_amt_with_tax = values(sales_amt_with_tax),
+        sales_amt_without_tax = values(sales_amt_without_tax),
+        expense_desc = values(expense_desc),
+        po_date = values(po_date),
+        business_occurrence_date = values(business_occurrence_date),
+        settlement_date = values(settlement_date),
+        payment_method = values(payment_method),
+        contract_no = values(contract_no),
+        protocol_no = values(protocol_no),
+        category_code = values(category_code),
+        category_desc = values(category_desc),
+        item_code = values(item_code),
+        barcode = values(barcode),
+        item_desc = values(item_desc),
+        standards = values(standards),
+        goods_tax_no = values(goods_tax_no),
+        unit = values(unit),
+        qty = values(qty),
+        remark = values(remark),
+        attribute1 = values(attribute1),
+        attribute2 = values(attribute2),
+        attribute3 = values(attribute3),
+        purchase_price_with_tax = values(purchase_price_with_tax),
+        purchase_price_without_tax = values(purchase_price_without_tax),
+        adjustment_Price_With_Tax = values(adjustment_Price_With_Tax),
+        adjustment_Price_Without_Tax = values(adjustment_Price_Without_Tax),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

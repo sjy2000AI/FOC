@@ -91,15 +91,15 @@
           style="width: 150px"
         ></vxe-input>
       </vxe-form-item>
-        <vxe-form-item title="员工岗位" field="userPost" :item-render="{}">
-                <vxe-input
-                        v-model="queryParams.userPost"
-                        placeholder="按模糊查询搜索"
-                        style="width: 150px"
-                        clearable
-                        @keyup.enter="handleQuery"
-                />
-        </vxe-form-item>
+      <vxe-form-item title="员工岗位" field="userPost" :item-render="{}">
+        <vxe-input
+          v-model="queryParams.userPost"
+          placeholder="按模糊查询搜索"
+          style="width: 150px"
+          clearable
+          @keyup.enter="handleQuery"
+        />
+      </vxe-form-item>
       <vxe-form-item>
         <template #default>
           <vxe-button type="submit" status="primary">搜索</vxe-button>
@@ -115,16 +115,27 @@
             style="margin-left: 5px"
             >生成月度花名册</el-button
           >
-          <el-button type="success" @click="New" v-hasPermi="['train:check:New']"
-                     v-loading="updateFlag"
+          <el-button
+            type="success"
+            @click="New"
+            v-hasPermi="['train:check:New']"
+            v-loading="updateFlag"
             >更新数据</el-button
           >
-            <el-button @click="interfile" type="success" v-hasPermi="['train:check:interfile']" style="margin-left: 10px"
+          <el-button
+            @click="interfile"
+            type="success"
+            v-hasPermi="['train:check:interfile']"
+            style="margin-left: 10px"
             >数据归档</el-button
-            >
-            <el-button @click="unfile" type="success" v-hasPermi="['train:check:unfile']" style="margin-left: 10px"
+          >
+          <el-button
+            @click="unfile"
+            type="success"
+            v-hasPermi="['train:check:unfile']"
+            style="margin-left: 10px"
             >数据解档</el-button
-            >
+          >
         </template>
       </vxe-form-item>
     </vxe-form>
@@ -342,29 +353,29 @@
             <dict-tag :options="oa_check" :value="row.isAfternoon" />
           </template>
         </vxe-column>
-          <vxe-column
-                  v-else-if="column.prop === 'isReportState'"
-                  :field="column.prop"
-                  :title="column.label"
-                  :width="column.width"
-                  :visible="column.visible"
-                  align="center"
-          >
-              <template #filter="{ $panel, column }">
-                  <vxe-input
-                          type="text"
-                          v-for="(option, index) in column.filters"
-                          :key="index"
-                          v-model="option.data"
-                          placeholder="请输入"
-                          clearable
-                          @input="$panel.changeOption($event, !!option.data, option)"
-                  ></vxe-input>
-              </template>
-              <template #default="{ row }">
-                  <dict-tag :options="common_isnot" :value="row.isReportState" />
-              </template>
-          </vxe-column>
+        <vxe-column
+          v-else-if="column.prop === 'isReportState'"
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :visible="column.visible"
+          align="center"
+        >
+          <template #filter="{ $panel, column }">
+            <vxe-input
+              type="text"
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              placeholder="请输入"
+              clearable
+              @input="$panel.changeOption($event, !!option.data, option)"
+            ></vxe-input>
+          </template>
+          <template #default="{ row }">
+            <dict-tag :options="common_isnot" :value="row.isReportState" />
+          </template>
+        </vxe-column>
         <vxe-column
           v-else
           :field="column.prop"
@@ -763,7 +774,11 @@ const showPdf = ref(false)
 const viewPdf = ref('')
 const seleuserLi = ref(undefined)
 const { proxy } = getCurrentInstance()
-const { sys_oa_dept, oa_check,common_isnot } = proxy.useDict('sys_oa_dept', 'oa_check','common_isnot')
+const { sys_oa_dept, oa_check, common_isnot } = proxy.useDict(
+  'sys_oa_dept',
+  'oa_check',
+  'common_isnot'
+)
 const tableRef = ref()
 const toolbarRef = ref()
 const checkList = ref([])
@@ -834,46 +849,47 @@ const columnList = ref([
     prop: 'remark',
     width: '200',
     visible: true
-  },{
-        label: '是否归档',
-        prop: 'isReportState',
-        width: '150',
-        visible: true
-    }
+  },
+  {
+    label: '是否归档',
+    prop: 'isReportState',
+    width: '150',
+    visible: true
+  }
 ])
 
 // 数据归档
-const interfile  = () => {
-    const startDate =data.queryParams.beginDatetime;
-    const endDate =data.queryParams.endDatetime;
-    getinterfile(startDate,endDate).then(r => {
-        //成功
-        VXETable.modal.message({ content: r.data, status: 'success' })
-    })
-    setTimeout(() => {
-        getList()
-    }, 5000)
+const interfile = () => {
+  const startDate = data.queryParams.beginDatetime
+  const endDate = data.queryParams.endDatetime
+  getinterfile(startDate, endDate).then((r) => {
+    // 成功
+    VXETable.modal.message({ content: r.data, status: 'success' })
+  })
+  setTimeout(() => {
+    getList()
+  }, 5000)
 }
 // 数据解档案
 const unfile = () => {
-    const startDate =data.queryParams.beginDatetime;
-    const endDate =data.queryParams.endDatetime;
-    getunfile(startDate,endDate).then( r => {
-        VXETable.modal.message({ content:  r.data, status: 'success' })
-    })
-    setTimeout(() => {
-        getList()
-    }, 5000)
+  const startDate = data.queryParams.beginDatetime
+  const endDate = data.queryParams.endDatetime
+  getunfile(startDate, endDate).then((r) => {
+    VXETable.modal.message({ content: r.data, status: 'success' })
+  })
+  setTimeout(() => {
+    getList()
+  }, 5000)
 }
 
 const tests = () => {
-  const startDate = data.queryParams.beginDatetime;
-  const endDate = data.queryParams.endDatetime;
+  const startDate = data.queryParams.beginDatetime
+  const endDate = data.queryParams.endDatetime
 
   // 验证日期是否填写
   if (!startDate || !endDate) {
-    VXETable.modal.message({ content: '请填写考勤开始日期和考勤结束日期', status: 'warning' });
-    return;
+    VXETable.modal.message({ content: '请填写考勤开始日期和考勤结束日期', status: 'warning' })
+    return
   }
   getData3(data.queryParams.beginDatetime, data.queryParams.endDatetime).then((r) => {
     getFlags()
@@ -896,22 +912,22 @@ const getFlags = () => {
   })
 }
 const New = () => {
-  const startDate = data.queryParams.beginDatetime;
-  const endDate = data.queryParams.endDatetime;
+  const startDate = data.queryParams.beginDatetime
+  const endDate = data.queryParams.endDatetime
 
   // 验证日期是否填写
   if (!startDate || !endDate) {
-    VXETable.modal.message({ content: '请填写考勤开始日期和考勤结束日期', status: 'warning' });
-    return;
+    VXETable.modal.message({ content: '请填写考勤开始日期和考勤结束日期', status: 'warning' })
+    return
   }
-  updateFlag.value=true
+  updateFlag.value = true
   getProc(
     data.queryParams.beginDatetime,
     data.queryParams.endDatetime,
     data.queryParams.systemName
   ).then((r) => {
     VXETable.modal.message({ content: '更新成功', status: 'success' })
-    updateFlag.value=false
+    updateFlag.value = false
   })
 
   setTimeout(() => {
@@ -950,7 +966,7 @@ const data = reactive({
     endDatetime: null,
     isMorning: null,
     isAfternoon: null,
-      isReportState:null,
+    isReportState: null,
     deptNameList: [],
     isMorningList: [],
     isAfternoonList: []
@@ -981,10 +997,10 @@ const checkedRows = ref([])
 function checkboxChange() {
   checkedRows.value = tableRef.value.getCheckboxRecords()
   single.value = checkedRows.value.length !== 1
-    if (checkedRows.value.length == 1) {
-        single.value=tableRef.value.getCheckboxRecords().map(item => item.isReportState) ==1
-        info.value=tableRef.value.getCheckboxRecords().map(item => item.isReportState) ==1
-    }
+  if (checkedRows.value.length == 1) {
+    single.value = tableRef.value.getCheckboxRecords().map((item) => item.isReportState) == 1
+    info.value = tableRef.value.getCheckboxRecords().map((item) => item.isReportState) == 1
+  }
   multiple.value = !checkedRows.value.length
 }
 function selectAllCheckboxChange(checked) {
@@ -1240,8 +1256,7 @@ function handleDelete(row) {
       getList()
       proxy.$modal.message({ content: '删除成功', status: 'success' })
     })
-      .catch(() => {
-      });
+    .catch(() => {})
 }
 
 // 导出按钮操作

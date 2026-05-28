@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormBillFeeHeadMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacFormBillFeeHead">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="totalAmount" column="total_amount" jdbcType="DECIMAL"/>
+        <result property="zkAcctSuccessFlag" column="zk_acct_success_flag" jdbcType="TINYINT"/>
+        <result property="contractConfirmFlag" column="contract_confirm_flag" jdbcType="TINYINT"/>
+        <result property="deductionAmtFlag" column="deduction_amt_flag" jdbcType="TINYINT"/>
+        <result property="temporaryDeductionFlag" column="temporary_deduction_flag" jdbcType="TINYINT"/>
+        <result property="acctFlag" column="acct_flag" jdbcType="TINYINT"/>
+        <result property="ytZkAcctSuccessFlag" column="yt_zk_acct_success_flag" jdbcType="TINYINT"/>
+        <result property="depositFlag" column="deposit_flag" jdbcType="TINYINT"/>
+        <result property="currentWaitNodeId" column="current_wait_node_id" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,total_amount,
+        zk_acct_success_flag,contract_confirm_flag,
+        deduction_amt_flag,temporary_deduction_flag,
+        acct_flag,yt_zk_acct_success_flag,deposit_flag,current_wait_node_id,
+        create_by,create_time,update_by,update_time
+    </sql>
+</mapper>

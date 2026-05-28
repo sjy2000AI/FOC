@@ -35,7 +35,6 @@ export function addOfflinereleasesendNotice(data) {
   })
 }
 
-
 // 新增线下培训发布查询
 export function addOfflinerelease(data) {
   return request({

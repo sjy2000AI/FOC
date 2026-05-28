@@ -53,7 +53,8 @@ const headerStyle = () => ({
 const normalizeStatusClass = (raw) => {
   const s = String(raw ?? '').trim()
   if (!s) return ''
-  if (s.includes('\u903e\u671f') || s.includes('\u8d85\u671f') || s.includes('\u5f02\u5e38')) return 'danger'
+  if (s.includes('\u903e\u671f') || s.includes('\u8d85\u671f') || s.includes('\u5f02\u5e38'))
+    return 'danger'
   if (s.includes('\u6b63\u5e38') || s.includes('\u5b8c\u6210')) return 'ok'
   if (s.includes('\u9884\u8b66') || s.includes('\u63d0\u9192')) return 'warn'
   return ''
@@ -85,4 +86,3 @@ const normalizeStatusClass = (raw) => {
   }
 }
 </style>
-

@@ -20,7 +20,7 @@ export function listAllProjectDemand() {
 // 查询rpa业务需求详细
 export function getProjectDemand(id) {
   return request({
-    url: '/fop-system/projectDemand/' + id,
+    url: `/fop-system/projectDemand/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addProjectDemand(data) {
   return request({
     url: '/fop-system/projectDemand',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateProjectDemand(data) {
   return request({
     url: '/fop-system/projectDemand',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除rpa业务需求
 export function delProjectDemand(id) {
   return request({
-    url: '/fop-system/projectDemand/' + id,
+    url: `/fop-system/projectDemand/${id}`,
     method: 'delete'
   })
 }

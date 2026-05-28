@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmCustomerInfoMapper">
+    <!-- 自定义结果映射 -->
+    <resultMap type="com.ruoyi.system.api.domain.CustomerDTO" id="customerInfoResult">
+        <result property="bukrs" column="bukrs"/>
+        <result property="vkorg" column="vkorg"/>
+        <result property="customer" column="customer"/>
+        <result property="customerTxt" column="customer_txt"/>
+        <result property="grpDesc" column="grp_desc"/>
+        <result property="sysCode" column="sys_code"/>
+        <result property="kverm" column="kverm"/>
+    </resultMap>
+
+    <select id="selectCustomerInfo" resultMap="customerInfoResult">
+        SELECT
+            distinct
+            cc.bukrs,
+            cs.vkorg,
+            cc.kunnr as customer,
+            cb.name as customer_txt,
+            cb.konzs as grp_desc,
+            cs.kdgrp as sys_code,
+            cc.kverm
+        FROM
+            mdm_customer_company cc
+        LEFT JOIN
+            mdm_customer_sales cs ON cc.kunnr = cs.kunnr
+        LEFT JOIN
+            mdm_customer_basic cb ON cc.kunnr = cb.kunnr
+        where
+            cc.bukrs = #{bukrs}
+            and cs.vkorg = #{vkorg}
+            <if test="spartList != null and spartList.size() > 0">
+                and cs.spart in
+                <foreach item="item" index="index" collection="spartList" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            and cc.nodel = 0
+            and cc.sperr = 0
+            and cc.loevm = 0
+            and cs.cassd = 0
+            and cb.loevm = 0
+            and cb.sperr = 0
+            and cb.nodel = 0
+    </select>
+    <select id="selectAllSalesStatusCustomerInfo" resultType="com.ruoyi.system.api.domain.CustomerDTO">
+        SELECT
+        distinct
+        cc.bukrs,
+        cs.vkorg,
+        cc.kunnr as customer,
+        cb.name as customer_txt,
+        cb.konzs as grp_desc,
+        cs.kdgrp as sys_code,
+        cc.kverm,
+        cs.cassd,
+        cs.aufsd,
+        <!--6308 返回结果增加：公司层记账冻结：公司代码层主数据-sperr和集团层冻结：客户主数据基本信息-sperr-->
+        cc.sperr as company_sperr,
+        cb.sperr as basic_sperr,
+        cb.stceg as stceg
+        FROM
+        mdm_customer_company cc
+        join mdm_sap_vkorg_bukrs ob on cc.bukrs = ob.bukrs
+        LEFT JOIN
+        mdm_customer_sales cs ON cc.kunnr = cs.kunnr and cs.vkorg = ob.vkorg
+        LEFT JOIN
+        mdm_customer_basic cb ON cc.kunnr = cb.kunnr
+        where
+        cc.bukrs = #{bukrs}
+        and cs.vkorg = #{vkorg}
+        <if test="spartList != null and spartList.size() > 0">
+            and cs.spart in
+            <foreach item="item" index="index" collection="spartList" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+          <!--6308 取消过滤条件：公司层记账冻结：公司代码层主数据-sperr和集团层冻结：客户主数据基本信息-sperr-->
+        and cc.nodel = 0
+        and cc.loevm = 0
+        and cb.loevm = 0
+        and cb.nodel = 0
+    </select>
+
+    <select id="getCustomerFreezeStatusInfo" resultType="com.ruoyi.system.api.domain.CustomerDTO">
+        SELECT
+        distinct
+        cc.bukrs,
+        cs.vkorg,
+        cc.kunnr as customer,
+        cb.name as customer_txt,
+        cb.konzs as grp_desc,
+        cs.kdgrp as sys_code,
+        cc.kverm,
+        cs.cassd,
+        cs.aufsd,
+        <!--6308 返回结果增加：公司层记账冻结：公司代码层主数据-sperr和集团层冻结：客户主数据基本信息-sperr-->
+        cc.sperr as company_sperr,
+        cb.sperr as basic_sperr
+        FROM
+        mdm_customer_company cc
+        join mdm_sap_vkorg_bukrs ob on cc.bukrs = ob.bukrs
+        LEFT JOIN
+        mdm_customer_sales cs ON cc.kunnr = cs.kunnr and cs.vkorg = ob.vkorg
+        LEFT JOIN
+        mdm_customer_basic cb ON cc.kunnr = cb.kunnr
+        where
+        cc.bukrs = #{bukrs}
+        and cc.kunnr = #{kunnr}
+        and cs.vkorg = #{vkorg}
+        <!--spartList 由 Service 层前置校验保证非空，此处强制使用 IN 条件，防止缺失条件引发全表扫描-->
+        and cs.spart in
+        <foreach item="item" index="index" collection="spartList" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        <!--6308 取消过滤条件：公司层记账冻结：公司代码层主数据-sperr和集团层冻结：客户主数据基本信息-sperr-->
+        and cc.nodel = 0
+        and cc.loevm = 0
+        and cb.loevm = 0
+        and cb.nodel = 0
+    </select>
+</mapper>

@@ -20,7 +20,7 @@ export function listAllSecondattachments() {
 // 查询审核岗二次申诉附件详细
 export function getSecondattachments(id) {
   return request({
-    url: '/work/secondattachments/' + id,
+    url: `/work/secondattachments/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addSecondattachments(data) {
   return request({
     url: '/work/secondattachments',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateSecondattachments(data) {
   return request({
     url: '/work/secondattachments',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除审核岗二次申诉附件
 export function delSecondattachments(id) {
   return request({
-    url: '/work/secondattachments/' + id,
+    url: `/work/secondattachments/${id}`,
     method: 'delete'
   })
 }
@@ -72,7 +72,7 @@ export function getSecondAttachments(processNumber) {
 // 删除审核岗二次申诉附件
 export function delSecondattachmentsCopy(id) {
   return request({
-    url: '/work/flawpendingSecondCopy/' + id,
+    url: `/work/flawpendingSecondCopy/${id}`,
     method: 'delete'
   })
 }

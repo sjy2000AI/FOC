@@ -23,7 +23,14 @@
         </div>
 
         <!-- 参照按钮：用 margin-left: auto 推到最右侧 -->
-        <el-button class="refer-btn" @click="openMyapplyModal = true;getMyapplyList()" :disabled="isViewOnly">
+        <el-button
+          class="refer-btn"
+          @click="
+            openMyapplyModal = true
+            getMyapplyList()
+          "
+          :disabled="isViewOnly"
+        >
           参照
         </el-button>
       </div>
@@ -193,7 +200,7 @@
           <el-row :gutter="22">
             <el-col :span="24">
               <el-form-item label="背景" prop="background">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.background"></div>
                 </el-card>
               </el-form-item>
@@ -203,7 +210,7 @@
           <el-row :gutter="20">
             <el-col :span="24">
               <el-form-item label="变更内容总结" prop="changeSummary">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.changeSummary"></div>
                 </el-card>
               </el-form-item>
@@ -213,19 +220,19 @@
           <el-row :gutter="20">
             <el-col :span="24">
               <el-form-item label="相关评估结果" prop="relatedResult">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.relatedResult"></div>
                 </el-card>
               </el-form-item>
             </el-col>
             <el-col :span="24">
-              <el-form-item label="第一节点驳回原因" v-if="!!form.rejectionReason" >
+              <el-form-item label="第一节点驳回原因" v-if="!!form.rejectionReason">
                 <el-input
-                        v-model="form.rejectionReason"
-                        type="textarea"
-                        rows="5"
-                        disabled
-                        placeholder="无驳回原因"
+                  v-model="form.rejectionReason"
+                  type="textarea"
+                  rows="5"
+                  disabled
+                  placeholder="无驳回原因"
                 />
               </el-form-item>
             </el-col>
@@ -256,7 +263,7 @@
               type="danger"
               plain
               @click="
-                showRejectSection = true;
+                showRejectSection = true
                 showReviewSection = false
               "
               v-if="!isViewOnly && !showRejectSection"
@@ -265,7 +272,6 @@
             </el-button>
           </el-row>
         </div>
-
 
         <!-- 建议内容区域：默认隐藏，通过变量控制显示 -->
         <div class="form-section" v-if="showSuggestionContent">
@@ -473,8 +479,8 @@
       <span class="dialog-footer">
         <el-button
           @click="
-            openMyapplyModal = false;
-            selectedMyapply = null;
+            openMyapplyModal = false
+            selectedMyapply = null
             myapplySearchKey = ''
           "
           :disabled="isViewOnly"
@@ -599,7 +605,7 @@ const form = reactive({
   id: null,
   suggestionNumber: null,
   ownerId: null,
-  evaluator:null,
+  evaluator: null,
   applicant: null,
   applicantDept: null,
   applicantDeptId: null,
@@ -637,9 +643,9 @@ const form = reactive({
   relatedResult: '',
   createBy: null,
   flowInstanceId: null,
-  taskId:null,
-  taskNodeId:null,
-  billFlag:null
+  taskId: null,
+  taskNodeId: null,
+  billFlag: null
 })
 
 // 表单验证规则（新增驳回原因必填规则）
@@ -751,7 +757,7 @@ const initFromCopyData = async (suggestionNumber) => {
     form.proposalType = originData.proposalType || ''
 
     await nextTick()
-    form.stdFileNames =processCurrentNodeId(originData.stdFileName)
+    form.stdFileNames = processCurrentNodeId(originData.stdFileName)
 
     Object.assign(form, {
       id: originData.id,
@@ -784,17 +790,17 @@ const initFromCopyData = async (suggestionNumber) => {
       evaluatorResult: originData.evaluatorResult || 0,
       proposalTypeCode: originData.proposalTypeCode,
       rejectionReason: originData.rejectionReason || '',
-      background: decodeURIComponent(escape(window.atob( originData.background))),
-      changeSummary: decodeURIComponent(escape(window.atob( originData.changeSummary))),
-      relatedResult: decodeURIComponent(escape(window.atob( originData.relatedResult)))
+      background: decodeURIComponent(escape(window.atob(originData.background))),
+      changeSummary: decodeURIComponent(escape(window.atob(originData.changeSummary))),
+      relatedResult: decodeURIComponent(escape(window.atob(originData.relatedResult)))
     })
 
     // 从路由query中获取参数（注意参数名和跳转时保持一致）
     const { taskId, taskNodeId, taskNodeName } = route.query
     // 赋值给flowTodoInfo.value，保持原有字段名映射
     flowTodoInfo.value = {
-      taskId: taskId || '',        // 路由参数taskId对应原taskId
-      nodeId: taskNodeId || '',    // 路由参数taskNodeId对应原nodeId
+      taskId: taskId || '', // 路由参数taskId对应原taskId
+      nodeId: taskNodeId || '', // 路由参数taskNodeId对应原nodeId
       nodeName: taskNodeName || '' // 路由参数taskNodeName对应原nodeName
     }
     console.log('从路由获取的待办信息：', flowTodoInfo.value)
@@ -889,7 +895,7 @@ async function submitRealForm() {
         const tagsViewStore = useTagsViewStore()
         // 从 visitedViews 中删除当前路由（标签页）
         tagsViewStore.delVisitedView(route).then(() => {
-          const currentUrl = route.query.currentUrl
+          const { currentUrl } = route.query
           if (currentUrl) {
             window.location.href = currentUrl
           } else {
@@ -899,7 +905,7 @@ async function submitRealForm() {
         })
       }, 500)
     } else {
-      ElMessage.error(`表单提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`表单提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('提交错误：', error)
@@ -961,11 +967,14 @@ async function submitRejectForm() {
         VXETable.modal.message({ content: '驳回流程提交成功', status: 'success' })
         try {
           // 后端接口是GET，路径参数为suggestionNumber，pushTimes传默认值0（根据后端要求调整）
-          const updateRes = await updateAction8(form.suggestionNumber);
+          const updateRes = await updateAction8(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -982,7 +991,7 @@ async function submitRejectForm() {
 
       // 6. 延迟跳转页面
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           window.location.href = currentUrl
         } else {
@@ -990,7 +999,7 @@ async function submitRejectForm() {
         }
       }, 1500)
     } else {
-      ElMessage.error(`驳回提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`驳回提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('驳回提交错误：', error)
@@ -1024,7 +1033,7 @@ function confirmDelete() {
         form.deletedReason = ''
         router.push({ path: '/work/mysuggest/myapply' })
       } else {
-        ElMessage.error('作废失败：' + response.msg)
+        ElMessage.error(`作废失败：${response.msg}`)
       }
     })
     .catch((error) => {
@@ -1122,7 +1131,7 @@ const getMyapplyList = async () => {
     myapplyList.value = response.rows || []
     myapplyTotal.value = response.total || 0
   } catch (error) {
-    ElMessage.error('获取申请单列表失败：' + (error.message || '网络错误'))
+    ElMessage.error(`获取申请单列表失败：${error.message || '网络错误'}`)
     myapplyList.value = []
     myapplyTotal.value = 0
   } finally {
@@ -1164,7 +1173,7 @@ const handleMyapplyConfirm = () => {
     ? selected.systemRelated.split(',').filter((item) => item.trim() !== '')
     : []
   form.changeType = selected.changeType || ''
-  form.demandCode= selected.demandCode || ''
+  form.demandCode = selected.demandCode || ''
   form.exterSysname = selected.exterSysname || ''
   form.coursewareName = selected.coursewareName || ''
   form.isInterVersion = selected.isInterVersion || ''
@@ -1305,5 +1314,4 @@ const handleMyapplyConfirm = () => {
     width: 95% !important;
   }
 }
-
 </style>

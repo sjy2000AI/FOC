@@ -61,9 +61,7 @@
                   style="margin-left: 10px; color: var(--el-text-color-secondary); width: 300px"
                   class="text-ellipsis"
                 >
-                  {{
-                    (item.myTeam ? '-' + item.myTeam : '')
-                  }}
+                  {{ item.myTeam ? '-' + item.myTeam : '' }}
                 </span>
                 <span
                   style="margin-left: 10px; color: var(--el-text-color-secondary); min-width: 50px"

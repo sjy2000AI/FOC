@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmSapSalesLineMapper">
+
+    <resultMap id="SapSalesLineMap" type="com.ruoyi.system.api.domain.MdmSapSalesLine">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="yline" column="yline" jdbcType="VARCHAR"/>
+            <result property="ytext" column="ytext" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="kkbtx" column="kkbtx" jdbcType="VARCHAR"/>
+            <result property="spart" column="spart" jdbcType="VARCHAR"/>
+            <result property="vtext" column="vtext" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="SapSalesLine_Column_List">
+        id,yline,ytext,
+        kkber,kkbtx,spart,
+        vtext,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        insert into mdm_sap_sales_line (
+            yline, ytext, kkber, kkbtx, spart, vtext, create_by, create_time, update_by, update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.yline},
+            #{item.ytext},
+            #{item.kkber},
+            #{item.kkbtx},
+            #{item.spart},
+            #{item.vtext},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+    </insert>
+
+    <select id="queryByBukrsAndBu" resultType="com.ruoyi.system.api.domain.MdmSapSalesLine">
+        select sl.* from mdm_sap_sales_line sl inner join mdm_control_areas t1 on sl.kkber = t1.kkber
+        where t1.bukrs=#{bukrs} and sl.yline=#{bu}
+    </select>
+
+</mapper>

@@ -9,7 +9,7 @@
       @submit="handleQuery"
       @reset="resetQuery"
     >
-      <vxe-form-item title="考勤ID" field="recordId"  :item-render="{}">
+      <vxe-form-item title="考勤ID" field="recordId" :item-render="{}">
         <template #default="{ data }">
           <vxe-input
             v-model="data.recordId"
@@ -20,9 +20,13 @@
           />
         </template>
       </vxe-form-item>
-      <vxe-form-item title="修改字段" field="changeName"  :item-render="{}">
+      <vxe-form-item title="修改字段" field="changeName" :item-render="{}">
         <template #default="{ data }">
-          <vxe-input v-model="data.changeName" placeholder="修改字段" style="width: 150px"></vxe-input>
+          <vxe-input
+            v-model="data.changeName"
+            placeholder="修改字段"
+            style="width: 150px"
+          ></vxe-input>
         </template>
       </vxe-form-item>
       <vxe-form-item title="修改人" field="createName" :item-render="{}">
@@ -46,7 +50,7 @@
       </vxe-form-item>
       <vxe-form-item>
         <template #default>
-          <vxe-button type="submit" status="primary" style="margin: 25px;">搜索</vxe-button>
+          <vxe-button type="submit" status="primary" style="margin: 25px">搜索</vxe-button>
           <vxe-button type="reset">重置</vxe-button>
         </template>
       </vxe-form-item>
@@ -153,31 +157,31 @@
       @checkbox-change="checkboxChange"
       @checkbox-all="selectAllCheckboxChange"
       @sort-change="sortChange"
-      :seq-config="{ startIndex: rowIndex }">
-      class="mytable-scrollbar"
+      :seq-config="{ startIndex: rowIndex }"
     >
+      class="mytable-scrollbar" >
       <vxe-column type="checkbox" width="50"></vxe-column>
       <vxe-column type="seq" width="50"></vxe-column>
       <template v-for="(column, index) of columnList" :key="index">
         <vxe-column
-                v-if="column.prop === 'createTime'"
-                :field="column.prop"
-                :title="column.label"
-                :width="column.width"
-                :key="column.createTime"
-                :visible="column.visible"
-                align="center"
-                sortable
+          v-if="column.prop === 'createTime'"
+          :field="column.prop"
+          :title="column.label"
+          :width="column.width"
+          :key="column.createTime"
+          :visible="column.visible"
+          align="center"
+          sortable
         >
           <template #filter="{ $panel, column }">
             <vxe-input
-                    type="text"
-                    v-for="(option, index) in column.filters"
-                    :key="index"
-                    v-model="option.data"
-                    placeholder="请输入"
-                    clearable
-                    @input="$panel.changeOption($event, !!option.data, option)"
+              type="text"
+              v-for="(option, index) in column.filters"
+              :key="index"
+              v-model="option.data"
+              placeholder="请输入"
+              clearable
+              @input="$panel.changeOption($event, !!option.data, option)"
             ></vxe-input>
           </template>
           <template #default="{ row }">
@@ -453,7 +457,7 @@ const data = reactive({
     recordId: null,
     changeType: null,
     createTime: null,
-    createTimeSort:'desc',
+    createTimeSort: 'desc',
     createBy: null,
     createName: null
   },

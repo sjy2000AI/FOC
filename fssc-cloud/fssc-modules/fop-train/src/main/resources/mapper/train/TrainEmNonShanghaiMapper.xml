@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.EmNonShanghaiMapper">
+
+
+    <select id="selectEmLeaveList" resultType="cn.wilmar.train.domain.EmNonShangHaiTime">
+        select * from train_em_shanghai_non_time
+        <where>
+            <if test="lcbh != null  and lcbh != ''"> and lcbh = #{lcbh}</if>
+            <if test="sqr != null  and sqr != ''"> and sqr = #{sqr}</if>
+            <if test="rybh != null  and rybh != ''"> and rybh = #{rybh}</if>
+            <if test="beginDatetime != null and beginDatetime != '' and endDatetime != null and endDatetime != ''">and sqrq between #{beginDatetime} and #{endDatetime}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="sqrqSort != null  and sqrqSort != ''">
+                order by sqrq
+                <choose>
+                    <when test="sqrqSort == 'asc' or sqrqSort == 'ASC'">asc</when>
+                    <when test="sqrqSort == 'desc' or sqrqSort == 'DESC'">desc</when>
+                    <otherwise>asc</otherwise>
+                </choose>
+            </if>
+        </where>
+    </select>
+
+</mapper>

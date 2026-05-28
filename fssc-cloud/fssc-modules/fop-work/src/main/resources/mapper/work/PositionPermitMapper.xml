@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PositionPermitMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PositionPermit" id="PositionPermitResult">
+        <result property="id"    column="id"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="myTeam"    column="my_team"    />
+        <result property="postCode"    column="post_code"    />
+        <result property="postId"    column="post_id"    />
+        <result property="postDesc"    column="post_desc"    />
+        <result property="postPostion"    column="post_postion"    />
+        <result property="postMaturity"    column="post_maturity"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <resultMap id="TypePostResult" type="cn.wilmar.work.domain.vo.TypePost">
+        <result property="zhuId" column="zhu_id"/>
+        <result property="zhuName" column="zhu_name"/>
+        <result property="zhuPostion" column="zhu_postion"/>
+        <result property="zhuMaturity" column="zhu_maturity"/>
+        <result property="kuaId" column="kua_id"/>
+        <result property="kuaName" column="kua_name"/>
+        <result property="kuaPostion" column="kua_postion"/>
+        <result property="kuaMaturity" column="kua_maturity"/>
+        <result property="jianId" column="jian_id"/>
+        <result property="jianName" column="jian_name"/>
+        <result property="jianPostion" column="jian_postion"/>
+        <result property="jianMaturity" column="jian_maturity"/>
+    </resultMap>
+
+    <sql id="selectPositionPermitVo">
+        select id, user_code, dept_id, my_team, post_code, post_id, post_desc, post_postion, post_maturity, create_by, create_time, update_by, update_time, remark, is_deleted
+        from work_position_permit
+    </sql>
+
+    <select id="checkName" parameterType="String" resultType="int">
+        select count(1) from work_position_permit where user_code = #{userCode} and post_desc = #{postDesc} and is_deleted = '0'
+    </select>
+
+    <select id="selectPositionPermitList" parameterType="cn.wilmar.work.domain.PositionPermit" resultMap="PositionPermitResult">
+        select user_code, id, dept_id, my_team, post_code, post_id, post_desc, post_postion, post_maturity, create_by, create_time, update_by, update_time, remark, is_deleted
+        from work_position_permit
+        where is_deleted = 0
+            <if test="userCode != null  and userCode != ''">and user_code = #{userCode}</if>
+            <if test="deptId != null and deptId != ''"> and FIND_IN_SET(dept_id, #{deptIdList})</if>
+            <if test="myTeam != null  and myTeam != ''"> and my_team = #{myTeam}</if>
+            <if test="postCode != null  and postCode != ''"> and post_code = #{postCode}</if>
+            <if test="postId != null "> and post_id = #{postId}</if>
+            <if test="postDesc != null  and postDesc != ''"> and post_desc = #{postDesc}</if>
+            <if test="postPostion != null  and postPostion != ''"> and post_postion = #{postPostion}</if>
+            <if test="postMaturity != null  and postMaturity != ''"> and post_maturity = #{postMaturity}</if>
+        group by user_code
+        order by create_time desc
+    </select>
+
+    <select id="selectPositionPermitListExport" parameterType="cn.wilmar.work.domain.PositionPermit" resultMap="PositionPermitResult">
+        select work_position_permit.id,work_position_permit.user_code,work_position_permit.dept_id,work_position_permit.my_team,work_position_permit.post_code,
+               work_position_permit.post_desc,work_position_permit.post_postion,work_position_permit.post_maturity,work_position_permit.create_by,
+               work_position_permit.create_time,work_position_permit.update_by,
+               work_position_permit.update_time,work_position_desc.post_name
+        from work_position_permit
+                 left join work_position_desc
+                           on work_position_permit.post_desc=work_position_desc.post_desc
+        where work_position_permit.is_deleted=0
+          and work_position_desc.is_deleted=0
+        order by work_position_permit.create_time desc
+    </select>
+
+    <select id="selectPositionPermitById" parameterType="String" resultMap="PositionPermitResult">
+        <include refid="selectPositionPermitVo"/>
+        where id = #{id} and is_deleted = '0'
+    </select>
+
+    <select id="selectByUserCodeAndPostCode" parameterType="String" resultMap="PositionPermitResult">
+        <include refid="selectPositionPermitVo"/>
+        where user_code = #{userCode} and post_code = #{postCode} and is_deleted = '0'
+    </select>
+
+
+    <!--查询某位用户的所有主岗、跨岗、兼岗-->
+    <select id="selectTypePostListByUserCode" resultMap="TypePostResult">
+        select
+            (case when post_code='1' then post_id END) as 'zhu_id',
+            (case when post_code='1' then post_desc END) as 'zhu_name',
+            (case when post_code='1' then post_postion END) as 'zhu_postion',
+            (case when post_code='1' then post_maturity END) as 'zhu_maturity',
+            (case when post_code='2' then post_id END) as 'kua_id',
+            (case when post_code='2' then post_desc END) as 'kua_name',
+            (case when post_code='2' then post_postion END) as 'kua_postion',
+            (case when post_code='2' then post_maturity END) as 'kua_maturity',
+            (case when post_code='3' then post_id END) as 'jian_id',
+            (case when post_code='3' then post_desc END) as 'jian_name',
+            (case when post_code='3' then post_postion END) as 'jian_postion',
+            (case when post_code='3' then post_maturity END) as 'jian_maturity'
+        from work_position_permit
+        where user_code = #{userCode} and is_deleted=0
+    </select>
+
+    <select id="selectTypePostListByUserCode1" resultMap="TypePostResult">
+        select
+            (case when post_code='1' then post_id END) as 'zhu_id',
+            (case when post_code='1' then post_desc END) as 'zhu_name',
+            (case when post_code='1' then post_postion END) as 'zhu_postion',
+            (case when post_code='1' then post_maturity END) as 'zhu_maturity',
+            (case when post_code='2' then post_id END) as 'kua_id',
+            (case when post_code='2' then post_desc END) as 'kua_name',
+            (case when post_code='2' then post_postion END) as 'kua_postion',
+            (case when post_code='2' then post_maturity END) as 'kua_maturity',
+            (case when post_code='3' then post_id END) as 'jian_id',
+            (case when post_code='3' then post_desc END) as 'jian_name',
+            (case when post_code='3' then post_postion END) as 'jian_postion',
+            (case when post_code='3' then post_maturity END) as 'jian_maturity'
+        from work_position_permit
+        where user_code = #{userCode} and is_deleted=0
+    </select>
+
+    <insert id="insertPositionPermit" parameterType="cn.wilmar.work.domain.PositionPermit" useGeneratedKeys="true" keyProperty="id">
+        insert into work_position_permit
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userCode != null">user_code,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="myTeam != null">my_team,</if>
+            <if test="postCode != null">post_code,</if>
+            <if test="postId != null">post_id,</if>
+            <if test="postDesc != null">post_desc,</if>
+            <if test="postPostion != null">post_postion,</if>
+            <if test="postMaturity != null">post_maturity,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userCode != null">#{userCode},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="myTeam != null">#{myTeam},</if>
+            <if test="postCode != null">#{postCode},</if>
+            <if test="postId != null">#{postId},</if>
+            <if test="postDesc != null">#{postDesc},</if>
+            <if test="postPostion != null">#{postPostion},</if>
+            <if test="postMaturity != null">#{postMaturity},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <!--批量插入-->
+    <insert id="insertBatch">
+        insert into work_position_permit
+        (user_code,dept_id,my_team,post_code,post_id,post_desc,post_postion,post_maturity,create_by)
+        values
+        <foreach collection="permitList" item="item" separator=",">
+            ( #{item.userCode}, #{item.deptId}, #{item.myTeam},#{item.postCode},#{item.postId},#{item.postDesc},
+            #{item.postPostion}, #{item.postMaturity},#{item.createBy})
+        </foreach>
+    </insert>
+
+
+    <update id="updatePositionPermit" parameterType="cn.wilmar.work.domain.PositionPermit">
+        update work_position_permit
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userCode != null">user_code = #{userCode},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="myTeam != null">my_team = #{myTeam},</if>
+            <if test="postCode != null">post_code = #{postCode},</if>
+            <if test="postId != null">post_id = #{postId},</if>
+            <if test="postDesc != null">post_desc = #{postDesc},</if>
+            <if test="postPostion != null">post_postion = #{postPostion},</if>
+            <if test="postMaturity != null">post_maturity = #{postMaturity},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePositionPermitById" parameterType="String">
+        delete from work_position_permit where id = #{id}
+    </delete>
+
+    <delete id="deletePositionPermitByIds" parameterType="String">
+        update work_position_permit t1 set t1.is_deleted=1 where t1.user_code in (
+        select t3.user_code from (
+        select distinct user_code from work_position_permit t2 where t2.id in
+            <foreach item="id" collection="array" open="(" separator="," close=")">#{id}
+            </foreach>
+            ) t3
+        )
+    </delete>
+
+    <delete id="deletePositionPermitByUsercode" parameterType="String">
+        delete from work_position_permit where user_code = #{userCode}
+    </delete>
+
+
+    <update id="updatepermit" parameterType="String">
+        update work_position_permit set is_deleted = '1' where user_code = #{userCode}
+    </update>
+
+    <delete id="zhu_delete">
+        update  work_position_permit set is_deleted = '1',update_time = sysdate(),update_by = #{userName}
+        where user_code = #{usercode}
+        and post_code = #{postcode}
+        and post_desc in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteByUserCodeAndPostIds">
+        update work_position_permit set is_deleted = '1'
+        where user_code = #{userCode}
+        and post_code = #{postCode}
+        and post_desc in
+        <foreach item="postDesc" index="index" collection="postDescs" open="(" separator="," close=")">
+            #{postDesc}
+        </foreach>
+    </delete>
+
+</mapper>

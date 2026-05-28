@@ -16,7 +16,7 @@
 
 <script setup>
 import { nextTick, ref, watch } from 'vue'
-import ProcessFlow from'@//views/work/QualityCycleRegistration/processFlow.vue'
+import ProcessFlow from '@//views/work/QualityCycleRegistration/processFlow.vue'
 import { processDetail, flowPreview } from '@//api/work/flawpending'
 import { formatTimeBetween } from '@//utils/index'
 import { ElLoading } from 'element-plus'

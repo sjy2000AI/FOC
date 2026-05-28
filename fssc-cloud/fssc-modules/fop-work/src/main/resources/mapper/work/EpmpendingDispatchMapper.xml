@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.EpmpendingDispatchMapper">
+
+    <resultMap type="cn.wilmar.work.domain.EpmpendingDispatch" id="EpmpendingDispatchResult">
+        <result property="id" column="id"/>
+        <result property="documentNumber" column="document_number"/>
+        <result property="pushTimes" column="push_times"/>
+        <result property="userNameOwner" column="user_name_owner"/>
+        <result property="isUrgent" column="is_urgent"/>
+        <result property="urgentReason" column="urgent_reason"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="remark" column="remark"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="userNameDispatch" column="user_name_dispatch"/>
+        <result property="isDispatchSuccess" column="is_dispatch_success"/>
+        <result property="errorMsg" column="error_msg"/>
+    </resultMap>
+
+    <sql id="selectEpmpendingDispatchVo">
+        select id,
+               document_number,
+               push_times,
+               user_name_owner,
+               is_urgent,
+               urgent_reason,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark,
+               is_deleted,
+               user_name_dispatch,
+               is_dispatch_success,
+               error_msg,
+               fssc_type
+        from work_epmpending_dispatch
+    </sql>
+
+    <select id="selectEpmpendingDispatchList" parameterType="cn.wilmar.work.domain.EpmpendingDispatch"
+            resultType="cn.wilmar.work.domain.EpmpendingDispatch">
+        <include refid="selectEpmpendingDispatchVo"/>
+        <where>
+            <if test="documentNumber != null  and documentNumber != ''">and document_number = #{documentNumber}</if>
+            <if test="userNameOwner != null  and userNameOwner != ''">and user_name_owner = #{userNameOwner}</if>
+            <if test="isUrgent != null  and isUrgent != ''">and is_urgent = #{isUrgent}</if>
+            <if test="urgentReason != null  and urgentReason != ''">and urgent_reason = #{urgentReason}</if>
+            <if test="userNameDispatch != null  and userNameDispatch != ''">and user_name_dispatch =
+                #{userNameDispatch}
+            </if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectEpmpendingDispatchById" parameterType="String" resultMap="EpmpendingDispatchResult">
+        <include refid="selectEpmpendingDispatchVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectEpmpendingDispatchCount" resultType="java.lang.Long">
+        select count(0) from work_epmpending_dispatch
+        <where>
+            <if test="documentNumber != null  and documentNumber != ''">and document_number = #{documentNumber}</if>
+            <if test="userNameOwner != null  and userNameOwner != ''">and user_name_owner = #{userNameOwner}</if>
+            <if test="isUrgent != null  and isUrgent != ''">and is_urgent = #{isUrgent}</if>
+            <if test="urgentReason != null  and urgentReason != ''">and urgent_reason = #{urgentReason}</if>
+            <if test="userNameDispatch != null  and userNameDispatch != ''">and user_name_dispatch =
+                #{userNameDispatch}
+            </if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <insert id="insertEpmpendingDispatch" parameterType="cn.wilmar.work.domain.EpmpendingDispatch"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into work_epmpending_dispatch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">document_number,</if>
+            <if test="userNameOwner != null">user_name_owner,</if>
+            <if test="isUrgent != null">is_urgent,</if>
+            <if test="urgentReason != null">urgent_reason,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="userNameDispatch != null">user_name_dispatch,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="userNameOwner != null">#{userNameOwner},</if>
+            <if test="isUrgent != null">#{isUrgent},</if>
+            <if test="urgentReason != null">#{urgentReason},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="userNameDispatch != null">#{userNameDispatch},</if>
+        </trim>
+    </insert>
+
+    <update id="updateEpmpendingDispatch" parameterType="cn.wilmar.work.domain.EpmpendingDispatch">
+        update work_epmpending_dispatch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="userNameOwner != null">user_name_owner = #{userNameOwner},</if>
+            <if test="isUrgent != null">is_urgent = #{isUrgent},</if>
+            <if test="urgentReason != null">urgent_reason = #{urgentReason},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="userNameDispatch != null">user_name_dispatch = #{userNameDispatch},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="dispatchRemovePool">
+        update work_epmpending
+        set is_deleted = 1
+        where FIND_IN_SET(document_number, #{docuMentListStr})
+    </update>
+
+    <update id="updateBillFlag">
+        update work_epmpending
+        set bill_flag='4',
+            owner_id=#{userCode}
+        where
+            bill_flag in ('0', '1', '2', '3')
+          and work_epmpending.document_number not in
+              (select DISTINCT document_number from work_epmpending_turnover where user_code = #{userCode})
+          and work_epmpending.document_number = #{documentNumber}
+          and work_epmpending.is_deleted = 0;
+
+    </update>
+
+    <!--传给存储过程的参数Map-->
+    <parameterMap type="java.util.Map" id="dispatchFlowMap">
+        <parameter property="docuListStr" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="username" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="isUrgent" mode="IN" jdbcType="INTEGER"/>
+        <parameter property="dispatchFlag" mode="OUT" jdbcType="VARCHAR"/>
+        <parameter property="errorMsg" mode="OUT" jdbcType="VARCHAR"/>
+    </parameterMap>
+
+    <insert id="dispatchFlow" statementType="CALLABLE" parameterMap="dispatchFlowMap">
+        call dispatchFlow(?,?,?,?,?)
+    </insert>
+
+    <!--传给存储过程的参数Map-->
+    <parameterMap type="java.util.Map" id="dispatchFlowDocumentNumberMap">
+        <parameter property="document_number" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="document_pushtimes" mode="IN" jdbcType="INTEGER"/>
+        <parameter property="user_name" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="owner_name" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="oper_name" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="is_urgent" mode="IN" jdbcType="INTEGER"/>
+        <parameter property="urgent_reason" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="dispatchFlag" mode="OUT" jdbcType="VARCHAR"/>
+        <parameter property="errorMsg" mode="OUT" jdbcType="VARCHAR"/>
+    </parameterMap>
+    <insert id="dispatchFlowDocumentNumber" statementType="CALLABLE" parameterMap="dispatchFlowDocumentNumberMap">
+        call proc_dispatchFlow_pushtimes(?,?,?,?,?,?,?,?,?)
+    </insert>
+
+    <insert id="poolToFlow">
+        INSERT into work_epmpending_flow(document_number, document_level, document_risk, business_type, process_type,
+                                         pending_day, cost_type, current_node,
+                                         company_code, sell_org, group_name, business_dept, client_name, payee,
+                                         task_type, owner_id, bill_flag, peocess_type_desc,
+                                         business_type_desc, cost_type_desc, applicant_level, is_cvm1, is_cvm2,
+                                         result_cvm1, result_cvm2, document_type_code, document_docu_param,
+                                         document_pending_param,
+                                         task_date, applicant, apply_date, total_amout, source)
+        select document_number,
+               document_level,
+               document_risk,
+               business_type,
+               process_type,
+               pending_day,
+               cost_type,
+               current_node,
+               company_code,
+               sell_org,
+               group_name,
+               business_dept,
+               client_name,
+               payee,
+               task_type,
+               owner_id,
+               '0' as bill_flag,
+               peocess_type_desc,
+               business_type_desc,
+               cost_type_desc,
+               applicant_level,
+               is_cvm1,
+               is_cvm2,
+               result_cvm1,
+               result_cvm2,
+               document_type_code,
+               document_docu_param,
+               document_pending_param,
+               create_time,
+               applicant,
+               apply_date,
+               total_amout,
+               source
+        from work_epmpending
+        where
+            work_epmpending.document_number not in
+              (select DISTINCT document_number from work_epmpending_turnover where user_code = #{userCode})
+          and
+            work_epmpending.document_number = #{documentNumber}
+          and work_epmpending.is_deleted = 0;
+    </insert>
+
+    <delete id="deleteEpmpendingDispatchById" parameterType="String">
+        delete
+        from work_epmpending_dispatch
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteEpmpendingDispatchByIds" parameterType="String">
+        delete from work_epmpending_dispatch where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

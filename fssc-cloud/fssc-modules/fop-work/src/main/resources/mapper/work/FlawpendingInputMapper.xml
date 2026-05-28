@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.FlawpendingInputMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.FlawpendingInput" id="FlawpendingInputResult">
+        <result property="id"    column="id"    />
+        <result property="improveMeasures"    column="improve_measures"    />
+        <result property="estFinishDate"    column="est_finish_date"    />
+        <result property="loopName"    column="loop_name"    />
+        <result property="loopDetail"    column="loop_detail"    />
+        <result property="approveTime"    column="approve_time"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="isQualityAccident"    column="is_quality_accident"    />
+        <result property="involvedAmount"    column="involved_amount"    />
+        <result property="qualityAccidentReportNo"    column="quality_accident_report_no"    />
+        <result property="issueDesc"    column="issue_desc"    />
+        <result property="currentNodeId"    column="current_node_id"    />
+        <result property="company"    column="company"    />
+        <result property="documentType"    column="document_type"    />
+        <result property="processTypeDesc"    column="process_type_desc"    />
+        <result property="businessType"    column="business_type"    />
+        <result property="costClass"    column="cost_class"    />
+        <result property="lossAmount"    column="loss_amount"    />
+        <result property="documentRisk"    column="document_risk"    />
+        <result property="instanceFirstCom"    column="instance_first_com"    />
+        <result property="instanceSecondCom"    column="instance_second_com"    />
+        <result property="instanceRejectCom"    column="instance_reject_com"    />
+        <result property="flawPushTimes"    column="flaw_push_times"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectFlawpendingInputVo">
+        select id, improve_measures, est_finish_date, loop_name, loop_detail, approve_time, document_number, is_quality_accident, involved_amount, quality_accident_report_no, issue_desc, current_node_id, company, document_type, process_type_desc, business_type, cost_class, loss_amount, document_risk, instance_first_com, instance_second_com, instance_reject_com, flaw_push_times, create_by, create_time, update_by, update_time, remark, version, is_deleted from work_flawpending_input
+    </sql>
+
+    <select id="selectFlawpendingInputList" parameterType="cn.wilmar.work.domain.FlawpendingInput" resultType="cn.wilmar.work.domain.FlawpendingInput">
+        SELECT
+        id,
+        document_number,
+        approve_time,
+        document_type,
+        process_type_desc,
+        business_type,
+        cost_class,
+        GROUP_CONCAT(
+        DISTINCT current_node_id
+        ORDER BY current_node_id
+        SEPARATOR ';'
+        ) AS current_node_id,
+        loop_name,
+        loop_detail,
+        improve_measures,
+        est_finish_date,
+        is_quality_accident,
+        involved_amount,
+        quality_accident_report_no,
+        issue_desc,
+        company,
+        document_risk,
+        instance_first_com,
+        instance_second_com,
+        instance_reject_com,
+        loss_amount,
+        flaw_push_times
+        FROM work_flawpending_input
+        <where>
+            <if test="improveMeasures != null  and improveMeasures != ''"> and improve_measures = #{improveMeasures}</if>
+            <if test="estFinishDate != null "> and est_finish_date = #{estFinishDate}</if>
+            <if test="loopName != null  and loopName != ''"> and loop_name like concat('%', #{loopName}, '%')</if>
+            <if test="loopDetail != null  and loopDetail != ''"> and loop_detail = #{loopDetail}</if>
+            <if test="approveTime != null">and approve_time = #{approveTime}</if>
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="isQualityAccident != null  and isQualityAccident != ''"> and is_quality_accident = #{isQualityAccident}</if>
+            <if test="involvedAmount != null  and involvedAmount != ''"> and involved_amount = #{involvedAmount}</if>
+            <if test="qualityAccidentReportNo != null  and qualityAccidentReportNo != ''"> and quality_accident_report_no = #{qualityAccidentReportNo}</if>
+            <if test="issueDesc != null  and issueDesc != ''"> and issue_desc = #{issueDesc}</if>
+            <if test="currentNodeId != null  and currentNodeId != ''"> and current_node_id = #{currentNodeId}</if>
+            <if test="company != null  and company != ''"> and company = #{company}</if>
+            <if test="documentType != null  and documentType != ''"> and document_type = #{documentType}</if>
+            <if test="processTypeDesc != null  and processTypeDesc != ''"> and process_type_desc = #{processTypeDesc}</if>
+            <if test="businessType != null  and businessType != ''"> and business_type = #{businessType}</if>
+            <if test="costClass != null  and costClass != ''"> and cost_class = #{costClass}</if>
+            <if test="lossAmount != null  and lossAmount != ''"> and loss_amount = #{lossAmount}</if>
+            <if test="documentRisk != null  and documentRisk != ''"> and document_risk = #{documentRisk}</if>
+            <if test="instanceFirstCom != null  and instanceFirstCom != ''"> and instance_first_com = #{instanceFirstCom}</if>
+            <if test="instanceSecondCom != null  and instanceSecondCom != ''"> and instance_second_com = #{instanceSecondCom}</if>
+            <if test="instanceRejectCom != null  and instanceRejectCom != ''"> and instance_reject_com = #{instanceRejectCom}</if>
+            <if test="flawPushTimes != null  and flawPushTimes != ''"> and flaw_push_times = #{flawPushTimes}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        GROUP BY document_number
+    </select>
+
+    <select id="selectFlawpendingInputListEx" parameterType="cn.wilmar.work.domain.FlawpendingInput" resultType="cn.wilmar.work.domain.FlawpendingInput">
+        SELECT
+        id,
+        document_number,
+        approve_time,
+        document_type,
+        process_type_desc,
+        business_type,
+        cost_class,
+        GROUP_CONCAT(
+        DISTINCT
+        CASE current_node_id
+        WHEN '1' THEN '一审'
+        WHEN '2' THEN '二审'
+        WHEN '3' THEN '退单'
+        ELSE current_node_id
+        END
+        ORDER BY current_node_id
+        SEPARATOR ';'
+        ) AS current_node_id,
+        loop_name,
+        loop_detail,
+        improve_measures,
+        est_finish_date,
+        is_quality_accident,
+        involved_amount,
+        quality_accident_report_no,
+        issue_desc,
+        company,
+        document_risk,
+        instance_first_com,
+        instance_second_com,
+        instance_reject_com,
+        loss_amount
+        FROM work_flawpending_input
+        <where>
+            <if test="improveMeasures != null  and improveMeasures != ''"> and improve_measures = #{improveMeasures}</if>
+            <if test="estFinishDate != null "> and est_finish_date = #{estFinishDate}</if>
+            <if test="loopName != null  and loopName != ''"> and loop_name like concat('%', #{loopName}, '%')</if>
+            <if test="loopDetail != null  and loopDetail != ''"> and loop_detail = #{loopDetail}</if>
+            <if test="approveTime != null">and approve_time = #{approveTime}</if>
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="isQualityAccident != null  and isQualityAccident != ''"> and is_quality_accident = #{isQualityAccident}</if>
+            <if test="involvedAmount != null  and involvedAmount != ''"> and involved_amount = #{involvedAmount}</if>
+            <if test="qualityAccidentReportNo != null  and qualityAccidentReportNo != ''"> and quality_accident_report_no = #{qualityAccidentReportNo}</if>
+            <if test="issueDesc != null  and issueDesc != ''"> and issue_desc = #{issueDesc}</if>
+            <if test="currentNodeId != null  and currentNodeId != ''"> and current_node_id = #{currentNodeId}</if>
+            <if test="company != null  and company != ''"> and company = #{company}</if>
+            <if test="documentType != null  and documentType != ''"> and document_type = #{documentType}</if>
+            <if test="processTypeDesc != null  and processTypeDesc != ''"> and process_type_desc = #{processTypeDesc}</if>
+            <if test="businessType != null  and businessType != ''"> and business_type = #{businessType}</if>
+            <if test="costClass != null  and costClass != ''"> and cost_class = #{costClass}</if>
+            <if test="lossAmount != null  and lossAmount != ''"> and loss_amount = #{lossAmount}</if>
+            <if test="documentRisk != null  and documentRisk != ''"> and document_risk = #{documentRisk}</if>
+            <if test="instanceFirstCom != null  and instanceFirstCom != ''"> and instance_first_com = #{instanceFirstCom}</if>
+            <if test="instanceSecondCom != null  and instanceSecondCom != ''"> and instance_second_com = #{instanceSecondCom}</if>
+            <if test="instanceRejectCom != null  and instanceRejectCom != ''"> and instance_reject_com = #{instanceRejectCom}</if>
+            <if test="flawPushTimes != null  and flawPushTimes != ''"> and flaw_push_times = #{flawPushTimes}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+        GROUP BY document_number
+    </select>
+
+    <select id="selectFlawpendingInputById" parameterType="String" resultMap="FlawpendingInputResult">
+        <include refid="selectFlawpendingInputVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="countByDocumentNumbers" resultType="int">
+        SELECT COUNT(*) FROM work_flawpending_input
+        WHERE is_deleted = 0
+            And document_number IN
+        <foreach collection="documentNumbers" item="no" open="(" separator="," close=")">
+            #{no}
+        </foreach>
+    </select>
+
+    <select id="callGetDocumentXC" statementType="CALLABLE">
+        { CALL getDocument_XC_save(#{documentNumber}, #{currentNodeId}, #{flawPushTimes}) }
+    </select>
+
+    <insert id="insertFlawpendingInput" parameterType="cn.wilmar.work.domain.FlawpendingInput" useGeneratedKeys="true" keyProperty="id">
+        insert into work_flawpending_input
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="improveMeasures != null">improve_measures,</if>
+            <if test="estFinishDate != null">est_finish_date,</if>
+            <if test="loopName != null">loop_name,</if>
+            <if test="loopDetail != null">loop_detail,</if>
+            <if test="approveTime != null">approve_time,</if>
+            <if test="documentNumber != null">document_number,</if>
+            <if test="isQualityAccident != null">is_quality_accident,</if>
+            <if test="involvedAmount != null">involved_amount,</if>
+            <if test="qualityAccidentReportNo != null">quality_accident_report_no,</if>
+            <if test="issueDesc != null">issue_desc,</if>
+            <if test="currentNodeId != null">current_node_id,</if>
+            <if test="company != null">company,</if>
+            <if test="documentType != null">document_type,</if>
+            <if test="processTypeDesc != null">process_type_desc,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="costClass != null">cost_class,</if>
+            <if test="lossAmount != null">loss_amount,</if>
+            <if test="documentRisk != null">document_risk,</if>
+            <if test="instanceFirstCom != null">instance_first_com,</if>
+            <if test="instanceSecondCom != null">instance_second_com,</if>
+            <if test="instanceRejectCom != null">instance_reject_com,</if>
+            <if test="flawPushTimes != null">flaw_push_times,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="improveMeasures != null">#{improveMeasures},</if>
+            <if test="estFinishDate != null">#{estFinishDate},</if>
+            <if test="loopName != null">#{loopName},</if>
+            <if test="loopDetail != null">#{loopDetail},</if>
+            <if test="approveTime != null">#{approveTime},</if>
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="isQualityAccident != null">#{isQualityAccident},</if>
+            <if test="involvedAmount != null">#{involvedAmount},</if>
+            <if test="qualityAccidentReportNo != null">#{qualityAccidentReportNo},</if>
+            <if test="issueDesc != null">#{issueDesc},</if>
+            <if test="currentNodeId != null">#{currentNodeId},</if>
+            <if test="company != null">#{company},</if>
+            <if test="documentType != null">#{documentType},</if>
+            <if test="processTypeDesc != null">#{processTypeDesc},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="costClass != null">#{costClass},</if>
+            <if test="lossAmount != null">#{lossAmount},</if>
+            <if test="documentRisk != null">#{documentRisk},</if>
+            <if test="instanceFirstCom != null">#{instanceFirstCom},</if>
+            <if test="instanceSecondCom != null">#{instanceSecondCom},</if>
+            <if test="instanceRejectCom != null">#{instanceRejectCom},</if>
+            <if test="flawPushTimes != null">#{flawPushTimes},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFlawpendingInput" parameterType="cn.wilmar.work.domain.FlawpendingInput">
+        update work_flawpending_input
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="improveMeasures != null">improve_measures = #{improveMeasures},</if>
+            <if test="estFinishDate != null">est_finish_date = #{estFinishDate},</if>
+            <if test="loopName != null">loop_name = #{loopName},</if>
+            <if test="loopDetail != null">loop_detail = #{loopDetail},</if>
+            <if test="approveTime != null">approve_time = #{approveTime},</if>
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="isQualityAccident != null">is_quality_accident = #{isQualityAccident},</if>
+            <if test="involvedAmount != null">involved_amount = #{involvedAmount},</if>
+            <if test="qualityAccidentReportNo != null">quality_accident_report_no = #{qualityAccidentReportNo},</if>
+            <if test="issueDesc != null">issue_desc = #{issueDesc},</if>
+            <if test="currentNodeId != null">current_node_id = #{currentNodeId},</if>
+            <if test="company != null">company = #{company},</if>
+            <if test="documentType != null">document_type = #{documentType},</if>
+            <if test="processTypeDesc != null">process_type_desc = #{processTypeDesc},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="costClass != null">cost_class = #{costClass},</if>
+            <if test="lossAmount != null">loss_amount = #{lossAmount},</if>
+            <if test="documentRisk != null">document_risk = #{documentRisk},</if>
+            <if test="instanceFirstCom != null">instance_first_com = #{instanceFirstCom},</if>
+            <if test="instanceSecondCom != null">instance_second_com = #{instanceSecondCom},</if>
+            <if test="instanceRejectCom != null">instance_reject_com = #{instanceRejectCom},</if>
+            <if test="flawPushTimes != null">flaw_push_times = #{flawPushTimes},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <select id="callGetDocumentXCCommit" statementType="CALLABLE" resultType="map">
+        { CALL getDocument_XC_commit(#{docNo},#{currentUserCode},#{nodeId}) }
+    </select>
+
+    <select id="checkDocumentNumber" parameterType="String" resultType="int">
+        select count(1) from work_flawpending_input where  document_number = #{documentNumber} and is_deleted = '0'
+    </select>
+
+    <select id="checkName" parameterType="String" resultType="int">
+        select count(1) from work_flaw_loopmdata where  loop_name = #{loopName} and is_deleted = '0'
+    </select>
+
+    <select id="checkDetail" parameterType="String" resultType="int">
+        select count(1) from work_flaw_loopmdata where  loop_detail = #{loopDetail} and is_deleted = '0'
+    </select>
+
+    <delete id="deleteFlawpendingInputById" parameterType="String">
+        delete from work_flawpending_input where id = #{id}
+    </delete>
+
+    <delete id="deleteFlawpendingInputByDo" parameterType="String">
+        update work_flawpending_input set is_deleted = '1' where document_number = #{documentNumber}
+    </delete>
+
+    <delete id="deleteFlawpendingInputByIds" parameterType="String">
+        delete from work_flawpending_input where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="batchInsert">
+        INSERT INTO work_flawpending_input
+        (improve_measures, est_finish_date,loop_name,loop_detail,approve_time,document_number,is_quality_accident,loss_amount,quality_accident_report_no,issue_desc,current_node_id,create_by,flaw_push_times)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.improveMeasures},#{item.estFinishDate},#{item.loopName},#{item.loopDetail},#{item.approveTime},#{item.documentNumber},#{item.isQualityAccident},#{item.lossAmount,jdbcType=DECIMAL},#{item.qualityAccidentReportNo},#{item.issueDesc},#{item.currentNodeId},#{item.createBy},#{item.flawPushTimes})
+        </foreach>
+    </insert>
+
+    <select id="getNode" resultType="java.lang.String">
+        SELECT current_node_id
+        FROM work_flawpending_input
+        WHERE document_number = #{documentNumber}
+          AND is_deleted = 0;
+    </select>
+
+    <!-- 调用存储过程 getDocument_XC_commit_Cschma -->
+    <select id="callGetDocumentXCCommitCschma" statementType="CALLABLE" parameterType="map">
+        { CALL getDocument_XC_commit_Cschma(
+                #{documentNumber, mode=IN, jdbcType=VARCHAR},
+                #{userCode, mode=IN, jdbcType=VARCHAR},
+                #{currentNodeId, mode=IN, jdbcType=VARCHAR},
+                #{flawPushTimes, mode=IN, jdbcType=VARCHAR}
+               ) }
+    </select>
+
+    <delete id="deleteFlawpendingInputDo" parameterType="String">
+        update work_flawpending_input set  is_deleted ='1',update_by=#{username},update_time = sysdate() where document_number = #{documentNumber} and current_node_id = #{currentNodeId} and is_deleted='0'
+    </delete>
+</mapper>

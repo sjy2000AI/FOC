@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PerformanceImproveMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PerformanceImprove" id="PerformanceImproveResult">
+        <result property="id"    column="id"    />
+        <result property="improveNumber"    column="improve_number"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="myTeam"    column="my_team"    />
+        <result property="myDept"    column="my_dept"    />
+        <result property="evaluationTeam"    column="evaluation_team"    />
+        <result property="evaluationCycle"    column="evaluation_cycle"    />
+        <result property="dayDocumentStandCountTarget"    column="day_document_stand_count_target"    />
+        <result property="dayDocumentStandCountFinished"    column="day_document_stand_count_finished"    />
+        <result property="documentTypeDesc"    column="document_type_desc"    />
+        <result property="errorPercentTarget"    column="error_percent_target"    />
+        <result property="errorPercentFinished"    column="error_percent_finished"    />
+        <result property="nonCompliantItem"    column="non_compliant_item"    />
+        <result property="nonCompliantMonth"    column="non_compliant_month"    />
+        <result property="overNonCompliantMonth"    column="over_non_compliant_month"    />
+        <result property="nonCompliantDesc"    column="non_compliant_desc"    />
+        <result property="causeAnalysisDesc"    column="cause_analysis_desc"    />
+        <result property="isCreaedImprove"    column="is_creaed_improve"    />
+        <result property="isDirApproved"    column="is_dir_approved"    />
+        <result property="isMgrApproved"    column="is_mgr_approved"    />
+        <result property="noCauseAnalysisDesc"    column="no_cause_analysis_desc"    />
+        <result property="improveMethods"    column="improve_methods"    />
+        <result property="timeImproveStart"    column="time_improve_start"    />
+        <result property="timeImproveEnd"    column="time_improve_end"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="timeCreateImprove"    column="time_create_improve"    />
+        <result property="timeCreateImproveRange"    column="time_create_improve_range"    />
+        <result property="histImprovement"    column="hist_improvement"    />
+        <result property="fileUrl"    column="file_url"    />
+        <result property="isMeetImprovementTarget"    column="is_meet_improvement_target"    />
+        <result property="improveGap"    column="improve_gap"    />
+        <result property="flowInstanceId"    column="flow_instance_id"    />
+        <result property="procType"    column="proc_type"    />
+        <result property="performanceImprovementPhase"    column="performance_improvement_phase"    />
+        <result property="phaseGoalCompletion"    column="phase_goal_completion"    />
+        <result property="improvementOutcome"    column="improvement_outcome"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectPerformanceImproveVo">
+        select id, improve_number, owner_id, user_name, my_team, my_dept ,evaluation_team, evaluation_cycle, day_document_stand_count_target, day_document_stand_count_finished, document_type_desc, error_percent_target, error_percent_finished, non_compliant_item, non_compliant_month, non_compliant_desc, cause_analysis_desc, is_creaed_improve, is_dir_approved, is_mgr_approved, no_cause_analysis_desc, improve_methods, time_improve_start, time_improve_end, bill_flag, time_create_improve, hist_improvement, file_url, is_meet_improvement_target, improve_gap, flow_instance_id, proc_type, performance_improvement_phase, improvement_outcome, phase_goal_completion, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_performance_improve
+    </sql>
+
+    <select id="selectPerformanceImproveList" parameterType="cn.wilmar.work.domain.PerformanceImprove" resultMap="PerformanceImproveResult">
+        <include refid="selectPerformanceImproveVo"/>
+        <where>  
+            <if test="improveNumber != null  and improveNumber != ''"> and improve_number = #{improveNumber}</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id like concat('%', #{ownerId}, '%') </if>
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="myTeam != null  and myTeam != ''"> and my_team = #{myTeam}</if>
+             <if test="myDept != null  and myDept != ''"> and my_dept = #{myDept}</if>
+            <if test="evaluationTeam != null  and evaluationTeam != ''"> and evaluation_team = #{evaluationTeam}</if>
+            <if test="evaluationCycle != null "> and evaluation_cycle = #{evaluationCycle}</if>
+            <if test="dayDocumentStandCountTarget != null "> and day_document_stand_count_target = #{dayDocumentStandCountTarget}</if>
+            <if test="dayDocumentStandCountFinished != null "> and day_document_stand_count_finished = #{dayDocumentStandCountFinished}</if>
+            <if test="documentTypeDesc != null  and documentTypeDesc != ''"> and document_type_desc = #{documentTypeDesc}</if>
+            <if test="errorPercentTarget != null "> and error_percent_target = #{errorPercentTarget}</if>
+            <if test="errorPercentFinished != null "> and error_percent_finished = #{errorPercentFinished}</if>
+            <if test="nonCompliantItem != null  and nonCompliantItem != ''"> and non_compliant_item = #{nonCompliantItem}</if>
+            <if test="nonCompliantMonth != null"> and non_compliant_month = #{nonCompliantMonth}</if>
+            <if test="overNonCompliantMonth != null"> and non_compliant_month >= #{overNonCompliantMonth}</if>
+            <if test="nonCompliantDesc != null  and nonCompliantDesc != ''"> and non_compliant_desc = #{nonCompliantDesc}</if>
+            <if test="causeAnalysisDesc != null  and causeAnalysisDesc != ''"> and cause_analysis_desc = #{causeAnalysisDesc}</if>
+            <if test="isCreaedImprove != null "> and is_creaed_improve = #{isCreaedImprove}</if>
+            <if test="noCauseAnalysisDesc != null  and noCauseAnalysisDesc != ''"> and no_cause_analysis_desc = #{noCauseAnalysisDesc}</if>
+            <if test="improveMethods != null  and improveMethods != ''"> and improve_methods = #{improveMethods}</if>
+            <if test="timeImproveStart != null "> and time_improve_start = #{timeImproveStart}</if>
+            <if test="timeImproveEnd != null "> and time_improve_end = #{timeImproveEnd}</if>
+            <if test="billFlags != null and billFlags.length > 0">
+                and bill_flag in
+                <foreach collection="billFlags" item="flag" open="(" separator="," close=")">
+                    #{flag}
+                </foreach>
+            </if>
+            <if test="billFlags == null or billFlags.length == 0">
+                <if test="billFlag != null and billFlag != ''"> and bill_flag = #{billFlag}</if>
+            </if>
+            <if test="timeCreateImprove != null"> and time_create_improve = #{timeCreateImprove}</if>
+            <if test="timeCreateImproveRange != null and timeCreateImproveRange != ''">
+                and DATE_FORMAT(time_create_improve, '%Y-%m') = #{timeCreateImproveRange}
+            </if>
+            <if test="histImprovement != null  and histImprovement != ''"> and hist_improvement = #{histImprovement}</if>
+            <if test="fileUrl != null  and fileUrl != ''"> and file_url = #{fileUrl}</if>
+            <if test="isMeetImprovementTarget != null  and isMeetImprovementTarget != ''"> and is_meet_improvement_target = #{isMeetImprovementTarget}</if>
+            <if test="improveGap != null  and improveGap != ''"> and improve_gap = #{improveGap}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectPerformanceImproveById" parameterType="String" resultMap="PerformanceImproveResult">
+        <include refid="selectPerformanceImproveVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertPerformanceImprove" parameterType="cn.wilmar.work.domain.PerformanceImprove" useGeneratedKeys="true" keyProperty="id">
+        insert into work_performance_improve
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="improveNumber != null">improve_number,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="myTeam != null">my_team,</if>
+            <if test="myDept != null">my_dept,</if>
+            <if test="evaluationTeam != null">evaluation_team,</if>
+            <if test="evaluationCycle != null">evaluation_cycle,</if>
+            <if test="dayDocumentStandCountTarget != null">day_document_stand_count_target,</if>
+            <if test="dayDocumentStandCountFinished != null">day_document_stand_count_finished,</if>
+            <if test="documentTypeDesc != null">document_type_desc,</if>
+            <if test="errorPercentTarget != null">error_percent_target,</if>
+            <if test="errorPercentFinished != null">error_percent_finished,</if>
+            <if test="nonCompliantItem != null">non_compliant_item,</if>
+            <if test="nonCompliantMonth != null">non_compliant_month,</if>
+            <if test="nonCompliantDesc != null">non_compliant_desc,</if>
+            <if test="causeAnalysisDesc != null">cause_analysis_desc,</if>
+            <if test="isCreaedImprove != null">is_creaed_improve,</if>
+            <if test="noCauseAnalysisDesc != null">no_cause_analysis_desc,</if>
+            <if test="improveMethods != null">improve_methods,</if>
+            <if test="timeImproveStart != null">time_improve_start,</if>
+            <if test="timeImproveEnd != null">time_improve_end,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="timeCreateImprove != null">time_create_improve,</if>
+            <if test="histImprovement != null">hist_improvement,</if>
+            <if test="fileUrl != null">file_url,</if>
+            <if test="isMeetImprovementTarget != null">is_meet_improvement_target,</if>
+            <if test="improveGap != null">improve_gap,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="improveNumber != null">#{improveNumber},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="myTeam != null">#{myTeam},</if>
+            <if test="myDept != null">#{myDept},</if>
+            <if test="evaluationTeam != null">#{evaluationTeam},</if>
+            <if test="evaluationCycle != null ">#{evaluationCycle},</if>
+            <if test="dayDocumentStandCountTarget != null">#{dayDocumentStandCountTarget},</if>
+            <if test="dayDocumentStandCountFinished != null">#{dayDocumentStandCountFinished},</if>
+            <if test="documentTypeDesc != null">#{documentTypeDesc},</if>
+            <if test="errorPercentTarget != null">#{errorPercentTarget},</if>
+            <if test="errorPercentFinished != null">#{errorPercentFinished},</if>
+            <if test="nonCompliantItem != null">#{nonCompliantItem},</if>
+            <if test="nonCompliantMonth != null">#{nonCompliantMonth},</if>
+            <if test="nonCompliantDesc != null">#{nonCompliantDesc},</if>
+            <if test="causeAnalysisDesc != null">#{causeAnalysisDesc},</if>
+            <if test="isCreaedImprove != null">#{isCreaedImprove},</if>
+            <if test="noCauseAnalysisDesc != null">#{noCauseAnalysisDesc},</if>
+            <if test="improveMethods != null">#{improveMethods},</if>
+            <if test="timeImproveStart != null">#{timeImproveStart},</if>
+            <if test="timeImproveEnd != null">#{timeImproveEnd},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="timeCreateImprove != null">#{timeCreateImprove},</if>
+            <if test="histImprovement != null">#{histImprovement},</if>
+            <if test="fileUrl != null">#{fileUrl},</if>
+            <if test="isMeetImprovementTarget != null">#{isMeetImprovementTarget},</if>
+            <if test="improveGap != null">#{improveGap},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePerformanceImprove" parameterType="cn.wilmar.work.domain.PerformanceImprove">
+        update work_performance_improve
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="improveNumber != null">improve_number = #{improveNumber},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="myTeam != null">my_team = #{myTeam},</if>
+            <if test="myDept != null">my_dept = #{myDept},</if>
+            <if test="evaluationTeam != null">evaluation_team = #{evaluationTeam},</if>
+            <if test="evaluationCycle != null ">evaluation_cycle = #{evaluationCycle},</if>
+            <if test="dayDocumentStandCountTarget != null">day_document_stand_count_target = #{dayDocumentStandCountTarget},</if>
+            <if test="dayDocumentStandCountFinished != null">day_document_stand_count_finished = #{dayDocumentStandCountFinished},</if>
+            <if test="documentTypeDesc != null">document_type_desc = #{documentTypeDesc},</if>
+            <if test="errorPercentTarget != null">error_percent_target = #{errorPercentTarget},</if>
+            <if test="errorPercentFinished != null">error_percent_finished = #{errorPercentFinished},</if>
+            <if test="nonCompliantItem != null">non_compliant_item = #{nonCompliantItem},</if>
+            <if test="nonCompliantMonth != null">non_compliant_month = #{nonCompliantMonth},</if>
+            <if test="nonCompliantDesc != null">non_compliant_desc = #{nonCompliantDesc},</if>
+            <if test="causeAnalysisDesc != null">cause_analysis_desc = #{causeAnalysisDesc},</if>
+            <if test="isCreaedImprove != null">is_creaed_improve = #{isCreaedImprove},</if>
+            <if test="noCauseAnalysisDesc != null">no_cause_analysis_desc = #{noCauseAnalysisDesc},</if>
+            <if test="improveMethods != null">improve_methods = #{improveMethods},</if>
+            <if test="timeImproveStart != null">time_improve_start = #{timeImproveStart},</if>
+            <if test="timeImproveEnd != null">time_improve_end = #{timeImproveEnd},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="timeCreateImprove != null">time_create_improve = #{timeCreateImprove},</if>
+            <if test="histImprovement != null">hist_improvement = #{histImprovement},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="isMeetImprovementTarget != null">is_meet_improvement_target = #{isMeetImprovementTarget},</if>
+            <if test="improveGap != null">improve_gap = #{improveGap},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePerformanceImproveById" parameterType="String">
+        delete from work_performance_improve where id = #{id}
+    </delete>
+
+    <delete id="deletePerformanceImproveByIds" parameterType="String">
+        delete from work_performance_improve where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectDeptPerformanceImproveCount" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM work_performance_improve
+        <where>
+            <if test="businessIds != null and businessIds.size() > 0 and improveNumber == null">
+                AND improve_number IN
+                <foreach collection="businessIds" item="businessId" open="(" separator="," close=")">
+                    #{businessId}
+                </foreach>
+            </if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="true"> and bill_flag in (0,1,2,3,4)</if>
+        </where>
+    </select>
+
+    <select id="selectDeptPerformanceImproveList" parameterType="cn.wilmar.work.domain.PerformanceImprove" resultMap="PerformanceImproveResult">
+        <include refid="selectPerformanceImproveVo"/>
+        <where>
+            is_deleted = 0
+            <if test="improveNumber != null and improveNumber != ''"> AND improve_number = #{improveNumber}</if>
+            <if test="ownerId != null and ownerId != ''"> AND owner_id = #{ownerId}</if>
+            <if test="userName != null and userName != ''"> AND user_name like concat('%', #{userName}, '%')</if>
+            <if test="myTeam != null and myTeam != ''"> AND my_team = #{myTeam}</if>
+            <if test="myDept != null and myDept != ''"> AND my_dept = #{myDept}</if>
+            <if test="evaluationTeam != null and evaluationTeam != ''"> AND evaluation_team = #{evaluationTeam}</if>
+            <if test="evaluationCycle != null"> AND evaluation_cycle = #{evaluationCycle}</if>
+            <if test="dayDocumentStandCountTarget != null"> AND day_document_stand_count_target = #{dayDocumentStandCountTarget}</if>
+            <if test="dayDocumentStandCountFinished != null"> AND day_document_stand_count_finished = #{dayDocumentStandCountFinished}</if>
+            <if test="documentTypeDesc != null and documentTypeDesc != ''"> AND document_type_desc = #{documentTypeDesc}</if>
+            <if test="errorPercentTarget != null"> AND error_percent_target = #{errorPercentTarget}</if>
+            <if test="errorPercentFinished != null"> AND error_percent_finished = #{errorPercentFinished}</if>
+            <if test="nonCompliantItem != null and nonCompliantItem != ''"> AND non_compliant_item = #{nonCompliantItem}</if>
+            <if test="nonCompliantMonth != null"> AND non_compliant_month = #{nonCompliantMonth}</if>
+            <if test="nonCompliantDesc != null and nonCompliantDesc != ''"> AND non_compliant_desc = #{nonCompliantDesc}</if>
+            <if test="causeAnalysisDesc != null and causeAnalysisDesc != ''"> AND cause_analysis_desc = #{causeAnalysisDesc}</if>
+            <if test="isCreaedImprove != null"> AND is_creaed_improve = #{isCreaedImprove}</if>
+            <if test="noCauseAnalysisDesc != null and noCauseAnalysisDesc != ''"> AND no_cause_analysis_desc = #{noCauseAnalysisDesc}</if>
+            <if test="improveMethods != null and improveMethods != ''"> AND improve_methods = #{improveMethods}</if>
+            <if test="timeImproveStart != null"> AND time_improve_start = #{timeImproveStart}</if>
+            <if test="timeImproveEnd != null"> AND time_improve_end = #{timeImproveEnd}</if>
+            <if test="billFlags != null and billFlags.length > 0">
+                and bill_flag in
+                <foreach collection="billFlags" item="flag" open="(" separator="," close=")">
+                    #{flag}
+                </foreach>
+            </if>
+            <if test="billFlags == null or billFlags.length == 0">
+                <if test="billFlag != null and billFlag != ''"> and bill_flag = #{billFlag}</if>
+            </if>
+            <if test="timeCreateImprove != null"> AND time_create_improve = #{timeCreateImprove}</if>
+            <if test="histImprovement != null and histImprovement != ''"> AND hist_improvement = #{histImprovement}</if>
+            <if test="fileUrl != null and fileUrl != ''"> AND file_url = #{fileUrl}</if>
+            <if test="isMeetImprovementTarget != null and isMeetImprovementTarget != ''"> AND is_meet_improvement_target = #{isMeetImprovementTarget}</if>
+            <if test="improveGap != null and improveGap != ''"> AND improve_gap = #{improveGap}</if>
+            AND (
+            (bill_flag IN (2, 3)
+            <if test="businessIds != null and businessIds.size() > 0 and improveNumber == null">
+                AND improve_number IN
+                <foreach collection="businessIds" item="businessId" open="(" separator="," close=")">
+                    #{businessId}
+                </foreach>
+            </if>
+            )
+            OR bill_flag IN (4, 5, 9)
+            )
+        </where>
+        <if test="pageNum != null and pageSize != null">
+            LIMIT #{pageNum}, #{pageSize}
+        </if>
+    </select>
+
+</mapper>

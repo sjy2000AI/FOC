@@ -45,10 +45,10 @@ export function delApprovalFlow(id) {
 
 // 删除审批意见-流程配置
 export function deldelApprovalFlow(approvalOpinionCode) {
-    return request({
-        url: `/work/ApprovalFlow/flow/${approvalOpinionCode}`,
-        method: 'delete'
-    })
+  return request({
+    url: `/work/ApprovalFlow/flow/${approvalOpinionCode}`,
+    method: 'delete'
+  })
 }
 
 // 获取下拉列表的初始化信息

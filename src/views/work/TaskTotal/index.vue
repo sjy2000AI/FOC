@@ -7,68 +7,55 @@
     <el-card class="common-card">
       <!--查询表单-->
       <vxe-form
-              :data="queryParams"
-              v-show="showSearch"
-              title-align="right"
-              title-width="100"
-              @submit="handleQuery"
-              @reset="resetQuery"
+        :data="queryParams"
+        v-show="showSearch"
+        title-align="right"
+        title-width="100"
+        @submit="handleQuery"
+        @reset="resetQuery"
       >
         <vxe-form-item title="姓名" field="nickname" :item-render="{}" :span="6">
-          <vxe-select
-                  v-model="queryParams.name"
-                  placeholder="请选择"
-                  clearable
-                  filterable
-          >
+          <vxe-select v-model="queryParams.name" placeholder="请选择" clearable filterable>
             <vxe-option
-                    v-for="item in seleuserLi"
-                    :key="item.userId"
-                    :value="item.nickName"
-                    :label="`${item.userCode}-${item.nickName}`"
+              v-for="item in seleuserLi"
+              :key="item.userId"
+              :value="item.nickName"
+              :label="`${item.userCode}-${item.nickName}`"
             />
           </vxe-select>
         </vxe-form-item>
         <vxe-form-item title="部门组别" field="deptList" :item-render="{}" :span="6">
           <el-tree-select
-                  v-model="queryParams.deptList"
-                  :data="deptOptions"
-                  :props="{ value: 'id', label: 'label', children: 'children',emitPath:false,multiple:true }"
-                  value-key="id"
-                  placeholder="请选择部门"
-                  multiple
-                  show-checkbox
-                  clearable
-                  :check-strictly="true"
-                  :default-expand-all="true"
-                  @check-change="handleCheckChange"
-                  collapse-tags
+            v-model="queryParams.deptList"
+            :data="deptOptions"
+            :props="{
+              value: 'id',
+              label: 'label',
+              children: 'children',
+              emitPath: false,
+              multiple: true
+            }"
+            value-key="id"
+            placeholder="请选择部门"
+            multiple
+            show-checkbox
+            clearable
+            :check-strictly="true"
+            :default-expand-all="true"
+            @check-change="handleCheckChange"
+            collapse-tags
           />
         </vxe-form-item>
         <vxe-form-item title="单据类型" field="documentTypeDesc" :item-render="{}" :span="6">
-          <vxe-input
-                  v-model="queryParams.documentTypeDesc"
-                  placeholder="请输入"
-                  clearable
-          />
+          <vxe-input v-model="queryParams.documentTypeDesc" placeholder="请输入" clearable />
         </vxe-form-item>
         <vxe-form-item title="开始日期" field="startDate" :item-render="{}" :span="6">
-          <vxe-input
-                  v-model="queryParams.startDate"
-                  placeholder="日期选择"
-                  type="date"
-                  clearable
-          />
+          <vxe-input v-model="queryParams.startDate" placeholder="日期选择" type="date" clearable />
         </vxe-form-item>
         <vxe-form-item title="结束日期" field="endDate" :item-render="{}" :span="6">
-          <vxe-input
-                  v-model="queryParams.endDate"
-                  placeholder="日期选择"
-                  type="date"
-                  clearable
-          />
+          <vxe-input v-model="queryParams.endDate" placeholder="日期选择" type="date" clearable />
         </vxe-form-item>
-        <vxe-form-item :span="18" :align='"right"'>
+        <vxe-form-item :span="18" :align="'right'">
           <template #default>
             <vxe-button type="submit" status="primary">搜索</vxe-button>
             <vxe-button type="reset">重置</vxe-button>
@@ -81,11 +68,11 @@
           <!--导出-->
           <el-tooltip effect="dark" :content="'导出'" placement="top">
             <vxe-button
-                    class="tool-item"
-                    circle
-                    icon="vxe-icon-download"
-                    @click="handleExport"
-                    v-hasPermi="['work:taskTotal:downTotal']"
+              class="tool-item"
+              circle
+              icon="vxe-icon-download"
+              @click="handleExport"
+              v-hasPermi="['work:taskTotal:downTotal']"
             />
           </el-tooltip>
           <!--刷新-->
@@ -95,10 +82,10 @@
           <!--隐藏搜索-->
           <el-tooltip effect="dark" :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top">
             <vxe-button
-                    class="tool-item"
-                    circle
-                    icon="vxe-icon-search"
-                    @click="showSearch = !showSearch"
+              class="tool-item"
+              circle
+              icon="vxe-icon-search"
+              @click="showSearch = !showSearch"
             />
           </el-tooltip>
           <!--排序-->
@@ -112,15 +99,15 @@
                 <div class="checkbox_overflow">
                   <!-- 单列拖拽 -->
                   <draggable
-                          v-model="columnList"
-                          item-key="prop"
-                          @change="getEend"
-                          chosen-class="chosen"
-                          force-fallback="true"
-                          animation="300"
-                          dragClass="dragClass"
-                          ghostClass="ghostClass"
-                          chosenClass="chosenClass"
+                    v-model="columnList"
+                    item-key="prop"
+                    @change="getEend"
+                    chosen-class="chosen"
+                    force-fallback="true"
+                    animation="300"
+                    dragClass="dragClass"
+                    ghostClass="ghostClass"
+                    chosenClass="chosenClass"
                   >
                     <template #item="{ element }">
                       <el-row type="flex" justify="center" align="middle" class="item">
@@ -129,12 +116,12 @@
                         </el-col>
                         <el-col :span="22">
                           <vxe-checkbox
-                                  v-model="element.visible"
-                                  :content="element.label"
-                                  size="default"
-                                  :checked-value="true"
-                                  :unchecked-value="false"
-                                  class="checkbox_item"
+                            v-model="element.visible"
+                            :content="element.label"
+                            size="default"
+                            :checked-value="true"
+                            :unchecked-value="false"
+                            class="checkbox_item"
                           ></vxe-checkbox>
                         </el-col>
                       </el-row>
@@ -143,16 +130,17 @@
                 </div>
                 <el-row justify="end">
                   <el-button type="warning" size="small" @click="handleLayoutSet"
-                  >配置模板</el-button
+                    >配置模板</el-button
                   >
                   <el-button type="primary" size="small" @click="personalLayout">保存</el-button>
                 </el-row>
                 <!--触发按钮-->
                 <template #reference>
                   <vxe-button
-                          class="tool-item"
-                          circle
-                          icon="vxe-icon-custom-column"                    style="float: right"
+                    class="tool-item"
+                    circle
+                    icon="vxe-icon-custom-column"
+                    style="float: right"
                   ></vxe-button>
                 </template>
               </el-popover>
@@ -162,42 +150,42 @@
       </vxe-toolbar>
       <!--表格-->
       <vxe-table
-              border
-              round
-              height="600"
-              ref="tableRef"
-              align="center"
-              :loading="loading"
-              :data="taskList"
-              :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
-              :column-config="{ resizable: true, isHover: true }"
-              :row-config="{ isCurrent: true }"
-              :scroll-y="{ enabled: true }"
-              @checkbox-change="checkboxChange"
-              @checkbox-all="selectAllCheckboxChange"
+        border
+        round
+        height="600"
+        ref="tableRef"
+        align="center"
+        :loading="loading"
+        :data="taskList"
+        :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
+        :column-config="{ resizable: true, isHover: true }"
+        :row-config="{ isCurrent: true }"
+        :scroll-y="{ enabled: true }"
+        @checkbox-change="checkboxChange"
+        @checkbox-all="selectAllCheckboxChange"
       >
         <vxe-column type="seq" width="50"></vxe-column>
         <template v-for="column of columnList" :key="column.prop">
           <vxe-column
-                  :field="column.prop"
-                  :title="column.label"
-                  :width="column.width"
-                  :visible="column.visible"
-                  :filters="filterOptions"
-                  :filter-method="filterMethod"
-                  align="center"
-                  sortable
+            :field="column.prop"
+            :title="column.label"
+            :width="column.width"
+            :visible="column.visible"
+            :filters="filterOptions"
+            :filter-method="filterMethod"
+            align="center"
+            sortable
           >
             <template #filter="{ $panel, column }">
               <el-input
-                      v-for="(option, index) in column.filters"
-                      :key="index"
-                      v-model="option.data"
-                      @input="$panel.changeOption($event, !!option.data, option)"
-                      @keyup.enter="$panel.confirmFilter()"
-                      @change="clearSelected"
-                      placeholder="按回车确认筛选"
-                      clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
+                clearable
               ></el-input>
             </template>
           </vxe-column>
@@ -206,20 +194,20 @@
     </el-card>
     <!--页面模板配置-->
     <vxe-modal
-            v-model="showLayoutSet"
-            title="配置页面布局模板"
-            width="500"
-            min-width="500"
-            resize
-            show-zoom
-            destroy-on-close
+      v-model="showLayoutSet"
+      title="配置页面布局模板"
+      width="500"
+      min-width="500"
+      resize
+      show-zoom
+      destroy-on-close
     >
       <vxe-form :data="layout" title-width="100" @submit="departmentLayout">
         <vxe-form-item
-                field="layoutDeptId"
-                title="模板级别"
-                :item-render="{}"
-                :title-prefix="{
+          field="layoutDeptId"
+          title="模板级别"
+          :item-render="{}"
+          :title-prefix="{
             message: '请选择 公司/部门/小组 以配置模板级别',
             icon: 'vxe-icon-question-circle-fill'
           }"
@@ -227,12 +215,12 @@
           <template #default="{ data }">
             <!--部门树-->
             <el-tree-select
-                    v-model="data.layoutDeptId"
-                    :data="deptOptions"
-                    :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
-                    value-key="deptId"
-                    placeholder="选择上级部门"
-                    check-strictly
+              v-model="data.layoutDeptId"
+              :data="deptOptions"
+              :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
+              value-key="deptId"
+              placeholder="选择上级部门"
+              check-strictly
             />
           </template>
         </vxe-form-item>
@@ -247,26 +235,26 @@
 
     <!--排序对话框-->
     <vxe-modal
-            v-model="showSortModal"
-            title="排序配置"
-            width="800"
-            min-width="800"
-            height="500"
-            min-height="500"
-            destroy-on-close
+      v-model="showSortModal"
+      title="排序配置"
+      width="800"
+      min-width="800"
+      height="500"
+      min-height="500"
+      destroy-on-close
     >
       <el-row :gutter="10" type="flex" style="flex-wrap: wrap">
         <el-col :span="11">
           <el-card class="sort-card">
             <template #header>列信息</template>
             <draggable
-                    v-model="columnSortList"
-                    item-key="column"
-                    :group="groupA"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass"
+              v-model="columnSortList"
+              item-key="column"
+              :group="groupA"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
             >
               <template #item="{ element }">
                 <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
@@ -278,11 +266,11 @@
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                            v-model="element.sort"
-                            :open-value="true"
-                            :close-value="false"
-                            open-label="升序"
-                            close-label="降序"
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
                     ></vxe-switch>
                   </el-col>
                 </el-row>
@@ -297,13 +285,13 @@
           <el-card>
             <template #header>排序信息</template>
             <draggable
-                    v-model="selectColumnSortList"
-                    item-key="column"
-                    :group="groupB"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass"
+              v-model="selectColumnSortList"
+              item-key="column"
+              :group="groupB"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
             >
               <template #item="{ element }">
                 <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
@@ -315,11 +303,11 @@
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                            v-model="element.sort"
-                            :open-value="true"
-                            :close-value="false"
-                            open-label="升序"
-                            close-label="降序"
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
                     ></vxe-switch>
                   </el-col>
                 </el-row>
@@ -418,7 +406,7 @@ const data = reactive({
     pageNum: 1,
     pageSize: 10,
     name: '',
-    documentTypeDesc:'',
+    documentTypeDesc: '',
     startDate: '',
     endDate: '',
     deptList: []
@@ -427,18 +415,15 @@ const data = reactive({
 const { queryParams } = toRefs(data)
 
 // 表头筛选功能
-const filterOptions = ref([
-  { data: '' }
-])
+const filterOptions = ref([{ data: '' }])
 const filterMethod = ({ option, row, column }) => {
   if (option.data) {
     return XEUtils.toValueString(row[column.field])
-            .toUpperCase()
-            .includes(option.data.toUpperCase())
+      .toUpperCase()
+      .includes(option.data.toUpperCase())
   }
   return true
 }
-
 
 // 确认过滤事件
 function confirmFilterEvent(option) {
@@ -452,85 +437,85 @@ function confirmFilterEvent(option) {
   }
 }
 const clearSelected = () => {
-  console.log('clearSelected 执行前的 deptList:', queryParams.value.deptList);
+  console.log('clearSelected 执行前的 deptList:', queryParams.value.deptList)
   // 清空选择框
-  tableRef.value.clearCheckboxRow();
-  console.log('clearSelected 执行后的 deptList:', queryParams.value.deptList);
+  tableRef.value.clearCheckboxRow()
+  console.log('clearSelected 执行后的 deptList:', queryParams.value.deptList)
 }
 
 // 假设在组件中定义一个变量来保存完整的树结构
-const fullDeptOptions = ref([]);
+const fullDeptOptions = ref([])
 
 const handleCheckChange = (node, checked, ...rest) => {
   if (typeof node === 'object' && node) {
-    const valueKey = 'id';
-    const nodeValue = node[valueKey];
+    const valueKey = 'id'
+    const nodeValue = node[valueKey]
 
     const findNodeInTree = (tree, targetId) => {
       for (let i = 0; i < tree.length; i++) {
-        const currentNode = tree[i];
+        const currentNode = tree[i]
         if (currentNode.id === targetId) {
-          return currentNode;
+          return currentNode
         }
         if (currentNode.children && currentNode.children.length > 0) {
-          const found = findNodeInTree(currentNode.children, targetId);
+          const found = findNodeInTree(currentNode.children, targetId)
           if (found) {
-            return found;
+            return found
           }
         }
       }
-      return null;
-    };
+      return null
+    }
 
-    const fullNode = findNodeInTree(fullDeptOptions.value, nodeValue);
+    const fullNode = findNodeInTree(fullDeptOptions.value, nodeValue)
 
     if (fullNode) {
-      let newDeptList = [...queryParams.value.deptList];
+      const newDeptList = [...queryParams.value.deptList]
       if (checked) {
         // 确保先添加自身节点
         if (!newDeptList.includes(nodeValue)) {
-          newDeptList.push(nodeValue);
+          newDeptList.push(nodeValue)
         }
         // 再递归添加子节点
         const addNodeAndChildren = (currentNode) => {
           if (currentNode.children && currentNode.children.length > 0) {
             currentNode.children.forEach((child) => {
-              const childValue = child[valueKey];
+              const childValue = child[valueKey]
               if (!newDeptList.includes(childValue)) {
-                newDeptList.push(childValue);
+                newDeptList.push(childValue)
               }
-              addNodeAndChildren(child);
-            });
+              addNodeAndChildren(child)
+            })
           }
-        };
-        addNodeAndChildren(fullNode);
+        }
+        addNodeAndChildren(fullNode)
       } else {
         // 先移除自身节点
-        const index = newDeptList.indexOf(nodeValue);
+        const index = newDeptList.indexOf(nodeValue)
         if (index > -1) {
-          newDeptList.splice(index, 1);
+          newDeptList.splice(index, 1)
         }
         // 再递归移除子节点
         const removeNodeAndChildren = (currentNode) => {
           if (currentNode.children && currentNode.children.length > 0) {
             currentNode.children.forEach((child) => {
-              const childValue = child[valueKey];
-              const childIndex = newDeptList.indexOf(childValue);
+              const childValue = child[valueKey]
+              const childIndex = newDeptList.indexOf(childValue)
               if (childIndex > -1) {
-                newDeptList.splice(childIndex, 1);
+                newDeptList.splice(childIndex, 1)
               }
-              removeNodeAndChildren(child);
-            });
+              removeNodeAndChildren(child)
+            })
           }
-        };
-        removeNodeAndChildren(fullNode);
+        }
+        removeNodeAndChildren(fullNode)
       }
-      queryParams.value.deptList = newDeptList;
+      queryParams.value.deptList = newDeptList
     }
   } else {
-    console.error('接收到的 node 参数不是预期的节点对象:', node);
+    console.error('接收到的 node 参数不是预期的节点对象:', node)
   }
-};
+}
 /**
  * 方法
  */
@@ -681,7 +666,7 @@ function getList() {
 
 // 搜索按钮操作
 function handleQuery() {
-  console.log('handleQuery 执行前的 deptList:', queryParams.value.deptList);
+  console.log('handleQuery 执行前的 deptList:', queryParams.value.deptList)
   queryParams.value.pageNum = 1
   getList()
 }
@@ -713,25 +698,25 @@ function getUserSelet() {
 // 查询部门下拉树结构
 function getDeptTree() {
   deptTreeSelect().then((response) => {
-    deptOptions.value = setParentForNodes(response.data);
+    deptOptions.value = setParentForNodes(response.data)
     // 将 deptOptions 的值赋给 fullDeptOptions
-    fullDeptOptions.value = [...deptOptions.value];
+    fullDeptOptions.value = [...deptOptions.value]
     // 打印第一个节点查看 parent 属性是否正确设置
     if (deptOptions.value.length > 0) {
-      console.log('First node with parent:', deptOptions.value[0]);
+      console.log('First node with parent:', deptOptions.value[0])
     }
-  });
+  })
 }
 
 // 递归设置每个节点的 parent 属性
 function setParentForNodes(nodes, parent = null) {
   nodes.forEach((node) => {
-    node.parent = parent;
+    node.parent = parent
     if (node.children && node.children.length > 0) {
-      setParentForNodes(node.children, node);
+      setParentForNodes(node.children, node)
     }
-  });
-  return nodes;
+  })
+  return nodes
 }
 // 获取用户信息
 function getUser() {

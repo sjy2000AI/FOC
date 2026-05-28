@@ -94,5 +94,3 @@ export function getAttachmentsCopy(processNumber) {
     params: { processNumber }
   })
 }
-
-

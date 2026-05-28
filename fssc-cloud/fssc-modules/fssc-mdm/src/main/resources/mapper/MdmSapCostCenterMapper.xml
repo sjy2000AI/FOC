@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapCostCenterMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.mdm.api.domain.MdmSapCostCenter">
+        <id property="id" column="id"/>
+        <result property="costCenter" column="cost_center"/>
+        <result property="costCenterTxt" column="cost_center_txt"/>
+        <result property="costCenterType" column="cost_center_type"/>
+        <result property="costCenterGroup" column="cost_center_group"/>
+        <result property="costCenterGroupTxt" column="cost_center_group_txt"/>
+        <result property="companyCode" column="company_code"/>
+        <result property="costCenterLeader" column="cost_center_leader"/>
+        <result property="costCenterDepartment" column="cost_center_department"/>
+        <result property="effectiveDate" column="effective_date"/>
+        <result property="expiryDate" column="expiry_date"/>
+        <result property="deleteFlag" column="delete_flag"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        select id,
+               cost_center,
+               cost_center_txt,
+               cost_center_type,
+               cost_center_group,
+               cost_center_group_txt,
+               company_code,
+               cost_center_leader,
+               cost_center_department,
+               effective_date,
+               expiry_date,
+               delete_flag,
+               create_by,
+               update_by,
+               create_time,
+               update_time
+        from mdm_sap_cost_center
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_cost_center
+        (cost_center,cost_center_txt,cost_center_type,cost_center_group,cost_center_group_txt,
+        company_code,cost_center_leader,cost_center_department,effective_date,expiry_date,
+        delete_flag,create_by,update_by,create_time,update_time)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.costCenter},#{item.costCenterTxt},#{item.costCenterType},#{item.costCenterGroup},#{ item.costCenterGroupTxt},
+            #{item.companyCode},#{item.costCenterLeader},#{item.costCenterDepartment},#{item.effectiveDate},#{item.expiryDate},
+            #{item.deleteFlag},#{item.createBy},#{item.updateBy},sysdate(),sysdate())
+        </foreach>
+        on duplicate key update
+        cost_center_txt = values(cost_center_txt),
+        cost_center_type = values(cost_center_type),
+        cost_center_group = values(cost_center_group),
+        cost_center_group_txt = values(cost_center_group_txt),
+        company_code = values(company_code),
+        cost_center_leader = values(cost_center_leader),
+        cost_center_department = values(cost_center_department),
+        effective_date = values(effective_date),
+        expiry_date = values(expiry_date),
+        delete_flag = values(delete_flag),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

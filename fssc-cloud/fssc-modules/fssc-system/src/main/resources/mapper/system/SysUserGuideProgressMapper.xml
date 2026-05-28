@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysUserGuideProgressMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.domain.SysUserGuideProgress">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="VARCHAR"/>
+            <result property="moduleId" column="module_id" jdbcType="BIGINT"/>
+            <result property="currentStepId" column="current_step_id" jdbcType="BIGINT"/>
+            <result property="completed" column="completed" jdbcType="TINYINT"/>
+            <result property="completeTime" column="complete_time" jdbcType="TIMESTAMP"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,module_id,
+        current_step_id,completed,complete_time,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+</mapper>

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.EpmpendingTurnoverMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.EpmpendingTurnover" id="EpmpendingTurnoverResult">
+        <result property="id"    column="id"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="epmpendingId"    column="epmpending_id"    />
+        <result property="bussNodeId"    column="buss_node_id"    />
+        <result property="bussNodeName"    column="buss_node_name"    />
+        <result property="approver"    column="approver"    />
+        <result property="authorizer"    column="authorizer"    />
+        <result property="approveRes"    column="approve_res"    />
+        <result property="approveComment"    column="approve_comment"    />
+        <result property="taskDate"    column="task_date"    />
+        <result property="approveTime"    column="approve_time"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="userCode"    column="user_code"    />
+        <result property="isFoc"    column="is_foc"    />
+        <result property="sourceSystem"    column="source_system"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectEpmpendingTurnoverVo">
+        select id, document_number, buss_node_name, approver, authorizer, approve_res, approve_comment, task_date, approve_time, source_system, create_by, create_time, update_by, update_time, remark, is_deleted, user_code from work_epmpending_turnover
+    </sql>
+
+    <select id="selectEpmpendingTurnoverList" parameterType="cn.wilmar.work.domain.EpmpendingTurnover" resultMap="EpmpendingTurnoverResult">
+        <include refid="selectEpmpendingTurnoverVo"/>
+        <where>  
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="bussNodeName != null  and bussNodeName != ''"> and buss_node_name like concat('%', #{bussNodeName}, '%')</if>
+            <if test="approver != null  and approver != ''"> and approver = #{approver}</if>
+            <if test="authorizer != null  and authorizer != ''"> and authorizer = #{authorizer}</if>
+            <if test="approveRes != null  and approveRes != ''"> and approve_res = #{approveRes}</if>
+            <if test="approveComment != null  and approveComment != ''"> and approve_comment = #{approveComment}</if>
+            <if test="taskDate != null "> and task_date = #{taskDate}</if>
+            <if test="approveTime != null "> and approve_time = #{approveTime}</if>
+            <if test="sourceSystem != null  and sourceSystem != ''"> and source_system = #{sourceSystem}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectEpmpendingTurnoverById" parameterType="String" resultMap="EpmpendingTurnoverResult">
+        <include refid="selectEpmpendingTurnoverVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectListBack" resultType="cn.wilmar.work.domain.EpmpendingTurnover">
+        select
+            id,
+            document_number,
+            push_times,
+            epmpending_id,
+            buss_node_id,
+            buss_node_name,
+            approver,
+            approver_desc,
+            authorizer,
+            approve_res,
+            approve_comment,
+            task_date,
+            approve_time,
+            start_time,
+            user_code,
+            is_foc,
+            source_system,
+            is_deleted,
+            version,
+            create_by,
+            create_time,
+            update_by,
+            update_time
+        from
+            work_epmpending_turnover
+        where
+            is_deleted = '0'
+          and (document_number = #{documentNumber} and push_times = #{pushTimes}
+            and (is_foc = 0 or ( is_foc = 1 and buss_node_id in (0,1,2)))
+            and approve_time is not null
+              )
+        order by
+            create_time asc
+    </select>
+
+    <select id="selectListPoolAll" resultType="cn.wilmar.work.domain.EpmpendingTurnover">
+        select
+            id,
+            document_number,
+            push_times,
+            epmpending_id,
+            buss_node_id,
+            buss_node_name,
+            approver,
+            approver_desc,
+            authorizer,
+            approve_res,
+            approve_comment,
+            task_date,
+            approve_time,
+            start_time,
+            user_code,
+            is_foc,
+            source_system,
+            is_deleted,
+            version,
+            create_by,
+            create_time,
+            update_by,
+            update_time
+        from
+            work_epmpending_turnover
+        where
+            is_deleted = '0'
+          and (document_number = #{documentNumber} and push_times = #{pushTimes}
+            and (is_foc = 0 or ( is_foc = 1 and buss_node_id in (0,1,2,3)))
+            and approve_time is not null
+            )
+        order by
+            create_time asc
+    </select>
+
+    <insert id="insertEpmpendingTurnover" parameterType="cn.wilmar.work.domain.EpmpendingTurnover" useGeneratedKeys="true" keyProperty="id">
+        insert into work_epmpending_turnover
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">document_number,</if>
+            <if test="bussNodeName != null">buss_node_name,</if>
+            <if test="approver != null">approver,</if>
+            <if test="authorizer != null">authorizer,</if>
+            <if test="approveRes != null">approve_res,</if>
+            <if test="approveComment != null">approve_comment,</if>
+            <if test="taskDate != null">task_date,</if>
+            <if test="approveTime != null">approve_time,</if>
+            <if test="sourceSystem != null">source_system,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="bussNodeName != null">#{bussNodeName},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="authorizer != null">#{authorizer},</if>
+            <if test="approveRes != null">#{approveRes},</if>
+            <if test="approveComment != null">#{approveComment},</if>
+            <if test="taskDate != null">#{taskDate},</if>
+            <if test="approveTime != null">#{approveTime},</if>
+            <if test="sourceSystem != null">#{sourceSystem},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEpmpendingTurnover" parameterType="cn.wilmar.work.domain.EpmpendingTurnover">
+        update work_epmpending_turnover
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="bussNodeName != null">buss_node_name = #{bussNodeName},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="authorizer != null">authorizer = #{authorizer},</if>
+            <if test="approveRes != null">approve_res = #{approveRes},</if>
+            <if test="approveComment != null">approve_comment = #{approveComment},</if>
+            <if test="taskDate != null">task_date = #{taskDate},</if>
+            <if test="approveTime != null">approve_time = #{approveTime},</if>
+            <if test="sourceSystem != null">source_system = #{sourceSystem},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEpmpendingTurnoverById" parameterType="String">
+        delete from work_epmpending_turnover where id = #{id}
+    </delete>
+
+    <delete id="deleteEpmpendingTurnoverByIds" parameterType="String">
+        delete from work_epmpending_turnover where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

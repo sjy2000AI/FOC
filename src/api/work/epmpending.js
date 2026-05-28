@@ -333,7 +333,7 @@ export function getBatchMasterOrderByBatchNo(salesbillNoBatch, documentNumber) {
 export function getSsoToken() {
   return request({
     url: '/work/epmpending/sso/getToken',
-    method: 'post',
+    method: 'post'
     // 后端自动根据当前登录用户获取邮箱/用户名后再获取 token
   })
 }

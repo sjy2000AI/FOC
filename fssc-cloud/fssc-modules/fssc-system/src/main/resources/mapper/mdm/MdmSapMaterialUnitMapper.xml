@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmSapMaterialUnitMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapMaterialUnit">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+            <result property="brgew" column="brgew" jdbcType="DECIMAL"/>
+            <result property="gewei" column="gewei" jdbcType="VARCHAR"/>
+            <result property="volum" column="volum" jdbcType="DECIMAL"/>
+            <result property="voleh" column="voleh" jdbcType="VARCHAR"/>
+            <result property="laeng" column="laeng" jdbcType="DECIMAL"/>
+            <result property="breit" column="breit" jdbcType="DECIMAL"/>
+            <result property="hoehe" column="hoehe" jdbcType="DECIMAL"/>
+            <result property="meabm" column="meabm" jdbcType="VARCHAR"/>
+            <result property="meinh" column="meinh" jdbcType="VARCHAR"/>
+            <result property="umrez" column="umrez" jdbcType="VARCHAR"/>
+            <result property="umren" column="umren" jdbcType="VARCHAR"/>
+            <result property="ean11" column="ean11" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,matnr,brgew,
+        gewei,volum,voleh,
+        laeng,breit,hoehe,
+        meabm,meinh,umrez,
+        umren,ean11,create_by,
+        create_time,update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_material_unit(
+        matnr,brgew,
+        gewei,volum,voleh,
+        laeng,breit,hoehe,
+        meabm,meinh,umrez,
+        umren,ean11,create_by,
+        create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.matnr},
+            #{item.brgew},
+            #{item.gewei},
+            #{item.volum},
+            #{item.voleh},
+            #{item.laeng},
+            #{item.breit},
+            #{item.hoehe},
+            #{item.meabm},
+            #{item.meinh},
+            #{item.umrez},
+            #{item.umren},
+            #{item.ean11},
+            #{item.createBy},sysdate(),#{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        matnr = values(matnr),
+        brgew = values(brgew),
+        gewei = values(gewei),
+        volum = values(volum),
+        voleh = values(voleh),
+        laeng = values(laeng),
+        breit = values(breit),
+        hoehe = values(hoehe),
+        meabm = values(meabm),
+        meinh = values(meinh),
+        umrez = values(umrez),
+        umren = values(umren),
+        ean11 = values(ean11),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

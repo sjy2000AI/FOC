@@ -1,0 +1,3 @@
+cn.wilmar.flowable.api.factory.RemoteFlowInstanceFallbackFactory
+cn.wilmar.flowable.api.factory.RemoteFlowTaskFallbackFactory
+cn.wilmar.flowable.api.factory.RemoteFlowFormDataFallbackFactory

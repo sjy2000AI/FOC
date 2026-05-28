@@ -20,7 +20,7 @@ export function listAllAttendScore() {
 // 查询培训测试成绩详细
 export function getAttendScore(id) {
   return request({
-    url: '/train/attendScore/' + id,
+    url: `/train/attendScore/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addAttendScore(data) {
   return request({
     url: '/train/attendScore',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateAttendScore(data) {
   return request({
     url: '/train/attendScore',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除培训测试成绩
 export function delAttendScore(id) {
   return request({
-    url: '/train/attendScore/' + id,
+    url: `/train/attendScore/${id}`,
     method: 'delete'
   })
 }

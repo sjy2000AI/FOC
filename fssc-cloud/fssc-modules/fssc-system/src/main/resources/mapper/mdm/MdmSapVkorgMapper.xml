@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmSapVkorgMapper">
+
+    <resultMap id="mdmSapVkorgMap" type="com.ruoyi.system.api.domain.MdmSapVkorg">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="vtext" column="vtext" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="mdmSapVkorg_Column_List">
+        id,vkorg,vtext,create_by,create_time,update_by,update_time
+    </sql>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        insert into mdm_sap_vkorg (
+            vkorg, vtext, create_by, create_time, update_by, update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vkorg},
+            #{item.vtext},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+    </insert>
+</mapper>

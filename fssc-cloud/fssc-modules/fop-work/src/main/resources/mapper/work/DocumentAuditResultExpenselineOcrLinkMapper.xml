@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentAuditResultExpenselineOcrLinkMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumentAuditResultExpenselineOcrLink" id="DocumentAuditResultExpenselineOcrLinkResult">
+        <result property="id"    column="id"    />
+        <result property="documentId"    column="document_id"    />
+        <result property="checkpointId"    column="checkpoint_id"    />
+        <result property="invoiceName"    column="invoice_name"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectDocumentAuditResultExpenselineOcrLinkVo">
+        select id, document_id, checkpoint_id, invoice_name, create_by, create_time, update_by, update_time, remark, is_deleted from work_document_audit_result_expenseline_ocr_link
+    </sql>
+
+    <select id="selectDocumentAuditResultExpenselineOcrLinkList" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenselineOcrLink" resultMap="DocumentAuditResultExpenselineOcrLinkResult">
+        <include refid="selectDocumentAuditResultExpenselineOcrLinkVo"/>
+        <where>  
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="checkpointId != null  and checkpointId != ''"> and checkpoint_id = #{checkpointId}</if>
+            <if test="invoiceName != null  and invoiceName != ''"> and invoice_name like concat('%', #{invoiceName}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectDocumentAuditResultExpenselineOcrLinkById" parameterType="String" resultMap="DocumentAuditResultExpenselineOcrLinkResult">
+        <include refid="selectDocumentAuditResultExpenselineOcrLinkVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectDocumentAuditResultExpenselineOcrLinkCount" resultType="java.lang.Long">
+        select count(0) from work_document_audit_result_expenseline_ocr_link
+        <where>
+            <if test="documentId != null  and documentId != ''"> and document_id = #{documentId}</if>
+            <if test="checkpointId != null  and checkpointId != ''"> and checkpoint_id = #{checkpointId}</if>
+            <if test="invoiceName != null  and invoiceName != ''"> and invoice_name like concat('%', #{invoiceName}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <insert id="insertDocumentAuditResultExpenselineOcrLink" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenselineOcrLink" useGeneratedKeys="true" keyProperty="id">
+        insert into work_document_audit_result_expenseline_ocr_link
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentId != null">document_id,</if>
+            <if test="checkpointId != null and checkpointId != ''">checkpoint_id,</if>
+            <if test="invoiceName != null and invoiceName != ''">invoice_name,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentId != null">#{documentId},</if>
+            <if test="checkpointId != null and checkpointId != ''">#{checkpointId},</if>
+            <if test="invoiceName != null and invoiceName != ''">#{invoiceName},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumentAuditResultExpenselineOcrLink" parameterType="cn.wilmar.work.domain.DocumentAuditResultExpenselineOcrLink">
+        update work_document_audit_result_expenseline_ocr_link
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentId != null">document_id = #{documentId},</if>
+            <if test="checkpointId != null and checkpointId != ''">checkpoint_id = #{checkpointId},</if>
+            <if test="invoiceName != null and invoiceName != ''">invoice_name = #{invoiceName},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumentAuditResultExpenselineOcrLinkById" parameterType="String">
+        delete from work_document_audit_result_expenseline_ocr_link where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumentAuditResultExpenselineOcrLinkByIds" parameterType="String">
+        delete from work_document_audit_result_expenseline_ocr_link where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

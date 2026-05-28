@@ -914,14 +914,19 @@ const checkedRows2 = ref([])
 const checkedRows = ref([])
 const uploadRef = ref(null)
 const fileList = ref([])
-const { work_flaw_nodeid, work_flaw_import_type, work_flaw_appeal_type, evaluator_result, suggest_bill } =
-  proxy.useDict(
-    'work_flaw_nodeid',
-    'work_flaw_import_type',
-    'work_flaw_appeal_type',
-    'evaluator_result',
-    'suggest_bill'
-  )
+const {
+  work_flaw_nodeid,
+  work_flaw_import_type,
+  work_flaw_appeal_type,
+  evaluator_result,
+  suggest_bill
+} = proxy.useDict(
+  'work_flaw_nodeid',
+  'work_flaw_import_type',
+  'work_flaw_appeal_type',
+  'evaluator_result',
+  'suggest_bill'
+)
 const headers = {
   Authorization: `Bearer ${getToken()}`
 }

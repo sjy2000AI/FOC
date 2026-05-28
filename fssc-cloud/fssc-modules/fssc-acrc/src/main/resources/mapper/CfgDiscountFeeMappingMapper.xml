@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.CfgDiscountFeeMappingMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.CfgDiscountFeeMapping">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="kdgrp" column="kdgrp" jdbcType="VARCHAR"/>
+            <result property="deductionMethod" column="deduction_method" jdbcType="VARCHAR"/>
+            <result property="cscode" column="cscode" jdbcType="VARCHAR"/>
+            <result property="expenseName" column="expense_name" jdbcType="VARCHAR"/>
+            <result property="contractTermsType" column="contract_terms_type" jdbcType="VARCHAR"/>
+            <result property="investSubCategory" column="invest_sub_category" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vkorg,kdgrp,deduction_method,cscode,expense_name,
+        contract_terms_type,invest_sub_category,create_by,create_time,update_by,
+        update_time
+    </sql>
+</mapper>

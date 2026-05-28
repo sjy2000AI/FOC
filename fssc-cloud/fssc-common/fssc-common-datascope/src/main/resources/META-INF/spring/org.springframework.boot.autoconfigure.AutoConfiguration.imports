@@ -1,0 +1,3 @@
+com.ruoyi.common.datascope.aspect.DataScopeAspect
+com.ruoyi.common.datascope.aspect.FopDataScopeAspect
+com.ruoyi.common.datascope.aspect.ReportDataScopeAspect

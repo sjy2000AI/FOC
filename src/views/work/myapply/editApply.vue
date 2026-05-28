@@ -5,10 +5,7 @@
         <span class="label">建议单号：</span>
         <span class="number" v-if="form.suggestionNumber">{{ form.suggestionNumber }}</span>
         <span class="number placeholder" v-else>暂无建议单号</span>
-        <el-button
-          style="margin-left: 700px; color: #4096ff"
-          @click="openMyapplyModal = true"
-        >
+        <el-button style="margin-left: 700px; color: #4096ff" @click="openMyapplyModal = true">
           参照
         </el-button>
       </div>
@@ -228,13 +225,25 @@
         </div>
 
         <!-- 标准变更评审内容区域（仅查看模式且有值时展示） -->
-        <div class="form-section review-section" v-if="isViewOnly && (form.background || form.requireSummary || form.profitType || form.focDays || form.companyDays || form.expectProfit || form.jiraNo)">
+        <div
+          class="form-section review-section"
+          v-if="
+            isViewOnly &&
+            (form.background ||
+              form.requireSummary ||
+              form.profitType ||
+              form.focDays ||
+              form.companyDays ||
+              form.expectProfit ||
+              form.jiraNo)
+          "
+        >
           <h3 class="section-title">*系统优化评审内容</h3>
           <!-- 现状背景 -->
           <el-row :gutter="22" v-if="form.background">
             <el-col :span="24">
               <el-form-item label="背景" prop="background">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.background"></div>
                 </el-card>
               </el-form-item>
@@ -244,7 +253,7 @@
           <el-row :gutter="20" v-if="form.requireSummary">
             <el-col :span="24">
               <el-form-item label="需求方案总结" prop="requireSummary">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.requireSummary"></div>
                 </el-card>
               </el-form-item>
@@ -254,42 +263,43 @@
             <el-col :span="6" v-if="form.profitType">
               <el-form-item label="收益类型" prop="profitType">
                 <el-select
-                        v-model="form.profitType"
-                        placeholder="请选择收益类型"
-                        clearable
-                        disabled                  style="width: 200px;"
+                  v-model="form.profitType"
+                  placeholder="请选择收益类型"
+                  clearable
+                  disabled
+                  style="width: 200px"
                 >
                   <el-option
-                          v-for="dict in profit_type"
-                          :key="dict.value"
-                          :label="dict.label"
-                          :value="dict.label"
+                    v-for="dict in profit_type"
+                    :key="dict.value"
+                    :label="dict.label"
+                    :value="dict.label"
                   ></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="6" v-if="form.focDays">
               <el-form-item label="共享节约人天" prop="focDays">
-                <el-input v-model="form.focDays" clearable disabled/>
+                <el-input v-model="form.focDays" clearable disabled />
               </el-form-item>
             </el-col>
             <el-col :span="6" v-if="form.companyDays">
               <el-form-item label="企业节约人天" prop="companyDays">
-                <el-input v-model="form.companyDays" clearable disabled/>
+                <el-input v-model="form.companyDays" clearable disabled />
               </el-form-item>
             </el-col>
           </el-row>
           <el-row :gutter="20" v-if="form.expectProfit">
             <el-col :span="12">
               <el-form-item label="预期收益" prop="expectProfit">
-                <el-input v-model="form.expectProfit" type="textarea" :rows="5" disabled/>
+                <el-input v-model="form.expectProfit" type="textarea" :rows="5" disabled />
               </el-form-item>
             </el-col>
           </el-row>
           <el-row :gutter="20" v-if="form.jiraNo">
             <el-col :span="12">
               <el-form-item label="jira 单号" prop="jiraNo">
-                <el-input v-model="form.jiraNo" style="width: 200px;" disabled/>
+                <el-input v-model="form.jiraNo" style="width: 200px" disabled />
               </el-form-item>
             </el-col>
           </el-row>
@@ -302,12 +312,12 @@
             <el-col :span="24">
               <el-form-item label="驳回原因" prop="rejectionReason">
                 <el-input
-                        v-model="form.rejectionReason"
-                        placeholder="请详细描述驳回的原因及依据"
-                        type="textarea"
-                        rows="6"
-                        clearable
-                        disabled
+                  v-model="form.rejectionReason"
+                  placeholder="请详细描述驳回的原因及依据"
+                  type="textarea"
+                  rows="6"
+                  clearable
+                  disabled
                 />
               </el-form-item>
             </el-col>
@@ -391,9 +401,7 @@
         :on-preview="handleFileDownload"
         :disabled="isViewOnly"
       >
-        <div class="el-upload__text">
-          将文件拖到此处，或<em>点击上传</em>,支持上传多个附件
-        </div>
+        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em>,支持上传多个附件</div>
       </el-upload>
     </el-row>
     <template #footer>
@@ -473,9 +481,9 @@
       <span class="dialog-footer">
         <el-button
           @click="
-            openMyapplyModal = false;
-            selectedMyapply = null;
-            myapplySearchKey = '';
+            openMyapplyModal = false
+            selectedMyapply = null
+            myapplySearchKey = ''
           "
           :disabled="isViewOnly"
         >
@@ -688,10 +696,10 @@ onMounted(async () => {
 // 3. 点击文件下载回调（无需改动）
 const handleFileDownload = (file) => {
   if (!file.url) {
-    ElMessage.warning('文件下载地址不存在，无法下载');
-    return;
+    ElMessage.warning('文件下载地址不存在，无法下载')
+    return
   }
-  window.open(file.url, '_blank');
+  window.open(file.url, '_blank')
 }
 
 /**
@@ -700,23 +708,25 @@ const handleFileDownload = (file) => {
  * @returns {string} 解码后的字符串（兜底空值/错误）
  */
 const safeDecodeBase64Uri = (base64Str) => {
-  if (!base64Str) return '';
+  if (!base64Str) return ''
   try {
     // 补全 Base64 填充符，避免 atob 解码失败
-    const paddedBase64 = base64Str.padEnd((base64Str.length + 3) & ~3, '=');
+    const paddedBase64 = base64Str.padEnd((base64Str.length + 3) & ~3, '=')
     // Base64 解码
-    const decodedStr = window.atob(paddedBase64);
+    const decodedStr = window.atob(paddedBase64)
     // 标准 URI 解码（二进制转 UTF-8，避免非法字符）
     return decodeURIComponent(
-            Array.prototype.map.call(decodedStr, (c) => {
-              return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-            }).join('')
-    );
+      Array.prototype.map
+        .call(decodedStr, (c) => {
+          return `%${`00${c.charCodeAt(0).toString(16)}`.slice(-2)}`
+        })
+        .join('')
+    )
   } catch (error) {
-    console.warn('Base64 解码失败：', error, '原始数据：', base64Str);
-    return base64Str; // 兜底返回原始值，避免页面崩溃
+    console.warn('Base64 解码失败：', error, '原始数据：', base64Str)
+    return base64Str // 兜底返回原始值，避免页面崩溃
   }
-};
+}
 
 function getUserInfo() {
   getUserProfile().then((response) => {
@@ -790,7 +800,7 @@ const initFromCopyData = async (suggestionNumber) => {
       companyDays: originData.companyDays || '',
       expectProfit: originData.expectProfit || '',
       jiraNo: originData.jiraNo || '',
-      rejectionReason: originData.rejectionReason || '',
+      rejectionReason: originData.rejectionReason || ''
     })
 
     // 新增：初始化时如果 documentNumber 有值，则不显示提交按钮
@@ -799,7 +809,6 @@ const initFromCopyData = async (suggestionNumber) => {
     } else {
       showSubmitBtn.value = true
     }
-
   } catch (error) {
     ElMessage.error(`跳转失败：${error.message || '未知错误'}`)
   } finally {
@@ -853,36 +862,36 @@ function submitFormDiec() {
       data.push({ url: JSON.stringify(fileList.value[i]) })
     }
     form.suggestions = data
-    form.sign='0'
+    form.sign = '0'
     if (Array.isArray(form.systemRelated)) {
       form.systemRelated = form.systemRelated.join(',')
     }
 
     updateMyapplyDiec(form)
-            .then((response) => {
-              if (response.code === 200) {
-                const currentUrl = route.query.currentUrl
-                ElMessage.success('提交成功')
-                setTimeout(() => {
-                  if (currentUrl) {
-                    window.location.href = currentUrl
-                  } else {
-                    router.push({ path: '/work/mysuggest/myapply' })
-                  }
-                }, 2000)
-              } else {
-                ElMessage.error(`提交失败：状态码${response.code}`)
-              }
-            })
-            .catch((error) => {
-              console.error('提交错误：', error)
-              ElMessage.error('提交失败，请重试')
-            })
+      .then((response) => {
+        if (response.code === 200) {
+          const { currentUrl } = route.query
+          ElMessage.success('提交成功')
+          setTimeout(() => {
+            if (currentUrl) {
+              window.location.href = currentUrl
+            } else {
+              router.push({ path: '/work/mysuggest/myapply' })
+            }
+          }, 2000)
+        } else {
+          ElMessage.error(`提交失败：状态码${response.code}`)
+        }
+      })
+      .catch((error) => {
+        console.error('提交错误：', error)
+        ElMessage.error('提交失败，请重试')
+      })
   })
 }
 
 function delForm() {
-  let evaluatorResult = form.evaluatorResult
+  const { evaluatorResult } = form
   let isAlreadyDeleted = false
   if (Array.isArray(evaluatorResult)) {
     isAlreadyDeleted = evaluatorResult.some((res) => Number(res) === 1)
@@ -919,7 +928,7 @@ function confirmDelete() {
         form.deletedReason = ''
         router.push({ path: '/work/mysuggest/myapply' })
       } else {
-        ElMessage.error('作废失败：' + response.msg)
+        ElMessage.error(`作废失败：${response.msg}`)
       }
     })
     .catch((error) => {
@@ -954,18 +963,18 @@ function end() {
 }
 function handleSuccess(response, file, fileListArr) {
   if (response.data && response.data.length > 0) {
-    const resFile = response.data[0];
-    file.url = resFile.fileUrl;
-    file.name = resFile.fileName;
-    fileList.value.push(resFile);
+    const resFile = response.data[0]
+    file.url = resFile.fileUrl
+    file.name = resFile.fileName
+    fileList.value.push(resFile)
   } else {
-    console.error('No data received or data is empty');
+    console.error('No data received or data is empty')
   }
 }
 // 2. 文件移除回调
 // 组件会返回最新的文件列表，直接覆盖即可
 function handleRemove(file, fileListArr) {
-  fileList.value = fileListArr;
+  fileList.value = fileListArr
 }
 function filedownloads(f) {
   const data = JSON.parse(f.url)
@@ -1034,7 +1043,7 @@ const getMyapplyList = async () => {
   try {
     myapplyListLoading.value = true
     let params = {}
-    if (isViewOnly){
+    if (isViewOnly.value) {
       params = {
         pageNum: myapplyPageParams.currentPage,
         pageSize: myapplyPageParams.pageSize,
@@ -1042,7 +1051,7 @@ const getMyapplyList = async () => {
         billFlag: '1',
         evaluatorResult: '3'
       }
-    }else {
+    } else {
       params = {
         pageNum: myapplyPageParams.currentPage,
         pageSize: myapplyPageParams.pageSize,
@@ -1056,7 +1065,7 @@ const getMyapplyList = async () => {
     myapplyList.value = response.rows || []
     myapplyTotal.value = response.total || 0
   } catch (error) {
-    ElMessage.error('获取申请单列表失败：' + (error.message || '网络错误'))
+    ElMessage.error(`获取申请单列表失败：${error.message || '网络错误'}`)
     myapplyList.value = []
     myapplyTotal.value = 0
   } finally {

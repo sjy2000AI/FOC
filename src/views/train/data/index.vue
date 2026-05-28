@@ -96,7 +96,7 @@
 
 <script setup name="Data">
 import Sortable from 'sortablejs'
-import {VxeButton} from 'vxe-pc-ui'
+import { VxeButton } from 'vxe-pc-ui'
 import VXETable from 'vxe-table'
 import XEClipboard from 'xe-clipboard'
 import { getToken } from '@//utils/auth'

@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PendingWorklistMapper">
+
+    <resultMap type="cn.wilmar.work.domain.PendingWorklist" id="PendingWorklistResult">
+        <result property="id"    column="id"    />
+        <result property="pendingId"    column="pending_id"    />
+        <result property="source"    column="source"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="reportTime"    column="report_time"    />
+        <result property="happenTime"    column="happen_time"    />
+        <result property="firstPalnTime"    column="first_paln_time"    />
+        <result property="planTime"    column="plan_time"    />
+        <result property="worklist"    column="worklist"    />
+        <result property="worklistPlan"    column="worklist_plan"    />
+        <result property="worktype"    column="worktype"    />
+        <result property="worklistDesc"    column="worklist_desc"    />
+        <result property="state"    column="state"    />
+        <result property="schedule"    column="schedule"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="executor"    column="executor"    />
+        <result property="delayDays"    column="delay_days"    />
+        <result property="worklevel"    column="worklevel"    />
+        <result property="attritube"    column="attritube"    />
+        <result property="demander"    column="demander"    />
+        <result property="realStart"    column="real_start"    />
+        <result property="realEnd"    column="real_end"    />
+        <result property="strategy"    column="strategy"    />
+        <result property="conclusion"    column="conclusion"    />
+        <result property="statement"    column="statement"    />
+        <result property="delayReason"    column="delay_reason"    />
+        <result property="fileName"    column="fileName"    />
+        <result property="fileUrl"    column="fileUrl"    />
+        <result property="myCompany"    column="my_company"    />
+        <result property="myDept"    column="my_dept"    />
+        <result property="myTeam"    column="my_team"    />
+        <result property="workHour"    column="work_hour"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <resultMap id="PendingWorklistPendingPlanResult" type="cn.wilmar.work.domain.PendingWorklist" extends="PendingWorklistResult">
+        <collection property="pendingPlanList" notNullColumn="sub_id" javaType="java.util.List" resultMap="PendingPlanResult" />
+    </resultMap>
+
+    <resultMap type="cn.wilmar.work.domain.PendingPlan" id="PendingPlanResult">
+        <result property="id"    column="sub_id"    />
+        <result property="workId"    column="sub_work_id"    />
+        <result property="worklistAdvance"    column="sub_worklist_advance"    />
+        <result property="filldate"    column="sub_filldate"    />
+        <result property="createTime"    column="sub_create_time"    />
+        <result property="createBy"    column="sub_create_by"    />
+        <result property="updateTime"    column="sub_update_time"    />
+        <result property="updateBy"    column="sub_update_by"    />
+        <result property="remark"    column="sub_remark"    />
+        <result property="isDeleted"    column="sub_is_deleted"    />
+    </resultMap>
+
+    <resultMap id="PendingWorklistPendingRateResult" type="cn.wilmar.work.domain.PendingWorklist" extends="PendingWorklistResult">
+        <collection property="pendingRateList" notNullColumn="sub_id" javaType="java.util.List" resultMap="PendingRateResult" />
+    </resultMap>
+
+    <resultMap type="cn.wilmar.work.domain.PendingRate" id="PendingRateResult">
+        <result property="id"    column="sub_id"    />
+        <result property="workId"    column="sub_work_id"    />
+        <result property="rate"    column="sub_rate"    />
+        <result property="judge"    column="sub_judge"    />
+        <result property="fillTime"    column="sub_fill_time"    />
+        <result property="createTime"    column="sub_create_time"    />
+        <result property="createBy"    column="sub_create_by"    />
+        <result property="updateTime"    column="sub_update_time"    />
+        <result property="updateBy"    column="sub_update_by"    />
+        <result property="remark"    column="sub_remark"    />
+        <result property="isDeleted"    column="sub_is_deleted"    />
+    </resultMap>
+
+    <sql id="selectPendingWorklistVo">
+        select t1.id, t1.pending_id, t1.source, t1.create_time, t1.create_by, t1.update_time,t1.report_time, t1.update_by, t1.remark, t1.is_deleted, t1.happen_time, t1.first_paln_time, t1.plan_time, t1.worklist, t1.worklist_plan, t1.worktype, t1.worklist_desc, t1.state, t1.schedule, t1.user_id, t1.user_name, t1.dept_id, t1.dept_name, t1.executor, t1.delay_days, t1.worklevel, t1.attritube, t1.demander, t1.real_start, t1.real_end, t1.strategy, t1.conclusion, t1.statement, t1.delay_reason, t1.fileName, t1.fileUrl ,t1.my_company,t1.my_dept,t1.my_team,t1.work_hour,t1.status
+        from pending_worklist t1
+    </sql>
+
+    <!--    <if test="deptId != null  and deptId != ''"> and dept_id = #{deptId}</if>-->
+    <select id="selectPendingWorklistList" parameterType="cn.wilmar.work.domain.PendingWorklist" resultMap="PendingWorklistResult">
+        select  * FROM (
+        <include refid="selectPendingWorklistVo"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = t1.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = t1.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = t1.user_id
+        where is_deleted='0'
+        <if test="pendingWorklist.pendingId != null  and pendingWorklist.pendingId != ''"> and t1.pending_id = #{pendingWorklist.pendingId}</if>
+        <if test="pendingWorklist.source != null  and pendingWorklist.source != ''"> and t1.source = #{pendingWorklist.source}</if>
+        <if test="pendingWorklist.sourceList != null  and pendingWorklist.sourceList.size() > 0">
+            and t1.source IN
+            <foreach collection="pendingWorklist.sourceList" item="source" separator="," open="(" close=")">
+                #{source}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.reportTimeStart != null "> and t1.report_time &gt;= #{pendingWorklist.reportTimeStart}</if>
+        <if test="pendingWorklist.reportTimeEnd != null "> and t1.report_time &lt;= #{pendingWorklist.reportTimeEnd}</if>
+        <if test="pendingWorklist.planTimeStart != null "> and t1.plan_time &gt;= #{pendingWorklist.planTimeStart}</if>
+        <if test="pendingWorklist.planTimeStart != null "> and t1.plan_time &lt;= #{pendingWorklist.planTimeEnd}</if>
+        <if test="pendingWorklist.updateTimeStart != null "> and t1.update_time &gt;= #{pendingWorklist.updateTimeStart}</if>
+        <if test="pendingWorklist.updateTimeEnd != null "> and t1.update_time &lt;= #{pendingWorklist.updateTimeEnd}</if>
+        <if test="pendingWorklist.worktype != null  and pendingWorklist.worktype != ''"> and t1.worktype = #{pendingWorklist.worktype}</if>
+        <if test="pendingWorklist.typeList != null  and pendingWorklist.typeList.size() > 0">
+            and t1.worktype IN
+            <foreach collection="pendingWorklist.typeList" item="worktype" separator="," open="(" close=")">
+                #{worktype}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.state != null  and pendingWorklist.state != ''"> and t1.state = #{pendingWorklist.state}</if>
+        <if test="pendingWorklist.status != null  and pendingWorklist.status != ''"> and t1.status = #{pendingWorklist.status}</if>
+        <if test="pendingWorklist.stateList != null  and pendingWorklist.stateList.size() > 0">
+            and t1.state IN
+            <foreach collection="pendingWorklist.stateList" item="state" separator="," open="(" close=")">
+                #{state}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.userName != null  and pendingWorklist.userName != ''"> and t1.user_name like concat('%', #{pendingWorklist.userName}, '%')</if>
+        <if test="pendingWorklist.createBy != null  and pendingWorklist.createBy != ''"> and t1.create_by = #{pendingWorklist.createBy} </if>
+        <if test="pendingWorklist.demander!= null  and pendingWorklist.demander != ''"> and t1.demander = #{pendingWorklist.demander} </if>
+        <if test="pendingWorklist.deptName != null  and pendingWorklist.deptName != ''"> and t1.dept_name like concat('%', #{pendingWorklist.deptName}, '%')</if>
+        <if test="pendingWorklist.remark != null  and pendingWorklist.remark != ''"> and t1.reamrk like concat('%', #{pendingWorklist.remark}, '%')</if>
+        <if test="pendingWorklist.executor != null  and pendingWorklist.executor != ''"> and t1.executor = #{pendingWorklist.executor}</if>
+        <if test="pendingWorklist.attritube != null  and pendingWorklist.attritube != ''"> and t1.attritube = #{pendingWorklist.attritube}</if>
+        <if test="pendingWorklist.deptList != null  and pendingWorklist.deptList.size() > 0">
+            and t1.dept_id IN
+            <foreach collection="pendingWorklist.deptList" item="dept_id" separator="," open="(" close=")">
+                #{dept_id}
+            </foreach>
+        </if>
+        <!-- 数据范围过滤 -->
+        ${pendingWorklist.params.fopDataScope}
+        ) AS t group by t.id
+        <if test="pendingWorklist.scheduleSort != null  and pendingWorklist.scheduleSort != ''">
+            order by  t1.schedule ${pendingWorklist.scheduleSort}
+        </if>
+        <if test="pendingWorklist.happenTimeSort != null  and pendingWorklist.happenTimeSort != ''">
+            order by  t1.plan_time ${pendingWorklist.happenTimeSort}
+        </if>
+        <if test="pendingWorklist.updateTimeSort != null  and pendingWorklist.updateTimeSort != ''">
+            order by  t1.update_time ${pendingWorklist.updateTimeSort}
+        </if>
+        <if test="pendingWorklist.createTimeSort != null  and pendingWorklist.createTimeSort != ''">
+            order by  t1.create_time ${pendingWorklist.createTimeSort}
+        </if>
+    </select>
+
+
+    <select id="selectPendingWorklistListNormal" parameterType="cn.wilmar.work.domain.PendingWorklist" resultMap="PendingWorklistResult">
+        select  * FROM (
+        <include refid="selectPendingWorklistVo"/>
+        where is_deleted='0'
+        <if test="pendingWorklist.pendingId != null  and pendingWorklist.pendingId != ''"> and t1.pending_id = #{pendingWorklist.pendingId}</if>
+        <if test="pendingWorklist.source != null  and pendingWorklist.source != ''"> and t1.source = #{pendingWorklist.source}</if>
+        <if test="pendingWorklist.sourceList != null  and pendingWorklist.sourceList.size() > 0">
+            and t1.source IN
+            <foreach collection="pendingWorklist.sourceList" item="source" separator="," open="(" close=")">
+                #{source}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.reportTimeStart != null "> and t1.report_time &gt;= #{pendingWorklist.reportTimeStart}</if>
+        <if test="pendingWorklist.reportTimeEnd != null "> and t1.report_time &lt;= #{pendingWorklist.reportTimeEnd}</if>
+        <if test="pendingWorklist.planTimeStart != null "> and t1.plan_time &gt;= #{pendingWorklist.planTimeStart}</if>
+        <if test="pendingWorklist.planTimeStart != null "> and t1.plan_time &lt;= #{pendingWorklist.planTimeEnd}</if>
+        <if test="pendingWorklist.updateTimeStart != null "> and t1.update_time &gt;= #{pendingWorklist.updateTimeStart}</if>
+        <if test="pendingWorklist.updateTimeEnd != null "> and t1.update_time &lt;= #{pendingWorklist.updateTimeEnd}</if>
+        <if test="pendingWorklist.worktype != null  and pendingWorklist.worktype != ''"> and t1.worktype = #{pendingWorklist.worktype}</if>
+        <if test="pendingWorklist.typeList != null  and pendingWorklist.typeList.size() > 0">
+            and t1.worktype IN
+            <foreach collection="pendingWorklist.typeList" item="worktype" separator="," open="(" close=")">
+                #{worktype}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.state != null  and pendingWorklist.state != ''"> and t1.state = #{pendingWorklist.state}</if>
+        <if test="pendingWorklist.status != null  and pendingWorklist.status != ''"> and t1.status = #{pendingWorklist.status}</if>
+        <if test="pendingWorklist.stateList != null  and pendingWorklist.stateList.size() > 0">
+            and t1.state IN
+            <foreach collection="pendingWorklist.stateList" item="state" separator="," open="(" close=")">
+                #{state}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.userName != null  and pendingWorklist.userName != ''"> and t1.user_name like concat('%', #{pendingWorklist.userName}, '%')</if>
+        <if test="pendingWorklist.createBy != null  and pendingWorklist.createBy != ''"> and t1.create_by = #{pendingWorklist.createBy} </if>
+        <if test="pendingWorklist.demander!= null  and pendingWorklist.demander != ''"> and t1.demander = #{pendingWorklist.demander} </if>
+        <if test="pendingWorklist.deptName != null  and pendingWorklist.deptName != ''"> and t1.dept_name like concat('%', #{pendingWorklist.deptName}, '%')</if>
+        <if test="pendingWorklist.remark != null  and pendingWorklist.remark != ''"> and t1.reamrk like concat('%', #{pendingWorklist.remark}, '%')</if>
+        <if test="pendingWorklist.executor != null  and pendingWorklist.executor != ''"> and t1.executor = #{pendingWorklist.executor}</if>
+        <if test="pendingWorklist.attritube != null  and pendingWorklist.attritube != ''"> and t1.attritube = #{pendingWorklist.attritube}</if>
+        <if test="pendingWorklist.deptList != null  and pendingWorklist.deptList.size() > 0">
+            and t1.dept_id IN
+            <foreach collection="pendingWorklist.deptList" item="dept_id" separator="," open="(" close=")">
+                #{dept_id}
+            </foreach>
+        </if>
+        ) AS t group by t.id
+        <if test="pendingWorklist.scheduleSort != null  and pendingWorklist.scheduleSort != ''">
+            order by  t1.schedule ${pendingWorklist.scheduleSort}
+        </if>
+        <if test="pendingWorklist.happenTimeSort != null  and pendingWorklist.happenTimeSort != ''">
+            order by  t1.plan_time ${pendingWorklist.happenTimeSort}
+        </if>
+        <if test="pendingWorklist.updateTimeSort != null  and pendingWorklist.updateTimeSort != ''">
+            order by  t1.update_time ${pendingWorklist.updateTimeSort}
+        </if>
+        <if test="pendingWorklist.createTimeSort != null  and pendingWorklist.createTimeSort != ''">
+            order by  t1.create_time ${pendingWorklist.createTimeSort}
+        </if>
+    </select>
+
+    <select id="selectPendingWorklistListNew" parameterType="cn.wilmar.work.domain.PendingWorklist" resultMap="PendingWorklistResult">
+        select  * FROM (
+        <include refid="selectPendingWorklistVo"/>
+        where is_deleted='0' and t1.state not in(0,2,5)
+        <if test="pendingWorklist.pendingId != null  and pendingWorklist.pendingId != ''"> and t1.pending_id = #{pendingWorklist.pendingId}</if>
+        <if test="pendingWorklist.source != null  and pendingWorklist.source != ''"> and t1.source = #{pendingWorklist.source}</if>
+        <if test="pendingWorklist.sourceList != null  and pendingWorklist.sourceList.size() > 0">
+            and t1.source IN
+            <foreach collection="pendingWorklist.sourceList" item="source" separator="," open="(" close=")">
+                #{source}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.reportTimeStart != null "> and t1.report_time &gt;= #{pendingWorklist.reportTimeStart}</if>
+        <if test="pendingWorklist.reportTimeEnd != null "> and t1.report_time &lt;= #{pendingWorklist.reportTimeEnd}</if>
+        <if test="pendingWorklist.planTimeStart != null "> and t1.plan_time &gt;= #{pendingWorklist.planTimeStart}</if>
+        <if test="pendingWorklist.planTimeStart != null "> and t1.plan_time &lt;= #{pendingWorklist.planTimeEnd}</if>
+        <if test="pendingWorklist.updateTimeStart != null "> and t1.update_time &gt;= #{pendingWorklist.updateTimeStart}</if>
+        <if test="pendingWorklist.updateTimeEnd != null "> and t1.update_time &lt;= #{pendingWorklist.updateTimeEnd}</if>
+        <if test="pendingWorklist.worktype != null  and pendingWorklist.worktype != ''"> and t1.worktype = #{pendingWorklist.worktype}</if>
+        <if test="pendingWorklist.typeList != null  and pendingWorklist.typeList.size() > 0">
+            and t1.worktype IN
+            <foreach collection="pendingWorklist.typeList" item="worktype" separator="," open="(" close=")">
+                #{worktype}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.state != null  and pendingWorklist.state != ''"> and t1.state = #{pendingWorklist.state}</if>
+        <if test="pendingWorklist.status != null  and pendingWorklist.status != ''"> and t1.status = #{pendingWorklist.status}</if>
+        <if test="pendingWorklist.stateList != null  and pendingWorklist.stateList.size() > 0">
+            and t1.state IN
+            <foreach collection="pendingWorklist.stateList" item="state" separator="," open="(" close=")">
+                #{state}
+            </foreach>
+        </if>
+        <if test="pendingWorklist.userName != null  and pendingWorklist.userName != ''"> and t1.user_name like concat('%', #{pendingWorklist.userName}, '%')</if>
+        <if test="pendingWorklist.createBy != null  and pendingWorklist.createBy != ''"> and t1.create_by = #{pendingWorklist.createBy} </if>
+        <if test="pendingWorklist.demander!= null  and pendingWorklist.demander != ''"> and t1.demander = #{pendingWorklist.demander} </if>
+        <if test="pendingWorklist.deptName != null  and pendingWorklist.deptName != ''"> and t1.dept_name like concat('%', #{pendingWorklist.deptName}, '%')</if>
+        <if test="pendingWorklist.remark != null  and pendingWorklist.remark != ''"> and t1.reamrk like concat('%', #{pendingWorklist.remark}, '%')</if>
+        <if test="pendingWorklist.executor != null  and pendingWorklist.executor != ''"> and t1.executor = #{pendingWorklist.executor}</if>
+        <if test="pendingWorklist.attritube != null  and pendingWorklist.attritube != ''"> and t1.attritube = #{pendingWorklist.attritube}</if>
+        <if test="pendingWorklist.deptList != null  and pendingWorklist.deptList.size() > 0">
+            and t1.dept_id IN
+            <foreach collection="pendingWorklist.deptList" item="dept_id" separator="," open="(" close=")">
+                #{dept_id}
+            </foreach>
+        </if>
+        ) AS t group by t.id
+        <if test="pendingWorklist.scheduleSort != null  and pendingWorklist.scheduleSort != ''">
+            order by  t1.schedule ${pendingWorklist.scheduleSort}
+        </if>
+        <if test="pendingWorklist.happenTimeSort != null  and pendingWorklist.happenTimeSort != ''">
+            order by  t1.plan_time ${pendingWorklist.happenTimeSort}
+        </if>
+        <if test="pendingWorklist.updateTimeSort != null  and pendingWorklist.updateTimeSort != ''">
+            order by  t1.update_time ${pendingWorklist.updateTimeSort}
+        </if>
+        <if test="pendingWorklist.createTimeSort != null  and pendingWorklist.createTimeSort != ''">
+            order by  t1.create_time ${pendingWorklist.createTimeSort}
+        </if>
+    </select>
+
+    <select id="selectPendingWorklistById" parameterType="Long" resultMap="PendingWorklistPendingPlanResult">
+        select a.id, a.pending_id, a.source, a.create_time, a.create_by, a.update_time,a.report_time, a.update_by, a.remark, a.is_deleted, a.happen_time, a.first_paln_time, a.plan_time, a.worklist, a.worklist_plan, a.worktype, a.worklist_desc, a.state, a.status, a.schedule, a.user_id, a.user_name, a.dept_id, a.dept_name, a.executor, a.delay_days, a.worklevel, a.attritube, a.demander, a.real_start, a.real_end, a.strategy, a.conclusion, a.statement, a.delay_reason, a.fileName, a.fileUrl, a.my_company, a.my_dept, a.my_team,a.work_hour,
+               b.id as sub_id, b.work_id as sub_work_id, b.worklist_advance as sub_worklist_advance, b.filldate as sub_filldate, b.create_time as sub_create_time, b.create_by as sub_create_by, b.update_time as sub_update_time, b.update_by as sub_update_by, b.remark as sub_remark, b.is_deleted as sub_is_deleted
+        from pending_worklist a
+                 left join pending_plan b on b.work_id = a.id
+        where a.id = #{id}
+    </select>
+
+    <select id="getIndex" parameterType="java.lang.String" resultType="int">
+        select count(1) from pending_worklist
+        where date_format(create_time,'%Y') =#{year} and date_format(create_time,'%m')  =#{month}
+    </select>
+
+    <select id="selectPendingPlanById" resultType="cn.wilmar.work.domain.PendingPlan">
+        select *
+        from pending_plan
+        where work_id = #{id}
+    </select>
+
+    <select id="selectPendingRateById" resultType="cn.wilmar.work.domain.PendingRate">
+        select pr.*
+        from pending_rate pr
+                 join pending_worklist pw on pr.work_id = pw.id
+        where pr.work_id = #{id}
+    </select>
+
+    <insert id="insertPendingWorklist" parameterType="cn.wilmar.work.domain.PendingWorklist" useGeneratedKeys="true" keyProperty="id">
+        insert into pending_worklist
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="pendingId != null and pendingId != ''">pending_id,</if>
+            <if test="source != null">source,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="reportTime != null">report_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="happenTime != null">happen_time,</if>
+            <if test="firstPalnTime != null">first_paln_time,</if>
+            <if test="planTime != null">plan_time,</if>
+            <if test="worklist != null">worklist,</if>
+            <if test="worklistPlan != null">worklist_plan,</if>
+            <if test="worktype != null">worktype,</if>
+            <if test="worklistDesc != null">worklist_desc,</if>
+            <if test="state != null">state,</if>
+            <if test="schedule != null">schedule,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="deptName != null">dept_name,</if>
+            <if test="executor != null">executor,</if>
+            <if test="delayDays != null">delay_days,</if>
+            <if test="worklevel != null">worklevel,</if>
+            <if test="attritube != null">attritube,</if>
+            <if test="demander != null">demander,</if>
+            <if test="realStart != null">real_start,</if>
+            <if test="realEnd != null">real_end,</if>
+            <if test="strategy != null">strategy,</if>
+            <if test="conclusion != null">conclusion,</if>
+            <if test="statement != null">statement,</if>
+            <if test="delayReason != null">delay_reason,</if>
+            <if test="fileName != null">fileName,</if>
+            <if test="fileUrl != null">fileUrl,</if>
+            <if test="myCompany != null">my_company,</if>
+            <if test="myDept != null">my_dept,</if>
+            <if test="myTeam != null">my_team,</if>
+            <if test="workHour != null">work_hour,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="pendingId != null and pendingId != ''">#{pendingId},</if>
+            <if test="source != null">#{source},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="reportTime != null">#{reportTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="happenTime != null">#{happenTime},</if>
+            <if test="firstPalnTime != null">#{firstPalnTime},</if>
+            <if test="planTime != null">#{planTime},</if>
+            <if test="worklist != null">#{worklist},</if>
+            <if test="worklistPlan != null">#{worklistPlan},</if>
+            <if test="worktype != null">#{worktype},</if>
+            <if test="worklistDesc != null">#{worklistDesc},</if>
+            <if test="state != null">#{state},</if>
+            <if test="schedule != null">#{schedule},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="executor != null">#{executor},</if>
+            <if test="delayDays != null">#{delayDays},</if>
+            <if test="worklevel != null">#{worklevel},</if>
+            <if test="attritube != null">#{attritube},</if>
+            <if test="demander != null">#{demander},</if>
+            <if test="realStart != null">#{realStart},</if>
+            <if test="realEnd != null">#{realEnd},</if>
+            <if test="strategy != null">#{strategy},</if>
+            <if test="conclusion != null">#{conclusion},</if>
+            <if test="statement != null">#{statement},</if>
+            <if test="delayReason != null">#{delayReason},</if>
+            <if test="fileName != null">#{fileName},</if>
+            <if test="fileUrl != null">#{fileUrl},</if>
+            <if test="myCompany != null">#{myCompany},</if>
+            <if test="myDept != null">#{myDept},</if>
+            <if test="myTeam != null">#{myTeam},</if>
+            <if test="workHour != null">#{work_hour},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePendingWorklist" parameterType="cn.wilmar.work.domain.PendingWorklist">
+        update pending_worklist
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="pendingId != null">pending_id = #{pendingId},</if>
+            <if test="source != null">source = #{source},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="reportTime != null">report_time = #{reportTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="happenTime != null">happen_time = #{happenTime},</if>
+            <if test="happenTime == null">happen_time = NULL,</if>
+            <if test="firstPalnTime != null">first_paln_time = #{firstPalnTime},</if>
+            <if test="planTime != null">plan_time = #{planTime},</if>
+            <if test="planTime == null">plan_time = NULL,</if>
+            <if test="worklist != null">worklist = #{worklist},</if>
+            <if test="worklist == null">worklist = NULL,</if>
+            <if test="worklistPlan != null">worklist_plan = #{worklistPlan},</if>
+            <if test="worklistPlan == null">worklist_plan = NULL,</if>
+            <if test="worktype != null">worktype = #{worktype},</if>
+            <if test="worktype == null">worktype = NULL,</if>
+            <if test="worklistDesc != null">worklist_desc = #{worklistDesc},</if>
+            <if test="worklistDesc == null">worklist_desc = NULL,</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="state == null">state = NULL,</if>
+            <if test="schedule != null">schedule = #{schedule},</if>
+            <if test="schedule == null">schedule = NULL,</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userId == null">user_id = NULL,</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="userName == null">user_name = NULL,</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="deptId == null">dept_id = NULL,</if>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="deptName == null">dept_name = NULL,</if>
+            <if test="executor != null">executor = #{executor},</if>
+            <if test="executor == null">executor = NULL,</if>
+            <if test="delayDays != null">delay_days = #{delayDays},</if>
+            <if test="worklevel != null">worklevel = #{worklevel},</if>
+            <if test="worklevel == null">worklevel = NULL,</if>
+            <if test="attritube != null">attritube = #{attritube},</if>
+            <if test="attritube == null">attritube = NULL,</if>
+            <if test="demander != null">demander = #{demander},</if>
+            <if test="demander == null">demander = NULL,</if>
+            <if test="realStart != null">real_start = #{realStart},</if>
+            <if test="realStart == null">real_start = NULL,</if>
+            <if test="realEnd != null">real_end = #{realEnd},</if>
+            <if test="realEnd == null">real_end = NULL,</if>
+            <if test="strategy != null">strategy = #{strategy},</if>
+            <if test="strategy == null">strategy = NULL,</if>
+            <if test="conclusion != null">conclusion = #{conclusion},</if>
+            <if test="conclusion == null">conclusion = NULL,</if>
+            <if test="statement != null">statement = #{statement},</if>
+            <if test="statement == null">statement = NULL,</if>
+            <if test="delayReason != null">delay_reason = #{delayReason},</if>
+            <if test="delayReason == null">delay_reason = NULL,</if>
+            <if test="fileName != null">fileName = #{fileName},</if>
+            <if test="fileName == null">fileName = NULL,</if>
+            <if test="fileUrl != null">fileUrl = #{fileUrl},</if>
+            <if test="fileUrl == null">fileUrl = NULL,</if>
+            <if test="myCompany != null">my_company = #{myCompany},</if>
+            <if test="myCompany == null">my_company = NULL,</if>
+            <if test="myDept != null">my_dept = #{myDept},</if>
+            <if test="myDept == null">my_dept = NULL,</if>
+            <if test="myTeam != null">my_team = #{myTeam},</if>
+            <if test="myTeam == null">my_team = NULL,</if>
+            <if test="workHour != null">work_hour =#{workHour},</if>
+            <if test="workHour == null">work_hour = NULL,</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateWorkListReportTimeByIds">
+        update pending_worklist set report_time=update_time;
+        update pending_worklist set report_time=DATE_ADD(CURDATE(), INTERVAL -1 DAY)
+        where state in('1','3','4')
+    </update>
+
+    <delete id="deletePendingWorklistById" parameterType="Long">
+        --         delete from pending_worklist where id = #{id}
+        update pending_worklist set is_deleted = '2' where id = #{id}
+    </delete>
+
+    <delete id="deletePendingWorklistByIds" parameterType="String">
+        update pending_worklist set is_deleted = '2' where id in
+        --         delete from pending_worklist where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deletePendingPlanByWorkIds" parameterType="String">
+        delete from pending_plan where work_id in
+        <foreach item="workId" collection="array" open="(" separator="," close=")">
+            #{workId}
+        </foreach>
+    </delete>
+
+    <delete id="deletePendingPlanByWorkId" parameterType="Long">
+        delete from pending_plan where work_id = #{workId}
+    </delete>
+
+    <insert id="batchPendingPlan">
+        insert into pending_plan( id, work_id, worklist_advance, filldate, create_time, create_by, update_time, update_by, remark, is_deleted) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.workId}, #{item.worklistAdvance}, #{item.filldate}, #{item.createTime}, #{item.createBy}, #{item.updateTime}, #{item.updateBy}, #{item.remark}, #{item.isDeleted})
+        </foreach>
+    </insert>
+
+    <delete id="deletePendingRateByWorkIds" parameterType="String">
+        delete from pending_rate where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deletePendingRateByWorkId" parameterType="Long">
+        delete from pending_rate where work_id = #{workId}
+    </delete>
+
+    <insert id="addPendingRate">
+        insert into pending_rate( work_id, rate, judge, fill_time, create_time, create_by, update_time, update_by, remark, is_deleted) values
+            ( #{workId}, #{rate}, #{judge}, #{fillTime}, #{createTime}, #{createBy}, #{updateTime}, #{updateBy}, #{remark}, #{isDeleted})
+    </insert>
+</mapper>

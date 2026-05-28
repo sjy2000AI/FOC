@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormPaymentCollectionHeadMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormPaymentCollectionHead">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="totalInvoiceAmount" column="total_invoice_amount" jdbcType="DECIMAL"/>
+            <result property="totalZkAmount" column="total_zk_amount" jdbcType="DECIMAL"/>
+            <result property="inforSources" column="infor_sources" jdbcType="VARCHAR"/>
+            <result property="stacBusinessId" column="stac_business_id" jdbcType="VARCHAR"/>
+            <result property="totalAmount" column="total_amount" jdbcType="DECIMAL"/>
+            <result property="fromStacFlag" column="from_stac_flag" jdbcType="TINYINT"/>
+            <result property="existAccountDeduction" column="exist_account_deduction" jdbcType="TINYINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+            id,business_id,total_invoice_amount,total_zk_amount,infor_sources,stac_business_id,total_amount,
+            from_stac_flag,exist_account_deduction,
+            create_by,create_time,
+        update_by,update_time
+    </sql>
+</mapper>

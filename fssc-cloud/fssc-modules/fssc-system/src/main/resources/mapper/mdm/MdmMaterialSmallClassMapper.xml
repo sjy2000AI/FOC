@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmMaterialSamllClassMapper">
+
+    <resultMap id="MaterialSmallClassResultMap" type="com.ruoyi.system.api.domain.MdmMaterialSmallClass">
+        <id property="smallClass" column="small_class" jdbcType="VARCHAR"/>
+        <result property="smallClassTxt" column="small_class_txt" jdbcType="VARCHAR"/>
+        <result property="midClass" column="mid_class" jdbcType="VARCHAR"/>
+        <result property="bigClass" column="big_class" jdbcType="VARCHAR"/>
+        <result property="deleteFlag" column="delete_flag" jdbcType="TINYINT"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="MaterialSmallClassSelectList">
+        select small_class,
+               small_class_txt,
+               mid_class,
+               big_class,
+               delete_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_material_small_class
+    </sql>
+</mapper>

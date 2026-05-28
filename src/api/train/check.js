@@ -86,17 +86,17 @@ export function delFile(id) {
   })
 }
 
-export function getinterfile(startDate,endDate) {
-    return request({
-        url: `/train/check/getinterfile?startDate=${startDate}&endDate=${endDate}`,
-        method: 'get'
-    })
+export function getinterfile(startDate, endDate) {
+  return request({
+    url: `/train/check/getinterfile?startDate=${startDate}&endDate=${endDate}`,
+    method: 'get'
+  })
 }
-export function getunfile(startDate,endDate) {
-    return request({
-        url: `/train/check/getunfile?startDate=${startDate}&endDate=${endDate}`,
-        method: 'get'
-    })
+export function getunfile(startDate, endDate) {
+  return request({
+    url: `/train/check/getunfile?startDate=${startDate}&endDate=${endDate}`,
+    method: 'get'
+  })
 }
 
 // 查询我的考勤记录列表
@@ -108,7 +108,7 @@ export function listMyCheck(query) {
   })
 }
 
-//生成个人考勤
+// 生成个人考勤
 export function getMyData3(startDate, endDate) {
   return request({
     url: `/train/check/generateMyCheckData?startDate=${startDate}&endDate=${endDate}`,

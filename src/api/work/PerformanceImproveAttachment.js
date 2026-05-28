@@ -20,7 +20,7 @@ export function listAllAttachment() {
 // 查询绩效改进附件详细
 export function getAttachment(id) {
   return request({
-    url: '/work/attachment/' + id,
+    url: `/work/attachment/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addAttachment(data) {
   return request({
     url: '/work/attachment',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateAttachment(data) {
   return request({
     url: '/work/attachment',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除绩效改进附件
 export function delAttachment(id) {
   return request({
-    url: '/work/attachment/' + id,
+    url: `/work/attachment/${id}`,
     method: 'delete'
   })
 }

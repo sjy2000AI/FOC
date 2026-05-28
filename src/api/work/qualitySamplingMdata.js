@@ -20,7 +20,7 @@ export function listAllQualitySamplingMdata() {
 // 查询质量抽检主数据维护详细
 export function getQualitySamplingMdata(id) {
   return request({
-    url: '/work/qualitySamplingMdata/' + id,
+    url: `/work/qualitySamplingMdata/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addQualitySamplingMdata(data) {
   return request({
     url: '/work/qualitySamplingMdata',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateQualitySamplingMdata(data) {
   return request({
     url: '/work/qualitySamplingMdata',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除质量抽检主数据维护
 export function delQualitySamplingMdata(id) {
   return request({
-    url: '/work/qualitySamplingMdata/' + id,
+    url: `/work/qualitySamplingMdata/${id}`,
     method: 'delete'
   })
 }

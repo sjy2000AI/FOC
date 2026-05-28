@@ -20,7 +20,7 @@ export function listAllSpilitConfigAr() {
 // 查询AR单据分单规则配置详细
 export function getSpilitConfigAr(id) {
   return request({
-    url: '/work/spilitConfigAr/' + id,
+    url: `/work/spilitConfigAr/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addSpilitConfigAr(data) {
   return request({
     url: '/work/spilitConfigAr',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateSpilitConfigAr(data) {
   return request({
     url: '/work/spilitConfigAr',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除AR单据分单规则配置
 export function delSpilitConfigAr(id) {
   return request({
-    url: '/work/spilitConfigAr/' + id,
+    url: `/work/spilitConfigAr/${id}`,
     method: 'delete'
   })
 }

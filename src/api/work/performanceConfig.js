@@ -37,7 +37,7 @@ export function listTitle() {
 // 查询绩效指模块主数据配置详细
 export function getPerformanceConfig(id) {
   return request({
-    url: '/work/performanceConfig/' + id,
+    url: `/work/performanceConfig/${id}`,
     method: 'get'
   })
 }
@@ -47,7 +47,7 @@ export function addPerformanceConfig(data) {
   return request({
     url: '/work/performanceConfig',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -56,14 +56,14 @@ export function updatePerformanceConfig(data) {
   return request({
     url: '/work/performanceConfig',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除绩效指模块主数据配置
 export function delPerformanceConfig(id) {
   return request({
-    url: '/work/performanceConfig/' + id,
+    url: `/work/performanceConfig/${id}`,
     method: 'delete'
   })
 }

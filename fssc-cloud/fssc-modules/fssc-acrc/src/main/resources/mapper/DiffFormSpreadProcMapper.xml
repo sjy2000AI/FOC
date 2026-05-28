@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.DiffFormSpreadProcMapper">
+
+    <resultMap id="DiffFormSpreadProcMap" type="cn.wilmar.acrc.domain.DiffFormSpreadProc">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="batchNo" column="batch_no" jdbcType="VARCHAR"/>
+            <result property="groupNo" column="group_no" jdbcType="INTEGER"/>
+            <result property="groupId" column="group_id" jdbcType="VARCHAR"/>
+            <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+            <result property="vtwegTxt" column="vtweg_txt" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="kkberTxt" column="kkber_txt" jdbcType="VARCHAR"/>
+            <result property="prodLine" column="prod_line" jdbcType="VARCHAR"/>
+            <result property="prodLineTxt" column="prod_line_txt" jdbcType="VARCHAR"/>
+            <result property="mrtl" column="mrtl" jdbcType="VARCHAR"/>
+            <result property="mrtlTxt" column="mrtl_txt" jdbcType="VARCHAR"/>
+            <result property="pmatnr" column="pmatnr" jdbcType="VARCHAR"/>
+            <result property="salesUnit" column="sales_unit" jdbcType="VARCHAR"/>
+            <result property="salesAmt" column="sales_amt" jdbcType="DECIMAL"/>
+            <result property="batchUnit" column="batch_unit" jdbcType="VARCHAR"/>
+            <result property="num" column="num" jdbcType="DECIMAL"/>
+            <result property="storeUnitPrice" column="store_unit_price" jdbcType="DECIMAL"/>
+            <result property="storeUnitBprice" column="store_unit_bprice" jdbcType="DECIMAL"/>
+            <result property="storeAmount" column="store_amount" jdbcType="DECIMAL"/>
+            <result property="unitPrice" column="unit_price" jdbcType="DECIMAL"/>
+            <result property="unitBprice" column="unit_bprice" jdbcType="DECIMAL"/>
+            <result property="totalPrice" column="total_price" jdbcType="DECIMAL"/>
+            <result property="diffAmount" column="diff_amount" jdbcType="DECIMAL"/>
+            <result property="diffBefAmount" column="diff_bef_amount" jdbcType="DECIMAL"/>
+            <result property="diffAftAmount" column="diff_aft_amount" jdbcType="DECIMAL"/>
+            <result property="diffUnitPrice" column="diff_unit_price" jdbcType="DECIMAL"/>
+            <result property="diffUnitBprice" column="diff_unit_bprice" jdbcType="DECIMAL"/>
+            <result property="persentDup" column="persent_dup" jdbcType="DECIMAL"/>
+            <result property="bearer" column="bearer" jdbcType="VARCHAR"/>
+            <result property="busiReason" column="busi_reason" jdbcType="VARCHAR"/>
+            <result property="busiReasonTxt" column="busi_reason_txt" jdbcType="VARCHAR"/>
+            <result property="orderReason" column="order_reason" jdbcType="VARCHAR"/>
+            <result property="orderReasonTxt" column="order_reason_txt" jdbcType="VARCHAR"/>
+            <result property="diffReason" column="diff_reason" jdbcType="VARCHAR"/>
+            <result property="tailFlag" column="tail_flag" jdbcType="TINYINT"/>
+            <result property="rppiFlag" column="rppi_flag" jdbcType="TINYINT"/>
+            <result property="salesOrder" column="sales_order" jdbcType="VARCHAR"/>
+            <result property="salesOrderItem" column="sales_order_item" jdbcType="VARCHAR"/>
+            <result property="bolNo" column="bol_no" jdbcType="VARCHAR"/>
+            <result property="sysInvoice" column="sys_invoice" jdbcType="VARCHAR"/>
+            <result property="invoiceItem" column="invoice_item" jdbcType="VARCHAR"/>
+            <result property="invoiceType" column="invoice_type" jdbcType="VARCHAR"/>
+            <result property="batchAmount" column="batch_amount" jdbcType="DECIMAL"/>
+            <result property="priceBefDisc" column="price_bef_disc" jdbcType="DECIMAL"/>
+            <result property="currency" column="currency" jdbcType="VARCHAR"/>
+            <result property="tax" column="tax" jdbcType="DECIMAL"/>
+            <result property="deductPoint" column="deduct_point" jdbcType="DECIMAL"/>
+            <result property="discountAmount" column="discount_amount" jdbcType="DECIMAL"/>
+            <result property="mrtlClassCode" column="mrtl_class_code" jdbcType="VARCHAR"/>
+            <result property="mrtlClass" column="mrtl_class" jdbcType="VARCHAR"/>
+            <result property="sendTo" column="send_to" jdbcType="VARCHAR"/>
+            <result property="cscode" column="cscode" jdbcType="VARCHAR"/>
+            <result property="cstext" column="cstext" jdbcType="VARCHAR"/>
+            <result property="mydd" column="mydd" jdbcType="VARCHAR"/>
+            <result property="shipType" column="ship_type" jdbcType="VARCHAR"/>
+            <result property="shipCond" column="ship_cond" jdbcType="VARCHAR"/>
+            <result property="priceGrp" column="price_grp" jdbcType="VARCHAR"/>
+            <result property="plant" column="plant" jdbcType="VARCHAR"/>
+            <result property="shipPoint" column="ship_point" jdbcType="VARCHAR"/>
+            <result property="incoterms1" column="incoterms1" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="updateSysInvoice" column="update_sys_invoice" jdbcType="VARCHAR"/>
+            <result property="updateInvoiceItem" column="update_invoice_item" jdbcType="VARCHAR"/>
+            <result property="errorMsg" column="error_msg" jdbcType="VARCHAR"/>
+            <result property="dataTypeFlag" column="data_type_flag" jdbcType="VARCHAR"/>
+            <result property="barCode" column="bar_code" jdbcType="VARCHAR"/>
+            <result property="goods" column="goods" jdbcType="VARCHAR"/>
+            <result property="packUnitPrice" column="pack_unit_price" jdbcType="DECIMAL"/>
+            <result property="mktPackUnitPrice" column="mkt_pack_unit_price" jdbcType="DECIMAL"/>
+            <result property="diffPackUnitPrice" column="diff_pack_unit_price" jdbcType="DECIMAL"/>
+            <result property="totalPricePbd" column="total_price_pbd" jdbcType="DECIMAL"/>
+            <result property="loanAmountPbd" column="loan_amount_pbd" jdbcType="DECIMAL"/>
+            <result property="convertFactor" column="convert_factor" jdbcType="DECIMAL"/>
+            <result property="acctConvertFactor" column="acct_convert_factor" jdbcType="DECIMAL"/>
+            <result property="priceNo" column="price_no" jdbcType="VARCHAR"/>
+            <result property="salesOrderDate" column="sales_order_date" jdbcType="DATE"/>
+            <result property="diffPrice" column="diff_price" jdbcType="DECIMAL"/>
+            <result property="sumNumPackUnit" column="sum_num_pack_unit" jdbcType="DECIMAL"/>
+            <result property="mktPackUnitPricePbd" column="mkt_pack_unit_price_pbd" jdbcType="DECIMAL"/>
+    </resultMap>
+
+    <sql id="Diff_Form_Spread_Proc_Column_List">
+        id,business_id,batch_no,
+        group_no,group_id,vtweg,
+        vtweg_txt,kkber,kkber_txt,
+        prod_line,prod_line_txt,mrtl,
+        mrtl_txt,pmatnr,sales_unit,sales_amt,
+        batch_unit,num,store_unit_price,
+        store_unit_bprice,store_amount,
+        unit_price, unit_bprice,
+        total_price,diff_amount,
+        diff_bef_amount,diff_aft_amount,
+        diff_unit_price,diff_unit_bprice,
+        persent_dup,bearer,
+        busi_reason,busi_reason_txt,
+        order_reason,order_reason_txt,diff_reason,
+        tail_flag,rppi_flag,
+        sales_order,sales_order_item,
+        bol_no,sys_invoice,
+        invoice_item,invoice_type,batch_amount,
+        price_bef_disc,currency,tax,deduct_point,
+        discount_amount,mrtl_class_code,mrtl_class,
+        send_to,cscode,cstext,
+        mydd,ship_type,ship_cond,
+        price_grp,plant,ship_point,
+        incoterms1,create_by,create_time,
+        update_by,update_time,
+        update_sys_invoice,update_invoice_item,
+        error_msg, data_type_flag,
+        bar_code,goods,pack_unit_price,
+        mkt_pack_unit_price,diff_pack_unit_price,
+        total_price_pbd,loan_amount_pbd,
+        convert_factor,acct_convert_factor,
+        price_no,sales_order_date,diff_price,
+        sum_num_pack_unit,mkt_pack_unit_price_pbd
+    </sql>
+    <update id="updateProcDataByGroupNoBatch" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            update diff_form_spread_proc
+            set
+            bearer=#{item.bearer},
+            busi_reason=#{item.busiReason},
+            busi_reason_txt=#{item.busiReasonTxt},
+            order_reason=#{item.orderReason},
+            order_reason_txt = #{item.orderReasonTxt},
+            diff_reason=#{item.diffReason}
+            where business_id=#{item.businessId} and group_no=#{item.groupNo}
+        </foreach>
+    </update>
+    <select id="searchGroupNoList" resultType="java.lang.Integer">
+        select group_no from diff_form_spread_proc
+        where business_id=#{businessId} group by group_no order by group_no
+    </select>
+</mapper>

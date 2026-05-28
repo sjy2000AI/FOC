@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmCustomerMgtAttrMapper">
+
+    <resultMap id="CustomerMgtAttrResultMap" type="com.ruoyi.system.api.domain.MdmCustomerMgtAttr">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="vkorg" column="vkorg" jdbcType="CHAR"/>
+        <result property="vtweg" column="vtweg" jdbcType="CHAR"/>
+        <result property="zywx" column="zywx" jdbcType="VARCHAR"/>
+        <result property="zyklx" column="zyklx" jdbcType="VARCHAR"/>
+        <result property="zkxtdm" column="zkxtdm" jdbcType="VARCHAR"/>
+        <result property="zsfysbz" column="zsfysbz" jdbcType="CHAR"/>
+        <result property="zcyqud" column="zcyqud" jdbcType="VARCHAR"/>
+        <result property="zqdx" column="zqdx" jdbcType="VARCHAR"/>
+        <result property="zyysdm" column="zyysdm" jdbcType="VARCHAR"/>
+        <result property="zjxsdw" column="zjxsdw" jdbcType="VARCHAR"/>
+        <result property="zjxsfjfl" column="zjxsfjfl" jdbcType="VARCHAR"/>
+        <result property="zkhxldm" column="zkhxldm" jdbcType="VARCHAR"/>
+        <result property="zkhdldm" column="zkhdldm" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustomerMgtAttrSelectList">
+        select id,
+               kunnr,
+               vkorg,
+               vtweg,
+               zywx,
+               zyklx,
+               zkxtdm,
+               zsfysbz,
+               zcyqud,
+               zqdx,
+               zyysdm,
+               zjxsdw,
+               zjxsfjfl,
+               zkhxldm,
+               zkhdldm,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_customer_mgt_attr
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_mgt_attr(
+        kunnr,
+        vkorg,
+        vtweg,
+        zywx,
+        zyklx,
+        zkxtdm,
+        zsfysbz,
+        zcyqud,
+        zqdx,
+        zyysdm,
+        zjxsdw,
+        zjxsfjfl,
+        zkhxldm,
+        zkhdldm,
+        create_by,
+        create_time,
+        update_by,
+        update_time)
+        values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.kunnr},
+            #{item.vkorg},
+            #{item.vtweg},
+            #{item.zywx},
+            #{item.zyklx},
+            #{item.zkxtdm},
+            #{item.zsfysbz},
+            #{item.zcyqud},
+            #{item.zqdx},
+            #{item.zyysdm},
+            #{item.zjxsdw},
+            #{item.zjxsfjfl},
+            #{item.zkhxldm},
+            #{item.zkhdldm},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        kunnr = values(kunnr),
+        vkorg = values(vkorg),
+        vtweg = values(vtweg),
+        zywx = values(zywx),
+        zyklx = values(zyklx),
+        zkxtdm = values(zkxtdm),
+        zsfysbz = values(zsfysbz),
+        zcyqud = values(zcyqud),
+        zqdx = values(zqdx),
+        zyysdm = values(zyysdm),
+        zjxsdw = values(zjxsdw),
+        zjxsfjfl = values(zjxsfjfl),
+        zkhxldm = values(zkhxldm),
+        zkhdldm = values(zkhdldm),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+    <select id="getCustomerMgtAttrByBu" resultType="com.ruoyi.system.api.domain.MdmCustomerMgtAttr">
+        select t1.id,
+               t1.kunnr,
+               t1.vkorg,
+               t1.vtweg,
+               t1.zywx,
+               t1.zyklx,
+               t1.zkxtdm,
+               t1.zsfysbz,
+               t1.zcyqud,
+               t1.zqdx,
+               t1.zyysdm,
+               t1.zjxsdw,
+               t1.zjxsfjfl,
+               t1.zkhxldm,
+               t1.zkhdldm,
+               t1.create_by,
+               t1.create_time,
+               t1.update_by,
+               t1.update_time
+        from mdm_customer_mgt_attr t1
+                 join mdm_sap_business_line t2 on t2.business_line = t1.zywx
+        where t1.vkorg = #{vkorg}
+          and t2.sales_business_line = #{bu}
+          and t1.kunnr = #{kunnr}
+    </select>
+</mapper>

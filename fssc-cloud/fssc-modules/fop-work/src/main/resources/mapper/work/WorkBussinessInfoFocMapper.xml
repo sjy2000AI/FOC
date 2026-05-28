@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.WorkBussinessInfoFocMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.WorkBussinessInfoFoc" id="WorkBussinessInfoFocResult">
+        <result property="id"    column="id"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="originAttachmentUrl"    column="origin_attachment_url"    />
+        <result property="originAttachmentName"    column="origin_attachment_name"    />
+        <result property="originAttachmentCreateAt"    column="origin_attachment_create_at"    />
+        <result property="originAttachmentCreateBy"    column="origin_attachment_create_by"    />
+        <result property="originAttachmentCreateByTxt"    column="origin_attachment_create_by_txt"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectWorkBussinessInfoFocVo">
+        select id, document_number, origin_attachment_url, origin_attachment_name, origin_attachment_create_at, origin_attachment_create_by, origin_attachment_create_by_txt, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_bussiness_info_foc
+    </sql>
+
+    <select id="selectWorkBussinessInfoFocList" parameterType="cn.wilmar.work.domain.WorkBussinessInfoFoc" resultMap="WorkBussinessInfoFocResult">
+        <include refid="selectWorkBussinessInfoFocVo"/>
+        <where>  
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="originAttachmentUrl != null  and originAttachmentUrl != ''"> and origin_attachment_url = #{originAttachmentUrl}</if>
+            <if test="originAttachmentName != null  and originAttachmentName != ''"> and origin_attachment_name like concat('%', #{originAttachmentName}, '%')</if>
+            <if test="originAttachmentCreateAt != null "> and origin_attachment_create_at = #{originAttachmentCreateAt}</if>
+            <if test="originAttachmentCreateBy != null  and originAttachmentCreateBy != ''"> and origin_attachment_create_by = #{originAttachmentCreateBy}</if>
+            <if test="originAttachmentCreateByTxt != null  and originAttachmentCreateByTxt != ''"> and origin_attachment_create_by_txt = #{originAttachmentCreateByTxt}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectWorkBussinessInfoFocById" parameterType="String" resultMap="WorkBussinessInfoFocResult">
+        <include refid="selectWorkBussinessInfoFocVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertWorkBussinessInfoFoc" parameterType="cn.wilmar.work.domain.WorkBussinessInfoFoc" useGeneratedKeys="true" keyProperty="id">
+        insert into work_bussiness_info_foc
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">document_number,</if>
+            <if test="originAttachmentUrl != null">origin_attachment_url,</if>
+            <if test="originAttachmentName != null">origin_attachment_name,</if>
+            <if test="originAttachmentCreateAt != null">origin_attachment_create_at,</if>
+            <if test="originAttachmentCreateBy != null">origin_attachment_create_by,</if>
+            <if test="originAttachmentCreateByTxt != null">origin_attachment_create_by_txt,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="originAttachmentUrl != null">#{originAttachmentUrl},</if>
+            <if test="originAttachmentName != null">#{originAttachmentName},</if>
+            <if test="originAttachmentCreateAt != null">#{originAttachmentCreateAt},</if>
+            <if test="originAttachmentCreateBy != null">#{originAttachmentCreateBy},</if>
+            <if test="originAttachmentCreateByTxt != null">#{originAttachmentCreateByTxt},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWorkBussinessInfoFoc" parameterType="cn.wilmar.work.domain.WorkBussinessInfoFoc">
+        update work_bussiness_info_foc
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="originAttachmentUrl != null">origin_attachment_url = #{originAttachmentUrl},</if>
+            <if test="originAttachmentName != null">origin_attachment_name = #{originAttachmentName},</if>
+            <if test="originAttachmentCreateAt != null">origin_attachment_create_at = #{originAttachmentCreateAt},</if>
+            <if test="originAttachmentCreateBy != null">origin_attachment_create_by = #{originAttachmentCreateBy},</if>
+            <if test="originAttachmentCreateByTxt != null">origin_attachment_create_by_txt = #{originAttachmentCreateByTxt},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWorkBussinessInfoFocById" parameterType="String">
+        delete from work_bussiness_info_foc where id = #{id}
+    </delete>
+
+    <delete id="deleteWorkBussinessInfoFocByIds" parameterType="String">
+        delete from work_bussiness_info_foc where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

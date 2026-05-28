@@ -20,7 +20,7 @@ export function listAllProDemand() {
 // 查询业务需求详细
 export function getProDemand(id) {
   return request({
-    url: '/fop-system/proDemand/' + id,
+    url: `/fop-system/proDemand/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addProDemand(data) {
   return request({
     url: '/fop-system/proDemand',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,19 +39,17 @@ export function updateProDemand(data) {
   return request({
     url: '/fop-system/proDemand',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除业务需求
 export function delProDemand(id) {
   return request({
-    url: '/fop-system/proDemand/' + id,
+    url: `/fop-system/proDemand/${id}`,
     method: 'delete'
   })
 }
-
-
 
 // 新增需求信息
 export function addTrans(form, idList) {
@@ -67,11 +65,11 @@ export function fileAdd(data) {
   return request({
     url: '/fop-system/proDemand/fileAdd',
     method: 'post',
-    data: data
+    data
   })
 }
 
-//删除文件
+// 删除文件
 export function delFile(id) {
   return request({
     url: `/fop-system/proDemand/delFile/${id}`,
@@ -79,7 +77,7 @@ export function delFile(id) {
   })
 }
 
-//获取所有的项目名称和项目code
+// 获取所有的项目名称和项目code
 export function getProjectListInfos() {
   return request({
     url: `/fop-system/proDemand/getProjectListInfos`,

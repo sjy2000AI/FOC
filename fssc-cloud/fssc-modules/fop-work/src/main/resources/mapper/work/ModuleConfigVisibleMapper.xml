@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.ModuleConfigVisibleMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.ModuleConfigVisible" id="ModuleConfigVisibleResult">
+        <result property="id"    column="id"    />
+        <result property="identity"    column="identity"    />
+        <result property="isProcessNumberField"    column="is_process_number_field"    />
+        <result property="isFlawappealModule"    column="is_flawappeal_module"    />
+        <result property="isFlawappealResultModule"    column="is_flawappeal_result_module"    />
+        <result property="isFlawanalysisModule"    column="is_flawanalysis_module"    />
+        <result property="isImprovemeasuresModule"    column="is_improvemeasures_module"    />
+        <result property="isSuggestionModule"    column="is_suggestion_module"    />
+        <result property="isSecondappealModule"    column="is_secondappeal_module"    />
+        <result property="isOperationPostAppeal"    column="is_operation_post_appeal"    />
+        <result property="isDirectorApproveAppeal"    column="is_director_approve_appeal"    />
+        <result property="isFinalApproveAppeal"    column="is_final_approve_appeal"    />
+        <result property="isSecondAppeal"    column="is_second_appeal"    />
+        <result property="appealTime"    column="appeal_time"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="appealReconResult"    column="appeal_recon_result"    />
+        <result property="isXcFlag"    column="is_xc_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectModuleConfigVisibleVo">
+        select id, identity, is_process_number_field, is_flawappeal_module, is_flawappeal_result_module, is_flawanalysis_module, is_improvemeasures_module, is_suggestion_module, is_secondappeal_module, is_operation_post_appeal, is_director_approve_appeal, is_final_approve_appeal, is_second_appeal, appeal_time, bill_flag, appeal_recon_result, is_xc_flag, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_module_config_visible
+    </sql>
+
+    <select id="selectModuleConfigVisibleList" parameterType="cn.wilmar.work.domain.ModuleConfigVisible" resultMap="ModuleConfigVisibleResult">
+        <include refid="selectModuleConfigVisibleVo"/>
+        <where>  
+            <if test="identity != null  and identity != ''"> and identity = #{identity}</if>
+            <if test="isProcessNumberField != null "> and is_process_number_field = #{isProcessNumberField}</if>
+            <if test="isFlawappealModule != null "> and is_flawappeal_module = #{isFlawappealModule}</if>
+            <if test="isFlawappealResultModule != null "> and is_flawappeal_result_module = #{isFlawappealResultModule}</if>
+            <if test="isFlawanalysisModule != null "> and is_flawanalysis_module = #{isFlawanalysisModule}</if>
+            <if test="isImprovemeasuresModule != null "> and is_improvemeasures_module = #{isImprovemeasuresModule}</if>
+            <if test="isSuggestionModule != null "> and is_suggestion_module = #{isSuggestionModule}</if>
+            <if test="isSecondappealModule != null "> and is_secondappeal_module = #{isSecondappealModule}</if>
+            <if test="isOperationPostAppeal != null  and isOperationPostAppeal != ''"> and is_operation_post_appeal = #{isOperationPostAppeal}</if>
+            <if test="isDirectorApproveAppeal != null "> and is_director_approve_appeal = #{isDirectorApproveAppeal}</if>
+            <if test="isFinalApproveAppeal != null "> and is_final_approve_appeal = #{isFinalApproveAppeal}</if>
+            <if test="isSecondAppeal != null "> and is_second_appeal = #{isSecondAppeal}</if>
+            <if test="appealTime != null "> and appeal_time = #{appealTime}</if>
+            <if test="billFlag != null  and billFlag != ''"> and bill_flag = #{billFlag}</if>
+            <if test="appealReconResult != null  and appealReconResult != ''"> and appeal_recon_result = #{appealReconResult}</if>
+            <if test="isXcFlag != null  and isXcFlag != ''"> and is_xc_flag = #{isXcFlag}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectModuleConfigVisibleById" parameterType="String" resultMap="ModuleConfigVisibleResult">
+        <include refid="selectModuleConfigVisibleVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getFlawModuleVisibleByParams" resultType="cn.wilmar.work.domain.ModuleConfigVisible">
+        SELECT *
+        FROM work_module_config_visible
+        <where>
+            <!-- 精确匹配或处理 NULL 值 -->
+            <choose>
+                <when test="moduleConfigVisible.isOperationPostAppeal != null">
+                    AND is_operation_post_appeal = #{moduleConfigVisible.isOperationPostAppeal}
+                </when>
+                <otherwise>
+                    AND is_operation_post_appeal IS NULL
+                </otherwise>
+            </choose>
+
+            <choose>
+                <when test="moduleConfigVisible.isDirectorApproveAppeal != null">
+                    AND is_director_approve_appeal = #{moduleConfigVisible.isDirectorApproveAppeal}
+                </when>
+                <otherwise>
+                    AND is_director_approve_appeal IS NULL
+                </otherwise>
+            </choose>
+
+            <choose>
+                <when test="moduleConfigVisible.isFinalApproveAppeal != null">
+                    AND is_final_approve_appeal = #{moduleConfigVisible.isFinalApproveAppeal}
+                </when>
+                <otherwise>
+                    AND is_final_approve_appeal IS NULL
+                </otherwise>
+            </choose>
+
+            <choose>
+                <when test="moduleConfigVisible.isSecondAppeal != null">
+                    AND is_second_appeal = #{moduleConfigVisible.isSecondAppeal}
+                </when>
+                <otherwise>
+                    AND is_second_appeal IS NULL
+                </otherwise>
+            </choose>
+
+            <choose>
+                <when test="moduleConfigVisible.appealTime != null">
+                    AND appeal_time = #{moduleConfigVisible.appealTime}
+                </when>
+                <otherwise>
+                    AND appeal_time IS NULL
+                </otherwise>
+            </choose>
+
+            <choose>
+                <when test="moduleConfigVisible.billFlag != null">
+                    AND bill_flag = #{moduleConfigVisible.billFlag}
+                </when>
+                <otherwise>
+                    AND bill_flag IS NULL
+                </otherwise>
+            </choose>
+
+            <choose>
+                <when test="moduleConfigVisible.appealReconResult != null">
+                    AND appeal_recon_result = #{moduleConfigVisible.appealReconResult}
+                </when>
+                <otherwise>
+                    AND appeal_recon_result IS NULL
+                </otherwise>
+            </choose>
+
+            <choose>
+                <when test="moduleConfigVisible.isXcFlag != null">
+                    AND is_xc_flag = #{moduleConfigVisible.isXcFlag}
+                </when>
+                <otherwise>
+                    AND is_xc_flag IS NULL
+                </otherwise>
+            </choose>
+
+            <choose>
+                <when test="moduleConfigVisible.identity != null">
+                    AND identity = #{moduleConfigVisible.identity}
+                </when>
+                <otherwise>
+                    AND identity IS NULL
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+
+
+    <insert id="insertModuleConfigVisible" parameterType="cn.wilmar.work.domain.ModuleConfigVisible" useGeneratedKeys="true" keyProperty="id">
+        insert into work_module_config_visible
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="identity != null">identity,</if>
+            <if test="isProcessNumberField != null">is_process_number_field,</if>
+            <if test="isFlawappealModule != null">is_flawappeal_module,</if>
+            <if test="isFlawappealResultModule != null">is_flawappeal_result_module,</if>
+            <if test="isFlawanalysisModule != null">is_flawanalysis_module,</if>
+            <if test="isImprovemeasuresModule != null">is_improvemeasures_module,</if>
+            <if test="isSuggestionModule != null">is_suggestion_module,</if>
+            <if test="isSecondappealModule != null">is_secondappeal_module,</if>
+            <if test="isOperationPostAppeal != null">is_operation_post_appeal,</if>
+            <if test="isDirectorApproveAppeal != null">is_director_approve_appeal,</if>
+            <if test="isFinalApproveAppeal != null">is_final_approve_appeal,</if>
+            <if test="isSecondAppeal != null">is_second_appeal,</if>
+            <if test="appealTime != null">appeal_time,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="appealReconResult != null">appeal_recon_result,</if>
+            <if test="isXcFlag != null">is_xc_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="identity != null">#{identity},</if>
+            <if test="isProcessNumberField != null">#{isProcessNumberField},</if>
+            <if test="isFlawappealModule != null">#{isFlawappealModule},</if>
+            <if test="isFlawappealResultModule != null">#{isFlawappealResultModule},</if>
+            <if test="isFlawanalysisModule != null">#{isFlawanalysisModule},</if>
+            <if test="isImprovemeasuresModule != null">#{isImprovemeasuresModule},</if>
+            <if test="isSuggestionModule != null">#{isSuggestionModule},</if>
+            <if test="isSecondappealModule != null">#{isSecondappealModule},</if>
+            <if test="isOperationPostAppeal != null">#{isOperationPostAppeal},</if>
+            <if test="isDirectorApproveAppeal != null">#{isDirectorApproveAppeal},</if>
+            <if test="isFinalApproveAppeal != null">#{isFinalApproveAppeal},</if>
+            <if test="isSecondAppeal != null">#{isSecondAppeal},</if>
+            <if test="appealTime != null">#{appealTime},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="appealReconResult != null">#{appealReconResult},</if>
+            <if test="isXcFlag != null">#{isXcFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateModuleConfigVisible" parameterType="cn.wilmar.work.domain.ModuleConfigVisible">
+        update work_module_config_visible
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="identity != null">identity = #{identity},</if>
+            <if test="isProcessNumberField != null">is_process_number_field = #{isProcessNumberField},</if>
+            <if test="isFlawappealModule != null">is_flawappeal_module = #{isFlawappealModule},</if>
+            <if test="isFlawappealResultModule != null">is_flawappeal_result_module = #{isFlawappealResultModule},</if>
+            <if test="isFlawanalysisModule != null">is_flawanalysis_module = #{isFlawanalysisModule},</if>
+            <if test="isImprovemeasuresModule != null">is_improvemeasures_module = #{isImprovemeasuresModule},</if>
+            <if test="isSuggestionModule != null">is_suggestion_module = #{isSuggestionModule},</if>
+            <if test="isSecondappealModule != null">is_secondappeal_module = #{isSecondappealModule},</if>
+            <if test="isOperationPostAppeal != null">is_operation_post_appeal = #{isOperationPostAppeal},</if>
+            <if test="isDirectorApproveAppeal != null">is_director_approve_appeal = #{isDirectorApproveAppeal},</if>
+            <if test="isFinalApproveAppeal != null">is_final_approve_appeal = #{isFinalApproveAppeal},</if>
+            <if test="isSecondAppeal != null">is_second_appeal = #{isSecondAppeal},</if>
+            <if test="appealTime != null">appeal_time = #{appealTime},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="appealReconResult != null">appeal_recon_result = #{appealReconResult},</if>
+            <if test="isXcFlag != null">is_xc_flag = #{isXcFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteModuleConfigVisibleById" parameterType="String">
+        delete from work_module_config_visible where id = #{id}
+    </delete>
+
+    <delete id="deleteModuleConfigVisibleByIds" parameterType="String">
+        delete from work_module_config_visible where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

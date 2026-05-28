@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.train.mapper.TrainOfflineIssueTimeMapper">
+    
+    <resultMap type="cn.wilmar.train.domain.TrainOfflineIssueTime" id="TrainOfflineIssueTimeResult">
+        <result property="id"    column="id"    />
+        <result property="relatedId"    column="related_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+        <result property="trainRemark"    column="train_remark"    />
+        <result property="lecturer"    column="lecturer"    />
+        <result property="trainPlace"    column="train_place"    />
+        <result property="happenTime"    column="happen_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="trainId"    column="train_id"    />
+        <result property="subject"    column="subject"    />
+        <result property="attendDept"    column="attend_dept"    />
+        <result property="state"    column="state"    />
+        <result property="attendNumber"    column="attend_number"    />
+        <result property="averScore"    column="aver_score"    />
+        <result property="attendPercent"    column="attend_percent"    />
+    </resultMap>
+
+    <sql id="selectTrainOfflineIssueTimeVo">
+        select id, related_id, create_by, create_time, update_by, update_time, remark, is_deleted, version, train_remark, lecturer, train_place, happen_time, end_time, train_id, subject, attend_dept, state, attend_number, aver_score, attend_percent ,true_time,total_hours,true_number,test_number,test_right_number,test_right_percent,train_subject from train_offline_issue_time
+    </sql>
+
+    <select id="selectTrainOfflineIssueTimeList" parameterType="cn.wilmar.train.domain.TrainOfflineIssueTime" resultMap="TrainOfflineIssueTimeResult">
+        <include refid="selectTrainOfflineIssueTimeVo"/>
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                subject LIKE CONCAT('%', #{keyword}, '%')         <!-- 培训主题 -->
+                OR train_remark LIKE CONCAT('%', #{keyword}, '%') <!-- 子标题 -->
+                OR lecturer LIKE CONCAT('%', #{keyword}, '%')     <!-- 培训讲师 -->
+                )
+            </if>
+            <if test="trainPlace != null  and trainPlace != ''"> and train_place = #{trainPlace}</if>
+            <if test="beginTrueTime != null and beginTrueTime != '' and endTrueTime != null and endTrueTime != ''"> and true_time between #{beginTrueTime} and #{endTrueTime}</if>
+            <if test="beginDatetime != null and beginDatetime != ''">
+                AND happen_time &gt;= #{beginDatetime}
+            </if>
+            <if test="endDatetime != null and endDatetime != ''">
+                AND end_time &lt;= #{endDatetime}
+            </if>
+            <if test="id != null and id != ''"> and id = #{id}</if>
+            <if test="trainId != null  and trainId != ''"> and train_id = #{trainId}</if>
+            <if test="subject != null  and subject != ''"> and subject = #{subject}</if>
+            <if test="attendDept != null  and attendDept != ''"> and attend_dept = #{attendDept}</if>
+            <if test="state != null  and state != ''"> and state = #{state}</if>
+            <if test="attendNumber != null "> and attend_number = #{attendNumber}</if>
+            <if test="averScore != null "> and aver_score = #{averScore}</if>
+            <if test="attendPercent != null "> and attend_percent = #{attendPercent}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectTrainOfflineIssueTimeById" parameterType="String" resultMap="TrainOfflineIssueTimeResult">
+        <include refid="selectTrainOfflineIssueTimeVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTrainOfflineIssueTime" parameterType="cn.wilmar.train.domain.TrainOfflineIssueTime" useGeneratedKeys="true" keyProperty="id">
+        insert into train_offline_issue_time
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="relatedId != null">related_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+            <if test="trainRemark != null">train_remark,</if>
+            <if test="lecturer != null">lecturer,</if>
+            <if test="trainPlace != null">train_place,</if>
+            <if test="happenTime != null">happen_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="trainId != null">train_id,</if>
+            <if test="subject != null">subject,</if>
+            <if test="attendDept != null">attend_dept,</if>
+            <if test="state != null">state,</if>
+            <if test="attendNumber != null">attend_number,</if>
+            <if test="averScore != null">aver_score,</if>
+            <if test="attendPercent != null">attend_percent,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="relatedId != null">#{relatedId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+            <if test="trainRemark != null">#{trainRemark},</if>
+            <if test="lecturer != null">#{lecturer},</if>
+            <if test="trainPlace != null">#{trainPlace},</if>
+            <if test="happenTime != null">#{happenTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="trainId != null">#{trainId},</if>
+            <if test="subject != null">#{subject},</if>
+            <if test="attendDept != null">#{attendDept},</if>
+            <if test="state != null">#{state},</if>
+            <if test="attendNumber != null">#{attendNumber},</if>
+            <if test="averScore != null">#{averScore},</if>
+            <if test="attendPercent != null">#{attendPercent},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTrainOfflineIssueTime" parameterType="cn.wilmar.train.domain.TrainOfflineIssueTime">
+        update train_offline_issue_time
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="relatedId != null">related_id = #{relatedId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="trainRemark != null">train_remark = #{trainRemark},</if>
+            <if test="lecturer != null">lecturer = #{lecturer},</if>
+            <if test="trainPlace != null">train_place = #{trainPlace},</if>
+            <if test="happenTime != null">happen_time = #{happenTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="trainId != null">train_id = #{trainId},</if>
+            <if test="subject != null">subject = #{subject},</if>
+            <if test="attendDept != null">attend_dept = #{attendDept},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="attendNumber != null">attend_number = #{attendNumber},</if>
+            <if test="averScore != null">aver_score = #{averScore},</if>
+            <if test="attendPercent != null">attend_percent = #{attendPercent},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTrainOfflineIssueTimeById" parameterType="String">
+        delete from train_offline_issue_time where id = #{id}
+    </delete>
+
+    <delete id="deleteTrainOfflineIssueTimeByIds" parameterType="String">
+        delete from train_offline_issue_time where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectDeptByRelatedIds" resultType="java.util.Map">
+        SELECT
+        related_id,
+        GROUP_CONCAT(DISTINCT my_dept) AS my_dept
+        FROM train_offline_issue_user
+        WHERE related_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        GROUP BY related_id
+    </select>
+
+    <select id="getInfos" resultType="cn.wilmar.train.domain.FileInfo">
+        select * from train_offline_upload_info where upload_id = #{Id} and is_deleted='0'
+    </select>
+
+    <select id="getInfosPh" resultType="cn.wilmar.train.domain.PhotoInfo">
+        select * from train_offline_upload_photo where photo_id = #{Id} and is_deleted='0'
+    </select>
+
+    <delete id="delFileLes">
+        update train_offline_upload_info set is_deleted ='1' where id = #{id}
+    </delete>
+
+    <delete id="delFilePhoto">
+        update train_offline_upload_photo set is_deleted ='1' where id = #{id}
+    </delete>
+
+</mapper>

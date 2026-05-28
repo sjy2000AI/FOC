@@ -20,7 +20,7 @@ export function listAllIssueSub() {
 // 查询我的培训通知详细
 export function getIssueSub(id) {
   return request({
-    url: '/train/IssueSub/' + id,
+    url: `/train/IssueSub/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addIssueSub(data) {
   return request({
     url: '/train/IssueSub',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,22 +39,22 @@ export function updateIssueSub(data) {
   return request({
     url: '/train/IssueSub',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除我的培训通知
 export function delIssueSub(id) {
   return request({
-    url: '/train/IssueSub/' + id,
+    url: `/train/IssueSub/${id}`,
     method: 'delete'
   })
 }
 
 export function sendDate(data) {
-    return request({
-        url: '/train/IssueSub/sendDate',
-        method: 'post',
-        data
-    })
+  return request({
+    url: '/train/IssueSub/sendDate',
+    method: 'post',
+    data
+  })
 }

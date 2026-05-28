@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.CfgAccountBasicMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.CfgAccountBasic">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="cfgType" column="cfg_type" jdbcType="VARCHAR"/>
+            <result property="cfgTypeTxt" column="cfg_type_txt" jdbcType="VARCHAR"/>
+            <result property="cfgValue" column="cfg_value" jdbcType="VARCHAR"/>
+            <result property="cfgValueTxt" column="cfg_value_txt" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,cfg_type,cfg_type_txt,
+        cfg_value,cfg_value_txt,remark,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+</mapper>

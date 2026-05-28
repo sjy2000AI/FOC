@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapMaterialAttrMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.mdm.api.domain.MdmSapMaterialAttr">
+        <id property="id" column="id"/>
+        <result property="materialCode" column="material_code"/>
+        <result property="businessLineCode" column="business_line_code"/>
+        <result property="businessLineTxt" column="business_line_txt"/>
+        <result property="varietyCode" column="variety_code"/>
+        <result property="varietyTxt" column="variety_txt"/>
+        <result property="managementTypeCode" column="management_type_code"/>
+        <result property="managementTypeTxt" column="management_type_txt"/>
+        <result property="customChannelCode" column="custom_channel_code"/>
+        <result property="customChannelTxt" column="custom_channel_txt"/>
+        <result property="brandTypeCode" column="brand_type_code"/>
+        <result property="brandTypeTxt" column="brand_type_txt"/>
+        <result property="brandPositionCode" column="brand_position_code"/>
+        <result property="brandPositionTxt" column="brand_position_txt"/>
+        <result property="kelloggProductPositionCode" column="kellogg_product_position_code"/>
+        <result property="kelloggProductPositionTxt" column="kellogg_product_position_txt"/>
+        <result property="projectTeamCode" column="project_team_code"/>
+        <result property="projectTeamTxt" column="project_team_txt"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        select id,
+               material_code,
+               business_line_code,
+               business_line_txt,
+               variety_code,
+               variety_txt,
+               management_type_code,
+               management_type_txt,
+               custom_channel_code,
+               custom_channel_txt,
+               brand_type_code,
+               brand_type_txt,
+               brand_position_code,
+               brand_position_txt,
+               kellogg_product_position_code,
+               kellogg_product_position_txt,
+               project_team_code,
+               project_team_txt,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_sap_material_attr
+    </sql>
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        insert into mdm_sap_material_attr (material_code,business_line_code,business_line_txt,variety_code,variety_txt,
+        management_type_code,management_type_txt,custom_channel_code,custom_channel_txt,brand_type_code,
+        brand_type_txt,brand_position_code,brand_position_txt,kellogg_product_position_code,kellogg_product_position_txt,
+        project_team_code,project_team_txt,create_by,create_time,update_by,
+        update_time
+        ) values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.materialCode},#{item.businessLineCode},#{item.businessLineTxt},#{item.varietyCode},#{item.varietyTxt},
+            #{item.managementTypeCode},#{item.managementTypeTxt},#{item.customChannelCode},#{item.customChannelTxt},#{item.brandTypeCode},
+            #{item.brandTypeTxt},#{item.brandPositionCode},#{item.brandPositionTxt},#{item.kelloggProductPositionCode},#{item.kelloggProductPositionTxt},
+            #{item.projectTeamCode},#{item.projectTeamTxt},#{item.createBy},sysdate(),#{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        variety_code = values(variety_code),
+        variety_txt = values(variety_txt),
+        management_type_code = values(management_type_code),
+        management_type_txt = values(management_type_txt),
+        custom_channel_code = values(custom_channel_code),
+        custom_channel_txt = values(custom_channel_txt),
+        brand_type_code = values(brand_type_code),
+        brand_type_txt = values(brand_type_txt),
+        brand_position_code = values(brand_position_code),
+        brand_position_txt = values(brand_position_txt),
+        kellogg_product_position_code = values(kellogg_product_position_code),
+        kellogg_product_position_txt = values(kellogg_product_position_txt),
+        project_team_code = values(project_team_code),
+        project_team_txt = values(project_team_txt),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

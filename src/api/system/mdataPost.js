@@ -20,7 +20,7 @@ export function listAllMdataPost() {
 // 查询SU客服排班详细
 export function getMdataPost(id) {
   return request({
-    url: '/fop-system/mdataPost/' + id,
+    url: `/fop-system/mdataPost/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addMdataPost(data) {
   return request({
     url: '/fop-system/mdataPost',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateMdataPost(data) {
   return request({
     url: '/fop-system/mdataPost',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除SU客服排班
 export function delMdataPost(id) {
   return request({
-    url: '/fop-system/mdataPost/' + id,
+    url: `/fop-system/mdataPost/${id}`,
     method: 'delete'
   })
 }

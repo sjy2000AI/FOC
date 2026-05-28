@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.TaskTotalMapper">
+    <resultMap type="java.util.HashMap" id="reslus">
+        <result property="nick_name"    column="nick_name"    />
+        <result property="user_code"    column="user_code"    />
+        <result property="my_team"    column="my_team"    />
+        <result property="document_type_desc"    column="document_type_desc"    />
+        <result property="tui"    column="tui"    />
+        <result property="toal"    column="toal"    />
+    </resultMap>
+
+    <select id="getTotal" resultType="cn.wilmar.work.domain.vo.TaskTotalVo"  resultMap="reslus">
+        select m.nick_name,
+        m.user_code,
+        m.my_team,
+        m.dept_id,
+        m.document_type_desc,
+        m.tui,
+        m.toal,
+        m. suan,
+        m.approve_time
+        from
+        (SELECT
+        d.nick_name,
+        c.user_code,
+        d.my_team,
+        d.dept_id,
+        ifnull(c.document_type_desc,'暂无') as document_type_desc,
+        SUM(c.tui) AS tui,
+        SUM(c.tong) AS toal,
+        sum(c.toal)*( ifnull(c.fetch_docu_param,0)) AS suan,
+        c.approve_time
+        FROM (
+        SELECT
+        a.epmpending_id,
+        a.buss_node_name,
+        a.user_code,
+        a.approve_time,
+        b.document_type_desc,
+        b.fetch_docu_param,
+        b.pending_param,
+        IF(ifnull(a.buss_node_id,0) in('3'), 1, 0) AS tui,
+        IF(ifnull(a.buss_node_id,0) in('1','2'), 1, 0) AS tong,
+        IF(ifnull(a.buss_node_id,0) in('1','2','3'), 1, 0) AS toal
+        FROM
+        work_epmpending_turnover a
+        LEFT JOIN (
+        SELECT
+        n.id,
+        m.document_type_code,
+        m.document_type_desc,
+        m.fetch_docu_param,
+        m.pending_param
+        FROM
+        work_epmpending n
+        LEFT JOIN work_documen_mdata m ON m.document_type_code = n.document_type_code where m.is_deleted='0' and n.is_deleted='0'
+        ) b ON a.epmpending_id = b.id
+        WHERE
+        a.is_foc = 1 AND a.buss_node_id IN('0','1','2','3') AND a.approve_time IS NOT NULL AND a.user_code NOT IN('FOC_SYSTEM') AND a.is_deleted='0'
+        ) c
+        LEFT JOIN `${fopSystemSchema}`.sys_user d ON c.user_code = CONVERT(d.user_code USING utf8mb4) COLLATE utf8mb4_0900_ai_ci and d.del_flag ='0'
+        <where>
+            <if test=" taskTotalVo.startDate!=null and taskTotalVo.startDate!='null'and taskTotalVo.startDate!='' and taskTotalVo.endDate!=null and taskTotalVo.endDate!='null'and taskTotalVo.endDate!=''">
+                c.approve_time &gt;= CONCAT(#{taskTotalVo.startDate}, ' 00:00:00')
+                AND c.approve_time &lt;= CONCAT(#{taskTotalVo.endDate}, ' 23:59:59')
+            </if>
+            <if test="taskTotalVo.name!=null and taskTotalVo.name!='null'and taskTotalVo.name!=''">
+                AND d.nick_name LIKE CONCAT('%', LOWER(#{taskTotalVo.name}), '%')
+            </if>
+            <if test="taskTotalVo.documentTypeDesc!=null and taskTotalVo.documentTypeDesc!='null'and taskTotalVo.documentTypeDesc!=''">
+                AND document_type_desc LIKE CONCAT('%', LOWER(#{taskTotalVo.documentTypeDesc}), '%')
+            </if>
+            <if test="taskTotalVo.deptList!=null and taskTotalVo.deptList!='null'and taskTotalVo.deptList!='' and taskTotalVo.deptList.size() > 0">
+                AND d.dept_id IN
+                <foreach collection="taskTotalVo.deptList" item="dept_id" separator="," open="(" close=")">
+                    #{dept_id}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY
+        c.user_code, c.document_type_desc
+        union
+        SELECT
+        d.nick_name,
+        c.user_code,
+        d.my_team,
+        d.dept_id,
+        '合计' as document_type_desc,
+        SUM(c.tui) AS tui,
+        SUM(c.tong) AS toal,
+        sum(c.toal*ifnull(c.fetch_docu_param,0)) AS suan,
+        c.approve_time
+        FROM (
+        SELECT
+        a.epmpending_id,
+        a.buss_node_name,
+        a.user_code,
+        a.approve_time,
+        b.document_type_desc,
+        b.fetch_docu_param,
+        b.pending_param,
+        IF(ifnull(a.buss_node_id,0) in('3'), 1, 0) AS tui,
+        IF(ifnull(a.buss_node_id,0) in('1','2'), 1, 0) AS tong,
+        IF(ifnull(a.buss_node_id,0) in('1','2','3'), 1, 0) AS toal
+        FROM
+        work_epmpending_turnover a
+        LEFT JOIN (
+        SELECT
+        n.id,
+        m.document_type_code,
+        m.document_type_desc,
+        m.fetch_docu_param,
+        m.pending_param
+        FROM
+        work_epmpending n
+        LEFT JOIN work_documen_mdata m ON m.document_type_code = n.document_type_code where m.is_deleted='0' and n.is_deleted='0'
+        ) b ON a.epmpending_id = b.id
+        WHERE
+        a.is_foc = 1 AND a.buss_node_id IN('0','1','2','3') AND a.approve_time IS NOT NULL AND a.user_code NOT IN('FOC_SYSTEM') AND a.is_deleted='0'
+        ) c
+        LEFT JOIN `${fopSystemSchema}`.sys_user d ON c.user_code = CONVERT(d.user_code USING utf8mb4) COLLATE utf8mb4_0900_ai_ci and d.del_flag ='0'
+        <where>
+            <if test=" taskTotalVo.startDate!=null and taskTotalVo.startDate!='null'and taskTotalVo.startDate!='' and taskTotalVo.endDate!=null and taskTotalVo.endDate!='null'and taskTotalVo.endDate!=''">
+                c.approve_time &gt;= CONCAT(#{taskTotalVo.startDate}, ' 00:00:00')
+                AND c.approve_time &lt;= CONCAT(#{taskTotalVo.endDate}, ' 23:59:59')
+            </if>
+            <if test="taskTotalVo.name!=null and taskTotalVo.name!='null'and taskTotalVo.name!=''">
+                AND d.nick_name LIKE CONCAT('%', LOWER(#{taskTotalVo.name}), '%')
+            </if>
+            <if test="taskTotalVo.documentTypeDesc!=null and taskTotalVo.documentTypeDesc!='null'and taskTotalVo.documentTypeDesc!=''">
+                AND document_type_desc LIKE CONCAT('%', LOWER(#{taskTotalVo.documentTypeDesc}), '%')
+            </if>
+            <if test="taskTotalVo.deptList!=null and taskTotalVo.deptList!='null'and taskTotalVo.deptList!='' and taskTotalVo.deptList.size() > 0">
+                AND d.dept_id IN
+                <foreach collection="taskTotalVo.deptList" item="dept_id" separator="," open="(" close=")">
+                    #{dept_id}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY
+        c.user_code
+        ) m
+        ORDER BY
+        m.nick_name DESC, m.document_type_desc desc,m.tui;
+    </select>
+</mapper>

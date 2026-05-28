@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormReceiveRvHisMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacFormReceiveRvHis">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+            <result property="kkber" column="kkber" jdbcType="VARCHAR"/>
+            <result property="xblnr" column="xblnr" jdbcType="VARCHAR"/>
+            <result property="belnr" column="belnr" jdbcType="VARCHAR"/>
+            <result property="buzei" column="buzei" jdbcType="VARCHAR"/>
+            <result property="budat" column="budat" jdbcType="TIMESTAMP"/>
+            <result property="jzdat" column="jzdat" jdbcType="TIMESTAMP"/>
+            <result property="wrbtrRv" column="wrbtr_rv" jdbcType="DECIMAL"/>
+            <result property="bankrefid" column="bankrefid" jdbcType="VARCHAR"/>
+            <result property="amount" column="amount" jdbcType="DECIMAL"/>
+            <result property="waers" column="waers" jdbcType="VARCHAR"/>
+            <result property="accno" column="accno" jdbcType="VARCHAR"/>
+            <result property="sgtxt" column="sgtxt" jdbcType="VARCHAR"/>
+            <result property="inforSourcesTxt" column="infor_sources_txt" jdbcType="VARCHAR"/>
+            <result property="stacStatus" column="stac_status" jdbcType="TINYINT"/>
+            <result property="uname" column="uname" jdbcType="VARCHAR"/>
+            <result property="bu" column="bu" jdbcType="VARCHAR"/>
+            <result property="jzdatYear" column="jzdat_year" jdbcType="VARCHAR"/>
+            <result property="cam" column="cam" jdbcType="VARCHAR"/>
+            <result property="inforSources" column="infor_sources" jdbcType="VARCHAR"/>
+            <result property="startProcess" column="start_process" jdbcType="TINYINT"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,bukrs,
+        vkorg,kunnr,kkber,
+        xblnr,belnr,buzei,
+        budat,jzdat,wrbtr_rv,
+        bankrefid,amount,waers,
+        accno,sgtxt,infor_sources_txt,
+        stac_status,uname,bu,
+        jzdat_year,cam,infor_sources,
+        start_process,create_time,update_time
+    </sql>
+</mapper>

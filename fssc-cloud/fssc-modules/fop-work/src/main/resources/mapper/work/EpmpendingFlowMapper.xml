@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.EpmpendingFlowMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.EpmpendingFlow" id="EpmpendingFlowResult">
+        <result property="id"    column="id"    />
+        <result property="billno"    column="billno"    />
+        <result property="biller"    column="biller"    />
+        <result property="documentTypeCode"    column="document_type_code"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="documentType"    column="document_type"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="documentLevel"    column="document_level"    />
+        <result property="documentRisk"    column="document_risk"    />
+        <result property="businessType"    column="business_type"    />
+        <result property="processType"    column="process_type"    />
+        <result property="pendingDay"    column="pending_day"    />
+        <result property="costType"    column="cost_type"    />
+        <result property="reason"    column="reason"    />
+        <result property="applicant"    column="applicant"    />
+        <result property="applyDate"    column="apply_date"    />
+        <result property="taskDate"    column="task_date"    />
+        <result property="currentNode"    column="current_node"    />
+        <result property="instanceFirst"    column="instance_first"    />
+        <result property="instanceSecond"    column="instance_second"    />
+        <result property="companyCode"    column="company_code"    />
+        <result property="groupName"    column="group_name"    />
+        <result property="businessDept"    column="business_dept"    />
+        <result property="clientName"    column="client_name"    />
+        <result property="systemCode"    column="system_code"    />
+        <result property="source"    column="source"    />
+        <result property="taskName"    column="task_name"    />
+        <result property="totalAmout"    column="total_amout"    />
+        <result property="payee"    column="payee"    />
+        <result property="taskType"    column="task_type"    />
+        <result property="postDesc"    column="post_desc"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="ownerFlag"    column="owner_flag"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="isXcFlag"    column="is_xc_flag"    />
+    </resultMap>
+
+    <sql id="selectEpmpendingFlowVo">
+        select id, billno, biller, document_type_code, document_number, document_type, push_times, document_level, document_risk, business_type, process_type, pending_day, cost_type, reason, applicant, apply_date, task_date, current_node, instance_first, instance_second, company_code, group_name, business_dept, client_name, system_code, source, task_name, total_amout, payee, task_type, post_desc, owner_id, owner_flag, bill_flag, create_by, create_time, update_by, update_time, remark, is_deleted, is_xc_flag from work_epmpending_flow
+    </sql>
+
+    <select id="selectEpmpendingFlowList" parameterType="cn.wilmar.work.domain.EpmpendingFlow" resultType="cn.wilmar.work.domain.EpmpendingFlow">
+        SELECT
+        t1.id, t1.document_id, t1.billno, t1.biller, t1.document_number, t1.document_type_code, t1.document_type, t1.push_times, t1.document_level,
+        t1.document_risk, t1.business_type, t1.process_type, t1.task_date, get_working_days(t1.task_date, now()) AS pending_day, t1.cost_type, t1.reason, t1.applicant, t1.apply_date, t1.task_date,
+        t1.current_node, t1.current_node_id, t1.instance_first, t1.instance_second, t1.instance_reject, t1.company_code, t1.company_desc, t1.group_name,
+        t1.business_dept, t1.client_name, t1.system_code, t1.source, t1.task_name, t1.total_amout, t1.payee, t1.task_type, t1.post_desc, t1.owner_id,
+        t1.owner_flag, t1.bill_flag, t1.peocess_type_desc, t1.business_type_desc, t1.cost_type_desc, t1.applicant_level, t1.is_cvm1, t1.is_cvm2,
+        t1.result_cvm1, t1.result_cvm2, t1.is_resubmit, t1.is_epm_task_pool, t1.origin_attachment_url, t1.origin_image_url, t1.start_time, t1.remark,
+        t1.foc_error_msg, t1.create_by, t1.create_time, t1.update_by, t1.update_time, t1.is_xc_flag
+        FROM work_epmpending_flow t1
+        <where>  
+            <if test="epmpendingFlow.documentNumber != null  and epmpendingFlow.documentNumber != ''"> and t1.document_number = #{epmpendingFlow.documentNumber}</if>
+            <if test="epmpendingFlow.pendingDay != null "> and t1.pending_day = #{epmpendingFlow.pendingDay}</if>
+            <if test="epmpendingFlow.documentLevel != null  and epmpendingFlow.documentLevel != ''"> and t1.document_level = #{epmpendingFlow.documentLevel}</if>
+            <if test="epmpendingFlow.documentRisk != null  and epmpendingFlow.documentRisk != ''"> and t1.document_level = #{epmpendingFlow.documentRisk}</if>
+            <if test="epmpendingFlow.peocessTypeDesc != null  and epmpendingFlow.peocessTypeDesc != ''"> and t1.peocess_type_desc = #{epmpendingFlow.peocessTypeDesc}</if>
+            <if test="epmpendingFlow.businessTypeDesc != null  and epmpendingFlow.businessTypeDesc != ''"> and t1.business_type_desc = #{epmpendingFlow.businessTypeDesc}</if>
+            <if test="epmpendingFlow.applicant != null  and epmpendingFlow.applicant != ''"> and t1.applicant = #{epmpendingFlow.applicant}</if>
+            <if test="epmpendingFlow.applyDate != null "> and t1.apply_date = #{epmpendingFlow.applyDate}</if>
+            <if test="epmpendingFlow.taskDate != null "> and t1.task_date = #{epmpendingFlow.taskDate}</if>
+            <if test="epmpendingFlow.companyCode != null  and epmpendingFlow.companyCode != ''"> and t1.company_code = #{epmpendingFlow.companyCode}</if>
+            <if test="epmpendingFlow.documentType != null  and epmpendingFlow.documentType != ''"> and t1.document_type = #{epmpendingFlow.documentType}</if>
+            <if test="epmpendingFlow.source != null  and epmpendingFlow.source != ''"> and t1.source = #{epmpendingFlow.source}</if>
+            <if test="true"> and t1.owner_id = #{applicant}</if>
+            <if test="true"> and (t1.bill_flag = '0' or t1.bill_flag='8')</if>
+            <if test="true"> and t1.is_deleted = 0</if>
+            <!-- 作业待办列表不展示流程类型 S02 的单据 -->
+            <if test="true"> and (t1.process_type is null or trim(t1.process_type) &lt;&gt; 'S02')</if>
+        </where>
+        order by t1.document_level desc,pending_day DESC, t1.id DESC
+    </select>
+
+    <select id="selectEpmpendingFlowApplyList" parameterType="cn.wilmar.work.domain.EpmpendingFlow" resultType="cn.wilmar.work.domain.EpmpendingFlow">
+        SELECT
+        t1.id, t1.document_number,t1.push_times,t1.process_type,  t1.owner_id, t1.bill_flag, t1.create_by, t1.create_time, t1.update_by, t1.update_time,t1.is_deleted
+        FROM work_epmpending_flow t1
+        <where>
+            <if test="true"> and t1.owner_id = #{applicant}</if>
+            <if test="true"> and t1.push_times = 0</if>
+            <if test="true"> and t1.process_type = 'S02'</if>
+            <if test="true"> and (t1.bill_flag = '0' or t1.bill_flag='8')</if>
+            <if test="true"> and t1.is_deleted = 0</if>
+        </where>
+        order by t1.create_time desc
+    </select>
+
+    <select id="selectEpmpendingFlowById" parameterType="String" resultMap="EpmpendingFlowResult">
+        <include refid="selectEpmpendingFlowVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectEpmpendingFlowCount" resultType="java.lang.Long">
+        SELECT count(0)
+        FROM work_epmpending_flow t1
+        inner join work_epmpending t2 on t1.document_id = t2.id
+        <where>
+            <if test="epmpendingFlow.documentNumber != null  and epmpendingFlow.documentNumber != ''"> and t1.document_number = #{epmpendingFlow.documentNumber}</if>
+            <if test="epmpendingFlow.pendingDay != null "> and t1.pending_day = #{epmpendingFlow.pendingDay}</if>
+            <if test="epmpendingFlow.documentLevel != null  and epmpendingFlow.documentLevel != ''"> and t1.document_level = #{epmpendingFlow.documentLevel}</if>
+            <if test="epmpendingFlow.documentRisk != null  and epmpendingFlow.documentRisk != ''"> and t1.document_level = #{epmpendingFlow.documentRisk}</if>
+            <if test="epmpendingFlow.peocessTypeDesc != null  and epmpendingFlow.peocessTypeDesc != ''"> and t1.peocess_type_desc = #{epmpendingFlow.peocessTypeDesc}</if>
+            <if test="epmpendingFlow.businessTypeDesc != null  and epmpendingFlow.businessTypeDesc != ''"> and t1.business_type_desc = #{epmpendingFlow.businessTypeDesc}</if>
+            <if test="epmpendingFlow.applicant != null  and epmpendingFlow.applicant != ''"> and t1.applicant = #{epmpendingFlow.applicant}</if>
+            <if test="epmpendingFlow.applyDate != null "> and t1.apply_date = #{epmpendingFlow.applyDate}</if>
+            <if test="epmpendingFlow.taskDate != null "> and t1.task_date = #{epmpendingFlow.taskDate}</if>
+            <if test="epmpendingFlow.companyCode != null  and epmpendingFlow.companyCode != ''"> and t1.company_code = #{epmpendingFlow.companyCode}</if>
+            <if test="epmpendingFlow.documentType != null  and epmpendingFlow.documentType != ''"> and t1.document_type = #{epmpendingFlow.documentType}</if>
+            <if test="epmpendingFlow.source != null  and epmpendingFlow.source != ''"> and t1.source = #{epmpendingFlow.source}</if>
+            <if test="true"> and t1.owner_id = #{applicant}</if>
+            <if test="true"> and ((t1.bill_flag = '0' and t2.bill_flag='4') or (t1.bill_flag='8' and t2.bill_flag='8'))</if>
+            <if test="true"> and t1.is_deleted = 0</if>
+            <!-- 与列表一致：导出计数排除流程类型 S02 -->
+            <if test="true"> and (t1.process_type is null or trim(t1.process_type) &lt;&gt; 'S02')</if>
+        </where>
+        order by t1.document_level desc, t1.create_time asc
+    </select>
+
+    <insert id="insertEpmpendingFlow" parameterType="cn.wilmar.work.domain.EpmpendingFlow" useGeneratedKeys="true" keyProperty="id">
+        insert into work_epmpending_flow
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="billno != null">billno,</if>
+            <if test="biller != null">biller,</if>
+            <if test="documentTypeCode != null">document_type_code,</if>
+            <if test="documentNumber != null">document_number,</if>
+            <if test="documentType != null">document_type,</if>
+            <if test="pushTimes != null">push_times,</if>
+            <if test="level != null">document_level,</if>
+            <if test="documentRisk != null">document_risk,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="processType != null">process_type,</if>
+            <if test="pendingDay != null">pending_day,</if>
+            <if test="costType != null">cost_type,</if>
+            <if test="reason != null">reason,</if>
+            <if test="applicant != null">applicant,</if>
+            <if test="applyDate != null">apply_date,</if>
+            <if test="taskDate != null">task_date,</if>
+            <if test="currentNode != null">current_node,</if>
+            <if test="instanceFirst != null">instance_first,</if>
+            <if test="instanceSecond != null">instance_second,</if>
+            <if test="companyCode != null">company_code,</if>
+            <if test="groupName != null">group_name,</if>
+            <if test="businessDept != null">business_dept,</if>
+            <if test="clientName != null">client_name,</if>
+            <if test="systemCode != null">system_code,</if>
+            <if test="source != null">source,</if>
+            <if test="taskName != null">task_name,</if>
+            <if test="totalAmout != null">total_amout,</if>
+            <if test="payee != null">payee,</if>
+            <if test="taskType != null">task_type,</if>
+            <if test="postDesc != null">post_desc,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="ownerFlag != null and ownerFlag != ''">owner_flag,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="billno != null">#{billno},</if>
+            <if test="biller != null">#{biller},</if>
+            <if test="documentTypeCode != null">#{document_type_code},</if>
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="documentType != null">#{documentType},</if>
+            <if test="pushTimes != null">#{pushTimes},</if>
+            <if test="level != null">#{level},</if>
+            <if test="documentRisk != null">#{documentRisk},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="processType != null">#{processType},</if>
+            <if test="pendingDay != null">#{pendingDay},</if>
+            <if test="costType != null">#{costType},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="applicant != null">#{applicant},</if>
+            <if test="applyDate != null">#{applyDate},</if>
+            <if test="taskDate != null">#{taskDate},</if>
+            <if test="currentNode != null">#{currentNode},</if>
+            <if test="instanceFirst != null">#{instanceFirst},</if>
+            <if test="instanceSecond != null">#{instanceSecond},</if>
+            <if test="companyCode != null">#{companyCode},</if>
+            <if test="groupName != null">#{groupName},</if>
+            <if test="businessDept != null">#{businessDept},</if>
+            <if test="clientName != null">#{clientName},</if>
+            <if test="systemCode != null">#{systemCode},</if>
+            <if test="source != null">#{source},</if>
+            <if test="taskName != null">#{taskName},</if>
+            <if test="totalAmout != null">#{totalAmout},</if>
+            <if test="payee != null">#{payee},</if>
+            <if test="taskType != null">#{taskType},</if>
+            <if test="postDesc != null">#{postDesc},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="ownerFlag != null and ownerFlag != ''">#{ownerFlag},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEpmpendingFlow" parameterType="cn.wilmar.work.domain.EpmpendingFlow">
+        update work_epmpending_flow
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="billno != null">billno = #{billno},</if>
+            <if test="biller != null">biller = #{biller},</if>
+            <if test="documentTypeCode != null">flow_type = #{document_type_code},</if>
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="documentType != null">document_type = #{documentType},</if>
+            <if test="pushTimes != null">push_times = #{pushTimes},</if>
+            <if test="level != null">document_level = #{level},</if>
+            <if test="documentRisk != null">document_risk = #{documentRisk},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="processType != null">process_type = #{processType},</if>
+            <if test="pendingDay != null">pending_day = #{pendingDay},</if>
+            <if test="costType != null">cost_type = #{costType},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="applicant != null">applicant = #{applicant},</if>
+            <if test="applyDate != null">apply_date = #{applyDate},</if>
+            <if test="taskDate != null">task_date = #{taskDate},</if>
+            <if test="currentNode != null">current_node = #{currentNode},</if>
+            <if test="instanceFirst != null">instance_first = #{instanceFirst},</if>
+            <if test="instanceSecond != null">instance_second = #{instanceSecond},</if>
+            <if test="companyCode != null">company_code = #{companyCode},</if>
+            <if test="groupName != null">group_name = #{groupName},</if>
+            <if test="businessDept != null">business_dept = #{businessDept},</if>
+            <if test="clientName != null">client_name = #{clientName},</if>
+            <if test="systemCode != null">system_code = #{systemCode},</if>
+            <if test="source != null">source = #{source},</if>
+            <if test="taskName != null">task_name = #{taskName},</if>
+            <if test="totalAmout != null">total_amout = #{totalAmout},</if>
+            <if test="payee != null">payee = #{payee},</if>
+            <if test="taskType != null">task_type = #{taskType},</if>
+            <if test="postDesc != null">post_desc = #{postDesc},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="ownerFlag != null and ownerFlag != ''">owner_flag = #{ownerFlag},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <!--传给存储过程的参数Map-->
+    <parameterMap type="java.util.Map" id="claimMap">
+        <parameter property="user_code" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="owner_name" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="process_type" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="claim_flag" mode="OUT" jdbcType="VARCHAR"/>
+        <parameter property="error_msg" mode="OUT" jdbcType="VARCHAR"/>
+    </parameterMap>
+
+    <update id="fetchDocu" statementType="CALLABLE" parameterMap="claimMap" >
+    call proc_claim_document_pushtimes(?,?,?,?,?)
+    </update>
+
+    <delete id="deleteEpmpendingFlowById" parameterType="String">
+        delete from work_epmpending_flow where id = #{id}
+    </delete>
+
+    <delete id="deleteEpmpendingFlowByIds" parameterType="String">
+        delete from work_epmpending_flow where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--  获取所有符合条件的 (document_number, push_times) -->
+    <select id="getAllDocumentPushTimes" resultType="map">
+        SELECT document_number, push_times
+        FROM work_epmpending_flow
+        WHERE bill_xc_flag = '0'
+          AND bill_flag > 8
+          AND is_deleted = 0
+          AND create_time >= #{onlineTime}
+    </select>
+
+
+</mapper>

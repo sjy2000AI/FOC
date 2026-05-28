@@ -20,7 +20,7 @@ export function listAllProMonitor() {
 // 查询机器人监控平台详细
 export function getProMonitor(projectId) {
   return request({
-    url: '/fop-system/proMonitor/' + projectId,
+    url: `/fop-system/proMonitor/${projectId}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addProMonitor(data) {
   return request({
     url: '/fop-system/proMonitor',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateProMonitor(data) {
   return request({
     url: '/fop-system/proMonitor',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除机器人监控平台
 export function delProMonitor(projectId) {
   return request({
-    url: '/fop-system/proMonitor/' + projectId,
+    url: `/fop-system/proMonitor/${projectId}`,
     method: 'delete'
   })
 }
@@ -56,11 +56,11 @@ export function fileAdd(data) {
   return request({
     url: '/fop-system/proMonitor/fileAdd',
     method: 'post',
-    data: data
+    data
   })
 }
 
-//删除文件
+// 删除文件
 export function delFile(id) {
   return request({
     url: `/fop-system/proMonitor/delFile/${id}`,
@@ -68,7 +68,7 @@ export function delFile(id) {
   })
 }
 
-//获取全量项目名称和项目code
+// 获取全量项目名称和项目code
 export function getprojects() {
   return request({
     url: `/fop-system/proMonitor/getprojects`,
@@ -76,22 +76,22 @@ export function getprojects() {
   })
 }
 
-//动态获取对应项目轮次信息
+// 动态获取对应项目轮次信息
 export function listSelectProInfo(params) {
   return request({
     url: '/fop-system/proMonitor/listSelectProInfo',
     method: 'get',
     params
-  });
+  })
 }
 
-//动态获取对应项目轮次信息的详细信息用于展示
+// 动态获取对应项目轮次信息的详细信息用于展示
 export function listSelectNodeDetail(params) {
   return request({
     url: '/fop-system/proMonitor/listSelectNodeDetail',
     method: 'get',
     params
-  });
+  })
 }
 
 // 提交用户维护数据
@@ -99,6 +99,6 @@ export function submitUserMaintain(data) {
   return request({
     url: '/fop-system/proMonitor/submitUserMaintain',
     method: 'post',
-    data: data
-  });
+    data
+  })
 }

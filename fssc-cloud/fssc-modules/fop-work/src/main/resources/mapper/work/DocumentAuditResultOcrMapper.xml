@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentAuditResultOcrMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.DocumentAuditResultOcr" id="DocumentAuditResultOcrResult">
+        <result property="id"    column="id"    />
+        <result property="businessId"    column="business_id"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="invoiceName"    column="invoice_name"    />
+        <result property="invoiceType"    column="invoice_type"    />
+        <result property="invoiceSource"    column="invoice_source"    />
+        <result property="invoiceCode"    column="invoice_code"    />
+        <result property="invoiceNo"    column="invoice_no"    />
+        <result property="invoiceSheet"    column="invoice_sheet"    />
+        <result property="invoiceUrl"    column="invoice_url"    />
+        <result property="invoiceDate"    column="invoice_date"    />
+        <result property="invoiceAccDate"    column="invoice_acc_date"    />
+        <result property="sellerName"    column="seller_name"    />
+        <result property="sellerTaxNumber"    column="seller_tax_number"    />
+        <result property="sellerContactInfo"    column="seller_contact_info"    />
+        <result property="sellerBankAccountInfo"    column="seller_bank_account_info"    />
+        <result property="purchaserName"    column="purchaser_name"    />
+        <result property="purchaserTaxNumber"    column="purchaser_tax_number"    />
+        <result property="purchaserContactInfo"    column="purchaser_contact_info"    />
+        <result property="purchaserBankAccountInfo"    column="purchaser_bank_account_info"    />
+        <result property="amountWithTax"    column="amount_with_tax"    />
+        <result property="amountWithoutTax"    column="amount_without_tax"    />
+        <result property="taxRate"    column="tax_rate"    />
+        <result property="taxAmount"    column="tax_amount"    />
+        <result property="kdsAmount"    column="kds_amount"    />
+        <result property="paymentAmount"    column="payment_amount"    />
+        <result property="taxAllAmount"    column="tax_all_amount"    />
+        <result property="checkStatus"    column="check_status"    />
+        <result property="description"    column="description"    />
+        <result property="dqCode"    column="dq_code"    />
+        <result property="dqName"    column="dq_name"    />
+        <result property="cropFileUrl"    column="crop_file_url"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="fileUrl"    column="file_url"    />
+    </resultMap>
+
+    <sql id="selectDocumentAuditResultOcrVo">
+        select id,
+               business_id,
+               push_times,
+               invoice_name,
+               invoice_type,
+               invoice_source,
+               invoice_code,
+               invoice_no,
+               invoice_sheet,
+               invoice_url,
+               invoice_date,
+               invoice_acc_date,
+               seller_name,
+               seller_tax_number,
+               seller_contact_info,
+               seller_bank_account_info,
+               purchaser_name,
+               purchaser_tax_number,
+               purchaser_contact_info,
+               purchaser_bank_account_info,
+               amount_with_tax,
+               amount_without_tax,
+               tax_rate,
+               tax_amount,
+               kds_amount,
+               payment_amount,
+               tax_all_amount,
+               check_status,
+               description,
+               dq_code,
+               dq_name,
+               crop_file_url,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark,
+               is_deleted
+        from work_document_audit_result_ocr
+    </sql>
+
+     <select id="selectDocumentAuditResultOcrList" parameterType="cn.wilmar.work.domain.DocumentAuditResultOcr" resultMap="DocumentAuditResultOcrResult">
+        select t1.id, t1.business_id, t1.invoice_name, t1.invoice_type, t1.invoice_source, t1.invoice_code, t1.invoice_no, t1.invoice_sheet,
+        t1.invoice_url, t1.invoice_date, t1.invoice_acc_date, t1.seller_name, t1.seller_tax_number, t1.seller_contact_info,
+        t1.seller_bank_account_info, t1.purchaser_name, t1.purchaser_tax_number, t1.purchaser_contact_info,
+        t1.purchaser_bank_account_info, t1.amount_with_tax, t1.amount_without_tax, t1.tax_rate, t1.tax_amount, t1.kds_amount,
+        t1.payment_amount, t1.tax_all_amount, t1.check_status, t1.description, t1.dq_code, t1.dq_name, t1.crop_file_url, t1.create_by,
+        t1.create_time, t1.update_by, t1.update_time, t1.remark, t1.is_deleted, t2.file_url from work_document_audit_result_ocr t1
+        inner join work_document_audit_result_expenseline_ocr_link t2 on t1.invoice_name = REVERSE(SUBSTR(REVERSE(t2.invoice_name) , INSTR(REVERSE(t2.invoice_name),'-')+1))
+        <where>
+            <if test="businessId != null  and businessId != ''"> and t2.document_id= #{businessId}</if>
+            <if test="businessId != null  and businessId != ''"> and t1.business_id= #{businessId}</if>
+            <if test="pushTimes != null  and pushTimes != ''"> and t2.push_times= #{pushTimes}</if>
+            <if test="pushTimes != null  and pushTimes != ''"> and t1.push_times= #{pushTimes}</if>
+            <if test="checkpointId != null  and checkpointId != ''"> and t2.checkpoint_id = #{checkpointId}</if>
+            <if test="true"> and t1.is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectDocumentAuditResultOcrById" parameterType="String" resultMap="DocumentAuditResultOcrResult">
+        <include refid="selectDocumentAuditResultOcrVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertDocumentAuditResultOcr" parameterType="cn.wilmar.work.domain.DocumentAuditResultOcr" useGeneratedKeys="true" keyProperty="id">
+        insert into work_document_audit_result_ocr
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="businessId != null">business_id,</if>
+            <if test="invoiceName != null">invoice_name,</if>
+            <if test="invoiceType != null">invoice_type,</if>
+            <if test="invoiceSource != null">invoice_source,</if>
+            <if test="invoiceCode != null">invoice_code,</if>
+            <if test="invoiceNo != null">invoice_no,</if>
+            <if test="invoiceSheet != null">invoice_sheet,</if>
+            <if test="invoiceUrl != null">invoice_url,</if>
+            <if test="invoiceDate != null">invoice_date,</if>
+            <if test="invoiceAccDate != null">invoice_acc_date,</if>
+            <if test="sellerName != null">seller_name,</if>
+            <if test="sellerTaxNumber != null">seller_tax_number,</if>
+            <if test="sellerContactInfo != null">seller_contact_info,</if>
+            <if test="sellerBankAccountInfo != null">seller_bank_account_info,</if>
+            <if test="purchaserName != null">purchaser_name,</if>
+            <if test="purchaserTaxNumber != null">purchaser_tax_number,</if>
+            <if test="purchaserContactInfo != null">purchaser_contact_info,</if>
+            <if test="purchaserBankAccountInfo != null">purchaser_bank_account_info,</if>
+            <if test="amountWithTax != null">amount_with_tax,</if>
+            <if test="amountWithoutTax != null">amount_without_tax,</if>
+            <if test="taxRate != null">tax_rate,</if>
+            <if test="taxAmount != null">tax_amount,</if>
+            <if test="kdsAmount != null">kds_amount,</if>
+            <if test="paymentAmount != null">payment_amount,</if>
+            <if test="taxAllAmount != null">tax_all_amount,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="description != null">description,</if>
+            <if test="dqCode != null">dq_code,</if>
+            <if test="dqName != null">dq_name,</if>
+            <if test="cropFileUrl != null">crop_file_url,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="businessId != null">#{businessId},</if>
+            <if test="invoiceName != null">#{invoiceName},</if>
+            <if test="invoiceType != null">#{invoiceType},</if>
+            <if test="invoiceSource != null">#{invoiceSource},</if>
+            <if test="invoiceCode != null">#{invoiceCode},</if>
+            <if test="invoiceNo != null">#{invoiceNo},</if>
+            <if test="invoiceSheet != null">#{invoiceSheet},</if>
+            <if test="invoiceUrl != null">#{invoiceUrl},</if>
+            <if test="invoiceDate != null">#{invoiceDate},</if>
+            <if test="invoiceAccDate != null">#{invoiceAccDate},</if>
+            <if test="sellerName != null">#{sellerName},</if>
+            <if test="sellerTaxNumber != null">#{sellerTaxNumber},</if>
+            <if test="sellerContactInfo != null">#{sellerContactInfo},</if>
+            <if test="sellerBankAccountInfo != null">#{sellerBankAccountInfo},</if>
+            <if test="purchaserName != null">#{purchaserName},</if>
+            <if test="purchaserTaxNumber != null">#{purchaserTaxNumber},</if>
+            <if test="purchaserContactInfo != null">#{purchaserContactInfo},</if>
+            <if test="purchaserBankAccountInfo != null">#{purchaserBankAccountInfo},</if>
+            <if test="amountWithTax != null">#{amountWithTax},</if>
+            <if test="amountWithoutTax != null">#{amountWithoutTax},</if>
+            <if test="taxRate != null">#{taxRate},</if>
+            <if test="taxAmount != null">#{taxAmount},</if>
+            <if test="kdsAmount != null">#{kdsAmount},</if>
+            <if test="paymentAmount != null">#{paymentAmount},</if>
+            <if test="taxAllAmount != null">#{taxAllAmount},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="description != null">#{description},</if>
+            <if test="dqCode != null">#{dqCode},</if>
+            <if test="dqName != null">#{dqName},</if>
+            <if test="cropFileUrl != null">#{cropFileUrl},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDocumentAuditResultOcr" parameterType="cn.wilmar.work.domain.DocumentAuditResultOcr">
+        update work_document_audit_result_ocr
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="businessId != null">business_id = #{businessId},</if>
+            <if test="invoiceName != null">invoice_name = #{invoiceName},</if>
+            <if test="invoiceType != null">invoice_type = #{invoiceType},</if>
+            <if test="invoiceSource != null">invoice_source = #{invoiceSource},</if>
+            <if test="invoiceCode != null">invoice_code = #{invoiceCode},</if>
+            <if test="invoiceNo != null">invoice_no = #{invoiceNo},</if>
+            <if test="invoiceSheet != null">invoice_sheet = #{invoiceSheet},</if>
+            <if test="invoiceUrl != null">invoice_url = #{invoiceUrl},</if>
+            <if test="invoiceDate != null">invoice_date = #{invoiceDate},</if>
+            <if test="invoiceAccDate != null">invoice_acc_date = #{invoiceAccDate},</if>
+            <if test="sellerName != null">seller_name = #{sellerName},</if>
+            <if test="sellerTaxNumber != null">seller_tax_number = #{sellerTaxNumber},</if>
+            <if test="sellerContactInfo != null">seller_contact_info = #{sellerContactInfo},</if>
+            <if test="sellerBankAccountInfo != null">seller_bank_account_info = #{sellerBankAccountInfo},</if>
+            <if test="purchaserName != null">purchaser_name = #{purchaserName},</if>
+            <if test="purchaserTaxNumber != null">purchaser_tax_number = #{purchaserTaxNumber},</if>
+            <if test="purchaserContactInfo != null">purchaser_contact_info = #{purchaserContactInfo},</if>
+            <if test="purchaserBankAccountInfo != null">purchaser_bank_account_info = #{purchaserBankAccountInfo},</if>
+            <if test="amountWithTax != null">amount_with_tax = #{amountWithTax},</if>
+            <if test="amountWithoutTax != null">amount_without_tax = #{amountWithoutTax},</if>
+            <if test="taxRate != null">tax_rate = #{taxRate},</if>
+            <if test="taxAmount != null">tax_amount = #{taxAmount},</if>
+            <if test="kdsAmount != null">kds_amount = #{kdsAmount},</if>
+            <if test="paymentAmount != null">payment_amount = #{paymentAmount},</if>
+            <if test="taxAllAmount != null">tax_all_amount = #{taxAllAmount},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="dqCode != null">dq_code = #{dqCode},</if>
+            <if test="dqName != null">dq_name = #{dqName},</if>
+            <if test="cropFileUrl != null">crop_file_url = #{cropFileUrl},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDocumentAuditResultOcrById" parameterType="String">
+        delete from work_document_audit_result_ocr where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumentAuditResultOcrByIds" parameterType="String">
+        delete from work_document_audit_result_ocr where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

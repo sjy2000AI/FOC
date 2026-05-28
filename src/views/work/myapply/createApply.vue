@@ -351,21 +351,15 @@ const headers = ref({ Authorization: `Bearer ${getToken()}` })
 const hideSubmitBtn = ref(false)
 
 // 字典定义
-const {
-  suggest_type,
-  oms_type,
-  sj_sys_name,
-  cycle_name,
-  common_boolean,
-  suggest_bill
-} = proxy.useDict(
-  'suggest_type',
-  'oms_type',
-  'sj_sys_name',
-  'cycle_name',
-  'common_boolean',
-  'suggest_bill'
-)
+const { suggest_type, oms_type, sj_sys_name, cycle_name, common_boolean, suggest_bill } =
+  proxy.useDict(
+    'suggest_type',
+    'oms_type',
+    'sj_sys_name',
+    'cycle_name',
+    'common_boolean',
+    'suggest_bill'
+  )
 
 const { jobStdFileOptions, coursewareOptions, loadSuggestSelectOptions } = useSuggestSelectOptions()
 
@@ -511,9 +505,9 @@ function submitForm() {
       .then((response) => {
         if (response.code === 200) {
           // 1. 从后端响应中提取生成的suggestionNumber
-          const suggestionNumber = response.suggestionNumber;
+          const { suggestionNumber } = response
           // 2. 固定设置evaluatorResult为0
-          const evaluatorResult = 0;
+          const evaluatorResult = 0
 
           ElMessage.success('保存成功')
           const initProcessNumber = route.query.processNumber
@@ -545,8 +539,8 @@ function submitForm() {
               router.push({
                 path: '/work/mysuggest/editApply',
                 query: {
-                  suggestionNumber: suggestionNumber, // 后端返回的编号
-                  evaluatorResult: evaluatorResult    // 固定为0
+                  suggestionNumber, // 后端返回的编号
+                  evaluatorResult // 固定为0
                 }
               })
             }
@@ -558,7 +552,7 @@ function submitForm() {
       .catch((error) => {
         console.log('接口调用失败，错误信息：', error)
         // 优化：展示具体的错误信息（兼容后端两种失败格式）
-        const errorMsg = error.response?.data?.msg || error.response?.data?.message || '保存失败';
+        const errorMsg = error.response?.data?.msg || error.response?.data?.message || '保存失败'
         ElMessage.error(errorMsg)
       })
   })

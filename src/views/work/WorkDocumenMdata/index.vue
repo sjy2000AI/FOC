@@ -45,11 +45,11 @@
       </el-form-item>
       <el-form-item label="循环明细" prop="loopDetail">
         <el-input
-                v-model="queryParams.loopDetail"
+          v-model="queryParams.loopDetail"
           placeholder="请输入循环明细"
-                clearable
-                @keyup.enter="handleQuery"
-                class="common-width"
+          clearable
+          @keyup.enter="handleQuery"
+          class="common-width"
         />
       </el-form-item>
       <el-form-item label="抓单系数" prop="fetchDocuParam">
@@ -268,9 +268,9 @@
           <el-form-item label="备注" prop="remark">
             <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
           </el-form-item>
-            <el-form-item label="显示顺序" prop="sortKeyOne">
-                <el-input v-model="form.sortKeyOne" placeholder="请输入顺序" style="width: 200px" />
-            </el-form-item>
+          <el-form-item label="显示顺序" prop="sortKeyOne">
+            <el-input v-model="form.sortKeyOne" placeholder="请输入顺序" style="width: 200px" />
+          </el-form-item>
         </el-form>
       </el-card>
       <template #footer>
@@ -331,7 +331,7 @@
             <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
           </el-form-item>
           <el-form-item label="报表显示排序" prop="sortKeyOne">
-            <el-input v-model="form.sortKeyOne" placeholder="请输入顺序" style="width: 200px"/>
+            <el-input v-model="form.sortKeyOne" placeholder="请输入顺序" style="width: 200px" />
           </el-form-item>
         </el-form>
       </el-card>
@@ -448,7 +448,15 @@ import {
 } from '@/api/work/WorkDocumenMdata'
 import Sortable from 'sortablejs'
 import { getlayout, saveLayoutDept, saveLayoutPersonal } from '@//api/system/layout'
-import { getCurrentInstance, nextTick, onBeforeUnmount, onMounted, reactive, ref, toRefs } from 'vue'
+import {
+  getCurrentInstance,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  reactive,
+  ref,
+  toRefs
+} from 'vue'
 import { getDept, listDept } from '@//api/system/dept'
 import { getToken } from '@//utils/auth'
 
@@ -535,10 +543,10 @@ const tableData = reactive({
       visible: true
     },
     {
-        label: '报表显示排序',
-        prop: 'sortKeyOne',
-        width: '150',
-        visible: true
+      label: '报表显示排序',
+      prop: 'sortKeyOne',
+      width: '150',
+      visible: true
     },
     {
       label: '备注',
@@ -654,8 +662,7 @@ const data = reactive({
     loopDetail: null,
     fetchDocuParam: null,
     pendingParam: null,
-      sortKeyOne:null
-
+    sortKeyOne: null
   },
   rules: {}
 })
@@ -997,25 +1004,25 @@ function submitFileForm() {
 const tableHeight = ref(500)
 const calculateFirstSectionHeight = () => {
   // 获取当前窗口的高度
-  const windowHeight = window.innerHeight;
+  const windowHeight = window.innerHeight
   // 偏移量，即需要减去的像素值
-  const offset = 250;
-  //转换为字符串，并添加单位 'px'，将
-  tableHeight.value = `${windowHeight - offset}px`;
-  //打印高度
-  console.log(tableHeight.value);
+  const offset = 250
+  // 转换为字符串，并添加单位 'px'，将
+  tableHeight.value = `${windowHeight - offset}px`
+  // 打印高度
+  console.log(tableHeight.value)
 }
 
 onMounted(() => {
   // 调用 calculateFirstSectionHeight 函数来计算并更新第一部分的 高
-  calculateFirstSectionHeight();
+  calculateFirstSectionHeight()
   // 使用 window.addEventListener 监听窗口大小变化事件，在窗口大小发生变化时自动重新计算和更新第一部分的高度。
-  window.addEventListener('resize', calculateFirstSectionHeight);
+  window.addEventListener('resize', calculateFirstSectionHeight)
 })
 
 onBeforeUnmount(() => {
   // 取消监听窗口大小变化事件，以避免出现内存泄漏。
-  window.removeEventListener('resize', calculateFirstSectionHeight);
+  window.removeEventListener('resize', calculateFirstSectionHeight)
 })
 
 getList()

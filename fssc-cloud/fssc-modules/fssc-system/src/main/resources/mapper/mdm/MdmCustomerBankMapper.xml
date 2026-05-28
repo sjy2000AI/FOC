@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MdmCustomerBankMapper">
+
+    <resultMap id="CustBankResult" type="com.ruoyi.system.api.domain.MdmCustomerBank">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="banks" column="banks" jdbcType="CHAR"/>
+        <result property="bankl" column="bankl" jdbcType="VARCHAR"/>
+        <result property="banknAll" column="bankn_all" jdbcType="VARCHAR"/>
+        <result property="banka" column="banka" jdbcType="VARCHAR"/>
+        <result property="koinh" column="koinh" jdbcType="VARCHAR"/>
+        <result property="bvtyp" column="bvtyp" jdbcType="VARCHAR"/>
+        <result property="brnch" column="brnch" jdbcType="VARCHAR"/>
+        <result property="zzkpyhbs" column="zzkpyhbs" jdbcType="CHAR"/>
+        <result property="zzfkyhbs" column="zzfkyhbs" jdbcType="CHAR"/>
+        <result property="zzskyhbs" column="zzskyhbs" jdbcType="CHAR"/>
+        <result property="signature" column="signature" jdbcType="CHAR"/>
+        <result property="flag" column="flag" jdbcType="CHAR"/>
+        <result property="time" column="time" jdbcType="CHAR"/>
+        <result property="secret" column="secret" jdbcType="CHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="CustBankSelectList">
+        select id,
+               kunnr,
+               banks,
+               bankl,
+               bankn_all,
+               banka,
+               koinh,
+               bvtyp,
+               brnch,
+               zzkpyhbs,
+               zzfkyhbs,
+               zzskyhbs,
+               signature,
+               flag,
+               time,
+               secret,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_customer_bank
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_customer_bank (
+        kunnr,banks,
+        bankl,bankn_all,banka,
+        koinh,bvtyp,brnch,
+        zzkpyhbs,zzfkyhbs,zzskyhbs,
+        signature,flag,time,secret,
+        create_by,create_time,update_by,
+        update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.kunnr},#{item.banks},
+            #{item.bankl},#{item.banknAll},#{item.banka},
+            #{item.koinh},#{item.bvtyp},#{item.brnch},
+            #{item.zzkpyhbs},#{item.zzfkyhbs},#{item.zzskyhbs},
+            #{item.signature},#{item.flag},#{item.time},#{item.secret},
+            #{item.createBy},sysdate(),#{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        kunnr = values(kunnr),
+        banks = values(banks),
+        bankl = values(bankl),
+        bankn_all = values(bankn_all),
+        banka = values(banka),
+        koinh = values(koinh),
+        bvtyp = values(bvtyp),
+        brnch = values(brnch),
+        zzkpyhbs = values(zzkpyhbs),
+        zzfkyhbs = values(zzfkyhbs),
+        zzskyhbs = values(zzskyhbs),
+        signature = values(signature),
+        flag = values(flag),
+        time = values(time),
+        secret = values(secret),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

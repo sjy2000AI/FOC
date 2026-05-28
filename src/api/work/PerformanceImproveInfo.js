@@ -20,7 +20,7 @@ export function listAllPerformanceImproveInfo() {
 // 查询绩效改进子表-阶段考核指标详细
 export function getPerformanceImproveInfo(id) {
   return request({
-    url: '/work/PerformanceImproveInfo/' + id,
+    url: `/work/PerformanceImproveInfo/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addPerformanceImproveInfo(data) {
   return request({
     url: '/work/PerformanceImproveInfo',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updatePerformanceImproveInfo(data) {
   return request({
     url: '/work/PerformanceImproveInfo',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除绩效改进子表-阶段考核指标
 export function delPerformanceImproveInfo(id) {
   return request({
-    url: '/work/PerformanceImproveInfo/' + id,
+    url: `/work/PerformanceImproveInfo/${id}`,
     method: 'delete'
   })
 }
@@ -60,7 +60,7 @@ export function getFlawNodeOptions(flawPushTimes, documentNumber) {
       flawPushTimes,
       documentNumber
     }
-  });
+  })
 }
 
 // 更新备注内容

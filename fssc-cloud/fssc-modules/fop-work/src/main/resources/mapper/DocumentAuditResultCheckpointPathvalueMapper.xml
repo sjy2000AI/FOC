@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumentAuditResultCheckpointPathvalueMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.work.domain.DocumentAuditResultCheckpointPathvalue">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="documentNumber" column="document_number" jdbcType="VARCHAR"/>
+            <result property="pushTimes" column="push_times" jdbcType="INTEGER"/>
+            <result property="itemNo" column="item_no" jdbcType="VARCHAR"/>
+            <result property="checkpointId" column="checkpoint_id" jdbcType="VARCHAR"/>
+            <result property="itemKey" column="item_key" jdbcType="INTEGER"/>
+            <result property="itemJsonStr" column="item_json_str" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="isDeleted" column="is_deleted" jdbcType="TINYINT"/>
+            <result property="version" column="version" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,document_number,push_times,
+        item_no,checkpoint_id,item_key,
+        item_json_str,create_by,create_time,
+        update_by,update_time,remark,
+        is_deleted,version
+    </sql>
+
+    <delete id="clearDataByDateRange">
+        delete from work_document_audit_result_checkpoint_pathvalue t1
+        where
+            t1.is_marked = 0
+          and t1.create_time between #{startDate} and #{endDate}
+          and (
+            select count(0)	from work_audit_reflect t2
+            where t2.reflect_field = t1.path_field
+            ) = 0;
+    </delete>
+
+    <insert id="insertsaveBatch">
+        INSERT INTO ${name} (document_number, push_times, item_no, checkpoint_id, item_key, times, path_field, path_value, is_marked)
+        VALUES
+        <foreach collection="pathValueList" item="pathValue" separator=",">
+            (
+            #{pathValue.documentNumber},
+            #{pathValue.pushTimes},
+            #{pathValue.itemNo},
+            #{pathValue.checkpointId},
+            #{pathValue.itemKey},
+            #{pathValue.times},
+            #{pathValue.pathField},
+            #{pathValue.pathValue},
+            #{pathValue.isMarked}
+            )
+        </foreach>
+    </insert>
+
+    <delete id="removeBatch" >
+        delete from ${newName}  where document_number = #{documentNumber} and push_times=#{pushTimes}
+    </delete>
+
+    <select id="getPathvalueListByCheckpointId" resultType="cn.wilmar.work.domain.DocumentAuditResultCheckpointPathvalue">
+       select * from ${newName} where checkpoint_id=#{checkpointId} order by item_key asc, times asc, is_marked desc, id asc
+    </select>
+
+</mapper>

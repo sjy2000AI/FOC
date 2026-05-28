@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.voucher.mapper.VoucherCommonRuleMapper">
+
+    <resultMap type="cn.wilmar.voucher.domain.VoucherCommonRule" id="VoucherCommonRuleResult">
+        <result property="id" column="id"/>
+        <result property="ruleName" column="rule_name"/>
+        <result property="ruleType" column="rule_type"/>
+        <result property="rule" column="rule"/>
+        <result property="ruleExp" column="rule_exp"/>
+        <result property="templateId" column="template_id"/>
+        <result property="createBy" column="create_by"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectVoucherCommonRuleVo">
+        SELECT vcr.id, vcr.rule_name, vcr.rule_type, vcr.rule, vcr.rule_exp, vcr.create_by, vcr.update_by, vcr.create_time, vcr.update_time
+        FROM voucher_common_rule vcr
+    </sql>
+
+    <select id="getByTemplateId" resultMap="VoucherCommonRuleResult" resultType="map">
+        SELECT vcr.id, vcr.rule_name, vcr.rule_type, vcr.rule, vcr.rule_exp, vcr.create_by, vcr.update_by, vcr.create_time, vcr.update_time, tcrr.template_id
+        FROM voucher_common_rule vcr
+        inner join template_common_rule_ref tcrr on tcrr.rule_id = vcr.id
+        where tcrr.template_id = #{templateId}
+    </select>
+</mapper>

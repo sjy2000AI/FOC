@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysDeadQueueLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.SysDeadQueueLog">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="serviceDesc" column="service_desc" jdbcType="VARCHAR"/>
+        <result property="exchangeName" column="exchange_name" jdbcType="VARCHAR"/>
+        <result property="queueName" column="queue_name" jdbcType="VARCHAR"/>
+        <result property="routingKey" column="routing_key" jdbcType="VARCHAR"/>
+        <result property="messageEntity" column="message_entity" jdbcType="OTHER"/>
+        <result property="errorMsg" column="error_msg" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        select ID,
+               service_desc,
+               exchange_name,
+               queue_name,
+               routing_key,
+               message_entity,
+               error_msg,
+               create_time
+        from sys_dead_queue_log
+    </sql>
+</mapper>

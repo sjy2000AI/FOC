@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PerformanceIndexMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PerformanceIndex" id="PerformanceIndexResult">
+        <result property="id"    column="id"    />
+        <result property="evaluationIndexSn"    column="evaluation_index_sn"    />
+        <result property="evaluationIndexDesc"    column="evaluation_index_desc"    />
+        <result property="evaluationDeptId"    column="evaluation_dept_id"    />
+        <result property="evaluationDept"    column="evaluation_dept"    />
+        <result property="evaluationTeam"    column="evaluation_team"    />
+        <result property="employmentNature"    column="employment_nature"    />
+        <result property="employmentPosition"    column="employment_position"    />
+        <result property="evaluationCycle"    column="evaluation_cycle"    />
+        <result property="evaluationStartDate"    column="evaluation_start_date"    />
+        <result property="evaluationEndDate"    column="evaluation_end_date"    />
+        <result property="evaluationVersion"    column="evaluation_version"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="userId"    column="user_id"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectPerformanceIndexVo">
+        select id, evaluation_index_sn, evaluation_index_desc, evaluation_dept, evaluation_team, employment_nature, employment_position, evaluation_cycle, evaluation_start_date, evaluation_end_date, evaluation_version, bill_flag, create_by, user_id, dept_id, create_time, update_by, update_time, remark, is_deleted, version from work_performance_index
+    </sql>
+
+    <sql id="selectPerformanceIndexVoShu">
+        select t1.id, t1.evaluation_index_sn, t1.evaluation_index_desc, t1.evaluation_dept, t1.evaluation_team, t1.employment_nature, t1.employment_position, t1.evaluation_cycle, t1.evaluation_start_date, t1.evaluation_end_date, t1.evaluation_version, t1.bill_flag, t1.create_by, t1.user_id, t1.dept_id, t1.create_time, t1.update_by, t1.update_time, t1.remark, t1.is_deleted, t1.version from work_performance_index t1
+    </sql>
+
+    <select id="selectPerformanceIndexList" parameterType="cn.wilmar.work.domain.PerformanceIndex" resultMap="PerformanceIndexResult">
+        select * FROM (
+        <include refid="selectPerformanceIndexVoShu"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = t1.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = t1.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = t1.user_id
+        <where>
+            <if test="true"> and t1.bill_flag in ('0', '2')</if>
+            <if test="true"> and t1.is_deleted = 0</if>
+            <!-- 数据范围过滤（与第二个查询保持一致的权限控制方式） -->
+            ${performanceIndex.params.fopDataScope}
+        </where>
+        ) AS t group by t.id  <!-- 解决多表连接导致的重复数据问题 -->
+        order by t.bill_flag desc
+    </select>
+
+    <select id="selectPerformanceIndexListEx" parameterType="cn.wilmar.work.domain.PerformanceIndex" resultMap="PerformanceIndexResult">
+        select * FROM (
+        <include refid="selectPerformanceIndexVoShu"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = t1.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = t1.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = t1.user_id
+        <where>
+            <if test="true"> and t1.is_deleted = 0</if>
+            <!-- 数据范围过滤（与第二个查询保持一致的权限控制方式） -->
+            ${performanceIndex.params.fopDataScope}
+        </where>
+        ) AS t group by t.id  <!-- 解决多表连接导致的重复数据问题 -->
+        order by t.bill_flag desc
+    </select>
+
+    <select id="selectPerformanceIndexListNo" parameterType="cn.wilmar.work.domain.PerformanceIndex" resultMap="PerformanceIndexResult">
+        select * FROM (
+        <include refid="selectPerformanceIndexVoShu"/>
+        left join `${fopSystemSchema}`.sys_user_role ur on ur.user_id = t1.user_id
+        left join `${fopSystemSchema}`.sys_role r on r.role_id = ur.role_id
+        left join `${fopSystemSchema}`.sys_dept d on d.dept_id = t1.dept_id
+        left join `${fopSystemSchema}`.sys_user u on u.user_id = t1.user_id
+        <where>
+            <if test="true"> and t1.bill_flag ='1'</if>
+            <if test="true"> and t1.is_deleted = 0</if>
+            <!-- 数据范围过滤（与第二个查询保持一致的权限控制方式） -->
+            ${performanceIndex.params.fopDataScope}
+        </where>
+        ) AS t group by t.id  <!-- 解决多表连接导致的重复数据问题 -->
+        order by t.create_time desc
+    </select>
+    
+    <select id="selectPerformanceIndexById" parameterType="String" resultMap="PerformanceIndexResult">
+        <include refid="selectPerformanceIndexVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertPerformanceIndex" parameterType="cn.wilmar.work.domain.PerformanceIndex" useGeneratedKeys="true" keyProperty="id">
+        insert into work_performance_index
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="evaluationIndexSn != null">evaluation_index_sn,</if>
+            <if test="evaluationIndexDesc != null">evaluation_index_desc,</if>
+            <if test="evaluationDeptId != null">evaluation_dept_id,</if>
+            <if test="evaluationDept != null">evaluation_dept,</if>
+            <if test="evaluationTeam != null">evaluation_team,</if>
+            <if test="employmentNature != null">employment_nature,</if>
+            <if test="employmentPosition != null">employment_position,</if>
+            <if test="evaluationCycle != null">evaluation_cycle,</if>
+            <if test="evaluationStartDate != null">evaluation_start_date,</if>
+            <if test="evaluationEndDate != null">evaluation_end_date,</if>
+            <if test="evaluationVersion != null">evaluation_version,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="evaluationIndexSn != null">#{evaluationIndexSn},</if>
+            <if test="evaluationIndexDesc != null">#{evaluationIndexDesc},</if>
+            <if test="evaluationDeptId != null">#{evaluationDeptId},</if>
+            <if test="evaluationDept != null">#{evaluationDept},</if>
+            <if test="evaluationTeam != null">#{evaluationTeam},</if>
+            <if test="employmentNature != null">#{employmentNature},</if>
+            <if test="employmentPosition != null">#{employmentPosition},</if>
+            <if test="evaluationCycle != null">#{evaluationCycle},</if>
+            <if test="evaluationStartDate != null">#{evaluationStartDate},</if>
+            <if test="evaluationEndDate != null">#{evaluationEndDate},</if>
+            <if test="evaluationVersion != null">#{evaluationVersion},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePerformanceIndex" parameterType="cn.wilmar.work.domain.PerformanceIndex">
+        update work_performance_index
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="evaluationIndexSn != null">evaluation_index_sn = #{evaluationIndexSn},</if>
+            <if test="evaluationIndexDesc != null">evaluation_index_desc = #{evaluationIndexDesc},</if>
+            <if test="evaluationDeptId != null">evaluation_dept_id = #{evaluationDeptId},</if>
+            <if test="evaluationDept != null">evaluation_dept = #{evaluationDept},</if>
+            <if test="evaluationTeam != null">evaluation_team = #{evaluationTeam},</if>
+            <if test="employmentNature != null">employment_nature = #{employmentNature},</if>
+            <if test="employmentPosition != null">employment_position = #{employmentPosition},</if>
+            <if test="evaluationCycle != null">evaluation_cycle = #{evaluationCycle},</if>
+            <if test="evaluationStartDate != null">evaluation_start_date = #{evaluationStartDate},</if>
+            <if test="evaluationEndDate != null">evaluation_end_date = #{evaluationEndDate},</if>
+            <if test="evaluationVersion != null">evaluation_version = #{evaluationVersion},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePerformanceIndexById" parameterType="String">
+        delete from work_performance_index where id = #{id}
+    </delete>
+
+    <delete id="deletePerformanceIndexByIds" parameterType="String">
+        delete from work_performance_index where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="batchPerformanceIndexInfo">
+        insert into work_performance_index_info( id, evaluation_index_sn, evaluation_type_desc,  evaluation_type_score, evaluation_index_desc, evaluation_index_score, create_by) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.evaluationIndexSn},  #{item.evaluationTypeDesc}, #{item.evaluationTypeScore}, #{item.evaluationIndexDesc}, #{item.evaluationIndexScore}, #{item.createBy})
+        </foreach>
+    </insert>
+
+    <select id="countByBillFlagAndIndexDesc" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM work_performance_index
+        WHERE bill_flag = #{billFlag}
+          AND evaluation_index_desc = #{indexDesc}
+          AND is_deleted='0'
+    </select>
+
+    <delete id="deletePerformanceIndexInfoById" parameterType="String">
+        delete from work_performance_index_info where evaluation_index_sn = #{id}
+    </delete>
+
+    <select id="selectExpiredData" resultType="cn.wilmar.work.domain.PerformanceIndex">
+        SELECT id, bill_flag, evaluation_end_date  -- 需查询的字段
+        FROM work_performance_index
+        WHERE
+        DATE_FORMAT(evaluation_end_date, '%Y-%m') &lt; #{currentYearMonth}
+        AND bill_flag = '0'
+        AND is_deleted = '0'
+    </select>
+
+    <update id="batchUpdateBillFlag">
+        UPDATE work_performance_index
+        SET bill_flag = #{billFlag},
+        update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND is_deleted = '0'
+    </update>
+
+    <select id="selectSubListByMainId" resultType="cn.wilmar.work.domain.PerformanceIndexInfo">
+        SELECT
+        id,
+        evaluation_index_sn,
+        evaluation_type_desc,
+        evaluation_type_score,
+        evaluation_index_desc,
+        evaluation_index_score
+        FROM work_performance_index_info
+        WHERE evaluation_index_sn = #{mainId}
+        AND is_deleted = '0'
+    </select>
+
+    <select id="selectValidEvaluationIndexCombinations" resultType="java.lang.String">
+        SELECT DISTINCT CONCAT(evaluation_type_desc, '-', evaluation_index_desc) as combination
+        FROM work_performance_index_info
+        WHERE is_deleted = 0
+        AND evaluation_index_sn IN
+        <foreach collection="indexSns" item="indexSn" open="(" separator="," close=")">
+            #{indexSn}
+        </foreach>
+    </select>
+</mapper>

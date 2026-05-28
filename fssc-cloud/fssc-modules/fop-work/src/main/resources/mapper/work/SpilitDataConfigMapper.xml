@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.SpilitDataConfigMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.SpilitDataConfig" id="SpilitDataConfigResult">
+        <result property="id"    column="id"    />
+        <result property="dataStartTime"    column="data_start_time"    />
+        <result property="dataEndTime"    column="data_end_time"    />
+        <result property="dataTableType"    column="data_table_type"    />
+        <result property="dataTableName"    column="data_table_name"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectSpilitDataConfigVo">
+        select id, data_start_time, data_end_time, data_table_type, data_table_name, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_spilit_data_config
+    </sql>
+
+    <select id="selectSpilitDataConfigList" parameterType="cn.wilmar.work.domain.SpilitDataConfig" resultMap="SpilitDataConfigResult">
+        <include refid="selectSpilitDataConfigVo"/>
+        <where>  
+            <if test="dataStartTime != null "> and data_start_time = #{dataStartTime}</if>
+            <if test="dataEndTime != null "> and data_end_time = #{dataEndTime}</if>
+            <if test="dataTableType != null  and dataTableType != ''"> and data_table_type = #{dataTableType}</if>
+            <if test="dataTableName != null  and dataTableName != ''"> and data_table_name = #{dataTableName}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectSpilitDataConfigById" parameterType="String" resultMap="SpilitDataConfigResult">
+        <include refid="selectSpilitDataConfigVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertSpilitDataConfig" parameterType="cn.wilmar.work.domain.SpilitDataConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into work_spilit_data_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dataStartTime != null">data_start_time,</if>
+            <if test="dataEndTime != null">data_end_time,</if>
+            <if test="dataTableType != null">data_table_type,</if>
+            <if test="dataTableName != null">data_table_name,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dataStartTime != null">#{dataStartTime},</if>
+            <if test="dataEndTime != null">#{dataEndTime},</if>
+            <if test="dataTableType != null">#{dataTableType},</if>
+            <if test="dataTableName != null">#{dataTableName},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSpilitDataConfig" parameterType="cn.wilmar.work.domain.SpilitDataConfig">
+        update work_spilit_data_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dataStartTime != null">data_start_time = #{dataStartTime},</if>
+            <if test="dataEndTime != null">data_end_time = #{dataEndTime},</if>
+            <if test="dataTableType != null">data_table_type = #{dataTableType},</if>
+            <if test="dataTableName != null">data_table_name = #{dataTableName},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSpilitDataConfigById" parameterType="String">
+        delete from work_spilit_data_config where id = #{id}
+    </delete>
+
+    <delete id="deleteSpilitDataConfigByIds" parameterType="String">
+        delete from work_spilit_data_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

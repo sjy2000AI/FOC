@@ -21,69 +21,103 @@
         </div>
         <transition name="fade" @click.stop>
           <div v-show="!isCollapsed" class="config-content">
-            <el-form :model="qualitySampling" label-width="100px" :rules="data.formRules" ref="baseFormRef">
+            <el-form
+              :model="qualitySampling"
+              label-width="100px"
+              :rules="data.formRules"
+              ref="baseFormRef"
+            >
               <el-row :gutter="2">
                 <el-col :span="3" style="min-width: 200px">
                   <el-form-item label="项目级别" prop="projectLevel">
-                    <el-select v-model="qualitySampling.projectLevel" placeholder="请选择" :disabled="taskNo">
+                    <el-select
+                      v-model="qualitySampling.projectLevel"
+                      placeholder="请选择"
+                      :disabled="taskNo"
+                    >
                       <el-option
-                              v-for="dict in quality_sampling_projectlevel"
-                              :key="dict.value"
-                              :label="dict.label"
-                              :value="dict.value"
+                        v-for="dict in quality_sampling_projectlevel"
+                        :key="dict.value"
+                        :label="dict.label"
+                        :value="dict.value"
                       />
                     </el-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="4" style="min-width: 260px">
                   <el-form-item label="项目分类" prop="projectCategory">
-                    <el-select v-model="qualitySampling.projectCategory" placeholder="请选择" :disabled="taskNo">
+                    <el-select
+                      v-model="qualitySampling.projectCategory"
+                      placeholder="请选择"
+                      :disabled="taskNo"
+                    >
                       <el-option
-                              v-for="dict in quality_sampling_projectcategory"
-                              :key="dict.value"
-                              :label="dict.label"
-                              :value="dict.value"
+                        v-for="dict in quality_sampling_projectcategory"
+                        :key="dict.value"
+                        :label="dict.label"
+                        :value="dict.value"
                       />
                     </el-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="4" style="min-width: 260px">
-                  <el-form-item label="抽检项目名称" prop="samplingProjectName"  class="nowrap-label" label-width="120px">
-                    <el-select v-model="qualitySampling.samplingProjectName" placeholder="请选择" :disabled="taskNo">
+                  <el-form-item
+                    label="抽检项目名称"
+                    prop="samplingProjectName"
+                    class="nowrap-label"
+                    label-width="120px"
+                  >
+                    <el-select
+                      v-model="qualitySampling.samplingProjectName"
+                      placeholder="请选择"
+                      :disabled="taskNo"
+                    >
                       <el-option
-                              v-for="dict in quality_sampling_projectname"
-                              :key="dict.value"
-                              :label="dict.label"
-                              :value="dict.value"
+                        v-for="dict in quality_sampling_projectname"
+                        :key="dict.value"
+                        :label="dict.label"
+                        :value="dict.value"
                       />
                     </el-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="4" style="min-width: 260px">
                   <el-form-item label="子项目名称" prop="subprojectName">
-                    <el-input v-model="qualitySampling.subprojectName" placeholder="请输入" :disabled="taskNo" />
+                    <el-input
+                      v-model="qualitySampling.subprojectName"
+                      placeholder="请输入"
+                      :disabled="taskNo"
+                    />
                   </el-form-item>
                 </el-col>
                 <el-col :span="4" style="min-width: 260px">
                   <el-form-item label="业务板块" prop="businessSegment">
-                    <el-select v-model="qualitySampling.businessSegment" placeholder="请选择" :disabled="taskNo">
+                    <el-select
+                      v-model="qualitySampling.businessSegment"
+                      placeholder="请选择"
+                      :disabled="taskNo"
+                    >
                       <el-option
-                              v-for="dict in quality_sampling_businessegment"
-                              :key="dict.value"
-                              :label="dict.label"
-                              :value="dict.value"
+                        v-for="dict in quality_sampling_businessegment"
+                        :key="dict.value"
+                        :label="dict.label"
+                        :value="dict.value"
                       />
                     </el-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="4" style="min-width: 260px">
                   <el-form-item label="抽检频率" prop="samplingFrequency">
-                    <el-select v-model="qualitySampling.samplingFrequency" placeholder="请选择" :disabled="taskNo">
+                    <el-select
+                      v-model="qualitySampling.samplingFrequency"
+                      placeholder="请选择"
+                      :disabled="taskNo"
+                    >
                       <el-option
-                              v-for="dict in quality_sampling_frequency"
-                              :key="dict.value"
-                              :label="dict.label"
-                              :value="dict.value"
+                        v-for="dict in quality_sampling_frequency"
+                        :key="dict.value"
+                        :label="dict.label"
+                        :value="dict.value"
                       />
                     </el-select>
                   </el-form-item>
@@ -117,19 +151,19 @@
                 下载模板
               </el-button>
               <el-upload
-                      ref="uploadRef"
-                      :limit="1"
-                      accept=".xlsx, .xls"
-                      :headers="upload.headers"
-                      :action="upload.url + '?updateSupport=' + upload.updateSupport"
-                      :disabled="upload.isUploading || taskNo"
-                      :on-progress="handleFileUploadProgress"
-                      :on-success="handleFileSuccess"
-                      :on-change="handleFileChange"
-                      :auto-upload="true"
-                      drag
-                      style="margin-top: 10px"
-                      v-if="!taskNo"
+                ref="uploadRef"
+                :limit="1"
+                accept=".xlsx, .xls"
+                :headers="upload.headers"
+                :action="upload.url + '?updateSupport=' + upload.updateSupport"
+                :disabled="upload.isUploading || taskNo"
+                :on-progress="handleFileUploadProgress"
+                :on-success="handleFileSuccess"
+                :on-change="handleFileChange"
+                :auto-upload="true"
+                drag
+                style="margin-top: 10px"
+                v-if="!taskNo"
               >
                 <el-icon class="el-icon--upload">
                   <upload-filled />
@@ -142,90 +176,90 @@
               <el-tab-pane label="数据预览" name="dataPreview">
                 <!--查询表单-->
                 <vxe-form
-                        :data="queryParams"
-                        v-show="showSearch"
-                        title-align="right"
-                        title-width="100"
-                        @submit="handleQuery"
-                        @reset="resetQuery"
+                  :data="queryParams"
+                  v-show="showSearch"
+                  title-align="right"
+                  title-width="100"
+                  @submit="handleQuery"
+                  @reset="resetQuery"
                 >
                   <vxe-form-item title="抽检人员ID" field="userCode" :span="6" :item-render="{}">
                     <template #default="{ data }">
                       <vxe-input
-                              v-model="data.userCode"
-                              placeholder="请输入"
-                              clearable
-                              @keyup.enter="handleQuery"
+                        v-model="data.userCode"
+                        placeholder="请输入"
+                        clearable
+                        @keyup.enter="handleQuery"
                       />
                     </template>
                   </vxe-form-item>
                   <vxe-form-item title="抽检人员姓名" field="userName" :span="6" :item-render="{}">
                     <template #default="{ data }">
                       <vxe-input
-                              v-model="data.userName"
-                              placeholder="请输入"
-                              clearable
-                              @keyup.enter="handleQuery"
+                        v-model="data.userName"
+                        placeholder="请输入"
+                        clearable
+                        @keyup.enter="handleQuery"
                       />
                     </template>
                   </vxe-form-item>
                   <vxe-form-item
-                          title="业务单号"
-                          field="documentNumber"
-                          :span="6"
-                          :item-render="{}"
+                    title="业务单号"
+                    field="documentNumber"
+                    :span="6"
+                    :item-render="{}"
                   >
                     <template #default="{ data }">
                       <vxe-input
-                              v-model="data.documentNumber"
-                              placeholder="请输入"
-                              clearable
-                              @keyup.enter="handleQuery"
+                        v-model="data.documentNumber"
+                        placeholder="请输入"
+                        clearable
+                        @keyup.enter="handleQuery"
                       />
                     </template>
                   </vxe-form-item>
                   <vxe-form-item title="单据类型" field="documentType" :span="6" :item-render="{}">
                     <template #default="{ data }">
                       <vxe-input
-                              v-model="data.documentType"
-                              placeholder="请输入"
-                              clearable
-                              @keyup.enter="handleQuery"
+                        v-model="data.documentType"
+                        placeholder="请输入"
+                        clearable
+                        @keyup.enter="handleQuery"
                       />
                     </template>
                   </vxe-form-item>
                   <vxe-form-item
-                          title="流程类型"
-                          field="businessTypeDesc"
-                          :span="6"
-                          :item-render="{}"
+                    title="流程类型"
+                    field="businessTypeDesc"
+                    :span="6"
+                    :item-render="{}"
                   >
                     <template #default="{ data }">
                       <vxe-input
-                              v-model="data.businessTypeDesc"
-                              placeholder="请输入"
-                              clearable
-                              @keyup.enter="handleQuery"
+                        v-model="data.businessTypeDesc"
+                        placeholder="请输入"
+                        clearable
+                        @keyup.enter="handleQuery"
                       />
                     </template>
                   </vxe-form-item>
                   <vxe-form-item title="费用小类" field="costTypeDesc" :span="6" :item-render="{}">
                     <template #default="{ data }">
                       <vxe-input
-                              v-model="data.costTypeDesc"
-                              placeholder="请输入"
-                              clearable
-                              @keyup.enter="handleQuery"
+                        v-model="data.costTypeDesc"
+                        placeholder="请输入"
+                        clearable
+                        @keyup.enter="handleQuery"
                       />
                     </template>
                   </vxe-form-item>
                   <vxe-form-item title="单据金额" field="totalAmount" :span="6" :item-render="{}">
                     <template #default="{ data }">
                       <vxe-input
-                              v-model="data.totalAmount"
-                              placeholder="请输入"
-                              clearable
-                              @keyup.enter="handleQuery"
+                        v-model="data.totalAmount"
+                        placeholder="请输入"
+                        clearable
+                        @keyup.enter="handleQuery"
                       />
                     </template>
                   </vxe-form-item>
@@ -251,41 +285,41 @@
                     <!--刷新-->
                     <el-tooltip effect="dark" content="刷新" placement="top">
                       <vxe-button
-                              class="tool-item"
-                              circle
-                              icon="vxe-icon-refresh"
-                              @click="handleQuery()"
+                        class="tool-item"
+                        circle
+                        icon="vxe-icon-refresh"
+                        @click="handleQuery()"
                       />
                     </el-tooltip>
                     <!--隐藏搜索-->
                     <el-tooltip
-                            effect="dark"
-                            :content="showSearch ? '隐藏搜索' : '显示搜索'"
-                            placement="top"
+                      effect="dark"
+                      :content="showSearch ? '隐藏搜索' : '显示搜索'"
+                      placement="top"
                     >
                       <vxe-button
-                              class="tool-item"
-                              circle
-                              icon="vxe-icon-search"
-                              @click="showSearch = !showSearch"
+                        class="tool-item"
+                        circle
+                        icon="vxe-icon-search"
+                        @click="showSearch = !showSearch"
                       />
                     </el-tooltip>
                     <!--排序-->
                     <el-tooltip effect="dark" :content="'排序配置'" placement="top">
                       <vxe-button
-                              class="tool-item"
-                              circle
-                              icon="vxe-icon-sort"
-                              @click="onClickSort"
+                        class="tool-item"
+                        circle
+                        icon="vxe-icon-sort"
+                        @click="onClickSort"
                       />
                     </el-tooltip>
                     <!--固定列控制-->
                     <el-tooltip effect="dark" content="固定列设置" placement="top">
                       <vxe-button
-                              class="tool-item"
-                              circle
-                              icon="vxe-icon-fixed-left"
-                              @click="openFixedColumnDialog"
+                        class="tool-item"
+                        circle
+                        icon="vxe-icon-fixed-left"
+                        @click="openFixedColumnDialog"
                       />
                     </el-tooltip>
                     <!--列显隐-->
@@ -295,15 +329,15 @@
                           <div class="checkbox_overflow">
                             <!-- 单列拖拽 -->
                             <draggable
-                                    v-model="columnList"
-                                    item-key="prop"
-                                    @change="getEend"
-                                    chosen-class="chosen"
-                                    force-fallback="true"
-                                    animation="300"
-                                    dragClass="dragClass"
-                                    ghostClass="ghostClass"
-                                    chosenClass="chosenClass"
+                              v-model="columnList"
+                              item-key="prop"
+                              @change="getEend"
+                              chosen-class="chosen"
+                              force-fallback="true"
+                              animation="300"
+                              dragClass="dragClass"
+                              ghostClass="ghostClass"
+                              chosenClass="chosenClass"
                             >
                               <template #item="{ element }">
                                 <el-row type="flex" justify="center" align="middle">
@@ -312,11 +346,11 @@
                                   </el-col>
                                   <el-col :span="20">
                                     <vxe-checkbox
-                                            v-model="element.visible"
-                                            :content="element.label"
-                                            size="default"
-                                            :checked-value="true"
-                                            :unchecked-value="false"
+                                      v-model="element.visible"
+                                      :content="element.label"
+                                      size="default"
+                                      :checked-value="true"
+                                      :unchecked-value="false"
                                     >
                                     </vxe-checkbox>
                                   </el-col>
@@ -326,19 +360,19 @@
                           </div>
                           <el-row justify="end">
                             <el-button type="warning" size="small" @click="handleLayoutSet"
-                            >配置模板</el-button
+                              >配置模板</el-button
                             >
                             <el-button type="primary" size="small" @click="personalLayout"
-                            >保存</el-button
+                              >保存</el-button
                             >
                           </el-row>
                           <!--触发按钮-->
                           <template #reference>
                             <vxe-button
-                                    class="tool-item"
-                                    circle
-                                    icon="vxe-icon-custom-column"
-                                    style="float: right"
+                              class="tool-item"
+                              circle
+                              icon="vxe-icon-custom-column"
+                              style="float: right"
                             ></vxe-button>
                           </template>
                         </el-popover>
@@ -351,22 +385,22 @@
                 <!--                </div>-->
                 <!--表格-->
                 <vxe-table
-                        border
-                        round
-                        show-overflow
-                        :height="tableHeight"
-                        size="small"
-                        ref="tableRef"
-                        align="center"
-                        :loading="loading"
-                        :data="qualitySamplingInfo"
-                        :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
-                        :column-config="{ resizable: true, isHover: true }"
-                        :row-config="{ isCurrent: true }"
-                        :scroll-y="{ enabled: true }"
-                        @checkbox-change="checkboxChange"
-                        @checkbox-all="selectAllCheckboxChange"
-                        class="mytable-scrollbar"
+                  border
+                  round
+                  show-overflow
+                  :height="tableHeight"
+                  size="small"
+                  ref="tableRef"
+                  align="center"
+                  :loading="loading"
+                  :data="qualitySamplingInfo"
+                  :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
+                  :column-config="{ resizable: true, isHover: true }"
+                  :row-config="{ isCurrent: true }"
+                  :scroll-y="{ enabled: true }"
+                  @checkbox-change="checkboxChange"
+                  @checkbox-all="selectAllCheckboxChange"
+                  class="mytable-scrollbar"
                 >
                   <!--                  <vxe-column-->
                   <!--                    type="checkbox"-->
@@ -374,49 +408,49 @@
                   <!--                    :fixed="fixedCheckboxColumn ? 'left' : ''"-->
                   <!--                  ></vxe-column>-->
                   <vxe-column
-                          type="seq"
-                          width="50"
-                          :fixed="fixedSeqColumn ? 'left' : ''"
+                    type="seq"
+                    width="50"
+                    :fixed="fixedSeqColumn ? 'left' : ''"
                   ></vxe-column>
                   <template v-for="(column, index) of columnList" :key="index">
                     <vxe-column
-                            v-if="column.prop === 'ownerFlag'"
-                            :field="column.prop"
-                            :title="column.label"
-                            :width="column.width"
-                            :visible="column.visible"
-                            align="center"
-                            sortable
-                            filterable="false"
-                            :filters="null"
-                            :filter-method="null"
-                            :header-cell-class-name="() => 'hide-filter-icon'"
+                      v-if="column.prop === 'ownerFlag'"
+                      :field="column.prop"
+                      :title="column.label"
+                      :width="column.width"
+                      :visible="column.visible"
+                      align="center"
+                      sortable
+                      filterable="false"
+                      :filters="null"
+                      :filter-method="null"
+                      :header-cell-class-name="() => 'hide-filter-icon'"
                     >
                       <template #default="{ row }">
                         <dict-tag :options="epmpending_billflag" :value="row.ownerFlag" />
                       </template>
                     </vxe-column>
                     <vxe-column
-                            v-else
-                            :field="column.prop"
-                            :title="column.label"
-                            :width="column.width"
-                            :visible="column.visible"
-                            :filters="filterOptions"
-                            :filter-method="filterMethod"
-                            :fixed="column.fixed"
-                            align="center"
-                            sortable
+                      v-else
+                      :field="column.prop"
+                      :title="column.label"
+                      :width="column.width"
+                      :visible="column.visible"
+                      :filters="filterOptions"
+                      :filter-method="filterMethod"
+                      :fixed="column.fixed"
+                      align="center"
+                      sortable
                     >
                       <template #filter="{ $panel, column }">
                         <input
-                                v-for="(option, index) in column.filters"
-                                :key="index"
-                                v-model="option.data"
-                                @input="$panel.changeOption($event, !!option.data, option)"
-                                @keyup.enter="$panel.confirmFilter()"
-                                @change="clearSelected"
-                                placeholder="按回车确认筛选"
+                          v-for="(option, index) in column.filters"
+                          :key="index"
+                          v-model="option.data"
+                          @input="$panel.changeOption($event, !!option.data, option)"
+                          @keyup.enter="$panel.confirmFilter()"
+                          @change="clearSelected"
+                          placeholder="按回车确认筛选"
                         />
                       </template>
                     </vxe-column>
@@ -424,13 +458,13 @@
                 </vxe-table>
                 <!--分页-->
                 <vxe-pager
-                        background
-                        v-model:current-page="queryParams.pageNum"
-                        v-model:page-size="queryParams.pageSize"
-                        :total="total"
-                        @page-change="handlePageChange"
-                        :page-sizes="[20, 50, 100, 500, 1000, 5000, 10000]"
-                        :layouts="[
+                  background
+                  v-model:current-page="queryParams.pageNum"
+                  v-model:page-size="queryParams.pageSize"
+                  :total="total"
+                  @page-change="handlePageChange"
+                  :page-sizes="[20, 50, 100, 500, 1000, 5000, 10000]"
+                  :layouts="[
                     'Home',
                     'PrevJump',
                     'PrevPage',
@@ -453,33 +487,33 @@
                 </div>
                 <!--表格-->
                 <vxe-table
-                        border
-                        round
-                        :height="tableHeight"
-                        size="small"
-                        ref="tableRef"
-                        align="center"
-                        :loading="checkLoading"
-                        :data="PerformancecheckpointList"
-                        :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
-                        :column-config="{ resizable: true, isHover: true }"
-                        :row-config="{ isCurrent: true }"
-                        :scroll-y="{ enabled: true }"
-                        class="mytable-scrollbar"
-                        :edit-config="{ trigger: 'click', mode: 'cell', showStatus: true }"
-                        auto-resize
+                  border
+                  round
+                  :height="tableHeight"
+                  size="small"
+                  ref="tableRef"
+                  align="center"
+                  :loading="checkLoading"
+                  :data="PerformancecheckpointList"
+                  :sort-config="{ multiple: true, trigger: 'cell', chronological: true }"
+                  :column-config="{ resizable: true, isHover: true }"
+                  :row-config="{ isCurrent: true }"
+                  :scroll-y="{ enabled: true }"
+                  class="mytable-scrollbar"
+                  :edit-config="{ trigger: 'click', mode: 'cell', showStatus: true }"
+                  auto-resize
                 >
                   <template v-for="(column, index) of columnCheckList" :key="index">
                     <vxe-column
-                            :field="column.prop"
-                            :title="column.label"
-                            :width="column.width"
-                            :visible="column.visible"
-                            align="center"
+                      :field="column.prop"
+                      :title="column.label"
+                      :width="column.width"
+                      :visible="column.visible"
+                      align="center"
                     >
                       <template #default="{ row }" v-if="column.prop === 'isDisabled'">
                         <div
-                                :style="{
+                          :style="{
                             backgroundColor:
                               row.isDisabled === 1 || row.isDisabled === '1'
                                 ? 'red'
@@ -498,20 +532,20 @@
                       </template>
                       <template #default="{ row }" v-else-if="column.prop === 'checkOutcome'">
                         <div
-                                v-if="row[column.prop]"
-                                v-html="formatCheckOutcome(row[column.prop])"
-                                class="blue-box"
+                          v-if="row[column.prop]"
+                          v-html="formatCheckOutcome(row[column.prop])"
+                          class="blue-box"
                         ></div>
                       </template>
                       <template #filter="{ $panel, column }">
                         <input
-                                v-for="(option, index) in column.filters"
-                                :key="index"
-                                v-model="option.data"
-                                @input="$panel.changeOption($event, !!option.data, option)"
-                                @keyup.enter="$panel.confirmFilter()"
-                                @change="clearSelected"
-                                placeholder="按回车确认筛选"
+                          v-for="(option, index) in column.filters"
+                          :key="index"
+                          v-model="option.data"
+                          @input="$panel.changeOption($event, !!option.data, option)"
+                          @keyup.enter="$panel.confirmFilter()"
+                          @change="clearSelected"
+                          placeholder="按回车确认筛选"
                         />
                       </template>
                     </vxe-column>
@@ -539,27 +573,32 @@
         </div>
         <transition name="fade" @click.stop>
           <div v-show="!isAssignmentCollapsed" class="config-content">
-            <el-form :model="qualitySampling" label-width="140px" :rules="data.formRules" ref="assignmentFormRef">
+            <el-form
+              :model="qualitySampling"
+              label-width="140px"
+              :rules="data.formRules"
+              ref="assignmentFormRef"
+            >
               <!-- 任务重点检查项 - 单独占一行 -->
               <el-form-item label="任务重点检查项" prop="taskKeyCheckitem">
                 <el-input
-                        v-model="qualitySampling.taskKeyCheckitem"
-                        placeholder="请输入"
-                        type="textarea"
-                        :rows="3"
-                        :disabled="taskNo"
+                  v-model="qualitySampling.taskKeyCheckitem"
+                  placeholder="请输入"
+                  type="textarea"
+                  :rows="3"
+                  :disabled="taskNo"
                 />
               </el-form-item>
 
               <!-- 抽检完成截止时间 - 单独占一行 -->
               <el-form-item label="抽检完成截止时间" prop="samplingCompletionDeadline">
                 <el-date-picker
-                        v-model="qualitySampling.samplingCompletionDeadline"
-                        type="date"
-                        placeholder="选择日期"
-                        value-format="YYYY-MM-DD"
-                        format="YYYY-MM-DD"
-                        :disabled="taskNo"
+                  v-model="qualitySampling.samplingCompletionDeadline"
+                  type="date"
+                  placeholder="选择日期"
+                  value-format="YYYY-MM-DD"
+                  format="YYYY-MM-DD"
+                  :disabled="taskNo"
                 />
               </el-form-item>
 
@@ -577,10 +616,10 @@
               <el-form-item v-if="qualitySampling.assignmentMethod === '3'" label="抽检人员">
                 <el-select v-model="qualitySampling.inspector" placeholder="请选择">
                   <el-option
-                          v-for="user in users"
-                          :key="user.id"
-                          :label="user.name"
-                          :value="user.id"
+                    v-for="user in users"
+                    :key="user.id"
+                    :label="user.name"
+                    :value="user.id"
                   />
                 </el-select>
               </el-form-item>
@@ -588,10 +627,10 @@
               <el-form-item v-if="qualitySampling.assignmentMethod === '3'" label="分配岗位">
                 <el-select v-model="qualitySampling.position" placeholder="请选择">
                   <el-option
-                          v-for="pos in positions"
-                          :key="pos.value"
-                          :label="pos.label"
-                          :value="pos.value"
+                    v-for="pos in positions"
+                    :key="pos.value"
+                    :label="pos.label"
+                    :value="pos.value"
                   />
                 </el-select>
               </el-form-item>
@@ -604,33 +643,33 @@
     <!-- 底部按钮区域 -->
     <div class="table-bottom-button">
       <vxe-button
-              status="warning"
-              @click="saveDraft"
-              v-if="!taskNo"
-              v-hasPermi="['work:qualitySampling:saveDraft']"
-      >保存草稿
+        status="warning"
+        @click="saveDraft"
+        v-if="!taskNo"
+        v-hasPermi="['work:qualitySampling:saveDraft']"
+        >保存草稿
       </vxe-button>
       <vxe-button
-              status="primary"
-              @click="publishTask"
-              v-if="!taskNo"
-              v-hasPermi="['work:qualitySampling:publishTask']"
+        status="primary"
+        @click="publishTask"
+        v-if="!taskNo"
+        v-hasPermi="['work:qualitySampling:publishTask']"
       >
         发布任务
       </vxe-button>
       <vxe-button
-              status="primary"
-              @click="copyTask"
-              v-if="taskNo"
-              v-hasPermi="['work:qualitySampling:copyTask']"
+        status="primary"
+        @click="copyTask"
+        v-if="taskNo"
+        v-hasPermi="['work:qualitySampling:copyTask']"
       >
         复制任务
       </vxe-button>
       <vxe-button
-              status="danger"
-              @click="endTask"
-              v-if="taskNo"
-              v-hasPermi="['work:qualitySampling:endTask']"
+        status="danger"
+        @click="endTask"
+        v-if="taskNo"
+        v-hasPermi="['work:qualitySampling:endTask']"
       >
         终止任务
       </vxe-button>
@@ -650,15 +689,15 @@
 
     <!-- 固定列设置对话框 -->
     <vxe-modal
-            v-model="fixedColumnDialogVisible"
-            title="固定列"
-            width="1500"
-            min-width="1200"
-            height="600"
-            resize
-            show-zoom
-            esc-closable
-            destroy-on-close
+      v-model="fixedColumnDialogVisible"
+      title="固定列"
+      width="1500"
+      min-width="1200"
+      height="600"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
     >
       <template #default>
         <div class="fixed-column-dialog-content">
@@ -670,9 +709,9 @@
           </div>
           <div class="fixed-column-list">
             <div
-                    v-for="(column, index) in fixedColumnOptions"
-                    :key="index"
-                    class="fixed-column-item"
+              v-for="(column, index) in fixedColumnOptions"
+              :key="index"
+              class="fixed-column-item"
             >
               <vxe-checkbox v-model="column.checked">
                 {{ column.label }}
@@ -689,21 +728,21 @@
 
     <!--页面模板配置-->
     <vxe-modal
-            v-model="showLayoutSet"
-            title="配置页面布局模板"
-            width="500"
-            min-width="500"
-            resize
-            show-zoom
-            esc-closable
-            destroy-on-close
+      v-model="showLayoutSet"
+      title="配置页面布局模板"
+      width="500"
+      min-width="500"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
     >
       <vxe-form :data="layout" title-width="100" @submit="departmentLayout">
         <vxe-form-item
-                field="layoutDeptId"
-                title="模板级别"
-                :item-render="{}"
-                :title-prefix="{
+          field="layoutDeptId"
+          title="模板级别"
+          :item-render="{}"
+          :title-prefix="{
             message: '请选择 公司/部门/小组 以配置模板级别',
             icon: 'vxe-icon-question-circle-fill'
           }"
@@ -711,12 +750,12 @@
           <template #default="{ data }">
             <!--部门树-->
             <el-tree-select
-                    v-model="data.layoutDeptId"
-                    :data="deptOptions"
-                    :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
-                    value-key="deptId"
-                    placeholder="选择上级部门"
-                    check-strictly
+              v-model="data.layoutDeptId"
+              :data="deptOptions"
+              :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
+              value-key="deptId"
+              placeholder="选择上级部门"
+              check-strictly
             />
           </template>
         </vxe-form-item>
@@ -731,27 +770,27 @@
 
     <!--排序对话框-->
     <vxe-modal
-            v-model="showSortModal"
-            title="排序配置"
-            width="700"
-            min-width="700"
-            resize
-            show-zoom
-            esc-closable
-            destroy-on-close
+      v-model="showSortModal"
+      title="排序配置"
+      width="700"
+      min-width="700"
+      resize
+      show-zoom
+      esc-closable
+      destroy-on-close
     >
       <el-row :gutter="10" type="flex" style="flex-wrap: wrap">
         <el-col :span="11">
           <el-card class="sort-card">
             <template #header>列信息</template>
             <draggable
-                    v-model="columnSortList"
-                    item-key="column"
-                    :group="groupA"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass"
+              v-model="columnSortList"
+              item-key="column"
+              :group="groupA"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
             >
               <template #item="{ element }">
                 <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
@@ -763,11 +802,11 @@
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                            v-model="element.sort"
-                            :open-value="true"
-                            :close-value="false"
-                            open-label="升序"
-                            close-label="降序"
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
                     ></vxe-switch>
                   </el-col>
                 </el-row>
@@ -782,13 +821,13 @@
           <el-card>
             <template #header>排序信息</template>
             <draggable
-                    v-model="selectColumnSortList"
-                    item-key="column"
-                    :group="groupB"
-                    animation="300"
-                    dragClass="dragClass"
-                    ghostClass="ghostClass"
-                    chosenClass="chosenClass"
+              v-model="selectColumnSortList"
+              item-key="column"
+              :group="groupB"
+              animation="300"
+              dragClass="dragClass"
+              ghostClass="ghostClass"
+              chosenClass="chosenClass"
             >
               <template #item="{ element }">
                 <el-row justify="space-between" type="flex" align="middle" style="cursor: move">
@@ -800,11 +839,11 @@
                   </el-col>
                   <el-col :span="6">
                     <vxe-switch
-                            v-model="element.sort"
-                            :open-value="true"
-                            :close-value="false"
-                            open-label="升序"
-                            close-label="降序"
+                      v-model="element.sort"
+                      :open-value="true"
+                      :close-value="false"
+                      open-label="升序"
+                      close-label="降序"
                     ></vxe-switch>
                   </el-col>
                 </el-row>
@@ -814,18 +853,18 @@
         </el-col>
       </el-row>
       <el-row justify="end"
-      ><vxe-button status="primary" @click="setSort" class="mt10">设置排序</vxe-button></el-row
+        ><vxe-button status="primary" @click="setSort" class="mt10">设置排序</vxe-button></el-row
       >
     </vxe-modal>
 
     <!-- 复制任务选择弹窗 -->
     <el-dialog
-            title="复制任务 - 数据选择"
-            v-model="copyTaskDialogVisible"
-            width="700px"
-            :close-on-click-modal="false"
-            :show-close="false"
-            class="copy-task-dialog"
+      title="复制任务 - 数据选择"
+      v-model="copyTaskDialogVisible"
+      width="700px"
+      :close-on-click-modal="false"
+      :show-close="false"
+      class="copy-task-dialog"
     >
       <!-- 提示信息区域 -->
       <div class="dialog-tip">
@@ -857,18 +896,10 @@
       <!-- 底部按钮区域 -->
       <template #footer>
         <div class="dialog-footer">
-          <el-button
-                  type="default"
-                  @click="cancelCopyTaskSelect"
-                  class="cancel-btn"
-          >
+          <el-button type="default" @click="cancelCopyTaskSelect" class="cancel-btn">
             取消
           </el-button>
-          <el-button
-                  type="primary"
-                  @click="handleCopyTaskSelect"
-                  class="confirm-btn"
-          >
+          <el-button type="primary" @click="handleCopyTaskSelect" class="confirm-btn">
             确认选择
           </el-button>
         </div>
@@ -882,7 +913,8 @@ import {
   listQualitySampling,
   getMyQuaSamDraft,
   saveQualitySamplingDraft,
-  publishQualitySamplingTask, endQualitySamplingTask
+  publishQualitySamplingTask,
+  endQualitySamplingTask
 } from '@/api/work/qualitySampling'
 import VXETable from 'vxe-table'
 import {
@@ -907,8 +939,8 @@ import { getDept, listDept } from '@//api/system/dept'
 import draggable from 'vuedraggable'
 import { listQualitySamplingInfo } from '@//api/work/qualitySamplingInfo'
 import { getUserProfile } from '@//api/system/user'
-import { useRoute,useRouter } from 'vue-router';
-import { Download, Rank, UploadFilled, InfoFilled } from '@element-plus/icons-vue';
+import { useRoute, useRouter } from 'vue-router'
+import { Download, Rank, UploadFilled, InfoFilled } from '@element-plus/icons-vue'
 import { listQualitySamplingMdataCategory } from '@//api/work/qualitySamplingMdata'
 import DictTag from '@//components/DictTag/index.vue'
 
@@ -958,15 +990,15 @@ const {
   quality_sampling_frequency,
   epmpending_billflag
 } = proxy.useDict(
-        'quality_sampling_projectlevel',
-        'quality_sampling_businessegment',
-        'quality_sampling_frequency',
-        'epmpending_billflag'
+  'quality_sampling_projectlevel',
+  'quality_sampling_businessegment',
+  'quality_sampling_frequency',
+  'epmpending_billflag'
 )
 const quality_sampling_projectcategory = ref([])
-const  quality_sampling_projectname = ref([])
+const quality_sampling_projectname = ref([])
 // 存储项目分类主数据
-const projectCategoryData = ref([]);
+const projectCategoryData = ref([])
 // 用户导入参数
 const upload = reactive({
   // 是否显示弹出层（用户导入）
@@ -1023,7 +1055,9 @@ const data = reactive({
     businessSegment: [{ required: true, message: '请选择业务板块', trigger: 'change' }],
     samplingFrequency: [{ required: true, message: '请选择抽检频率', trigger: 'change' }],
     taskKeyCheckitem: [{ required: true, message: '请输入任务重点检查项', trigger: 'blur' }],
-    samplingCompletionDeadline: [{ required: true, message: '请选择抽检完成截止时间', trigger: 'change' }]
+    samplingCompletionDeadline: [
+      { required: true, message: '请选择抽检完成截止时间', trigger: 'change' }
+    ]
   }
 })
 const { queryParams, form, queryParamsCheckpoint } = toRefs(data)
@@ -1141,14 +1175,14 @@ function initLayout() {
 // 个人级别布局
 function personalLayout() {
   saveLayoutPersonal(JSON.stringify(columnList.value), 'work_samplingTaskRelese')
-          .then(() => {
-            VXETable.modal.message({ content: '个人布局保存成功', status: 'success' })
-            showLayoutSet.value = false
-          })
-          .catch((error) => {
-            // 提交失败后，建议用confirm框提示
-            VXETable.modal.confirm({ content: error, status: 'error' })
-          })
+    .then(() => {
+      VXETable.modal.message({ content: '个人布局保存成功', status: 'success' })
+      showLayoutSet.value = false
+    })
+    .catch((error) => {
+      // 提交失败后，建议用confirm框提示
+      VXETable.modal.confirm({ content: error, status: 'error' })
+    })
   initColumnSort()
 }
 // 部门级别布局
@@ -1168,19 +1202,19 @@ function departmentLayout() {
     VXETable.modal.confirm(`模板配置层级为 ${res.data.deptName}`).then(() => {
       // 发送配置到后端
       saveLayoutDept(
-              JSON.stringify(columnList.value),
-              'work_samplingTaskRelese',
-              layout.layoutDeptId
+        JSON.stringify(columnList.value),
+        'work_samplingTaskRelese',
+        layout.layoutDeptId
       )
-              .then(() => {
-                VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
-                showLayoutSet.value = false
-              })
-              .catch((error) => {
-                // 提交失败后，建议用confirm框提示
-                VXETable.modal.confirm({ content: error, status: 'error' })
-                showLayoutSet.value = false
-              })
+        .then(() => {
+          VXETable.modal.message({ content: '部门布局保存成功', status: 'success' })
+          showLayoutSet.value = false
+        })
+        .catch((error) => {
+          // 提交失败后，建议用confirm框提示
+          VXETable.modal.confirm({ content: error, status: 'error' })
+          showLayoutSet.value = false
+        })
     })
   })
   initColumnSort()
@@ -1203,54 +1237,58 @@ function formatCheckOutcome(value) {
 }
 
 // 存储复制的任务数据（非唯一字段）
-const copiedQualitySampling = ref({});
+const copiedQualitySampling = ref({})
 // 弹窗相关配置（Element Plus 弹窗）
-const copyTaskDialogVisible = ref(false);
+const copyTaskDialogVisible = ref(false)
 // 标记是否使用复制的任务值（用于弹窗选择）
-const useCopiedValue = ref('false');
+const useCopiedValue = ref('false')
 
 // 复制任务专用 - 获取草稿列表（无taskNo）
 function CopyQuaSamListDraft() {
-  loading.value = true;
-  resetSingleMultiple();
+  loading.value = true
+  resetSingleMultiple()
 
   // 先获取用户信息，确保查询参数正确
-  getUserProfile().then((resp) => {
-    queryParams.value.createBy = resp.data.userName;
-    queryParams.value.billFlag = '0'; // 草稿状态
-    queryParams.value.taskNo = null; // 清空taskNo，只查当前用户的草稿
+  getUserProfile()
+    .then((resp) => {
+      queryParams.value.createBy = resp.data.userName
+      queryParams.value.billFlag = '0' // 草稿状态
+      queryParams.value.taskNo = null // 清空taskNo，只查当前用户的草稿
 
-    listQualitySamplingInfo(queryParams.value).then((res) => {
-      if (res.rows) {
-        qualitySamplingInfo.value = res.rows;
-        total.value = res.total;
-      }
+      listQualitySamplingInfo(queryParams.value)
+        .then((res) => {
+          if (res.rows) {
+            qualitySamplingInfo.value = res.rows
+            total.value = res.total
+          }
 
-      // 核心逻辑：检查是否有主表草稿数据
-      getMyQuaSamDraft().then((response) => {
-        loading.value = false;
+          // 核心逻辑：检查是否有主表草稿数据
+          getMyQuaSamDraft().then((response) => {
+            loading.value = false
 
-        // 情况1：无现有草稿 → 直接使用复制的字段值
-        if (!response.data || Object.keys(response.data).length === 0) {
-          Object.assign(qualitySampling.value, copiedQualitySampling.value);
-          VXETable.modal.message({
-            content: '已复制任务信息，无现有草稿，直接使用复制值',
-            status: 'success'
-          });
-        }
-        // 情况2：有现有草稿 → 弹出选择弹窗
-        else {
-          copyTaskDialogVisible.value = true; // 打开弹窗
-        }
-      });
-    }).catch((error) => {
-      loading.value = false;
-      console.error('获取子表草稿失败:', error);
-    });
-  }).catch((error) => {
-    loading.value = false;
-    console.error('获取用户信息失败:', error);
-  });
+            // 情况1：无现有草稿 → 直接使用复制的字段值
+            if (!response.data || Object.keys(response.data).length === 0) {
+              Object.assign(qualitySampling.value, copiedQualitySampling.value)
+              VXETable.modal.message({
+                content: '已复制任务信息，无现有草稿，直接使用复制值',
+                status: 'success'
+              })
+            }
+            // 情况2：有现有草稿 → 弹出选择弹窗
+            else {
+              copyTaskDialogVisible.value = true // 打开弹窗
+            }
+          })
+        })
+        .catch((error) => {
+          loading.value = false
+          console.error('获取子表草稿失败:', error)
+        })
+    })
+    .catch((error) => {
+      loading.value = false
+      console.error('获取用户信息失败:', error)
+    })
 }
 
 // 复制任务核心方法
@@ -1268,10 +1306,10 @@ function copyTask() {
     assignmentMethod: qualitySampling.value.assignmentMethod,
     inspector: qualitySampling.value.inspector,
     position: qualitySampling.value.position
-  };
+  }
 
   // 2. 清空taskNo（核心：重置为新建状态）和对应主表字段
-  taskNo.value = null;
+  taskNo.value = null
   // 清空主表数据（重置为初始空状态）
   qualitySampling.value = {
     projectLevel: null,
@@ -1286,59 +1324,59 @@ function copyTask() {
     inspector: null,
     position: null,
     taskNo: null
-  };
+  }
   // 清空子表数据
-  qualitySamplingInfo.value = [];
+  qualitySamplingInfo.value = []
   // 清空总数
-  total.value = 0;
+  total.value = 0
 
   // 3. 调用复制专用的草稿获取方法
-  CopyQuaSamListDraft();
+  CopyQuaSamListDraft()
 }
 
 // 处理弹窗选择（使用复制值/现有草稿）
 function handleCopyTaskSelect() {
-  copyTaskDialogVisible.value = false;
+  copyTaskDialogVisible.value = false
 
   if (useCopiedValue.value === 'true') {
     // 选择使用复制的任务值：清空唯一字段，仅赋值业务字段
-    const copyData = { ...copiedQualitySampling.value };
+    const copyData = { ...copiedQualitySampling.value }
     // 强制清空唯一字段，避免携带原任务的taskNo/id
-    copyData.taskNo = null;
-    copyData.id = null; // 如果有id字段也需要清空
-    Object.assign(qualitySampling.value, copyData);
+    copyData.taskNo = null
+    copyData.id = null // 如果有id字段也需要清空
+    Object.assign(qualitySampling.value, copyData)
 
     // 同步清空taskNo变量（确保页面状态一致）
-    taskNo.value = null;
+    taskNo.value = null
 
     VXETable.modal.message({
       content: '已使用复制的任务信息',
       status: 'success'
-    });
+    })
   } else {
     // 选择使用现有草稿：完整保留草稿数据（包括taskNo等唯一字段）
     getMyQuaSamDraft().then((response) => {
       if (response.data) {
         // 完整赋值草稿数据，不修改任何字段（包括taskNo/id）
-        qualitySampling.value = { ...response.data };
+        qualitySampling.value = { ...response.data }
         // 同步更新taskNo变量为null
-        taskNo.value = null;
+        taskNo.value = null
 
         VXETable.modal.message({
           content: '已使用现有草稿数据',
           status: 'success'
-        });
+        })
       }
-    });
+    })
   }
 }
 
 // 关闭弹窗（取消操作）
 function cancelCopyTaskSelect() {
-  copyTaskDialogVisible.value = false;
+  copyTaskDialogVisible.value = false
   // 恢复原taskNo，回到原任务页面
-  taskNo.value = route.query.taskNo;
-  getTaskDetailByTaskNo(taskNo.value);
+  taskNo.value = route.query.taskNo
+  getTaskDetailByTaskNo(taskNo.value)
 }
 
 // 列顺序拖拽后的事件
@@ -1516,8 +1554,8 @@ const filterOptions = ref([{ data: '' }])
 const filterMethod = ({ option, row, column }) => {
   if (option.data) {
     return XEUtils.toValueString(row[column.field])
-            .toUpperCase()
-            .includes(option.data.toUpperCase())
+      .toUpperCase()
+      .includes(option.data.toUpperCase())
   }
   return true
 }
@@ -1581,9 +1619,9 @@ function selectAllCheckboxChange(checked) {
 
 function handlePageChange() {
   if (taskNo.value) {
-    getTaskDetailByTaskNo(taskNo.value);
+    getTaskDetailByTaskNo(taskNo.value)
   } else {
-    getQuaSamListDraft();
+    getQuaSamListDraft()
   }
 }
 
@@ -1601,39 +1639,39 @@ function selectAllCurrentCycle() {
 
   // 调用API获取所有匹配的数据
   listQualitySamplingInfo(allQueryParams)
-          .then((allResponse) => {
-            // 获取当前表格实例
-            const $table = tableRef.value
+    .then((allResponse) => {
+      // 获取当前表格实例
+      const $table = tableRef.value
 
-            // 选中当前页面的所有行
-            $table.setAllCheckboxRow(true)
+      // 选中当前页面的所有行
+      $table.setAllCheckboxRow(true)
 
-            // 更新选中行状态（保存所有数据的引用）
-            checkedRows.value = allResponse.rows
-            multiple.value = false
-            single.value = allResponse.rows.length !== 1
+      // 更新选中行状态（保存所有数据的引用）
+      checkedRows.value = allResponse.rows
+      multiple.value = false
+      single.value = allResponse.rows.length !== 1
 
-            // 同时更新表格的选中状态，使其与checkedRows保持一致
-            nextTick(() => {
-              // 清除当前选中状态
-              $table.clearCheckboxRow()
-              // 选中所有当前页面的行
-              $table.setAllCheckboxRow(true)
-            })
+      // 同时更新表格的选中状态，使其与checkedRows保持一致
+      nextTick(() => {
+        // 清除当前选中状态
+        $table.clearCheckboxRow()
+        // 选中所有当前页面的行
+        $table.setAllCheckboxRow(true)
+      })
 
-            // 恢复加载状态
-            loading.value = false
+      // 恢复加载状态
+      loading.value = false
 
-            // 显示成功消息
-            VXETable.modal.message({
-              content: `已选中 ${allResponse.rows.length} 条数据`,
-              status: 'success'
-            })
-          })
-          .catch((error) => {
-            loading.value = false
-            VXETable.modal.confirm({ content: `获取数据失败: ${error}`, status: 'error' })
-          })
+      // 显示成功消息
+      VXETable.modal.message({
+        content: `已选中 ${allResponse.rows.length} 条数据`,
+        status: 'success'
+      })
+    })
+    .catch((error) => {
+      loading.value = false
+      VXETable.modal.confirm({ content: `获取数据失败: ${error}`, status: 'error' })
+    })
 }
 
 // 查询列表
@@ -1665,21 +1703,23 @@ function getTaskDetailByTaskNo(taskNo) {
   loading.value = true
   // 重刷一遍single和multiple
   resetSingleMultiple()
-  listQualitySampling({ taskNo: taskNo, isDeleted: 0}).then(response => {
-    queryParams.value.taskNo  = taskNo
-    listQualitySamplingInfo(queryParams.value).then((res) => {
-      if (res.rows) {
-        qualitySamplingInfo.value = res.rows
-        total.value = res.total
+  listQualitySampling({ taskNo, isDeleted: 0 })
+    .then((response) => {
+      queryParams.value.taskNo = taskNo
+      listQualitySamplingInfo(queryParams.value).then((res) => {
+        if (res.rows) {
+          qualitySamplingInfo.value = res.rows
+          total.value = res.total
+        }
+      })
+      if (response.rows) {
+        qualitySampling.value = response.rows[0]
       }
+      loading.value = false
     })
-    if (response.rows) {
-      qualitySampling.value = response.rows[0];
-    }
-    loading.value = false
-  }).catch(error => {
-    console.error('获取任务详情失败:', error);
-  });
+    .catch((error) => {
+      console.error('获取任务详情失败:', error)
+    })
 }
 
 // 获取校验列表
@@ -1698,29 +1738,29 @@ function getCheckList() {
 // 获取抽检项目名称主数据
 async function getmdataList() {
   try {
-    const response = await listQualitySamplingMdataCategory(); // 调用接口
-    const data = response.data;
+    const response = await listQualitySamplingMdataCategory() // 调用接口
+    const { data } = response
 
     // 处理项目分类数据
-    quality_sampling_projectcategory.value = data.map(item => ({
+    quality_sampling_projectcategory.value = data.map((item) => ({
       value: item.project_category,
       label: item.project_category
-    }));
+    }))
 
     // 将数据存储到全局变量中
-    projectCategoryData.value = data;
+    projectCategoryData.value = data
 
     // 默认初始化抽检项目名称为空数组
-    quality_sampling_projectname.value = [];
+    quality_sampling_projectname.value = []
   } catch (error) {
-    console.error('获取项目分类主数据失败:', error);
+    console.error('获取项目分类主数据失败:', error)
   }
 }
 
 // 搜索按钮操作
 function handleQuery() {
   queryParams.value.pageNum = 1
-  if (taskNo.value){
+  if (taskNo.value) {
     // 主任经理打开页面
     getTaskDetailByTaskNo(taskNo.value)
   } else {
@@ -1732,11 +1772,11 @@ function handleQuery() {
 // 导出按钮操作
 function handleExport() {
   proxy.download(
-          'work/qualitySamplingInfo/export',
-          {
-            ...queryParams.value
-          },
-          `质量抽检_${new Date().getTime()}.xlsx`
+    'work/qualitySamplingInfo/export',
+    {
+      ...queryParams.value
+    },
+    `质量抽检_${new Date().getTime()}.xlsx`
   )
 }
 
@@ -1755,28 +1795,28 @@ function saveDraft() {
   globalLoading.value = true
 
   saveQualitySamplingDraft(draftData)
-          .then((response) => {
-            VXETable.modal.message({
-              content: '草稿保存成功',
-              status: 'success'
-            })
+    .then((response) => {
+      VXETable.modal.message({
+        content: '草稿保存成功',
+        status: 'success'
+      })
 
-            // 如果需要，可以更新本地的 qualitySampling 数据
-            if (response.data) {
-              qualitySampling.value = response.data
-            }
-          })
-          .catch((error) => {
-            VXETable.modal.confirm({
-              content: `保存草稿失败: ${error}`,
-              status: 'error'
-            })
-          })
-          .finally(() => {
-            // 关闭加载状态
-            loading.value = false
-            globalLoading.value = false
-          })
+      // 如果需要，可以更新本地的 qualitySampling 数据
+      if (response.data) {
+        qualitySampling.value = response.data
+      }
+    })
+    .catch((error) => {
+      VXETable.modal.confirm({
+        content: `保存草稿失败: ${error}`,
+        status: 'error'
+      })
+    })
+    .finally(() => {
+      // 关闭加载状态
+      loading.value = false
+      globalLoading.value = false
+    })
 }
 
 /** 按当前查询条件拉取子表全部行（表格为分页展示，避免发布/终止只提交当前页） */
@@ -1911,15 +1951,15 @@ const type = ref('质量抽检')
 const urlUP = ref()
 function getFiles() {
   getUploadFileByType(type.value)
-          .then((response) => {
-            // eslint-disable-next-line no-plusplus
-            for (let i = 0; i < response.data.length; i++) {
-              urlUP.value = JSON.parse(response.data[i].url)
-            }
-          })
-          .catch((error) => {
-            throw error
-          })
+    .then((response) => {
+      // eslint-disable-next-line no-plusplus
+      for (let i = 0; i < response.data.length; i++) {
+        urlUP.value = JSON.parse(response.data[i].url)
+      }
+    })
+    .catch((error) => {
+      throw error
+    })
 }
 
 function importTemplate() {
@@ -1955,9 +1995,9 @@ const handleFileSuccess = (response, file) => {
   upload.isUploading = false
   proxy.$refs.uploadRef.handleRemove(file)
   proxy.$alert(
-          `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${response.msg}</div>`,
-          '导入结果',
-          { dangerouslyUseHTMLString: true }
+    `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${response.msg}</div>`,
+    '导入结果',
+    { dangerouslyUseHTMLString: true }
   )
   // 更新列表
   getCheckList()
@@ -1987,27 +2027,27 @@ function submitFileForm() {
 function updatePerCheckpointList() {
   // 调用批量更新接口
   const updatePromises = PerformancecheckpointList.value.map((item) =>
-          updatePerformancecheckpoint(item)
+    updatePerformancecheckpoint(item)
   )
 
   // 等待所有更新完成
   Promise.all(updatePromises)
-          .then((responses) => {
-            // 检查所有响应是否成功
-            const allSuccessful = responses.every((response) => response.code === 200)
+    .then((responses) => {
+      // 检查所有响应是否成功
+      const allSuccessful = responses.every((response) => response.code === 200)
 
-            if (allSuccessful) {
-              // proxy.$modal.msgSuccess('更新校验规则清单成功')
-              // 刷新数据
-              getCheckList()
-            } else {
-              proxy.$modal.msgError('更新校验规则失败，请检查数据')
-            }
-          })
-          .catch((error) => {
-            console.error('更新校验规则清单失败:', error)
-            proxy.$modal.msgError('更新校验规则清单失败')
-          })
+      if (allSuccessful) {
+        // proxy.$modal.msgSuccess('更新校验规则清单成功')
+        // 刷新数据
+        getCheckList()
+      } else {
+        proxy.$modal.msgError('更新校验规则失败，请检查数据')
+      }
+    })
+    .catch((error) => {
+      console.error('更新校验规则清单失败:', error)
+      proxy.$modal.msgError('更新校验规则清单失败')
+    })
 }
 
 // 集中排序功能
@@ -2071,30 +2111,30 @@ const calculateFirstSectionHeight = () => {
 
 // 监听 projectCategory 变化
 watch(
-        () => qualitySampling.value.projectCategory,
-        (newVal) => {
-          if (newVal) {
-            // 根据选中的项目分类，过滤出对应的抽检项目名称
-            const selectedCategory = projectCategoryData.value.find(
-                    item => item.project_category === newVal
-            );
-            if (selectedCategory) {
-              quality_sampling_projectname.value = selectedCategory.sampling_projects.map(project => ({
-                value: project.sampling_project_name,
-                label: project.sampling_project_name
-              }));
-            }
-          } else {
-            // 如果未选择分类，则清空抽检项目名称选项
-            quality_sampling_projectname.value = [];
-          }
-          // 清空已选的抽检项目名称
-          qualitySampling.value.samplingProjectName = null;
-        }
-);
+  () => qualitySampling.value.projectCategory,
+  (newVal) => {
+    if (newVal) {
+      // 根据选中的项目分类，过滤出对应的抽检项目名称
+      const selectedCategory = projectCategoryData.value.find(
+        (item) => item.project_category === newVal
+      )
+      if (selectedCategory) {
+        quality_sampling_projectname.value = selectedCategory.sampling_projects.map((project) => ({
+          value: project.sampling_project_name,
+          label: project.sampling_project_name
+        }))
+      }
+    } else {
+      // 如果未选择分类，则清空抽检项目名称选项
+      quality_sampling_projectname.value = []
+    }
+    // 清空已选的抽检项目名称
+    qualitySampling.value.samplingProjectName = null
+  }
+)
 
 onMounted(() => {
-  if (route.query.taskNo){
+  if (route.query.taskNo) {
     taskNo.value = route.query.taskNo
     // 主任经理打开页面
     getTaskDetailByTaskNo(taskNo.value)
@@ -2249,8 +2289,8 @@ onBeforeUnmount(() => {
   background-color: #22a5f8;
   z-index: 1;
   transition:
-          height 0.3s ease,
-          transform 0.3s ease;
+    height 0.3s ease,
+    transform 0.3s ease;
 }
 
 .config-header {
@@ -2582,7 +2622,8 @@ onBeforeUnmount(() => {
     padding: 16px 20px;
     border-top: 1px solid #e8e8e8;
 
-    .cancel-btn, .confirm-btn {
+    .cancel-btn,
+    .confirm-btn {
       border-radius: 6px;
       padding: 6px 20px;
     }

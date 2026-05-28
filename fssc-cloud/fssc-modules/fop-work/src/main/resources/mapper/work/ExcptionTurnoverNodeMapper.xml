@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.ExcptionTurnoverNodeMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.ExcptionTurnoverNode" id="ExcptionTurnoverNodeResult">
+        <result property="id"    column="id"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="bussNodeId"    column="buss_node_id"    />
+        <result property="exceptionCode"    column="exception_code"    />
+        <result property="exceptionMsg"    column="exception_msg"    />
+        <result property="exceptionMsg"    column="exception_msg"    />
+        <result property="isSolved"    column="is_solved"    />
+        <result property="approveTime"    column="approve_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectExcptionTurnoverNodeVo">
+        select id, document_number, push_times, buss_node_id, exception_code, exception_msg, is_solved, create_by, create_time, update_by, update_time, remark, version, is_deleted from work_excption_turnover_node
+    </sql>
+
+    <select id="selectExcptionTurnoverNodeList" parameterType="cn.wilmar.work.domain.ExcptionTurnoverNode" resultMap="ExcptionTurnoverNodeResult">
+        <include refid="selectExcptionTurnoverNodeVo"/>
+        <where>  
+            <if test="documentNumber != null  and documentNumber != ''"> and document_number = #{documentNumber}</if>
+            <if test="pushTimes != null "> and push_times = #{pushTimes}</if>
+            <if test="bussNodeId != null "> and buss_node_id = #{bussNodeId}</if>
+            <if test="exceptionCode != null "> and exception_code = #{exceptionCode}</if>
+            <if test="exceptionMsg != null  and exceptionMsg != ''"> and exception_msg = #{exceptionMsg}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="isDeleted != null  and isDeleted != ''"> and is_deleted = #{isDeleted}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectExcptionTurnoverNodeById" parameterType="String" resultMap="ExcptionTurnoverNodeResult">
+        <include refid="selectExcptionTurnoverNodeVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertExcptionTurnoverNode" parameterType="cn.wilmar.work.domain.ExcptionTurnoverNode" useGeneratedKeys="true" keyProperty="id">
+        insert into work_excption_turnover_node
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">document_number,</if>
+            <if test="pushTimes != null">push_times,</if>
+            <if test="bussNodeId != null">buss_node_id,</if>
+            <if test="exceptionCode != null">exception_code,</if>
+            <if test="exceptionMsg != null">exception_msg,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="pushTimes != null">#{pushTimes},</if>
+            <if test="bussNodeId != null">#{bussNodeId},</if>
+            <if test="exceptionCode != null">#{exceptionCode},</if>
+            <if test="exceptionMsg != null">#{exceptionMsg},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateExcptionTurnoverNode" parameterType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        update work_excption_turnover_node
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="pushTimes != null">push_times = #{pushTimes},</if>
+            <if test="bussNodeId != null">buss_node_id = #{bussNodeId},</if>
+            <if test="exceptionCode != null">exception_code = #{exceptionCode},</if>
+            <if test="exceptionMsg != null">exception_msg = #{exceptionMsg},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="fixExceptionScene0">
+        update work_epmpending_turnover t1
+        inner join work_epmpending t2 on t1.epmpending_id = t2.id
+        set t1.push_times = t2.push_times
+        where t1.push_times is null
+        and t1.epmpending_id is not null
+        and t1.approve_time between '2024-04-01 00:00:00' and '2024-06-01 00:00:00'
+    </update>
+
+
+    <delete id="deleteExcptionTurnoverNodeById" parameterType="String">
+        delete from work_excption_turnover_node where id = #{id}
+    </delete>
+
+    <delete id="deleteExcptionTurnoverNodeByIds" parameterType="String">
+        delete from work_excption_turnover_node where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="fetchExceptionScene1" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+        and t1.is_deleted = 0 and t2.is_deleted = 0
+        and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        group by t3.document_number, t3.push_times, t3.buss_node_id having count(0) &gt; 1;
+    </select>
+
+    <select id="fetchExceptionScene2" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+        and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        where t3.start_time &lt;= t3.task_date;
+    </select>
+
+    <select id="fetchExceptionScene3" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+          and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        where t3.task_date &gt;= t3.approve_time;
+    </select>
+
+    <select id="fetchExceptionScene4" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+          and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        where t3.approver != t3.user_code;
+    </select>
+
+    <update id="fixExceptionScene4">
+        update work_epmpending_turnover
+        set user_code=approver
+        where approver != user_code
+          and buss_node_id in('1','2','3')
+          and is_deleted = 0;
+    </update>
+
+    <select id="fetchExceptionScene5" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+          and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        where t3.task_date is null;
+    </select>
+
+    <select id="fetchExceptionScene6" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+          and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        where t3.start_time is null;
+    </select>
+
+    <select id="fetchExceptionScene7" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+          and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        where t3.approve_time is null;
+    </select>
+
+    <select id="fetchExceptionScene8" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+          and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        group by t3.document_number, t3.push_times, t3.task_date having count(0) &gt; 1;
+    </select>
+
+    <select id="fetchExceptionScene9" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        -- 9.同一单据 不同节点 打开时间相同
+        with temp1 as(
+            select t3.document_number, t3.push_times, t3.start_time, count(0) from
+            (
+            select t2.* from work_epmpending t1
+            inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+            where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+            and t1.is_deleted = 0 and t2.is_deleted = 0
+            and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+            ) t3
+            group by t3.document_number, t3.push_times,t3.start_time having count(0) > 1
+        )
+        ,
+        temp2 as(
+            select t1.document_number, t1.push_times, t1.buss_node_id, t1.approver, rank()over(PARTITION by concat(t1.document_number,t1.push_times) order by t1.buss_node_id desc ) as flag
+            from work_epmpending_turnover t1
+            inner join temp1 t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+            where t1.buss_node_id in ('1','2','3')
+            and t1.is_deleted = 0
+            and t1.approve_time &gt;= #{startDate} and t1.approve_time &lt;= #{endDate}
+        )
+        select * from temp2 where flag = 1;
+
+    </select>
+
+    <select id="fetchExceptionScene10" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+          and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        group by t3.document_number, t3.push_times, t3.approve_time having count(0) &gt; 1;
+    </select>
+
+    <select id="fetchExceptionScene11" resultType="cn.wilmar.work.domain.ExcptionTurnoverNode">
+        select t3.document_number, t3.push_times, t3.buss_node_id, t3.approve_time, t3.approver from
+        (
+        select t2.* from work_epmpending t1
+        inner join work_epmpending_turnover t2 on t1.document_number = t2.document_number and t1.push_times = t2.push_times
+        where (t1.bill_flag = '8' or t1.bill_flag = '9') and t2.buss_node_id in ('1','2','3')
+          and t1.is_deleted = 0 and t2.is_deleted = 0
+          and t2.approve_time &gt;= #{startDate} and t2.approve_time &lt;= #{endDate}
+        ) t3
+        where t3.create_time != t3.task_date
+    </select>
+</mapper>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmHrEmplCommMapper">
+
+    <resultMap id="MdmHrEmplCommResult" type="cn.wilmar.mdm.domain.MdmHrEmplComm">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="pernr" column="pernr" jdbcType="VARCHAR"/>
+        <result property="begda" column="begda" jdbcType="DATE"/>
+        <result property="endda" column="endda" jdbcType="DATE"/>
+        <result property="aedtm" column="aedtm" jdbcType="DATE"/>
+        <result property="usrty" column="usrty" jdbcType="VARCHAR"/>
+        <result property="usrid" column="usrid" jdbcType="VARCHAR"/>
+        <result property="usridLong" column="usrid_long" jdbcType="VARCHAR"/>
+        <result property="opera" column="opera" jdbcType="CHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="MdmHrEmplCommSelectList">
+        select id,
+               pernr,
+               begda,
+               endda,
+               aedtm,
+               usrty,
+               usrid,
+               usrid_long,
+               opera,
+               create_by,
+               create_time,
+               update_by,
+               update_time
+        from mdm_hr_empl_comm
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_hr_empl_comm(
+        pernr,begda,
+        endda,aedtm,usrty,
+        usrid,usrid_long,opera,
+        create_by,
+        create_time,update_by,update_time
+        )values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pernr},#{item.begda},
+            #{item.endda},#{item.aedtm},#{item.usrty},
+            #{item.usrid},#{item.usridLong},#{item.opera},
+            #{item.createBy},
+            sysdate(),#{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        pernr = values(pernr),
+        begda = values(begda),
+        endda = values(endda),
+        aedtm = values(aedtm),
+        usrty = values(usrty),
+        usrid = values(usrid),
+        usrid_long = values(usrid_long),
+        opera = values(opera),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+</mapper>

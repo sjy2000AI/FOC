@@ -20,7 +20,7 @@ export function listAllFlawpendingInfo() {
 // 查询瑕疵分析信息详细
 export function getFlawpendingInfo(id) {
   return request({
-    url: '/work/flawpendingInfo/' + id,
+    url: `/work/flawpendingInfo/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addFlawpendingInfo(data) {
   return request({
     url: '/work/flawpendingInfo',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateFlawpendingInfo(data) {
   return request({
     url: '/work/flawpendingInfo',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除瑕疵分析信息
 export function delFlawpendingInfo(id) {
   return request({
-    url: '/work/flawpendingInfo/' + id,
+    url: `/work/flawpendingInfo/${id}`,
     method: 'delete'
   })
 }
@@ -54,7 +54,7 @@ export function delFlawpendingInfo(id) {
 // 查询瑕疵分析信息详细
 export function getFlawpendingInfoByProNum(processNumber) {
   return request({
-    url: '/work/flawpendingInfo/processNumber/' + processNumber,
+    url: `/work/flawpendingInfo/processNumber/${processNumber}`,
     method: 'get'
   })
 }
@@ -62,7 +62,7 @@ export function getFlawpendingInfoByProNum(processNumber) {
 // 查询瑕疵分析信息详细
 export function getFlawpendingInfoByProNumCopy(processNumber) {
   return request({
-    url: '/work/flawpendingInfoCopy/processNumber/' + processNumber,
+    url: `/work/flawpendingInfoCopy/processNumber/${processNumber}`,
     method: 'get'
   })
 }
@@ -79,7 +79,7 @@ export function getFlawpendingList(query) {
 // 根据流程编号获取第一条瑕疵分析信息的单据类型
 export function getFirstDocumentTypeByProcessNumber(processNumber) {
   return request({
-    url: '/work/flawpendingInfo/processNumber/' + processNumber + '/firstDocumentType',
+    url: `/work/flawpendingInfo/processNumber/${processNumber}/firstDocumentType`,
     method: 'get'
   })
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysCfgBarcodeMapper">
+
+    <resultMap id="SysCfgBarcodeResult" type="com.ruoyi.system.domain.SysCfgBarcode">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="barcodeCompany" column="barcode_company" jdbcType="VARCHAR"/>
+        <result property="barcodeType" column="barcode_type" jdbcType="VARCHAR"/>
+        <result property="barcodeAnnual" column="barcode_annual" jdbcType="VARCHAR"/>
+        <result property="barcodeMonth" column="barcode_month" jdbcType="VARCHAR"/>
+        <result property="barcodeSeq" column="barcode_seq" jdbcType="INTEGER"/>
+        <result property="barcodeNo" column="barcode_no" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="SysCfgBarcodeSelectList">
+        select id,
+               barcode_company,
+               barcode_type,
+               barcode_annual,
+               barcode_month,
+               barcode_seq,
+               barcode_no
+        from sys_cfg_barcode
+    </sql>
+</mapper>

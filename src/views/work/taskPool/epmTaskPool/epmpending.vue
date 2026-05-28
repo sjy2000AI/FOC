@@ -291,7 +291,8 @@
                       @click="onDoCommitEpmSingle"
                       text
                       v-hasPermi="['work:epmpending:epmnotifySingle']"
-                    >单个推送EPM</el-button>
+                      >单个推送EPM</el-button
+                    >
                   </el-dropdown-item>
                   <el-dropdown-item>
                     <el-button
@@ -2088,7 +2089,9 @@ import {
   handleDocumentToManual,
   confirmAuditSingle,
   commitBillFlag,
-  repushDocument, generateFlaw,confirmEpmSingle
+  repushDocument,
+  generateFlaw,
+  confirmEpmSingle
 } from '@//api/work/epmpending'
 import { getEpmpendingflowByDocumentNumber, getEpmpendingflow } from '@//api/work/epmpendingflow'
 import VXETable from 'vxe-table'
@@ -2988,7 +2991,7 @@ function handleDispatch(row) {
     }
   }
   dispatchForm.value.docuMentList = docuNumberList
-  console.log("测试情况",docuNumberList)
+  console.log('测试情况', docuNumberList)
   // 根据单据号筛选有权限的用户
   filterUsers(docuNumberList).then((response) => {
     userList.value = response.data

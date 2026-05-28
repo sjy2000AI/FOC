@@ -726,14 +726,14 @@
           >
             <template #filter="{ $panel, column }">
               <el-input
-                      clearable
-                      v-for="(option, index) in column.filters"
-                      :key="index"
-                      v-model="option.data"
-                      @input="$panel.changeOption($event, !!option.data, option)"
-                      @keyup.enter.native="$panel.confirmFilter()"
-                      @change="clearSelected"
-                      placeholder="按回车确认筛选"
+                clearable
+                v-for="(option, index) in column.filters"
+                :key="index"
+                v-model="option.data"
+                @input="$panel.changeOption($event, !!option.data, option)"
+                @keyup.enter.native="$panel.confirmFilter()"
+                @change="clearSelected"
+                placeholder="按回车确认筛选"
               ></el-input>
             </template>
           </vxe-column>
@@ -1973,8 +1973,8 @@ const filterOptions = ref([{ data: '' }])
 const filterMethod = ({ option, row, column }) => {
   if (option.data) {
     return XEUtils.toValueString(row[column.field])
-            .toUpperCase()
-            .includes(option.data.toUpperCase())
+      .toUpperCase()
+      .includes(option.data.toUpperCase())
   }
   return true
 }

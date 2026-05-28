@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DataBaseConfigMapper">
+
+    <!-- 调用存储过程 dynamic_alter_column_with_schema 表字段操作 -->
+    <update id="callAlterColumnProc" statementType="CALLABLE">
+        {CALL dynamic_alter_column_with_schema(
+                #{entity.dbName,jdbcType=VARCHAR},
+                #{entity.tableName,jdbcType=VARCHAR},
+                #{entity.columnName,jdbcType=VARCHAR},
+                #{entity.columnType,jdbcType=VARCHAR},
+                #{entity.defaultValue,jdbcType=VARCHAR},
+                #{entity.operType,jdbcType=VARCHAR},
+                #{entity.afterColumn,jdbcType=VARCHAR},
+                #{entity.oldColumnName,jdbcType=VARCHAR},
+                #{entity.columnComment,jdbcType=VARCHAR},
+                #{entity.isNull,jdbcType=VARCHAR}
+              )}
+    </update>
+
+    <!-- 调用存储过程 dynamic_manage_table_records 表记录操作 -->
+    <update id="callManageRecordProc" statementType="CALLABLE">
+        {CALL dynamic_manage_table_records(
+                #{entity.dbName,jdbcType=VARCHAR},
+                #{entity.tableName,jdbcType=VARCHAR},
+                #{entity.operType,jdbcType=VARCHAR},
+                #{entity.whereCondition,jdbcType=VARCHAR},
+                #{entity.setValue,jdbcType=VARCHAR},
+                #{entity.limitNum,jdbcType=INTEGER},
+                #{entity.remark,jdbcType=VARCHAR}
+              )}
+    </update>
+</mapper>

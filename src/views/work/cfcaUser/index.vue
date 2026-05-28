@@ -38,15 +38,16 @@
     <vxe-toolbar ref="toolbarRef">
       <template #buttons>
         <el-row :gutter="10" class="mb8">
-                    <el-col :span="1.5">
-                      <el-button
-                        type="danger"
-                        plain
-                        icon="Delete"
-                        @click="handleDelete"
-                        v-hasPermi="['work:cfcaUser:delete']"
-                      >删除</el-button>
-                    </el-col>
+          <el-col :span="1.5">
+            <el-button
+              type="danger"
+              plain
+              icon="Delete"
+              @click="handleDelete"
+              v-hasPermi="['work:cfcaUser:delete']"
+              >删除</el-button
+            >
+          </el-col>
           <el-col :span="1.5">
             <el-button type="success" plain icon="Message" @click="sendAll">批量补推</el-button>
           </el-col>
@@ -222,7 +223,6 @@
       ]"
     >
     </vxe-pager>
-
 
     <!--页面模板配置-->
     <vxe-modal
@@ -410,7 +410,7 @@ import {
   addCfcaUser,
   updateCfcaUser
 } from '@//api/work/cfcaUser'
-import {listSeleUser, sendCfca} from '@//api/system/user'
+import { listSeleUser, sendCfca } from '@//api/system/user'
 import VXETable from 'vxe-table'
 import XEUtils from 'xe-utils'
 import draggable from 'vuedraggable'
@@ -427,7 +427,7 @@ import {
 } from 'vue'
 import { getDept, listDept } from '@//api/system/dept'
 import { getToken } from '@//utils/auth'
-import {sendDate} from "@//api/train/upload";
+import { sendDate } from '@//api/train/upload'
 
 const seleuserLi = ref(undefined)
 const { proxy } = getCurrentInstance()
@@ -515,7 +515,7 @@ const data = reactive({
     pageSize: 20,
     userCode: null,
     userName: null,
-    nickName:null
+    nickName: null
   },
   formRules: {}
 })
@@ -540,7 +540,7 @@ function checkboxChange() {
   userCodes.value = checkedRows.value.map((item) => item.userCode)
   userNames.value = checkedRows.value.map((item) => item.userName)
   nickNames.value = checkedRows.value.map((item) => item.nickName)
-  console.log("userCodes",userCodes.value)
+  console.log('userCodes', userCodes.value)
   single.value = checkedRows.value.length !== 1
   multiple.value = !checkedRows.value.length
 }
@@ -553,7 +553,7 @@ function selectAllCheckboxChange(checked) {
   userCodes.value = checkedRows.value.map((item) => item.userCode)
   userNames.value = checkedRows.value.map((item) => item.userName)
   nickNames.value = checkedRows.value.map((item) => item.nickName)
-  console.log("userCodes",userCodes.value)
+  console.log('userCodes', userCodes.value)
   single.value = checkedRows.value.length !== 1
   multiple.value = !checkedRows.value.length
 }
@@ -851,7 +851,7 @@ function submitFileForm() {
   proxy.$refs.uploadRef.submit()
 }
 
-//获取用户下拉
+// 获取用户下拉
 function getUserSelet() {
   listSeleUser().then((response) => {
     seleuserLi.value = response.data

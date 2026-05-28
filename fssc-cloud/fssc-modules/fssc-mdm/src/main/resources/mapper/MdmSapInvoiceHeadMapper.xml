@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmSapInvoiceHeadMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmSapInvoiceHead">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vbeln" column="vbeln" jdbcType="VARCHAR"/>
+        <result property="fkart" column="fkart" jdbcType="VARCHAR"/>
+        <result property="vbtyp" column="vbtyp" jdbcType="VARCHAR"/>
+        <result property="waerk" column="waerk" jdbcType="VARCHAR"/>
+        <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+        <result property="vkorgTxt" column="vkorg_txt" jdbcType="VARCHAR"/>
+        <result property="vtweg" column="vtweg" jdbcType="VARCHAR"/>
+        <result property="vtwegTxt" column="vtweg_txt" jdbcType="VARCHAR"/>
+        <result property="spart" column="spart" jdbcType="VARCHAR"/>
+        <result property="spartTxt" column="spart_txt" jdbcType="VARCHAR"/>
+        <result property="fkdat" column="fkdat" jdbcType="DATE"/>
+        <result property="ernam" column="ernam" jdbcType="VARCHAR"/>
+        <result property="erdat" column="erdat" jdbcType="DATE"/>
+        <result property="erzet" column="erzet" jdbcType="VARCHAR"/>
+        <result property="kunag" column="kunag" jdbcType="VARCHAR"/>
+        <result property="kunagTxt" column="kunag_txt" jdbcType="VARCHAR"/>
+        <result property="xblnr" column="xblnr" jdbcType="VARCHAR"/>
+        <result property="zuonr" column="zuonr" jdbcType="VARCHAR"/>
+        <result property="sfakn" column="sfakn" jdbcType="VARCHAR"/>
+        <result property="bsource" column="bsource" jdbcType="VARCHAR"/>
+        <result property="zkhsx" column="zkhsx" jdbcType="VARCHAR"/>
+        <result property="fksto" column="fksto" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vbeln,fkart,
+        vbtyp,waerk,vkorg,
+        vkorg_txt,vtweg,vtweg_txt,
+        spart,spart_txt,fkdat,
+        ernam,erdat,erzet,
+        kunag,kunag_txt,xblnr,
+        zuonr,sfakn,bsource,
+        zkhsx,fksto,create_by,
+        create_time,update_by,update_time
+    </sql>
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_sap_invoice_head(
+        vbeln,fkart,
+        vbtyp,waerk,vkorg,
+        vkorg_txt,vtweg,vtweg_txt,
+        spart,spart_txt,fkdat,
+        ernam,erdat,erzet,
+        kunag,kunag_txt,xblnr,
+        zuonr,sfakn,bsource,
+        zkhsx,fksto,create_by,
+        create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vbeln}, #{item.fkart},
+            #{item.vbtyp}, #{item.waerk}, #{item.vkorg},
+            #{item.vkorgTxt}, #{item.vtweg}, #{item.vtwegTxt},
+            #{item.spart}, #{item.spartTxt}, #{item.fkdat},
+            #{item.ernam}, #{item.erdat}, #{item.erzet},
+            #{item.kunag}, #{item.kunagTxt}, #{item.xblnr},
+            #{item.zuonr}, #{item.sfakn}, #{item.bsource},
+            #{item.zkhsx}, #{item.fksto}, #{item.createBy},
+            sysdate(), #{item.updateBy},sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        fkart = values(fkart),
+        vbtyp = values(vbtyp),
+        waerk = values(waerk),
+        vkorg = values(vkorg),
+        vkorg_txt = values(vkorg_txt),
+        vtweg = values(vtweg),
+        vtweg_txt = values(vtweg_txt),
+        spart = values(spart),
+        spart_txt = values(spart_txt),
+        fkdat = values(fkdat),
+        ernam = values(ernam),
+        erdat = values(erdat),
+        erzet = values(erzet),
+        kunag = values(kunag),
+        kunag_txt = values(kunag_txt),
+        xblnr = values(xblnr),
+        zuonr = values(zuonr),
+        sfakn = values(sfakn),
+        bsource = values(bsource),
+        zkhsx = values(zkhsx),
+        fksto = values(fksto),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <select id="queryUnAcctInvoice" resultMap="BaseResultMap">
+        select distinct h.id,
+                        h.vbeln,
+                        h.fkart,
+                        h.vbtyp,
+                        h.waerk,
+                        h.vkorg,
+                        h.vkorg_txt,
+                        h.vtweg,
+                        h.vtweg_txt,
+                        h.spart,
+                        h.spart_txt,
+                        h.fkdat,
+                        h.ernam,
+                        h.erdat,
+                        h.erzet,
+                        h.kunag,
+                        h.kunag_txt,
+                        h.xblnr,
+                        h.zuonr,
+                        h.sfakn,
+                        h.bsource,
+                        h.zkhsx,
+                        h.fksto,
+                        h.create_by,
+                        h.create_time,
+                        h.update_by,
+                        h.update_time
+        from mdm_sap_invoice_item i
+                 inner join mdm_sap_invoice_head h on i.invoice = h.vbeln
+        where h.vkorg = #{salesOrg}
+          and h.kunag = #{cust}
+          and not exists (select 1 from acrc_record_delvo r where i.vgbel = r.vbeln and i.vgpos = r.posnr)
+    </select>
+
+</mapper>

@@ -226,7 +226,11 @@
             ></vxe-input>
           </template>
           <template #default="{ row }">
-            <dict-tag  v-if="Number(row.evaluatorResult)===3" :options="suggest_bill" :value="row.billFlag" />
+            <dict-tag
+              v-if="Number(row.evaluatorResult) === 3"
+              :options="suggest_bill"
+              :value="row.billFlag"
+            />
           </template>
         </vxe-column>
         <vxe-column
@@ -501,7 +505,11 @@ const multiple = ref(true)
 const total = ref(0)
 const title = ref('')
 const showDetail = ref(false)
-const { suggest_type, evaluator_result,suggest_bill } = proxy.useDict('suggest_type', 'evaluator_result', 'suggest_bill')
+const { suggest_type, evaluator_result, suggest_bill } = proxy.useDict(
+  'suggest_type',
+  'evaluator_result',
+  'suggest_bill'
+)
 const daterangeExamDate = ref([])
 const seleuserLi = ref(undefined)
 const router = useRouter()
@@ -843,7 +851,6 @@ function resetQuery() {
 
 // 修改按钮操作
 function handleUpdate() {
-
   reset()
   // 1. 先判断是否选中1条数据
   if (checkedRows.value.length !== 1) {
@@ -854,7 +861,7 @@ function handleUpdate() {
   const targetRow = checkedRows.value[0]
   const { suggestionNumber } = targetRow
   const evaluatorResult = targetRow?.evaluatorResult
-  console.log("evaluatorResult",evaluatorResult)
+  console.log('evaluatorResult', evaluatorResult)
   router.push({
     path: '/work/mysuggest/editApply',
     query: {

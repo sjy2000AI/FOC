@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormGoodsReceiptMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormGoodsReceipt">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="sSoldToCode" column="s_sold_to_code" jdbcType="VARCHAR"/>
+            <result property="sSoldToName" column="s_sold_to_name" jdbcType="VARCHAR"/>
+            <result property="sShipToCode" column="s_ship_to_code" jdbcType="VARCHAR"/>
+            <result property="sShipToName" column="s_ship_to_name" jdbcType="VARCHAR"/>
+            <result property="sCompanyCode" column="s_company_code" jdbcType="VARCHAR"/>
+            <result property="sCompanyName" column="s_company_name" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationCode" column="s_sales_organization_code" jdbcType="VARCHAR"/>
+            <result property="sSalesOrganizationName" column="s_sales_organization_name" jdbcType="VARCHAR"/>
+            <result property="sRemark" column="s_remark" jdbcType="VARCHAR"/>
+            <result property="collectionAccount" column="collection_account" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerId" column="purchase_retailer_id" jdbcType="VARCHAR"/>
+            <result property="purchaseRetailerName" column="purchase_retailer_name" jdbcType="VARCHAR"/>
+            <result property="versionNo" column="version_no" jdbcType="VARCHAR"/>
+            <result property="pDataMd5" column="p_data_md5" jdbcType="VARCHAR"/>
+            <result property="latest" column="latest" jdbcType="TINYINT"/>
+            <result property="transState" column="trans_state" jdbcType="VARCHAR"/>
+            <result property="pDeleteFlag" column="p_delete_flag" jdbcType="TINYINT"/>
+            <result property="pSysNo" column="p_sys_no" jdbcType="VARCHAR"/>
+            <result property="collectionDate" column="collection_date" jdbcType="TIMESTAMP"/>
+            <result property="collectionChannel" column="collection_channel" jdbcType="VARCHAR"/>
+            <result property="receiveNo" column="receive_no" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeNo" column="purchase_business_type_no" jdbcType="VARCHAR"/>
+            <result property="purchaseBusinessTypeName" column="purchase_business_type_name" jdbcType="VARCHAR"/>
+            <result property="regionCode" column="region_code" jdbcType="VARCHAR"/>
+            <result property="regionName" column="region_name" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreCode" column="purchase_store_code" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreName" column="purchase_store_name" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreGln" column="purchase_store_gln" jdbcType="VARCHAR"/>
+            <result property="purchaseCompanyName" column="purchase_company_name" jdbcType="VARCHAR"/>
+            <result property="purchaseCompanyCode" column="purchase_company_code" jdbcType="VARCHAR"/>
+            <result property="purchaseCompanyTaxNo" column="purchase_company_tax_no" jdbcType="VARCHAR"/>
+            <result property="purchaseReceiveOrgCode" column="purchase_receive_org_code" jdbcType="VARCHAR"/>
+            <result property="purchaseReceiveOrgName" column="purchase_receive_org_name" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreAddress" column="purchase_store_address" jdbcType="VARCHAR"/>
+            <result property="purchaseStoreTel" column="purchase_store_tel" jdbcType="VARCHAR"/>
+            <result property="logisticsMode" column="logistics_mode" jdbcType="VARCHAR"/>
+            <result property="deliveryDate" column="delivery_date" jdbcType="TIMESTAMP"/>
+            <result property="expectReceiveDate" column="expect_receive_date" jdbcType="TIMESTAMP"/>
+            <result property="receiveDate" column="receive_date" jdbcType="TIMESTAMP"/>
+            <result property="receiveStatus" column="receive_status" jdbcType="VARCHAR"/>
+            <result property="deliverNo" column="deliver_no" jdbcType="VARCHAR"/>
+            <result property="receiptType" column="receipt_type" jdbcType="VARCHAR"/>
+            <result property="createId" column="create_id" jdbcType="VARCHAR"/>
+            <result property="createName" column="create_name" jdbcType="VARCHAR"/>
+            <result property="createDate" column="create_date" jdbcType="TIMESTAMP"/>
+            <result property="sendDate" column="send_date" jdbcType="TIMESTAMP"/>
+            <result property="grnCancelDate" column="grn_cancel_date" jdbcType="TIMESTAMP"/>
+            <result property="poType" column="po_type" jdbcType="VARCHAR"/>
+            <result property="poNo" column="po_no" jdbcType="VARCHAR"/>
+            <result property="manualPoNo" column="manual_po_no" jdbcType="VARCHAR"/>
+            <result property="poItemQty" column="po_item_qty" jdbcType="DECIMAL"/>
+            <result property="totalAmt" column="total_amt" jdbcType="DECIMAL"/>
+            <result property="totalAmtWithoutTax" column="total_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="poTaxAmt" column="po_tax_amt" jdbcType="DECIMAL"/>
+            <result property="discountTotalAmt" column="discount_total_amt" jdbcType="DECIMAL"/>
+            <result property="discountTotalAmtWithoutTax" column="discount_total_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="priceStatus" column="price_status" jdbcType="INTEGER"/>
+            <result property="statementNo" column="statement_no" jdbcType="VARCHAR"/>
+            <result property="statementStatus" column="statement_status" jdbcType="VARCHAR"/>
+            <result property="sellerName" column="seller_name" jdbcType="VARCHAR"/>
+            <result property="sellerCompanyTaxNo" column="seller_company_tax_no" jdbcType="VARCHAR"/>
+            <result property="sellerCompanyCode" column="seller_company_code" jdbcType="VARCHAR"/>
+            <result property="sellerCompanyName" column="seller_company_name" jdbcType="VARCHAR"/>
+            <result property="sellerCode" column="seller_code" jdbcType="VARCHAR"/>
+            <result property="sellerAddress" column="seller_address" jdbcType="VARCHAR"/>
+            <result property="sellerTel" column="seller_tel" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="pSourceFrom" column="p_source_from" jdbcType="VARCHAR"/>
+            <result property="discountRate" column="discount_rate" jdbcType="DECIMAL"/>
+            <result property="invoiceAmtWithTax" column="invoice_amt_with_tax" jdbcType="DECIMAL"/>
+            <result property="invoiceAmtWithoutTax" column="invoice_amt_without_tax" jdbcType="DECIMAL"/>
+            <result property="poDate" column="po_date" jdbcType="TIMESTAMP"/>
+            <result property="purContractNo" column="pur_contract_no" jdbcType="VARCHAR"/>
+            <result property="settlementDate" column="settlement_date" jdbcType="TIMESTAMP"/>
+            <result property="promtPeriod" column="promt_period" jdbcType="VARCHAR"/>
+            <result property="pSourceFileUrl" column="p_source_file_url" jdbcType="VARCHAR"/>
+            <result property="pdfUrl" column="pdf_url" jdbcType="VARCHAR"/>
+            <result property="pdfFileType" column="pdf_file_type" jdbcType="VARCHAR"/>
+            <result property="poCategory" column="po_category" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,s_sold_to_code,
+        s_sold_to_name,s_ship_to_code,s_ship_to_name,
+        s_company_code,s_company_name,s_sales_organization_code,
+        s_sales_organization_name,s_remark,collection_account,
+        purchase_retailer_id,purchase_retailer_name,version_no,
+        p_data_md5,latest,trans_state,
+        p_delete_flag,p_sys_no,collection_date,
+        collection_channel,receive_no,purchase_business_type_no,
+        purchase_business_type_name,region_code,region_name,
+        purchase_store_code,purchase_store_name,purchase_store_gln,
+        purchase_company_name,purchase_company_code,purchase_company_tax_no,
+        purchase_receive_org_code,purchase_receive_org_name,purchase_store_address,
+        purchase_store_tel,logistics_mode,delivery_date,
+        expect_receive_date,receive_date,receive_status,
+        deliver_no,receipt_type,create_id,
+        create_name,create_date,send_date,
+        grn_cancel_date,po_type,po_no,
+        manual_po_no,po_item_qty,total_amt,
+        total_amt_without_tax,po_tax_amt,discount_total_amt,
+        discount_total_amt_without_tax,price_status,statement_no,
+        statement_status,seller_name,seller_company_tax_no,
+        seller_company_code,seller_company_name,seller_code,
+        seller_address,seller_tel,remark,
+        p_source_from,discount_rate,invoice_amt_with_tax,
+        invoice_amt_without_tax,po_date,pur_contract_no,
+        settlement_date,promt_period,p_source_file_url,
+        pdf_url,pdf_file_type,po_category,
+        create_by,create_time,update_by,
+        update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_goods_receipt(
+        p_business_id,s_sold_to_code,
+        s_sold_to_name,s_ship_to_code,s_ship_to_name,
+        s_company_code,s_company_name,s_sales_organization_code,
+        s_sales_organization_name,s_remark,collection_account,
+        purchase_retailer_id,purchase_retailer_name,version_no,
+        p_data_md5,latest,trans_state,
+        p_delete_flag,p_sys_no,collection_date,
+        collection_channel,receive_no,purchase_business_type_no,
+        purchase_business_type_name,region_code,region_name,
+        purchase_store_code,purchase_store_name,purchase_store_gln,
+        purchase_company_name,purchase_company_code,purchase_company_tax_no,
+        purchase_receive_org_code,purchase_receive_org_name,purchase_store_address,
+        purchase_store_tel,logistics_mode,delivery_date,
+        expect_receive_date,receive_date,receive_status,
+        deliver_no,receipt_type,create_id,
+        create_name,create_date,send_date,
+        grn_cancel_date,po_type,po_no,
+        manual_po_no,po_item_qty,total_amt,
+        total_amt_without_tax,po_tax_amt,discount_total_amt,
+        discount_total_amt_without_tax,price_status,statement_no,
+        statement_status,seller_name,seller_company_tax_no,
+        seller_company_code,seller_company_name,seller_code,
+        seller_address,seller_tel,remark,
+        p_source_from,discount_rate,invoice_amt_with_tax,
+        invoice_amt_without_tax,po_date,pur_contract_no,
+        settlement_date,promt_period,p_source_file_url,
+        pdf_url,pdf_file_type,po_category,
+        create_by,create_time,update_by,
+        update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.sSoldToCode},
+            #{item.sSoldToName},
+            #{item.sShipToCode},
+            #{item.sShipToName},
+            #{item.sCompanyCode},
+            #{item.sCompanyName},
+            #{item.sSalesOrganizationCode},
+            #{item.sSalesOrganizationName},
+            #{item.sRemark},
+            #{item.collectionAccount},
+            #{item.purchaseRetailerId},
+            #{item.purchaseRetailerName},
+            #{item.versionNo},
+            #{item.pDataMd5},
+            #{item.latest},
+            #{item.transState},
+            #{item.pDeleteFlag},
+            #{item.pSysNo},
+            #{item.collectionDate},
+            #{item.collectionChannel},
+            #{item.receiveNo},
+            #{item.purchaseBusinessTypeNo},
+            #{item.purchaseBusinessTypeName},
+            #{item.regionCode},
+            #{item.regionName},
+            #{item.purchaseStoreCode},
+            #{item.purchaseStoreName},
+            #{item.purchaseStoreGln},
+            #{item.purchaseCompanyName},
+            #{item.purchaseCompanyCode},
+            #{item.purchaseCompanyTaxNo},
+            #{item.purchaseReceiveOrgCode},
+            #{item.purchaseReceiveOrgName},
+            #{item.purchaseStoreAddress},
+            #{item.purchaseStoreTel},
+            #{item.logisticsMode},
+            #{item.deliveryDate},
+            #{item.expectReceiveDate},
+            #{item.receiveDate},
+            #{item.receiveStatus},
+            #{item.deliverNo},
+            #{item.receiptType},
+            #{item.createId},
+            #{item.createName},
+            #{item.createDate},
+            #{item.sendDate},
+            #{item.grnCancelDate},
+            #{item.poType},
+            #{item.poNo},
+            #{item.manualPoNo},
+            #{item.poItemQty},
+            #{item.totalAmt},
+            #{item.totalAmtWithoutTax},
+            #{item.poTaxAmt},
+            #{item.discountTotalAmt},
+            #{item.discountTotalAmtWithoutTax},
+            #{item.priceStatus},
+            #{item.statementNo},
+            #{item.statementStatus},
+            #{item.sellerName},
+            #{item.sellerCompanyTaxNo},
+            #{item.sellerCompanyCode},
+            #{item.sellerCompanyName},
+            #{item.sellerCode},
+            #{item.sellerAddress},
+            #{item.sellerTel},
+            #{item.remark},
+            #{item.pSourceFrom},
+            #{item.discountRate},
+            #{item.invoiceAmtWithTax},
+            #{item.invoiceAmtWithoutTax},
+            #{item.poDate},
+            #{item.purContractNo},
+            #{item.settlementDate},
+            #{item.promtPeriod},
+            #{item.pSourceFileUrl},
+            #{item.pdfUrl},
+            #{item.pdfFileType},
+            #{item.poCategory},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        s_sold_to_code = values(s_sold_to_code),
+        s_sold_to_name = values(s_sold_to_name),
+        s_ship_to_code = values(s_ship_to_code),
+        s_ship_to_name = values(s_ship_to_name),
+        s_company_code = values(s_company_code),
+        s_company_name = values(s_company_name),
+        s_sales_organization_code = values(s_sales_organization_code),
+        s_sales_organization_name = values(s_sales_organization_name),
+        s_remark = values(s_remark),
+        collection_account = values(collection_account),
+        purchase_retailer_id = values(purchase_retailer_id),
+        purchase_retailer_name = values(purchase_retailer_name),
+        version_no = values(version_no),
+        p_data_md5 = values(p_data_md5),
+        latest = values(latest),
+        trans_state = values(trans_state),
+        p_delete_flag = values(p_delete_flag),
+        p_sys_no = values(p_sys_no),
+        collection_date = values(collection_date),
+        collection_channel = values(collection_channel),
+        receive_no = values(receive_no),
+        purchase_business_type_no = values(purchase_business_type_no),
+        purchase_business_type_name = values(purchase_business_type_name),
+        region_code = values(region_code),
+        region_name = values(region_name),
+        purchase_store_code = values(purchase_store_code),
+        purchase_store_name = values(purchase_store_name),
+        purchase_store_gln = values(purchase_store_gln),
+        purchase_company_name = values(purchase_company_name),
+        purchase_company_code = values(purchase_company_code),
+        purchase_company_tax_no = values(purchase_company_tax_no),
+        purchase_receive_org_code = values(purchase_receive_org_code),
+        purchase_receive_org_name = values(purchase_receive_org_name),
+        purchase_store_address = values(purchase_store_address),
+        purchase_store_tel = values(purchase_store_tel),
+        logistics_mode = values(logistics_mode),
+        delivery_date = values(delivery_date),
+        expect_receive_date = values(expect_receive_date),
+        receive_date = values(receive_date),
+        receive_status = values(receive_status),
+        deliver_no = values(deliver_no),
+        receipt_type = values(receipt_type),
+        create_id = values(create_id),
+        create_name = values(create_name),
+        create_date = values(create_date),
+        send_date = values(send_date),
+        grn_cancel_date = values(grn_cancel_date),
+        po_type = values(po_type),
+        po_no = values(po_no),
+        manual_po_no = values(manual_po_no),
+        po_item_qty = values(po_item_qty),
+        total_amt = values(total_amt),
+        total_amt_without_tax = values(total_amt_without_tax),
+        po_tax_amt = values(po_tax_amt),
+        discount_total_amt = values(discount_total_amt),
+        discount_total_amt_without_tax = values(discount_total_amt_without_tax),
+        price_status = values(price_status),
+        statement_no = values(statement_no),
+        statement_status = values(statement_status),
+        seller_name = values(seller_name),
+        seller_company_tax_no = values(seller_company_tax_no),
+        seller_company_code = values(seller_company_code),
+        seller_company_name = values(seller_company_name),
+        seller_code = values(seller_code),
+        seller_address = values(seller_address),
+        seller_tel = values(seller_tel),
+        remark = values(remark),
+        p_source_from = values(p_source_from),
+        discount_rate = values(discount_rate),
+        invoice_amt_with_tax = values(invoice_amt_with_tax),
+        invoice_amt_without_tax = values(invoice_amt_without_tax),
+        po_date = values(po_date),
+        pur_contract_no = values(pur_contract_no),
+        settlement_date = values(settlement_date),
+        promt_period = values(promt_period),
+        p_source_file_url = values(p_source_file_url),
+        pdf_url = values(pdf_url),
+        pdf_file_type = values(pdf_file_type),
+        po_category = values(po_category),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

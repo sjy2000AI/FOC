@@ -246,11 +246,11 @@
               transition: all 0.3s ease;
             "
             @mouseenter="
-              $event.target.style.boxShadow = '0 4px 8px rgba(64, 158, 255, 0.4)';
+              $event.target.style.boxShadow = '0 4px 8px rgba(64, 158, 255, 0.4)'
               $event.target.style.transform = 'translateY(-2px)'
             "
             @mouseleave="
-              $event.target.style.boxShadow = '0 2px 4px rgba(64, 158, 255, 0.3)';
+              $event.target.style.boxShadow = '0 2px 4px rgba(64, 158, 255, 0.3)'
               $event.target.style.transform = 'translateY(0)'
             "
           >
@@ -665,7 +665,7 @@
                 <span
                   style="margin-left: 10px; color: var(--el-text-color-secondary); min-width: 50px"
                   class="text-ellipsis"
-                >{{ item.userCode }}</span
+                  >{{ item.userCode }}</span
                 >
               </vxe-option>
             </vxe-select>
@@ -1160,9 +1160,9 @@ function handleException(row) {
   }
 
   // 4. 提取参数：直接取单条数据的字段，避免数组格式
-  const ownerId = target.ownerId
-  const applyNumber = target.applyNumber
-  const processExceptionType = target.processExceptionType
+  const { ownerId } = target
+  const { applyNumber } = target
+  const { processExceptionType } = target
 
   // 5. 校验核心参数是否存在（防止字段缺失导致接口报错）
   if (!ownerId || !applyNumber || !processExceptionType) {
@@ -1301,7 +1301,7 @@ function handleTiao(row) {
   })
 }
 
-//转单操作
+// 转单操作
 const showTrans = ref(false)
 const userList = ref([])
 const transLoading = ref(false)
@@ -1458,8 +1458,8 @@ onBeforeUnmount(() => {
   margin-left: 20px;
   margin-right: 20px; /* 调整间距 */
   font-size: 16px; /* 调整字体大小 */
-  font-family: "微软雅黑", sans-serif;
-  color: #4672C4;; /* 设置默认字体颜色 */
+  font-family: '微软雅黑', sans-serif;
+  color: #4672c4; /* 设置默认字体颜色 */
   line-height: 32px; /* 确保文本与按钮对齐 */
   display: flex;
   align-items: center; /* 垂直居中 */

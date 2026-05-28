@@ -23,7 +23,14 @@
         </div>
 
         <!-- 参照按钮：用 margin-left: auto 推到最右侧 -->
-        <el-button class="refer-btn" @click="openMyapplyModal = true; getMyapplyList()" :disabled="isViewOnly">
+        <el-button
+          class="refer-btn"
+          @click="
+            openMyapplyModal = true
+            getMyapplyList()
+          "
+          :disabled="isViewOnly"
+        >
           参照
         </el-button>
       </div>
@@ -65,7 +72,12 @@
                   @change="handleSystemChange"
                   :disabled="isViewOnly"
                 >
-                  <el-checkbox v-for="dict in sj_sys_name" :key="dict.label" :label="dict.label" disabled>
+                  <el-checkbox
+                    v-for="dict in sj_sys_name"
+                    :key="dict.label"
+                    :label="dict.label"
+                    disabled
+                  >
                     {{ dict.label }}
                   </el-checkbox>
                 </el-checkbox-group>
@@ -127,7 +139,7 @@
           <el-row :gutter="22">
             <el-col :span="24">
               <el-form-item label="背景" prop="background">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.background"></div>
                 </el-card>
               </el-form-item>
@@ -137,7 +149,7 @@
           <el-row :gutter="20">
             <el-col :span="24">
               <el-form-item label="需求方案总结" prop="requireSummary">
-                <el-card style="min-width:700px;min-height:200px;">
+                <el-card style="min-width: 700px; min-height: 200px">
                   <div v-html="form.requireSummary"></div>
                 </el-card>
               </el-form-item>
@@ -151,7 +163,7 @@
                   placeholder="请选择收益类型"
                   clearable
                   disabled
-                  style="width: 200px;"
+                  style="width: 200px"
                 >
                   <el-option
                     v-for="dict in profit_type"
@@ -164,33 +176,33 @@
             </el-col>
             <el-col :span="6">
               <el-form-item label="共享节约人天" prop="focDays">
-                <el-input v-model="form.focDays" clearable disabled/>
+                <el-input v-model="form.focDays" clearable disabled />
               </el-form-item>
             </el-col>
             <el-col :span="6">
               <el-form-item label="企业节约人天" prop="companyDays">
-                <el-input v-model="form.companyDays" clearable disabled/>
+                <el-input v-model="form.companyDays" clearable disabled />
               </el-form-item>
             </el-col>
           </el-row>
           <el-row :gutter="20">
             <el-col :span="12">
               <el-form-item label="预期收益" prop="expectProfit">
-                <el-input v-model="form.expectProfit" type="textarea" :rows="5" disabled/>
+                <el-input v-model="form.expectProfit" type="textarea" :rows="5" disabled />
               </el-form-item>
             </el-col>
           </el-row>
           <el-row :gutter="20">
             <el-col :span="12">
               <el-form-item label="jira单号" prop="jiraNo">
-                <el-input v-model="form.jiraNo" style="width: 200px;"/>
+                <el-input v-model="form.jiraNo" style="width: 200px" />
               </el-form-item>
             </el-col>
           </el-row>
 
           <!-- ========== 核心新增：查看申请内容按钮 ========== -->
-          <el-row :gutter="20" style="margin-top: 10px;">
-            <el-col :span="24" style="text-align: left;">
+          <el-row :gutter="20" style="margin-top: 10px">
+            <el-col :span="24" style="text-align: left">
               <el-button
                 type="primary"
                 plain
@@ -419,8 +431,8 @@
       <span class="dialog-footer">
         <el-button
           @click="
-            openMyapplyModal = false;
-            selectedMyapply = null;
+            openMyapplyModal = false
+            selectedMyapply = null
             myapplySearchKey = ''
           "
           :disabled="isViewOnly"
@@ -579,7 +591,7 @@ const form = reactive({
   evaluatorDate: null,
   focDays: '',
   companyDays: '',
-  billFlag:null
+  billFlag: null
 })
 
 // 表单验证规则（新增驳回原因必填规则）
@@ -629,23 +641,25 @@ const flowTodoInfo = ref({
  * @returns {string} 解码后的字符串（兜底空值/错误）
  */
 const safeDecodeBase64Uri = (base64Str) => {
-  if (!base64Str) return '';
+  if (!base64Str) return ''
   try {
     // 补全 Base64 填充符，避免 atob 解码失败
-    const paddedBase64 = base64Str.padEnd((base64Str.length + 3) & ~3, '=');
+    const paddedBase64 = base64Str.padEnd((base64Str.length + 3) & ~3, '=')
     // Base64 解码
-    const decodedStr = window.atob(paddedBase64);
+    const decodedStr = window.atob(paddedBase64)
     // 标准 URI 解码（二进制转 UTF-8，避免非法字符）
     return decodeURIComponent(
-      Array.prototype.map.call(decodedStr, (c) => {
-        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-      }).join('')
-    );
+      Array.prototype.map
+        .call(decodedStr, (c) => {
+          return `%${`00${c.charCodeAt(0).toString(16)}`.slice(-2)}`
+        })
+        .join('')
+    )
   } catch (error) {
-    console.warn('Base64解码失败：', error, '原始数据：', base64Str);
-    return base64Str; // 兜底返回原始值，避免页面崩溃
+    console.warn('Base64解码失败：', error, '原始数据：', base64Str)
+    return base64Str // 兜底返回原始值，避免页面崩溃
   }
-};
+}
 
 /**
  * 安全的 Base64+URI 编码函数（替代废弃的 unescape）
@@ -653,15 +667,15 @@ const safeDecodeBase64Uri = (base64Str) => {
  * @returns {string} 编码后的 Base64 字符串（兜底空值/错误）
  */
 const safeEncodeBase64Uri = (str) => {
-  if (!str) return '';
+  if (!str) return ''
   try {
     // 标准编码流程：UTF-8 → Base64
-    return window.btoa(unescape(encodeURIComponent(str)));
+    return window.btoa(unescape(encodeURIComponent(str)))
   } catch (error) {
-    console.warn('Base64编码失败：', error, '原始数据：', str);
-    return '';
+    console.warn('Base64编码失败：', error, '原始数据：', str)
+    return ''
   }
-};
+}
 
 // 页面初始化
 onMounted(async () => {
@@ -747,8 +761,8 @@ const initFromCopyData = async (suggestionNumber) => {
     })
 
     // ========== 修复：替换错误的 Base64 解码逻辑 ==========
-    form.background = safeDecodeBase64Uri(originData.background);
-    form.requireSummary = safeDecodeBase64Uri(originData.requireSummary);
+    form.background = safeDecodeBase64Uri(originData.background)
+    form.requireSummary = safeDecodeBase64Uri(originData.requireSummary)
 
     // 3. 调用待办查询接口（判断createBy和flowInstanceId是否存在）
     const { flowInstanceId } = form
@@ -817,8 +831,8 @@ async function submitRealForm() {
     }
 
     // ========== 修复：替换错误的 Base64 编码逻辑 ==========
-    form.background = safeEncodeBase64Uri(form.background);
-    form.requireSummary = safeEncodeBase64Uri(form.requireSummary);
+    form.background = safeEncodeBase64Uri(form.background)
+    form.requireSummary = safeEncodeBase64Uri(form.requireSummary)
 
     // 3. 执行表单更新提交请求
     submitLoading.value = true
@@ -846,11 +860,14 @@ async function submitRealForm() {
         VXETable.modal.message({ content: '流程提交成功', status: 'success' })
         try {
           // 后端接口是GET，路径参数为suggestionNumber，pushTimes传默认值0（根据后端要求调整）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -868,17 +885,17 @@ async function submitRealForm() {
 
       // 6. 延迟跳转页面（修复：URL编码）
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           // 修复：编码URL，处理非法字符
-          const safeUrl = encodeURI(decodeURIComponent(currentUrl));
-          window.location.href = safeUrl;
+          const safeUrl = encodeURI(decodeURIComponent(currentUrl))
+          window.location.href = safeUrl
         } else {
           router.push({ path: '/work/mywork/myTodo/ApplyNomIndex' })
         }
       }, 2000)
     } else {
-      ElMessage.error(`表单提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`表单提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('提交错误：', error)
@@ -902,11 +919,11 @@ async function submitRejectForm() {
     }
 
     form.billFlag = 1
-    form.evaluator= nickName.value
-    form.evaluatorDate= formatCurrentTime()
+    form.evaluator = nickName.value
+    form.evaluatorDate = formatCurrentTime()
     // ========== 修复：替换错误的 Base64 编码逻辑 ==========
-    form.background = safeEncodeBase64Uri(form.background);
-    form.requireSummary = safeEncodeBase64Uri(form.requireSummary);
+    form.background = safeEncodeBase64Uri(form.background)
+    form.requireSummary = safeEncodeBase64Uri(form.requireSummary)
 
     // 3. 执行驳回提交请求
     submitLoading.value = true
@@ -935,11 +952,14 @@ async function submitRejectForm() {
         VXETable.modal.message({ content: '驳回流程提交成功', status: 'success' })
         try {
           // 后端接口是GET，路径参数为suggestionNumber，pushTimes传默认值0（根据后端要求调整）
-          const updateRes = await updateAction9(form.suggestionNumber);
+          const updateRes = await updateAction9(form.suggestionNumber)
           if (updateRes.code === 200) {
             VXETable.modal.message({ content: '待办标志更新成功', status: 'success' })
           } else {
-            VXETable.modal.message({ content: `待办标志更新失败：${updateRes.msg}`, status: 'warning' })
+            VXETable.modal.message({
+              content: `待办标志更新失败：${updateRes.msg}`,
+              status: 'warning'
+            })
           }
         } catch (updateError) {
           VXETable.modal.message({
@@ -956,17 +976,17 @@ async function submitRejectForm() {
 
       // 6. 延迟跳转页面（修复：URL编码）
       setTimeout(() => {
-        const currentUrl = route.query.currentUrl
+        const { currentUrl } = route.query
         if (currentUrl) {
           // 修复：编码URL，处理非法字符
-          const safeUrl = encodeURI(decodeURIComponent(currentUrl));
-          window.location.href = safeUrl;
+          const safeUrl = encodeURI(decodeURIComponent(currentUrl))
+          window.location.href = safeUrl
         } else {
           router.push({ path: '/work/mywork/myTodo/ApplyNomIndex' })
         }
       }, 1500)
     } else {
-      ElMessage.error(`驳回提交失败：${response.msg || '状态码' + response.code}`)
+      ElMessage.error(`驳回提交失败：${response.msg || `状态码${response.code}`}`)
     }
   } catch (error) {
     console.error('驳回提交错误：', error)
@@ -1002,7 +1022,7 @@ function confirmDelete() {
         form.deletedReason = ''
         router.push({ path: '/work/mysuggest/myapply' })
       } else {
-        ElMessage.error('作废失败：' + response.msg)
+        ElMessage.error(`作废失败：${response.msg}`)
       }
     })
     .catch((error) => {
@@ -1101,7 +1121,7 @@ const getMyapplyList = async () => {
     myapplyList.value = response.rows || []
     myapplyTotal.value = response.total || 0
   } catch (error) {
-    ElMessage.error('获取申请单列表失败：' + (error.message || '网络错误'))
+    ElMessage.error(`获取申请单列表失败：${error.message || '网络错误'}`)
     myapplyList.value = []
     myapplyTotal.value = 0
   } finally {
@@ -1144,7 +1164,7 @@ const handleMyapplyConfirm = () => {
     : []
   form.changeType = selected.changeType || ''
   form.profitType = selected.changeType || ''
-  form.demandCode= selected.demandCode || ''
+  form.demandCode = selected.demandCode || ''
   form.exterSysname = selected.exterSysname || ''
   form.coursewareName = selected.coursewareName || ''
   form.isInterVersion = selected.isInterVersion || ''

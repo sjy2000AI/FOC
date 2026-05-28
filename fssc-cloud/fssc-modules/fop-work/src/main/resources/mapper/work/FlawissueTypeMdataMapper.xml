@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.FlawissueTypeMdataMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.FlawissueTypeMdata" id="FlawissueTypeMdataResult">
+        <result property="id"    column="id"    />
+        <result property="processTypeCode"    column="process_type_code"    />
+        <result property="loopIssueMajorTypeCode"    column="loop_issue_major_type_code"    />
+        <result property="loopIssueMajorType"    column="loop_issue_major_type"    />
+        <result property="loopIssueMidTypeCode"    column="loop_issue_mid_type_code"    />
+        <result property="loopIssueMidType"    column="loop_issue_mid_type"    />
+        <result property="loopIssueMinorTypeCode"    column="loop_issue_minor_type_code"    />
+        <result property="loopIssueMinorType"    column="loop_issue_minor_type"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectFlawissueTypeMdataVo">
+        select id, process_type_code, loop_issue_major_type_code, loop_issue_major_type, loop_issue_mid_type_code, loop_issue_mid_type, loop_issue_minor_type_code, loop_issue_minor_type, create_by, create_time, update_by, update_time, remark, version, is_deleted from work_flawissue_type_mdata
+    </sql>
+
+    <select id="selectFlawissueTypeMdataList" parameterType="cn.wilmar.work.domain.FlawissueTypeMdata" resultMap="FlawissueTypeMdataResult">
+        <include refid="selectFlawissueTypeMdataVo"/>
+        <where>
+            <if test="processTypeCode!= null  and processTypeCode!= ''"> and process_type_code = #{processTypeCode}</if>
+            <if test="loopIssueMajorTypeCode != null  and loopIssueMajorTypeCode != ''"> and loop_issue_major_type_code = #{loopIssueMajorTypeCode}</if>
+            <if test="loopIssueMajorType != null  and loopIssueMajorType != ''"> and loop_issue_major_type = #{loopIssueMajorType}</if>
+            <if test="loopIssueMidTypeCode != null  and loopIssueMidTypeCode != ''"> and loop_issue_mid_type_code = #{loopIssueMidTypeCode}</if>
+            <if test="loopIssueMidType != null  and loopIssueMidType != ''"> and loop_issue_mid_type = #{loopIssueMidType}</if>
+            <if test="loopIssueMinorTypeCode != null  and loopIssueMinorTypeCode != ''"> and loop_issue_minor_type_code = #{loopIssueMinorTypeCode}</if>
+            <if test="loopIssueMinorType != null  and loopIssueMinorType != ''"> and loop_issue_minor_type = #{loopIssueMinorType}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectFlawissueTypeMdataById" parameterType="String" resultMap="FlawissueTypeMdataResult">
+        <include refid="selectFlawissueTypeMdataVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertFlawissueTypeMdata" parameterType="cn.wilmar.work.domain.FlawissueTypeMdata" useGeneratedKeys="true" keyProperty="id">
+        insert into work_flawissue_type_mdata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="processTypeCode!= null">process_type_code,</if>
+            <if test="loopIssueMajorTypeCode != null">loop_issue_major_type_code,</if>
+            <if test="loopIssueMajorType != null">loop_issue_major_type,</if>
+            <if test="loopIssueMidTypeCode != null">loop_issue_mid_type_code,</if>
+            <if test="loopIssueMidType != null">loop_issue_mid_type,</if>
+            <if test="loopIssueMinorTypeCode != null">loop_issue_minor_type_code,</if>
+            <if test="loopIssueMinorType != null">loop_issue_minor_type,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="processTypeCode!= null">#{processTypeCode},</if>
+            <if test="loopIssueMajorTypeCode != null">#{loopIssueMajorTypeCode},</if>
+            <if test="loopIssueMajorType != null">#{loopIssueMajorType},</if>
+            <if test="loopIssueMidTypeCode != null">#{loopIssueMidTypeCode},</if>
+            <if test="loopIssueMidType != null">#{loopIssueMidType},</if>
+            <if test="loopIssueMinorTypeCode != null">#{loopIssueMinorTypeCode},</if>
+            <if test="loopIssueMinorType != null">#{loopIssueMinorType},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFlawissueTypeMdata" parameterType="cn.wilmar.work.domain.FlawissueTypeMdata">
+        update work_flawissue_type_mdata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="processTypeCode!= null">process_type_code = #{processTypeCode},</if>
+            <if test="loopIssueMajorTypeCode != null">loop_issue_major_type_code = #{loopIssueMajorTypeCode},</if>
+            <if test="loopIssueMajorType != null">loop_issue_major_type = #{loopIssueMajorType},</if>
+            <if test="loopIssueMidTypeCode != null">loop_issue_mid_type_code = #{loopIssueMidTypeCode},</if>
+            <if test="loopIssueMidType != null">loop_issue_mid_type = #{loopIssueMidType},</if>
+            <if test="loopIssueMinorTypeCode != null">loop_issue_minor_type_code = #{loopIssueMinorTypeCode},</if>
+            <if test="loopIssueMinorType != null">loop_issue_minor_type = #{loopIssueMinorType},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFlawissueTypeMdataById" parameterType="String">
+        delete from work_flawissue_type_mdata where id = #{id}
+    </delete>
+
+    <delete id="deleteFlawissueTypeMdataByIds" parameterType="String">
+        delete from work_flawissue_type_mdata where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

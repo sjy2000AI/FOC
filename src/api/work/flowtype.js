@@ -20,7 +20,7 @@ export function listAllFlowtype() {
 // 查询流程类型主数据维护详细
 export function getFlowtype(id) {
   return request({
-    url: '/work/flowtype/' + id,
+    url: `/work/flowtype/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addFlowtype(data) {
   return request({
     url: '/work/flowtype',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,14 +39,14 @@ export function updateFlowtype(data) {
   return request({
     url: '/work/flowtype',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除流程类型主数据维护
 export function delFlowtype(id) {
   return request({
-    url: '/work/flowtype/' + id,
+    url: `/work/flowtype/${id}`,
     method: 'delete'
   })
 }

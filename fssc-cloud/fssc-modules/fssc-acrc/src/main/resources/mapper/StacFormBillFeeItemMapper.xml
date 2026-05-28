@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacFormBillFeeItemMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacFormBillFeeItem">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="parentId" column="parent_id" jdbcType="BIGINT"/>
+        <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+        <result property="itemIndex" column="item_index" jdbcType="DECIMAL"/>
+        <result property="deductionName" column="deduction_name" jdbcType="VARCHAR"/>
+        <result property="deductionAmount" column="deduction_amount" jdbcType="DECIMAL"/>
+        <result property="storeName" column="store_name" jdbcType="VARCHAR"/>
+        <result property="deductionNo" column="deduction_no" jdbcType="VARCHAR"/>
+        <result property="deductionInterval" column="deduction_interval" jdbcType="VARCHAR"/>
+        <result property="deductionRemark" column="deduction_remark" jdbcType="VARCHAR"/>
+        <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+        <result property="costCenter" column="cost_center" jdbcType="VARCHAR"/>
+        <result property="costCenterTxt" column="cost_center_txt" jdbcType="VARCHAR"/>
+        <result property="splitAmount" column="split_amount" jdbcType="DECIMAL"/>
+        <result property="splitOriginalIndex" column="split_original_index" jdbcType="DECIMAL"/>
+        <result property="hasSplit" column="has_split" jdbcType="TINYINT"/>
+        <result property="deductionType" column="deduction_type" jdbcType="VARCHAR"/>
+        <result property="costSubtype" column="cost_subtype" jdbcType="VARCHAR"/>
+        <result property="costSubtypeTxt" column="cost_subtype_txt" jdbcType="VARCHAR"/>
+        <result property="actNo" column="act_no" jdbcType="VARCHAR"/>
+        <result property="actDetailNo" column="act_detail_no" jdbcType="VARCHAR"/>
+        <result property="costCategory" column="cost_category" jdbcType="VARCHAR"/>
+        <result property="bigClass" column="big_class" jdbcType="VARCHAR"/>
+        <result property="bigClassTxt" column="big_class_txt" jdbcType="VARCHAR"/>
+        <result property="midClass" column="mid_class" jdbcType="VARCHAR"/>
+        <result property="midClassTxt" column="mid_class_txt" jdbcType="VARCHAR"/>
+        <result property="contractTermsId" column="contract_terms_id" jdbcType="VARCHAR"/>
+        <result property="contractOrderId" column="contract_order_id" jdbcType="VARCHAR"/>
+        <result property="contractTermsSubId" column="contract_terms_sub_id" jdbcType="VARCHAR"/>
+        <result property="contractStartDate" column="contract_start_date" jdbcType="DATE"/>
+        <result property="contractEndDate" column="contract_end_date" jdbcType="DATE"/>
+        <result property="contractTermsType" column="contract_terms_type" jdbcType="VARCHAR"/>
+        <result property="contractDeductibleAmount" column="contract_deductible_amount" jdbcType="DECIMAL"/>
+        <result property="mappingFlag" column="mapping_flag" jdbcType="TINYINT"/>
+        <result property="rebateTier" column="rebate_tier" jdbcType="DECIMAL"/>
+        <result property="attachmentId" column="attachment_id" jdbcType="VARCHAR"/>
+        <result property="attachmentNum" column="attachment_num" jdbcType="SMALLINT"/>
+        <result property="relatedReductionNo" column="related_reduction_no" jdbcType="VARCHAR"/>
+        <result property="relatedCreditInvoiceNo" column="related_credit_invoice_no" jdbcType="VARCHAR"/>
+        <result property="resolvedAmount" column="resolved_amount" jdbcType="DECIMAL"/>
+        <result property="resolvedStatus" column="resolved_status" jdbcType="TINYINT"/>
+        <result property="resolvedDate" column="resolved_date" jdbcType="TIMESTAMP"/>
+        <result property="reasonType" column="reason_type" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="initDeductionType" column="init_deduction_type" jdbcType="VARCHAR"/>
+        <result property="handMethod" column="hand_method" jdbcType="VARCHAR"/>
+        <result property="belnrJz" column="belnr_jz" jdbcType="VARCHAR"/>
+        <result property="gjahrJz" column="gjahr_jz" jdbcType="VARCHAR"/>
+        <result property="msgJz" column="msg_jz" jdbcType="VARCHAR"/>
+        <result property="belnrJzFx" column="belnr_jz_fx" jdbcType="VARCHAR"/>
+        <result property="gjahrJzFx" column="gjahr_jz_fx" jdbcType="VARCHAR"/>
+        <result property="msgJzFx" column="msg_jz_fx" jdbcType="VARCHAR"/>
+        <result property="belnrZk" column="belnr_zk" jdbcType="VARCHAR"/>
+        <result property="gjahrZk" column="gjahr_zk" jdbcType="VARCHAR"/>
+        <result property="msgZk" column="msg_zk" jdbcType="VARCHAR"/>
+        <result property="belnrYt" column="belnr_yt" jdbcType="VARCHAR"/>
+        <result property="gjahrYt" column="gjahr_yt" jdbcType="VARCHAR"/>
+        <result property="msgYt" column="msg_yt" jdbcType="VARCHAR"/>
+        <result property="belnrQzYt" column="belnr_qz_yt" jdbcType="VARCHAR"/>
+        <result property="msgQzYt" column="msg_qz_yt" jdbcType="VARCHAR"/>
+        <result property="belnrQzZk" column="belnr_qz_zk" jdbcType="VARCHAR"/>
+        <result property="msgQzZk" column="msg_qz_zk" jdbcType="VARCHAR"/>
+        <result property="contractTermsCostType" column="contract_terms_cost_type" jdbcType="VARCHAR"/>
+        <result property="rebateNeedConfirm" column="rebate_need_confirm" jdbcType="VARCHAR"/>
+        <result property="jzFlag" column="jz_flag" jdbcType="TINYINT"/>
+        <result property="qzFlag" column="qz_flag" jdbcType="TINYINT"/>
+        <result property="contractTermsSimplify" column="contract_terms_simplify" jdbcType="VARCHAR"/>
+        <result property="writeOffAmount" column="write_off_amount" jdbcType="DECIMAL"/>
+        <result property="buzeiJz" column="buzei_jz" jdbcType="VARCHAR"/>
+        <result property="buzeiJzFx" column="buzei_jz_fx" jdbcType="VARCHAR"/>
+        <result property="buzeiZk" column="buzei_zk" jdbcType="VARCHAR"/>
+        <result property="buzeiYt" column="buzei_yt" jdbcType="VARCHAR"/>
+        <result property="buzeiQzYt" column="buzei_qz_yt" jdbcType="VARCHAR"/>
+        <result property="buzeiQzZk" column="buzei_qz_zk" jdbcType="VARCHAR"/>
+        <result property="discrepancyConfirmFlag" column="discrepancy_confirm_flag" jdbcType="VARCHAR"/>
+        <result property="csCode" column="cs_code" jdbcType="VARCHAR"/>
+        <result property="csName" column="cs_name" jdbcType="VARCHAR"/>
+        <result property="actProcType" column="act_proc_type" jdbcType="VARCHAR"/>
+        <result property="actExpenseType" column="act_expense_type" jdbcType="VARCHAR"/>
+        <result property="actPrdLineCode" column="act_prd_line_code" jdbcType="VARCHAR"/>
+        <result property="displayOrder" column="display_order" jdbcType="INTEGER"/>
+        <result property="splitOriginalId" column="split_original_id" jdbcType="BIGINT"/>
+        <result property="actStartDate" column="act_start_date" jdbcType="DATE"/>
+        <result property="actEndDate" column="act_end_date" jdbcType="DATE"/>
+        <result property="actCostSubtype" column="act_cost_subtype" jdbcType="VARCHAR"/>
+        <result property="actCostSubtypeTxt" column="act_cost_subtype_txt" jdbcType="VARCHAR"/>
+        <result property="cbpaProjectGroup" column="cbpa_project_group" jdbcType="VARCHAR"/>
+        <result property="actMonth" column="act_month" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,business_id,item_index,
+        deduction_name,deduction_amount,store_name,
+        deduction_no,deduction_interval,deduction_remark,
+        doc_no,cost_center,cost_center_txt,
+        split_amount,split_original_index,has_split,
+        deduction_type,cost_subtype,cost_subtype_txt,
+        act_no,act_detail_no,cost_category,
+        big_class,big_class_txt,mid_class,
+        mid_class_txt,contract_terms_id,contract_order_id,
+        contract_terms_sub_id,contract_start_date,contract_end_date,
+        contract_terms_type,contract_deductible_amount,mapping_flag,
+        rebate_tier,attachment_id,attachment_num,related_reduction_no,
+        related_credit_invoice_no,resolved_amount,
+        resolved_status,resolved_date,reason_type,
+        create_by,create_time,update_by,
+        update_time,init_deduction_type,hand_method,
+        belnr_jz,gjahr_jz,
+        msg_jz,belnr_jz_fx,gjahr_jz_fx,
+        msg_jz_fx,belnr_zk,gjahr_zk,
+        msg_zk,belnr_yt,gjahr_yt,
+        msg_yt,belnr_qz_yt,msg_qz_yt,
+        belnr_qz_zk,msg_qz_zk,
+        contract_terms_cost_type,rebate_need_confirm,
+        jz_flag,qz_flag,contract_terms_simplify,
+        write_off_amount,buzei_jz,buzei_jz_fx,
+        buzei_zk,buzei_yt,buzei_qz_yt,
+        buzei_qz_zk,discrepancy_confirm_flag,
+        cs_code,cs_name,
+        act_proc_type,act_expense_type,
+        act_prd_line_code,display_order,split_original_id,
+        act_start_date,act_end_date,act_cost_subtype,act_cost_subtype_txt,
+        cbpa_project_group,act_month,parent_id
+    </sql>
+    <update id="writeBackHandMethod">
+        update stac_form_bill_fee_item fee
+        join diff_form_reduction_detail rd on fee.id = rd.parent_item_id
+        set fee.hand_method = rd.refund_type, fee.reason_type = rd.reason_type
+        where fee.business_id = #{stacFeeBusinessId} 
+          and rd.business_id = #{riBusinessId}
+    </update>
+    <select id="queryAcctBatchData" resultType="cn.wilmar.acrc.domain.vo.StacFeeAcrcBatchVo">
+        select temp.batch_no, temp.doc_no, temp.stmt_amt
+        from (select t.batch_no, t.doc_no, sum(t.price_aft_disc) as stmt_amt
+              from acrc_form_market_data t
+                       join acrc_form_batch_head h on t.batch_no = h.batch_no
+              where h.sales_org = #{saleOrg}
+                and h.bu = #{bu}
+                and h.cust = #{cust}
+                and h.batch_date &gt;= date(date_sub(now(), interval 1 year))
+                and not exists (select 1 from stac_form_bill_fee_item i where i.related_account_batch_no = t.batch_no)
+              group by t.batch_no, t.doc_no, t.price_bef_disc) temp
+        where temp.stmt_amt &lt; 0
+        order by temp.batch_no
+    </select>
+    <select id="searchOtherItemForReimburseE18" resultType="cn.wilmar.acrc.domain.StacFormBillFeeItem">
+        <!-- 勾选行无 ACT：带出没有 ACT 且合同条款费用分类=01-合约内费用 的其他流程费用行 -->
+        select t.*
+        from stac_form_bill_fee_item t
+                 join comm_ccp_head h
+                      on h.business_id = t.business_id and t.has_split = 0
+        where h.business_id != #{commCcpHead.businessId}
+          and h.sales_org = #{commCcpHead.salesOrg}
+          and h.bu = #{commCcpHead.bu}
+          and h.customer = #{commCcpHead.customer}
+          and (t.act_no is null or t.act_no = '')
+          and t.contract_terms_simplify = '01'
+          and t.resolved_status != 1
+    </select>
+    <select id="searchOtherItemForReimburseNoE18" resultType="cn.wilmar.acrc.domain.StacFormBillFeeItem">
+        select t.*
+        from stac_form_bill_fee_item t
+                 join comm_ccp_head h
+                      on h.business_id = t.business_id and t.has_split = 0
+        where h.business_id != #{commCcpHead.businessId}
+          and h.sales_org = #{commCcpHead.salesOrg}
+          and h.bu = #{commCcpHead.bu}
+          and h.customer = #{commCcpHead.customer}
+          and t.act_no = #{item.actNo}
+          and t.resolved_status != 1
+    </select>
+    <select id="queryToRelateReturnList" resultType="cn.wilmar.acrc.domain.StacFormBillFeeItem">
+        select *
+        from (
+            select t.*, h.bu, CONCAT(h.bu, '-', h.bu_txt) AS bu_txt,
+                   (COALESCE(CASE WHEN t.split_original_index IS NULL THEN t.deduction_amount
+                                  ELSE t.split_amount END, 0)
+                    - COALESCE(t.resolved_amount, 0)) AS pending_relate_amount
+            from stac_form_bill_fee_item t
+            join (
+                select business_id, bu, bu_txt
+                from comm_ccp_head
+                where sales_org = #{commCcpHead.salesOrg}
+                  and customer  = #{commCcpHead.customer}
+                <if test="bu != null and bu != ''">
+                  and bu = #{bu}
+                </if>
+            ) h on h.business_id = t.business_id
+            <where>
+                <if test="excludeIds != null and excludeIds.size() > 0">
+                    t.id not in
+                    <foreach collection="excludeIds" item="eid" open="(" separator="," close=")">
+                        #{eid}
+                    </foreach>
+                </if>
+                <if test="relateBid != null and relateBid != ''">
+                    and t.business_id = #{relateBid}
+                </if>
+                and t.has_split = 0
+                and t.hand_method = #{handleMethod}
+                <if test="sign != null and sign &gt; 0">
+                    <!-- 正向逻辑：有效金额（扣费或拆分）大于 0 -->
+                    and COALESCE(CASE WHEN t.split_original_index IS NULL THEN t.deduction_amount
+                                      ELSE t.split_amount END, 0) &gt; 0
+                </if>
+                <if test="sign != null and sign &lt; 0">
+                    <!-- 负向逻辑：有效金额（扣费或拆分）小于 0 -->
+                    and COALESCE(CASE WHEN t.split_original_index IS NULL THEN t.deduction_amount
+                                      ELSE t.split_amount END, 0) &lt; 0
+                </if>
+            </where>
+        ) tmp
+        <!-- 待关联金额直接引用别名，避免重复计算 -->
+        where tmp.pending_relate_amount &gt; 0
+    </select>
+</mapper>

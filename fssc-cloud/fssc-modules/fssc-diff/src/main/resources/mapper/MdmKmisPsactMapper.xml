@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.diff.mapper.MdmKmisPsactMapper">
+
+    <resultMap id="MdmKmisPsactResultMap" type="cn.wilmar.diff.api.domain.MdmKmisPsact">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="actvApplyId" column="actv_apply_id" jdbcType="BIGINT"/>
+            <result property="actvApplyNo" column="actv_apply_no" jdbcType="VARCHAR"/>
+            <result property="billId" column="bill_id" jdbcType="BIGINT"/>
+            <result property="billNo" column="bill_no" jdbcType="VARCHAR"/>
+            <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+            <result property="kdgrp" column="kdgrp" jdbcType="VARCHAR"/>
+            <result property="ktext" column="ktext" jdbcType="VARCHAR"/>
+            <result property="cust" column="cust" jdbcType="VARCHAR"/>
+            <result property="custTxt" column="cust_txt" jdbcType="VARCHAR"/>
+            <result property="matnr" column="matnr" jdbcType="VARCHAR"/>
+            <result property="maktx" column="maktx" jdbcType="VARCHAR"/>
+            <result property="beginDate" column="begin_date" jdbcType="TIMESTAMP"/>
+            <result property="endDate" column="end_date" jdbcType="TIMESTAMP"/>
+            <result property="originalPrice" column="original_price" jdbcType="DECIMAL"/>
+            <result property="currentPrice" column="current_price" jdbcType="DECIMAL"/>
+            <result property="salesBox" column="sales_box" jdbcType="DECIMAL"/>
+            <result property="expenseAmount" column="expense_amount" jdbcType="DECIMAL"/>
+            <result property="disabled" column="disabled" jdbcType="TINYINT"/>
+            <result property="logId" column="log_id" jdbcType="BIGINT"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Mdm_Kmis_Psact_Column_List">
+        id,actv_apply_id,actv_apply_no,
+        bill_id,bill_no,vkorg,
+        kdgrp,ktext,cust,
+        cust_txt,matnr,maktx,
+        begin_date,end_date,original_price,
+        current_price,sales_box,expense_amount,
+        disabled,log_id,create_by,
+        create_time,update_by,update_time
+    </sql>
+    <insert id="saveOrUpdateBatch" parameterType="java.util.List">
+        insert into mdm_kmis_psact(
+        actv_apply_id,actv_apply_no,
+        bill_id,bill_no,vkorg,
+        kdgrp,ktext,cust,
+        cust_txt,matnr,maktx,
+        begin_date,end_date,original_price,
+        current_price,sales_box,expense_amount,
+        disabled,log_id,create_by,update_by
+        ) values
+        <foreach collection="list" item="item" separator=','>
+            (#{item.actvApplyId},#{item.actvApplyNo},
+            #{item.billId},#{item.billNo},#{item.vkorg},
+            #{item.kdgrp},#{item.ktext},#{item.cust},
+            #{item.custTxt},#{item.matnr},#{item.maktx},
+            #{item.beginDate},#{item.endDate},#{item.originalPrice},
+            #{item.currentPrice},#{item.salesBox},#{item.expenseAmount},
+            #{item.disabled},#{item.logId},#{item.createBy},#{item.updateBy})
+        </foreach>
+        on duplicate key update
+        matnr = values(matnr),
+        maktx = values(maktx),
+        begin_date = values(begin_date),
+        end_date = values(end_date),
+        original_price = values(original_price),
+        current_price = values(current_price),
+        sales_box = values(sales_box),
+        expense_amount = values(expense_amount),
+        disabled = values(disabled),
+        log_id = values(log_id),
+        update_by = VALUES(update_by)
+    </insert>
+</mapper>

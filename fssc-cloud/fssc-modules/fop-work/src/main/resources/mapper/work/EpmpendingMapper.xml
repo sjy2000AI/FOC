@@ -1,0 +1,2049 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.EpmpendingMapper">
+
+    <resultMap type="cn.wilmar.work.domain.Epmpending" id="EpmpendingResult">
+        <result property="id"    column="id"    />
+        <result property="documentNumber"    column="document_number"    />
+        <result property="sourceDocumentNumber"    column="source_document_number"    />
+        <result property="documentType"    column="document_type"    />
+        <result property="documentTypeCode"    column="document_type_code"    />
+        <result property="pushTimes"    column="push_times"    />
+        <result property="documentRisk"    column="document_risk"    />
+        <result property="businessType"    column="business_type"    />
+        <result property="processType"    column="process_type"    />
+        <result property="pendingDay"    column="pending_day"    />
+        <result property="costType"    column="cost_type"    />
+        <result property="reason"    column="reason"    />
+        <result property="applicant"    column="applicant"    />
+        <result property="applicantDesc"    column="applicant_desc"    />
+        <result property="applyDate"    column="apply_date"    />
+        <result property="taskDate"    column="task_date"    />
+        <result property="currentNode"    column="current_node"    />
+        <result property="instanceFirst"    column="instance_first"    />
+        <result property="instanceSecond"    column="instance_second"    />
+        <result property="companyCode"    column="company_code"    />
+        <result property="sellOrg"    column="sell_org"    />
+        <result property="groupName"    column="group_name"    />
+        <result property="businessDept"    column="business_dept"    />
+        <result property="clientName"    column="client_name"    />
+        <result property="systemCode"    column="system_code"    />
+        <result property="source"    column="source"    />
+        <result property="taskName"    column="task_name"    />
+        <result property="totalAmout"    column="total_amout"    />
+        <result property="payee"    column="payee"    />
+        <result property="taskType"    column="task_type"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="ownerFlag"    column="owner_flag"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="peocessTypeDesc"    column="peocess_type_desc"    />
+        <result property="businessTypeDesc"    column="business_type_desc"    />
+        <result property="costTypeDesc"    column="cost_type_desc"    />
+        <result property="applicantLevel"    column="applicant_level"    />
+        <result property="isCvm1"    column="is_cvm1"    />
+        <result property="isCvm2"    column="is_cvm2"    />
+        <result property="resultCvm1"    column="result_cvm1"    />
+        <result property="documentLevel"    column="document_level"    />
+        <result property="submitter"    column="submitter"    />
+        <result property="submitterDesc"    column="submitter_desc"    />
+        <result property="instanceReject"    column="instance_reject"    />
+        <result property="documentDocuParam"    column="document_docu_param"    />
+    </resultMap>
+
+    <sql id="selectEpmpendingVo">
+        select id,
+               document_number,
+               source_document_number,
+               document_type,
+               document_type_code,
+               push_times,
+               document_risk,
+               business_type,
+               process_type,
+               pending_day,
+               cost_type,
+               reason,
+               applicant,
+               apply_date,
+               task_date,
+               current_node,
+               instance_first,
+               instance_second,
+               company_code,
+               sell_org,
+               group_name,
+               business_dept,
+               client_name,
+               system_code,
+               source,
+               task_name,
+               total_amout,
+               payee,
+               task_type,
+               owner_id,
+               owner_flag,
+               bill_flag,
+               create_by,
+               create_time,
+               update_by,
+               update_time,
+               remark,
+               is_deleted,
+               peocess_type_desc,
+               business_type_desc,
+               cost_type_desc,
+               applicant_level,
+               is_cvm1,
+               is_cvm2,
+               result_cvm1,
+               document_level,
+               submitter,
+               submitter_desc,
+               instance_reject,
+               applicant_desc,
+               document_docu_param
+        from work_epmpending
+    </sql>
+
+    <select id="selectEpmpendingListNoQuery" parameterType="cn.wilmar.work.domain.Epmpending" resultType="cn.wilmar.work.domain.Epmpending">
+        SELECT DISTINCT
+            t1.id,
+            t1.document_score,
+            t1.document_rule_engine,
+            t1.document_type_code,
+            t1.document_number,
+            t1.source_document_number,
+            t1.push_times,
+            t1.document_level,
+            t1.document_risk,
+            t1.business_type,
+            t1.process_type,
+            t1.pending_day,
+            t1.cost_type,
+            t1.reason,
+            t1.applicant,
+            t1.applicant_desc,
+            t1.submitter,
+            t1.submitter_desc,
+            t1.apply_date,
+            t1.task_date,
+            t1.current_node,
+            t1.current_node_id,
+            t1.instance_first,
+            t1.instance_second,
+            t1.instance_reject,
+            t1.company_code,
+            t1.company_desc,
+            t1.sell_org,
+            t1.group_name,
+            t1.business_dept,
+            t1.client_name,
+            t1.system_code,
+            t1.source,
+            t1.task_name,
+            t1.total_amout,
+            t1.payee,
+            t1.task_type,
+            t1.owner_flag,
+            t1.bill_flag,
+            t1.peocess_type_desc,
+            t1.business_type_desc,
+            t1.cost_type_desc,
+            t1.applicant_level,
+            t1.is_cvm1,
+            t1.is_cvm2,
+            t1.result_cvm1,
+            t1.result_cvm2,
+            t1.is_resubmit,
+            t1.is_epm_task_pool,
+            t1.origin_attachment_url,
+            t1.origin_image_url,
+            t1.audit_is_person,
+            t1.document_spilit_id,
+            t1.is_again_approval,
+            t1.form_id,
+            t1.task_node_id,
+            t1.commitepm_try_times,
+            t1.approve_time,
+            t1.version,
+            t1.is_deleted,
+            t1.create_by,
+            t1.create_time,
+            t1.update_by,
+            t1.update_time,
+            t1.owner_id,
+            t1.owner_name,
+            t3.document_type_desc AS document_type,-- 当前节点、一审、二审、退单岗位描述
+            t4.post_name AS current_node_desc,
+            t8.approver_desc AS instance_first_approver,
+            t9.approver_desc AS instance_second_approver,
+            t10.approver_desc AS instance_back_approver
+        FROM
+            work_epmpending t1
+                LEFT JOIN work_documen_mdata t3 ON t1.document_type_code = t3.document_type_code
+                AND t3.is_deleted = 0
+
+                -- 当前、一审、二审、退单岗位描述
+                LEFT JOIN work_position_desc t4 ON t4.post_desc COLLATE utf8mb4_0900_ai_ci = t1.current_node COLLATE utf8mb4_0900_ai_ci
+                AND t4.is_deleted = 0
+
+                -- 一审、二审、退单处理人code
+                LEFT JOIN work_epmpending_turnover t8 ON t8.document_number = t1.document_number
+                AND t8.push_times = t1.push_times
+                AND t8.buss_node_id = 1
+                AND t8.is_deleted = 0
+                LEFT JOIN work_epmpending_turnover t9 ON t9.document_number = t1.document_number
+                AND t9.push_times = t1.push_times
+                AND t9.buss_node_id = 2
+                AND t9.is_deleted = 0
+                LEFT JOIN work_epmpending_turnover t10 ON t10.document_number = t1.document_number
+                AND t10.push_times = t1.push_times
+                AND t10.buss_node_id = 3
+                AND t10.is_deleted = 0
+        where t1.bill_flag != '9' and t1.is_deleted = 0
+        ORDER BY t1.document_level DESC, t1.create_time ASC
+    </select>
+
+
+
+    <select id="selectEpmpendingCountNoQuery" resultType="java.lang.Long">
+        SELECT count(0)
+        FROM
+            work_epmpending t1
+                LEFT JOIN work_epmpending_flow t2 ON t1.document_number = t2.document_number
+                AND t1.push_times = t2.push_times
+                AND t2.is_deleted = 0
+                LEFT JOIN work_documen_mdata t3 ON t1.document_type_code = t3.document_type_code
+                AND t3.is_deleted = 0
+
+                -- 当前、一审、二审、退单岗位描述
+                LEFT JOIN work_position_desc t4 ON t4.post_desc COLLATE utf8mb4_0900_ai_ci = t1.current_node COLLATE utf8mb4_0900_ai_ci
+                AND t4.is_deleted = 0
+                LEFT JOIN work_position_desc t5 ON t5.post_desc COLLATE utf8mb4_0900_ai_ci = t1.instance_first COLLATE utf8mb4_0900_ai_ci
+                AND t5.is_deleted = 0
+                LEFT JOIN work_position_desc t6 ON t6.post_desc COLLATE utf8mb4_0900_ai_ci = t1.instance_second COLLATE utf8mb4_0900_ai_ci
+                AND t6.is_deleted = 0
+                LEFT JOIN work_position_desc t7 ON t7.post_desc COLLATE utf8mb4_0900_ai_ci = t1.instance_reject COLLATE utf8mb4_0900_ai_ci
+                AND t7.is_deleted = 0
+
+                -- 一审、二审、退单处理人code
+                LEFT JOIN work_epmpending_turnover t8 ON t8.document_number = t1.document_number
+                AND t8.push_times = t1.push_times
+                AND t8.buss_node_id = 1
+                AND t8.is_deleted = 0
+                LEFT JOIN work_epmpending_turnover t9 ON t9.document_number = t1.document_number
+                AND t9.push_times = t1.push_times
+                AND t9.buss_node_id = 2
+                AND t9.is_deleted = 0
+                LEFT JOIN work_epmpending_turnover t10 ON t10.document_number = t1.document_number
+                AND t10.push_times = t1.push_times
+                AND t10.buss_node_id = 3
+                AND t10.is_deleted = 0
+        where t1.bill_flag != '9' and t1.is_deleted = 0
+        ORDER BY t1.document_level DESC, t1.create_time ASC
+    </select>
+
+    <select id="selectEpmpendingList" parameterType="cn.wilmar.work.domain.Epmpending" resultType="cn.wilmar.work.domain.Epmpending">
+        SELECT DISTINCT
+        t1.id,
+        t1.document_score,
+        t1.document_rule_engine,
+        t1.document_type_code,
+        t1.document_number,
+        t1.source_document_number,
+        t1.push_times,
+        t1.document_level,
+        t1.document_risk,
+        t1.business_type,
+        t1.process_type,
+        t1.pending_day,
+        t1.cost_type,
+        t1.reason,
+        t1.applicant,
+        t1.applicant_desc,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.apply_date,
+        t1.task_date,
+        t1.current_node,
+        t1.current_node_id,
+        t1.instance_first,
+        t1.instance_second,
+        t1.instance_reject,
+        t1.company_code,
+        t1.company_desc,
+        t1.sell_org,
+        t1.group_name,
+        t1.business_dept,
+        t1.client_name,
+        t1.system_code,
+        t1.source,
+        t1.task_name,
+        t1.total_amout,
+        t1.payee,
+        t1.task_type,
+        t1.owner_flag,
+        t1.bill_flag,
+        t1.peocess_type_desc,
+        t1.business_type_desc,
+        t1.cost_type_desc,
+        t1.applicant_level,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.result_cvm1,
+        t1.result_cvm2,
+        t1.is_resubmit,
+        t1.is_epm_task_pool,
+        t1.origin_attachment_url,
+        t1.origin_image_url,
+        t1.audit_is_person,
+        t1.document_spilit_id,
+        t1.is_again_approval,
+        t1.form_id,
+        t1.task_node_id,
+        t1.commitepm_try_times,
+        t1.approve_time,
+        t1.version,
+        t1.is_deleted,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t1.owner_id,
+        t1.owner_name,
+        t3.document_type_desc AS document_type,-- 当前节点、一审、二审、退单岗位描述
+        t4.post_name AS current_node_desc,
+        t8.approver_desc AS instance_first_approver,
+        t9.approver_desc AS instance_second_approver,
+        t10.approver_desc AS instance_back_approver
+        FROM
+        work_epmpending t1
+        LEFT JOIN work_documen_mdata t3 ON t1.document_type_code = t3.document_type_code
+        AND t3.is_deleted = 0
+
+        -- 当前、一审、二审、退单岗位描述
+        LEFT JOIN work_position_desc t4 ON t4.post_desc COLLATE utf8mb4_0900_ai_ci = t1.current_node COLLATE utf8mb4_0900_ai_ci
+        AND t4.is_deleted = 0
+
+        -- 一审、二审、退单处理人code
+        LEFT JOIN work_epmpending_turnover t8 ON t8.document_number = t1.document_number
+        AND t8.push_times = t1.push_times
+        AND t8.buss_node_id = 1
+        AND t8.is_deleted = 0
+        LEFT JOIN work_epmpending_turnover t9 ON t9.document_number = t1.document_number
+        AND t9.push_times = t1.push_times
+        AND t9.buss_node_id = 2
+        AND t9.is_deleted = 0
+        LEFT JOIN work_epmpending_turnover t10 ON t10.document_number = t1.document_number
+        AND t10.push_times = t1.push_times
+        AND t10.buss_node_id = 3
+        AND t10.is_deleted = 0
+        <where>
+            <if test="documentNumber != null  and documentNumber != ''"> and t1.document_number = #{documentNumber}</if>
+            <if test="documentType != null  and documentType != ''"> and t1.document_type_code = #{documentType}</if>
+            <if test="pushTimes != null "> and t1.push_times = #{pushTimes}</if>
+            <if test="documentLevel != null  and documentLevel != ''"> and t1.document_level = #{documentLevel}</if>
+            <if test="documentRisk != null  and documentRisk != ''"> and t1.document_risk = #{documentRisk}</if>
+            <if test="businessType != null  and businessType != ''"> and t1.business_type = #{businessType}</if>
+            <if test="processType != null  and processType != ''"> and t1.process_type = #{processType}</if>
+            <if test="pendingDay != null "> and t1.pending_day = #{pendingDay}</if>
+            <if test="costType != null  and costType != ''"> and t1.cost_type = #{costType}</if>
+            <if test="reason != null  and reason != ''"> and t1.reason = #{reason}</if>
+            <if test="applicant != null  and applicant != ''"> and t1.applicant_desc = #{applicant}</if>
+            <if test="taskDateStart != null"> and t1.task_date &gt;= #{taskDateStart}</if>
+            <if test="taskDateEnd != null"> and t1.task_date &lt;= #{taskDateEnd}</if>
+            <if test="currentNode != null  and currentNode != ''"> and t1.current_node = #{currentNode}</if>
+            <if test="instanceFirst != null  and instanceFirst != ''"> and t1.instance_first = #{instanceFirst}</if>
+            <if test="instanceSecond != null  and instanceSecond != ''"> and t1.instance_second = #{instanceSecond}</if>
+            <if test="companyCode != null  and companyCode != ''"> and t1.company_code = #{companyCode}</if>
+            <if test="sellOrg != null  and sellOrg != ''"> and t1.sell_org = #{sellOrg}</if>
+            <if test="groupName != null  and groupName != ''"> and t1.group_name like concat('%', #{groupName}, '%')</if>
+            <if test="businessDept != null  and businessDept != ''"> and t1.business_dept = #{businessDept}</if>
+            <if test="clientName != null  and clientName != ''"> and t1.client_name like concat('%', #{clientName}, '%')</if>
+            <if test="systemCode != null  and systemCode != ''"> and t1.system_code = #{systemCode}</if>
+            <if test="source != null  and source != ''"> and t1.source = #{source}</if>
+            <if test="taskName != null  and taskName != ''"> and t1.task_name like concat('%', #{taskName}, '%')</if>
+            <if test="totalAmout != null "> and t1.total_amout = #{totalAmout}</if>
+            <if test="payee != null  and payee != ''"> and t1.payee = #{payee}</if>
+            <if test="taskType != null  and taskType != ''"> and t1.task_type = #{taskType}</if>
+            <if test="ownerId != null  and ownerId != ''"> and t1.owner_id = #{ownerId}</if>
+            <if test="ownerFlag != null  and ownerFlag != ''"> and t1.owner_flag = #{ownerFlag}</if>
+            <if test="billFlag != null  and billFlag != ''"> and t1.bill_flag = #{billFlag}</if>
+            <if test="peocessTypeDesc != null  and peocessTypeDesc != ''"> and t1.peocess_type_desc = #{peocessTypeDesc}</if>
+            <if test="businessTypeDesc != null  and businessTypeDesc != ''"> and t1.business_type_desc = #{businessTypeDesc}</if>
+            <if test="costTypeDesc != null  and costTypeDesc != ''"> and t1.cost_type_desc = #{costTypeDesc}</if>
+            <if test="applicantLevel != null "> and t1.applicant_level = #{applicantLevel}</if>
+            <if test="isCvm1 != null "> and t1.is_cvm1 = #{isCvm1}</if>
+            <if test="isCvm2 != null "> and t1.is_cvm2 = #{isCvm2}</if>
+            <if test="resultCvm1 != null  and resultCvm1 != ''"> and t1.result_cvm1 = #{resultCvm1}</if>
+            <if test="true"> and t1.is_deleted = 0</if>
+        </where>
+        ORDER BY t1.document_level DESC, t1.create_time ASC
+    </select>
+
+    <select id="selectEpmpendingListTurnover" parameterType="cn.wilmar.work.domain.Epmpending" resultType="cn.wilmar.work.domain.Epmpending">
+        <!-- 选择需要查询的字段 -->
+        SELECT
+        t.id,
+        document_type,
+        t.document_type_code,
+        t.document_level,
+        t.document_number,
+        t.push_times,
+        t.business_type,
+        t.process_type,
+        t.business_type_desc,
+        t.peocess_type_desc,
+        t.cost_type,
+        t.cost_type_desc,
+        t.reason,
+        t.applicant,
+        t.applicant_desc,
+        t.submitter,
+        t.submitter_desc,
+        t.apply_date,
+        t.task_date,
+        t.payee,
+        t.total_amout,
+        t.company_code,
+        t.company_desc,
+        t.version,
+        t.is_deleted,
+        t.is_cvm1,
+        t.is_cvm2,
+        t.create_by,
+        t.create_time,
+        t.update_by,
+        t.update_time
+        FROM (
+        <!-- 内部子查询，使用ROW_NUMBER()函数为每个document_number分组的记录分配行号 -->
+        SELECT
+        t1.id,
+        t1.document_type_code,
+        t1.document_level,
+        t1.document_number,
+        t1.push_times,
+        t1.business_type,
+        t1.process_type,
+        t1.business_type_desc,
+        t1.peocess_type_desc,
+        t1.cost_type,
+        t1.cost_type_desc,
+        t1.reason,
+        t1.applicant,
+        t1.applicant_desc,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.apply_date,
+        t1.task_date,
+        t1.payee,
+        t1.total_amout,
+        t1.company_code,
+        t1.company_desc,
+        t1.version,
+        t1.is_deleted,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t3.document_type_desc AS document_type,
+        ROW_NUMBER() OVER (PARTITION BY t1.document_number ORDER BY t1.push_times DESC) AS row_num
+        FROM work_epmpending t1
+        LEFT JOIN work_documen_mdata t3 ON t1.document_type_code = t3.document_type_code
+        AND t3.is_deleted = 0
+        ) AS t
+        <where>
+            <!-- 根据传入参数动态添加查询条件 -->
+            <if test="documentNumber!= null  and documentNumber!= ''">
+                and t.document_number = #{documentNumber}
+            </if>
+            <if test="documentType!= null  and documentType!= ''">
+                and t.document_type_code = #{documentType}
+            </if>
+            <if test="businessType!= null  and businessType!= ''">
+                and t.business_type = #{businessType}
+            </if>
+            <if test="processType!= null  and processType!= ''">
+                and t.process_type = #{processType}
+            </if>
+            <if test="submitter!= null  and submitter!= ''">
+                and t.submitter = #{submitter}
+            </if>
+            <if test="submitterDesc!= null  and submitterDesc!= ''">
+                and t.submitter_desc = #{submitterDesc}
+            </if>
+            <if test="companyCode!= null  and companyCode!= ''">
+                and t.company_code = #{companyCode}
+            </if>
+            <if test="peocessTypeDesc!= null  and peocessTypeDesc!= ''">
+                and t.peocess_type_desc = #{peocessTypeDesc}
+            </if>
+            <if test="businessTypeDesc!= null  and businessTypeDesc!= ''">
+                and t.business_type_desc = #{businessTypeDesc}
+            </if>
+            <if test="taskDateStart!= null">
+                and t.create_time &gt;= #{taskDateStart}
+            </if>
+            <if test="taskDateEnd!= null">
+                and t.create_time &lt;= #{taskDateEnd}
+            </if>
+            <if test="true">
+                and t.is_deleted = 0
+            </if>
+            and t.row_num = 1
+        </where>
+        ORDER BY t.document_level DESC, t.create_time ASC
+    </select>
+
+    <select id="selectEpmpendingListTurn" parameterType="cn.wilmar.work.domain.EpmpendingTurn" resultType="cn.wilmar.work.domain.EpmpendingTurn">
+        <!-- 选择需要查询的字段 -->
+        SELECT
+        t.id,
+        t.document_type_code,
+        t.document_level,
+        t.document_number,
+        t.pre_form_no,
+        t.push_times,
+        t.business_type,
+        t.process_type,
+        t.business_type_desc,
+        t.peocess_type_desc,
+        t.cost_type,
+        t.cost_type_desc,
+        t.reason,
+        t.applicant,
+        t.applicant_desc,
+        t.submitter,
+        t.submitter_desc,
+        t.apply_date,
+        t.task_date,
+        t.payee,
+        t.total_amout,
+        t.company_code,
+        t.company_desc,
+        t.version,
+        t.is_deleted,
+        t.is_cvm1,
+        t.is_cvm2,
+        t.create_by,
+        t.create_time,
+        t.update_by,
+        t.update_time
+        FROM  work_epmpending t
+        <where>
+            <!-- 根据传入参数动态添加查询条件 -->
+            <if test="documentNumber!= null  and documentNumber!= ''">
+                and t.document_number = #{documentNumber}
+            </if>
+            <if test="preFormNo!= null  and preFormNo!= ''">
+                and t.pre_form_no = #{preFormNo}
+            </if>
+            <if test="documentTypeCode!= null  and documentTypeCode!= ''">
+                and t.document_type_code = #{documentTypeCode}
+            </if>
+            <if test="businessType!= null  and businessType!= ''">
+                and t.business_type = #{businessType}
+            </if>
+            <if test="processType!= null  and processType!= ''">
+                and t.process_type = #{processType}
+            </if>
+            <if test="submitter!= null  and submitter!= ''">
+                and t.submitter = #{submitter}
+            </if>
+            <if test="submitterDesc!= null  and submitterDesc!= ''">
+                and t.submitter_desc = #{submitterDesc}
+            </if>
+            <if test="companyCode!= null  and companyCode!= ''">
+                and t.company_code = #{companyCode}
+            </if>
+            <if test="peocessTypeDesc!= null  and peocessTypeDesc!= ''">
+                and t.peocess_type_desc = #{peocessTypeDesc}
+            </if>
+            <if test="businessTypeDesc!= null  and businessTypeDesc!= ''">
+                and t.business_type_desc = #{businessTypeDesc}
+            </if>
+            <if test="taskDateStart!= null">
+                and t.create_time &gt;= #{taskDateStart}
+            </if>
+            <if test="taskDateEnd!= null">
+                and t.create_time &lt;= #{taskDateEnd}
+            </if>
+            <if test="true">
+                and t.is_deleted = 0
+            </if>
+        </where>
+        ORDER BY t.create_time ASC
+        limit 500
+    </select>
+
+    <select id="selectEpmpendingCount" resultType="java.lang.Long">
+        SELECT count(0)
+        FROM
+        work_epmpending t1
+        LEFT JOIN work_epmpending_flow t2 ON t1.document_number = t2.document_number
+        AND t1.push_times = t2.push_times
+        AND t2.is_deleted = 0
+        LEFT JOIN work_documen_mdata t3 ON t1.document_type_code = t3.document_type_code
+        AND t3.is_deleted = 0
+
+        -- 当前、一审、二审、退单岗位描述
+        LEFT JOIN work_position_desc t4 ON t4.post_desc COLLATE utf8mb4_0900_ai_ci = t1.current_node COLLATE utf8mb4_0900_ai_ci
+        AND t4.is_deleted = 0
+        LEFT JOIN work_position_desc t5 ON t5.post_desc COLLATE utf8mb4_0900_ai_ci = t1.instance_first COLLATE utf8mb4_0900_ai_ci
+        AND t5.is_deleted = 0
+        LEFT JOIN work_position_desc t6 ON t6.post_desc COLLATE utf8mb4_0900_ai_ci = t1.instance_second COLLATE utf8mb4_0900_ai_ci
+        AND t6.is_deleted = 0
+        LEFT JOIN work_position_desc t7 ON t7.post_desc COLLATE utf8mb4_0900_ai_ci = t1.instance_reject COLLATE utf8mb4_0900_ai_ci
+        AND t7.is_deleted = 0
+
+        -- 一审、二审、退单处理人code
+        LEFT JOIN work_epmpending_turnover t8 ON t8.document_number = t1.document_number
+        AND t8.push_times = t1.push_times
+        AND t8.buss_node_id = 1
+        AND t8.is_deleted = 0
+        LEFT JOIN work_epmpending_turnover t9 ON t9.document_number = t1.document_number
+        AND t9.push_times = t1.push_times
+        AND t9.buss_node_id = 2
+        AND t9.is_deleted = 0
+        LEFT JOIN work_epmpending_turnover t10 ON t10.document_number = t1.document_number
+        AND t10.push_times = t1.push_times
+        AND t10.buss_node_id = 3
+        AND t10.is_deleted = 0
+        <where>
+            <if test="documentNumber != null  and documentNumber != ''"> and t1.document_number = #{documentNumber}</if>
+            <if test="documentType != null  and documentType != ''"> and t1.document_type_code = #{documentType}</if>
+            <if test="pushTimes != null "> and t1.push_times = #{pushTimes}</if>
+            <if test="documentLevel != null  and documentLevel != ''"> and t1.document_level = #{documentLevel}</if>
+            <if test="documentRisk != null  and documentRisk != ''"> and t1.document_risk = #{documentRisk}</if>
+            <if test="businessType != null  and businessType != ''"> and t1.business_type = #{businessType}</if>
+            <if test="processType != null  and processType != ''"> and t1.process_type = #{processType}</if>
+            <if test="pendingDay != null "> and t1.pending_day = #{pendingDay}</if>
+            <if test="costType != null  and costType != ''"> and t1.cost_type = #{costType}</if>
+            <if test="reason != null  and reason != ''"> and t1.reason = #{reason}</if>
+            <if test="applicant != null  and applicant != ''"> and t1.applicant_desc = #{applicant}</if>
+            <if test="taskDateStart != null"> and t1.create_time &gt;= #{taskDateStart}</if>
+            <if test="taskDateEnd != null"> and t1.create_time &lt;= #{taskDateEnd}</if>
+            <if test="currentNode != null  and currentNode != ''"> and t1.current_node = #{currentNode}</if>
+            <if test="instanceFirst != null  and instanceFirst != ''"> and t1.instance_first = #{instanceFirst}</if>
+            <if test="instanceSecond != null  and instanceSecond != ''"> and t1.instance_second = #{instanceSecond}</if>
+            <if test="companyCode != null  and companyCode != ''"> and t1.company_code = #{companyCode}</if>
+            <if test="sellOrg != null  and sellOrg != ''"> and t1.sell_org = #{sellOrg}</if>
+            <if test="groupName != null  and groupName != ''"> and t1.group_name like concat('%', #{groupName}, '%')</if>
+            <if test="businessDept != null  and businessDept != ''"> and t1.business_dept = #{businessDept}</if>
+            <if test="clientName != null  and clientName != ''"> and t1.client_name like concat('%', #{clientName}, '%')</if>
+            <if test="systemCode != null  and systemCode != ''"> and t1.system_code = #{systemCode}</if>
+            <if test="source != null  and source != ''"> and t1.source = #{source}</if>
+            <if test="taskName != null  and taskName != ''"> and t1.task_name like concat('%', #{taskName}, '%')</if>
+            <if test="totalAmout != null "> and t1.total_amout = #{totalAmout}</if>
+            <if test="payee != null  and payee != ''"> and t1.payee = #{payee}</if>
+            <if test="taskType != null  and taskType != ''"> and t1.task_type = #{taskType}</if>
+            <if test="ownerId != null  and ownerId != ''"> and t1.owner_id = #{ownerId}</if>
+            <if test="ownerFlag != null  and ownerFlag != ''"> and t1.owner_flag = #{ownerFlag}</if>
+            <if test="billFlag != null  and billFlag != ''"> and t1.bill_flag = #{billFlag}</if>
+            <if test="peocessTypeDesc != null  and peocessTypeDesc != ''"> and t1.peocess_type_desc = #{peocessTypeDesc}</if>
+            <if test="businessTypeDesc != null  and businessTypeDesc != ''"> and t1.business_type_desc = #{businessTypeDesc}</if>
+            <if test="costTypeDesc != null  and costTypeDesc != ''"> and t1.cost_type_desc = #{costTypeDesc}</if>
+            <if test="applicantLevel != null "> and t1.applicant_level = #{applicantLevel}</if>
+            <if test="isCvm1 != null "> and t1.is_cvm1 = #{isCvm1}</if>
+            <if test="isCvm2 != null "> and t1.is_cvm2 = #{isCvm2}</if>
+            <if test="resultCvm1 != null  and resultCvm1 != ''"> and t1.result_cvm1 = #{resultCvm1}</if>
+            <if test="true"> and t1.is_deleted = 0</if>
+        </where>
+        ORDER BY t1.document_level DESC, t1.create_time ASC
+    </select>
+
+    <select id="selectEpmpendingListTurnoverCount" resultType="java.lang.Long">
+        SELECT count(0) AS count
+        FROM (
+        <!-- 这里是你之前提供的完整内部子查询及主查询的主体部分，直接复用 -->
+        SELECT
+        t.id,
+        document_type,
+        t.document_type_code,
+        t.document_level,
+        t.document_number,
+        t.push_times,
+        t.business_type,
+        t.process_type,
+        t.business_type_desc,
+        t.peocess_type_desc,
+        t.cost_type,
+        t.cost_type_desc,
+        t.reason,
+        t.applicant,
+        t.applicant_desc,
+        t.submitter,
+        t.submitter_desc,
+        t.apply_date,
+        t.task_date,
+        t.payee,
+        t.total_amout,
+        t.company_code,
+        t.company_desc,
+        t.version,
+        t.is_deleted,
+        t.is_cvm1,
+        t.is_cvm2,
+        t.create_by,
+        t.create_time,
+        t.update_by,
+        t.update_time
+        FROM (
+        SELECT
+        t1.id,
+        t1.document_type_code,
+        t1.document_level,
+        t1.document_number,
+        t1.push_times,
+        t1.business_type,
+        t1.process_type,
+        t1.business_type_desc,
+        t1.peocess_type_desc,
+        t1.cost_type,
+        t1.cost_type_desc,
+        t1.reason,
+        t1.applicant,
+        t1.applicant_desc,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.apply_date,
+        t1.task_date,
+        t1.payee,
+        t1.total_amout,
+        t1.company_code,
+        t1.company_desc,
+        t1.version,
+        t1.is_deleted,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t3.document_type_desc AS document_type,
+        ROW_NUMBER() OVER (PARTITION BY t1.document_number ORDER BY t1.push_times DESC) AS row_num
+        FROM work_epmpending t1
+        LEFT JOIN work_documen_mdata t3 ON t1.document_type_code = t3.document_type_code
+        AND t3.is_deleted = 0
+        ) AS t
+        <where>
+            <!-- 根据传入参数动态添加查询条件 -->
+            <if test="documentNumber!= null  and documentNumber!= ''">
+                and t.document_number = #{documentNumber}
+            </if>
+            <if test="documentType!= null  and documentType!= ''">
+                and t.document_type_code = #{documentType}
+            </if>
+            <if test="businessType!= null  and businessType!= ''">
+                and t.business_type = #{businessType}
+            </if>
+            <if test="processType!= null  and processType!= ''">
+                and t.process_type = #{processType}
+            </if>
+            <if test="submitter!= null  and submitter!= ''">
+                and t.submitter = #{submitter}
+            </if>
+            <if test="submitterDesc!= null  and submitterDesc!= ''">
+                and t.submitter_desc = #{submitterDesc}
+            </if>
+            <if test="companyCode!= null  and companyCode!= ''">
+                and t.company_code = #{companyCode}
+            </if>
+            <if test="peocessTypeDesc!= null  and peocessTypeDesc!= ''">
+                and t.peocess_type_desc = #{peocessTypeDesc}
+            </if>
+            <if test="businessTypeDesc!= null  and businessTypeDesc!= ''">
+                and t.business_type_desc = #{businessTypeDesc}
+            </if>
+            <if test="taskDateStart!= null">
+                and t.create_time &gt;= #{taskDateStart}
+            </if>
+            <if test="taskDateEnd!= null">
+                and t.create_time &lt;= #{taskDateEnd}
+            </if>
+            <if test="true">
+                and t.is_deleted = 0
+            </if>
+            and t.row_num = 1
+        </where>
+        ORDER BY t.document_level DESC, t.create_time ASC
+        ) AS subquery
+    </select>
+
+    <select id="getTime"  resultType="String">
+        SELECT create_time
+        FROM work_epmpending
+        WHERE document_number =#{documentNumber} AND push_times = #{pushTimes} and is_deleted='0';
+    </select>
+
+    <select id="selectEpmpendingById" parameterType="String" resultMap="EpmpendingResult">
+        <include refid="selectEpmpendingVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getData" resultType="cn.wilmar.work.domain.Epmpending">
+        select t1.id,
+        t1.document_number,
+        t1.source_document_number,
+        t1.document_type,
+        t1.document_type_code,
+        t1.document_spilit_id,
+        t1.push_times,
+        t1.document_risk,
+        t1.business_type,
+        t1.process_type,
+        t1.cost_type,
+        t1.reason,
+        t1.applicant,
+        t1.apply_date,
+        t1.task_date,
+        t1.current_node,
+        t1.current_node_id,
+        t1.instance_first,
+        t1.instance_second,
+        t1.company_code,
+        t1.sell_org,
+        t1.group_name,
+        t1.business_dept,
+        t1.client_name,
+        t1.system_code,
+        t1.source,
+        t1.task_name,
+        t1.total_amout,
+        t1.payee,
+        t1.task_type,
+        t1.owner_id,
+        t1.owner_flag,
+        t1.bill_flag,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t1.is_deleted,
+        t1.peocess_type_desc,
+        t1.business_type_desc,
+        t1.cost_type_desc,
+        t1.applicant_level,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.result_cvm1,
+        t1.document_level,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.instance_reject,
+        t1.applicant_desc,
+        t2.remark as remarkf,
+        null as dateaa
+        FROM
+        work_epmpending t1
+        LEFT JOIN
+        work_epmpending_flow t2 ON t1.id = t2.document_id
+        where
+        <if test="param4 == 1">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 2">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 3">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 7">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        <if test="param4 == 8">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 9">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 10">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 11">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        and t1.current_node_id = #{param3}
+        and t1.bill_flag in('0','1','2')
+        and t1.is_deleted ='0'
+        order by t1.document_level desc, t1.create_time asc
+    </select>
+
+    <select id="getDatah" resultType="cn.wilmar.work.domain.Epmpending">
+        select t1.id,
+        t1.document_number,
+        t1.source_document_number,
+        t1.document_type,
+        t1.document_type_code,
+        t1.document_spilit_id,
+        t1.push_times,
+        t1.document_risk,
+        t1.business_type,
+        t1.process_type,
+        t1.cost_type,
+        t1.reason,
+        t1.applicant,
+        t1.apply_date,
+        t1.task_date,
+        t1.current_node,
+        t1.current_node_id,
+        t1.instance_first,
+        t1.instance_second,
+        t1.company_code,
+        t1.sell_org,
+        t1.group_name,
+        t1.business_dept,
+        t1.client_name,
+        t1.system_code,
+        t1.source,
+        t1.task_name,
+        t1.total_amout,
+        t1.payee,
+        t1.task_type,
+        t1.owner_id,
+        t1.owner_flag,
+        t1.bill_flag,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t1.is_deleted,
+        t1.peocess_type_desc,
+        t1.business_type_desc,
+        t1.cost_type_desc,
+        t1.applicant_level,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.result_cvm1,
+        t1.document_level,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.instance_reject,
+        t1.applicant_desc,
+        t2.remark as remarkf,
+        null as dateaa
+        FROM
+        work_epmpending t1
+        LEFT JOIN
+        work_epmpending_flow t2 ON t1.id = t2.document_id
+        where
+        <if test="param4 == 1">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 2">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 3">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 7">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        <if test="param4 == 8">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 9">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 10">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 11">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        and t1.bill_flag in('0','1','2')
+        and t1.is_deleted ='0'
+        order by t1.document_level desc, t1.create_time asc
+    </select>
+
+    <select id="getDatast" resultType="cn.wilmar.work.domain.Epmpending">
+        select t1.id,
+        t1.document_number,
+        t1.source_document_number,
+        t1.document_type,
+        t1.document_type_code,
+        t1.document_spilit_id,
+        t1.push_times,
+        t1.document_risk,
+        t1.business_type,
+        t1.process_type,
+        t1.cost_type,
+        t1.reason,
+        t1.applicant,
+        t1.apply_date,
+        t1.task_date,
+        t1.current_node,
+        t1.current_node_id,
+        t1.instance_first,
+        t1.instance_second,
+        t1.company_code,
+        t1.sell_org,
+        t1.group_name,
+        t1.business_dept,
+        t1.client_name,
+        t1.system_code,
+        t1.source,
+        t1.task_name,
+        t1.total_amout,
+        t1.payee,
+        t1.task_type,
+        t1.owner_id,
+        t1.owner_flag,
+        t1.bill_flag,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t1.is_deleted,
+        t1.peocess_type_desc,
+        t1.business_type_desc,
+        t1.cost_type_desc,
+        t1.applicant_level,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.result_cvm1,
+        t1.document_level,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.instance_reject,
+        t1.applicant_desc,
+        t2.remark as remarkf,
+        null as dateaa
+        FROM
+        work_epmpending t1
+        LEFT JOIN
+        work_epmpending_flow t2 ON t1.id = t2.document_id
+        where
+        <if test="param4 == 1">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 2">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 3">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 7">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        <if test="param4 == 8">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 9">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 10">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 11">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        and  t1.document_type_code = #{documentTypeCode}
+        and t1.current_node_id = #{param3}
+        and t1.bill_flag in('0','1','2','3')
+        and t1.is_deleted ='0'
+        order by t1.document_level desc, t1.create_time asc
+    </select>
+
+    <select id="getDatasp" resultType="cn.wilmar.work.domain.Epmpending">
+        SELECT
+        epm.id,
+        epm.document_number,
+        epm.source_document_number,
+        epm.document_type,
+        epm.document_type_code,
+        epm.document_spilit_id,
+        epm.push_times,
+        epm.document_risk,
+        epm.business_type,
+        epm.process_type,
+        epm.pending_day,
+        epm.cost_type,
+        epm.reason,
+        epm.applicant,
+        epm.apply_date,
+        epm.task_date,
+        epm.current_node,
+        epm.current_node_id,
+        epm.instance_first,
+        epm.instance_second,
+        epm.company_code,
+        epm.sell_org,
+        epm.group_name,
+        epm.business_dept,
+        epm.client_name,
+        epm.system_code,
+        epm.source,
+        epm.task_name,
+        epm.total_amout,
+        epm.payee,
+        epm.task_type,
+        epm.owner_id,
+        epm.owner_flag,
+        epm.bill_flag,
+        epm.create_by,
+        epm.create_time,
+        epm.update_by,
+        epm.update_time,
+        epm.is_deleted,
+        epm.peocess_type_desc,
+        epm.business_type_desc,
+        epm.cost_type_desc,
+        epm.applicant_level,
+        epm.is_cvm1,
+        epm.is_cvm2,
+        epm.result_cvm1,
+        epm.document_level,
+        epm.submitter,
+        epm.submitter_desc,
+        epm.instance_reject,
+        epm.applicant_desc,
+        flow.bill_flag,
+        flow.remark as remarkf,
+        flow.task_date as dateaa
+        FROM
+        work_epmpending epm
+        RIGHT JOIN
+        work_epmpending_flow flow ON epm.id = flow.document_id
+        WHERE
+        flow.document_type_code = #{documentTypeCode}
+        and flow.current_node_id = #{param3}
+        and flow.bill_flag in('0','8')
+        and flow.is_deleted ='0'
+        <if test="param4 != null">
+            <choose>
+                <when test="param4 == 1">
+                    AND get_working_days(flow.task_date,now()) &lt;= 1
+                </when>
+                <when test="param4 == 2">
+                    AND get_working_days(flow.task_date,now()) &gt; 1 AND get_working_days(flow.task_date,now()) &lt;= 2
+                </when>
+                <when test="param4 == 3">
+                    AND get_working_days(flow.task_date,now()) &gt; 2 AND get_working_days(flow.task_date,now()) &lt;= 3
+                </when>
+                <when test="param4 == 4">
+                    AND get_working_days(flow.task_date,now()) &gt; 3
+                </when>
+                <when test="param4 == 7">
+                    AND get_working_days(flow.task_date,now()) &gt;= 0
+                </when>
+                <when test="param4 == 8">
+                    AND get_working_days(flow.task_date,now()) &lt;= 1
+                </when>
+                <when test="param4 == 9">
+                    AND  get_working_days(flow.task_date,now()) &gt; 1 AND get_working_days(flow.task_date,now()) &lt;= 2
+                </when>
+                <when test="param4 == 10">
+                    AND  get_working_days(flow.task_date,now()) &gt; 2
+                </when>
+                <when test="param4 == 11">
+                    AND  get_working_days(flow.task_date,now()) &gt;= 0
+                </when>
+            </choose>
+        </if>
+        ORDER BY
+        epm.document_level desc,
+        epm.create_time asc
+    </select>
+
+    <select id="getDatastt" resultType="cn.wilmar.work.domain.Epmpending">
+        select t1.id,
+        t1.document_number,
+        t1.source_document_number,
+        t1.document_type,
+        t1.document_type_code,
+        t1.document_spilit_id,
+        t1.push_times,
+        t1.document_risk,
+        t1.business_type,
+        t1.process_type,
+        t1.cost_type,
+        t1.reason,
+        t1.applicant,
+        t1.apply_date,
+        t1.task_date,
+        t1.current_node,
+        t1.current_node_id,
+        t1.instance_first,
+        t1.instance_second,
+        t1.company_code,
+        t1.sell_org,
+        t1.group_name,
+        t1.business_dept,
+        t1.client_name,
+        t1.system_code,
+        t1.source,
+        t1.task_name,
+        t1.total_amout,
+        t1.payee,
+        t1.task_type,
+        t1.owner_id,
+        t1.owner_flag,
+        t1.bill_flag,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t1.is_deleted,
+        t1.peocess_type_desc,
+        t1.business_type_desc,
+        t1.cost_type_desc,
+        t1.applicant_level,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.result_cvm1,
+        t1.document_level,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.instance_reject,
+        t1.applicant_desc,
+        t2.remark as remarkf,
+        null as dateaa
+        FROM
+        work_epmpending t1
+        LEFT JOIN
+        work_epmpending_flow t2 ON t1.id = t2.document_id
+        where
+        <if test="param4 == 1">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 2">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 3">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 7">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        <if test="param4 == 8">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 9">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 10">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 11">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        and  t1.document_type_code in
+        <foreach collection="codes" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+        and t1.current_node_id = #{param3}
+        and t1.bill_flag in('0','1','2','3')
+        and t1.is_deleted ='0'
+        order by t1.document_level desc, t1.create_time asc
+    </select>
+
+    <select id="getDatastn" resultType="cn.wilmar.work.domain.Epmpending">
+        select t1.id,
+        t1.document_number,
+        t1.source_document_number,
+        t1.document_type,
+        t1.document_type_code,
+        t1.document_spilit_id,
+        t1.push_times,
+        t1.document_risk,
+        t1.business_type,
+        t1.process_type,
+        t1.cost_type,
+        t1.reason,
+        t1.applicant,
+        t1.apply_date,
+        t1.task_date,
+        t1.current_node,
+        t1.current_node_id,
+        t1.instance_first,
+        t1.instance_second,
+        t1.company_code,
+        t1.sell_org,
+        t1.group_name,
+        t1.business_dept,
+        t1.client_name,
+        t1.system_code,
+        t1.source,
+        t1.task_name,
+        t1.total_amout,
+        t1.payee,
+        t1.task_type,
+        t1.owner_id,
+        t1.owner_flag,
+        t1.bill_flag,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t1.is_deleted,
+        t1.peocess_type_desc,
+        t1.business_type_desc,
+        t1.cost_type_desc,
+        t1.applicant_level,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.result_cvm1,
+        t1.document_level,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.instance_reject,
+        t1.applicant_desc,
+        t2.remark as remarkf,
+        null as dateaa
+        FROM
+        work_epmpending t1
+        LEFT JOIN
+        work_epmpending_flow t2 ON t1.id = t2.document_id
+        where
+        <if test="param4 == 1">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 2">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 3">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 7">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        <if test="param4 == 8">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 9">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 10">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 11">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        and  t1.document_type_code in
+        <foreach collection="codes" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+        and t1.current_node_id = #{param3}
+        and t1.bill_flag ='3'
+        and t1.is_deleted ='0'
+        order by t1.document_level desc, t1.create_time asc
+    </select>
+
+    <select id="getDataspt" resultType="cn.wilmar.work.domain.Epmpending">
+        SELECT
+        epm.id,
+        epm.document_number,
+        epm.source_document_number,
+        epm.document_type,
+        epm.document_type_code,
+        epm.document_spilit_id,
+        epm.push_times,
+        epm.document_risk,
+        epm.business_type,
+        epm.process_type,
+        epm.pending_day,
+        epm.cost_type,
+        epm.reason,
+        epm.applicant,
+        epm.apply_date,
+        epm.task_date,
+        epm.current_node,
+        epm.current_node_id,
+        epm.instance_first,
+        epm.instance_second,
+        epm.company_code,
+        epm.sell_org,
+        epm.group_name,
+        epm.business_dept,
+        epm.client_name,
+        epm.system_code,
+        epm.source,
+        epm.task_name,
+        epm.total_amout,
+        epm.payee,
+        epm.task_type,
+        epm.owner_id,
+        epm.owner_flag,
+        epm.bill_flag,
+        epm.create_by,
+        epm.create_time,
+        epm.update_by,
+        epm.update_time,
+        epm.is_deleted,
+        epm.peocess_type_desc,
+        epm.business_type_desc,
+        epm.cost_type_desc,
+        epm.applicant_level,
+        epm.is_cvm1,
+        epm.is_cvm2,
+        epm.result_cvm1,
+        epm.document_level,
+        epm.submitter,
+        epm.submitter_desc,
+        epm.instance_reject,
+        epm.applicant_desc,
+        flow.bill_flag,
+        flow.remark as remarkf,
+        flow.task_date as dateaa
+        FROM
+        work_epmpending epm
+        RIGHT JOIN
+        work_epmpending_flow flow ON epm.id = flow.document_id
+        WHERE
+        flow.document_type_code in
+        <foreach collection="codes" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+        and flow.current_node_id = #{param3}
+        and flow.bill_flag in('0','8')
+        and flow.is_deleted ='0'
+        <if test="param4 != null">
+            <choose>
+                <when test="param4 == 1">
+                    AND get_working_days(flow.task_date,now()) &lt;= 1
+                </when>
+                <when test="param4 == 2">
+                    AND get_working_days(flow.task_date,now()) &gt; 1 AND get_working_days(flow.task_date,now()) &lt;= 2
+                </when>
+                <when test="param4 == 3">
+                    AND get_working_days(flow.task_date,now()) &gt; 2 AND get_working_days(flow.task_date,now()) &lt;= 3
+                </when>
+                <when test="param4 == 4">
+                    AND get_working_days(flow.task_date,now()) &gt; 3
+                </when>
+                <when test="param4 == 7">
+                    AND get_working_days(flow.task_date,now()) &gt;= 0
+                </when>
+                <when test="param4 == 8">
+                    AND get_working_days(flow.task_date,now()) &lt;= 1
+                </when>
+                <when test="param4 == 9">
+                    AND  get_working_days(flow.task_date,now()) &gt; 1 AND get_working_days(flow.task_date,now()) &lt;= 2
+                </when>
+                <when test="param4 == 10">
+                    AND  get_working_days(flow.task_date,now()) &gt; 2
+                </when>
+                <when test="param4 == 11">
+                    AND  get_working_days(flow.task_date,now()) &gt;= 0
+                </when>
+            </choose>
+        </if>
+        ORDER BY
+        epm.document_level desc,
+        epm.create_time asc
+    </select>
+
+    <select id="getDatasta" resultType="cn.wilmar.work.domain.Epmpending">
+        select t1.id,
+        t1.document_number,
+        t1.source_document_number,
+        t1.document_type,
+        t1.document_type_code,
+        t1.document_spilit_id,
+        t1.push_times,
+        t1.document_risk,
+        t1.business_type,
+        t1.process_type,
+        t1.cost_type,
+        t1.reason,
+        t1.applicant,
+        t1.apply_date,
+        t1.task_date,
+        t1.current_node,
+        t1.current_node_id,
+        t1.instance_first,
+        t1.instance_second,
+        t1.company_code,
+        t1.sell_org,
+        t1.group_name,
+        t1.business_dept,
+        t1.client_name,
+        t1.system_code,
+        t1.source,
+        t1.task_name,
+        t1.total_amout,
+        t1.payee,
+        t1.task_type,
+        t1.owner_id,
+        t1.owner_flag,
+        t1.bill_flag,
+        t1.create_by,
+        t1.create_time,
+        t1.update_by,
+        t1.update_time,
+        t1.is_deleted,
+        t1.peocess_type_desc,
+        t1.business_type_desc,
+        t1.cost_type_desc,
+        t1.applicant_level,
+        t1.is_cvm1,
+        t1.is_cvm2,
+        t1.result_cvm1,
+        t1.document_level,
+        t1.submitter,
+        t1.submitter_desc,
+        t1.instance_reject,
+        t1.applicant_desc,
+        t2.remark as remarkf,
+        null as dateaa
+        FROM
+        work_epmpending t1
+        LEFT JOIN
+        work_epmpending_flow t2 ON t1.id = t2.document_id
+        where
+        <if test="param4 == 1">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 2">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 3">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 7">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        <if test="param4 == 8">
+            get_working_days(t1.task_date,now()) &lt;= 1
+        </if>
+        <if test="param4 == 9">
+            get_working_days(t1.task_date,now()) &gt; 1 AND get_working_days(t1.task_date,now()) &lt;= 2
+        </if>
+        <if test="param4 == 10">
+            get_working_days(t1.task_date,now()) &gt; 2
+        </if>
+        <if test="param4 == 11">
+            get_working_days(t1.task_date,now()) &gt;= 0
+        </if>
+        and  t1.document_type_code in
+        <foreach collection="codes" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+        and t1.bill_flag in('0','1','2','3')
+        and t1.is_deleted ='0'
+        order by t1.document_level desc, t1.create_time asc
+    </select>
+
+    <select id="getDataspb" resultType="cn.wilmar.work.domain.Epmpending">
+        SELECT
+        epm.id,
+        epm.document_number,
+        epm.source_document_number,
+        epm.document_type,
+        epm.document_type_code,
+        epm.document_spilit_id,
+        epm.push_times,
+        epm.document_risk,
+        epm.business_type,
+        epm.process_type,
+        epm.pending_day,
+        epm.cost_type,
+        epm.reason,
+        epm.applicant,
+        epm.apply_date,
+        epm.task_date,
+        epm.current_node,
+        epm.current_node_id,
+        epm.instance_first,
+        epm.instance_second,
+        epm.company_code,
+        epm.sell_org,
+        epm.group_name,
+        epm.business_dept,
+        epm.client_name,
+        epm.system_code,
+        epm.source,
+        epm.task_name,
+        epm.total_amout,
+        epm.payee,
+        epm.task_type,
+        epm.owner_id,
+        epm.owner_flag,
+        epm.bill_flag,
+        epm.create_by,
+        epm.create_time,
+        epm.update_by,
+        epm.update_time,
+        epm.is_deleted,
+        epm.peocess_type_desc,
+        epm.business_type_desc,
+        epm.cost_type_desc,
+        epm.applicant_level,
+        epm.is_cvm1,
+        epm.is_cvm2,
+        epm.result_cvm1,
+        epm.document_level,
+        epm.submitter,
+        epm.submitter_desc,
+        epm.instance_reject,
+        epm.applicant_desc,
+        flow.bill_flag,
+        flow.remark as remarkf,
+        flow.task_date as dateaa
+        FROM
+        work_epmpending epm
+        RIGHT JOIN
+        work_epmpending_flow flow ON epm.id = flow.document_id
+        WHERE
+        flow.document_type_code in
+        <foreach collection="codes" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+        and flow.bill_flag in('0','8')
+        and flow.is_deleted ='0'
+        <if test="param4 != null">
+            <choose>
+                <when test="param4 == 1">
+                    AND get_working_days(flow.task_date,now()) &lt;= 1
+                </when>
+                <when test="param4 == 2">
+                    AND get_working_days(flow.task_date,now()) &gt; 1 AND get_working_days(flow.task_date,now()) &lt;= 2
+                </when>
+                <when test="param4 == 3">
+                    AND get_working_days(flow.task_date,now()) &gt; 2 AND get_working_days(flow.task_date,now()) &lt;= 3
+                </when>
+                <when test="param4 == 4">
+                    AND get_working_days(flow.task_date,now()) &gt; 3
+                </when>
+                <when test="param4 == 7">
+                    AND get_working_days(flow.task_date,now()) &gt;= 0
+                </when>
+                <when test="param4 == 8">
+                    AND get_working_days(flow.task_date,now()) &lt;= 1
+                </when>
+                <when test="param4 == 9">
+                    AND  get_working_days(flow.task_date,now()) &gt; 1 AND get_working_days(flow.task_date,now()) &lt;= 2
+                </when>
+                <when test="param4 == 10">
+                    AND  get_working_days(flow.task_date,now()) &gt; 2
+                </when>
+                <when test="param4 == 11">
+                    AND  get_working_days(flow.task_date,now()) &gt;= 0
+                </when>
+            </choose>
+        </if>
+        ORDER BY
+        epm.document_level desc,
+        epm.create_time asc
+    </select>
+
+    <select id="getDataspn" resultType="cn.wilmar.work.domain.Epmpending">
+        SELECT
+        epm.id,
+        epm.document_number,
+        epm.source_document_number,
+        epm.document_type,
+        epm.document_type_code,
+        epm.document_spilit_id,
+        epm.push_times,
+        epm.document_risk,
+        epm.business_type,
+        epm.process_type,
+        epm.pending_day,
+        epm.cost_type,
+        epm.reason,
+        epm.applicant,
+        epm.apply_date,
+        epm.task_date,
+        epm.current_node,
+        epm.current_node_id,
+        epm.instance_first,
+        epm.instance_second,
+        epm.company_code,
+        epm.sell_org,
+        epm.group_name,
+        epm.business_dept,
+        epm.client_name,
+        epm.system_code,
+        epm.source,
+        epm.task_name,
+        epm.total_amout,
+        epm.payee,
+        epm.task_type,
+        epm.owner_id,
+        epm.owner_flag,
+        epm.bill_flag,
+        epm.create_by,
+        epm.create_time,
+        epm.update_by,
+        epm.update_time,
+        epm.is_deleted,
+        epm.peocess_type_desc,
+        epm.business_type_desc,
+        epm.cost_type_desc,
+        epm.applicant_level,
+        epm.is_cvm1,
+        epm.is_cvm2,
+        epm.result_cvm1,
+        epm.document_level,
+        epm.submitter,
+        epm.submitter_desc,
+        epm.instance_reject,
+        epm.applicant_desc,
+        flow.bill_flag,
+        flow.remark as remarkf,
+        flow.task_date as dateaa
+        FROM
+        work_epmpending epm
+        RIGHT JOIN
+        work_epmpending_flow flow ON epm.id = flow.document_id
+        WHERE
+        flow.document_type_code in
+        <foreach collection="codes" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+        and flow.current_node_id = #{param3}
+        and flow.bill_flag in('0','8')
+        and flow.is_deleted ='0'
+        <if test="param4 != null">
+            <choose>
+                <when test="param4 == 1">
+                    AND get_working_days(flow.task_date,now()) &lt;= 1
+                </when>
+                <when test="param4 == 2">
+                    AND get_working_days(flow.task_date,now()) &gt; 1 AND get_working_days(flow.task_date,now()) &lt;= 2
+                </when>
+                <when test="param4 == 3">
+                    AND get_working_days(flow.task_date,now()) &gt; 2 AND get_working_days(flow.task_date,now()) &lt;= 3
+                </when>
+                <when test="param4 == 4">
+                    AND get_working_days(flow.task_date,now()) &gt; 3
+                </when>
+                <when test="param4 == 7">
+                    AND get_working_days(flow.task_date,now()) &gt;= 0
+                </when>
+                <when test="param4 == 8">
+                    AND get_working_days(flow.task_date,now()) &lt;= 1
+                </when>
+                <when test="param4 == 9">
+                    AND  get_working_days(flow.task_date,now()) &gt; 1 AND get_working_days(flow.task_date,now()) &lt;= 2
+                </when>
+                <when test="param4 == 10">
+                    AND  get_working_days(flow.task_date,now()) &gt; 2
+                </when>
+                <when test="param4 == 11">
+                    AND  get_working_days(flow.task_date,now()) &gt;= 0
+                </when>
+            </choose>
+        </if>
+        ORDER BY
+        epm.document_level desc,
+        epm.create_time asc
+    </select>
+
+    <insert id="insertEpmpending" parameterType="cn.wilmar.work.domain.Epmpending" useGeneratedKeys="true" keyProperty="id">
+        insert into work_epmpending
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">document_number,</if>
+            <if test="sourceDocumentNumber != null">source_document_number,</if>
+            <if test="documentType != null">document_type,</if>
+            <if test="pushTimes != null">push_times,</if>
+            <if test="documentRisk != null">document_risk,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="processType != null">process_type,</if>
+            <if test="pendingDay != null">pending_day,</if>
+            <if test="costType != null">cost_type,</if>
+            <if test="reason != null">reason,</if>
+            <if test="applicant != null">applicant,</if>
+            <if test="applyDate != null">apply_date,</if>
+            <if test="taskDate != null">task_date,</if>
+            <if test="currentNode != null">current_node,</if>
+            <if test="instanceFirst != null">instance_first,</if>
+            <if test="instanceSecond != null">instance_second,</if>
+            <if test="companyCode != null">company_code,</if>
+            <if test="sellOrg != null">sell_org,</if>
+            <if test="groupName != null">group_name,</if>
+            <if test="businessDept != null">business_dept,</if>
+            <if test="clientName != null">client_name,</if>
+            <if test="systemCode != null">system_code,</if>
+            <if test="source != null">source,</if>
+            <if test="taskName != null">task_name,</if>
+            <if test="totalAmout != null">total_amout,</if>
+            <if test="payee != null">payee,</if>
+            <if test="taskType != null">task_type,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="ownerFlag != null">owner_flag,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="peocessTypeDesc != null">peocess_type_desc,</if>
+            <if test="businessTypeDesc != null">business_type_desc,</if>
+            <if test="costTypeDesc != null">cost_type_desc,</if>
+            <if test="applicantLevel != null">applicant_level,</if>
+            <if test="isCvm1 != null">is_cvm1,</if>
+            <if test="isCvm2 != null">is_cvm2,</if>
+            <if test="resultCvm1 != null">result_cvm1,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="documentNumber != null">#{documentNumber},</if>
+            <if test="sourceDocumentNumber != null">#{sourceDocumentNumber},</if>
+            <if test="documentType != null">#{documentType},</if>
+            <if test="pushTimes != null">#{pushTimes},</if>
+            <if test="documentRisk != null">#{documentRisk},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="processType != null">#{processType},</if>
+            <if test="pendingDay != null">#{pendingDay},</if>
+            <if test="costType != null">#{costType},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="applicant != null">#{applicant},</if>
+            <if test="applyDate != null">#{applyDate},</if>
+            <if test="taskDate != null">#{taskDate},</if>
+            <if test="currentNode != null">#{currentNode},</if>
+            <if test="instanceFirst != null">#{instanceFirst},</if>
+            <if test="instanceSecond != null">#{instanceSecond},</if>
+            <if test="companyCode != null">#{companyCode},</if>
+            <if test="sellOrg != null">#{sellOrg},</if>
+            <if test="groupName != null">#{groupName},</if>
+            <if test="businessDept != null">#{businessDept},</if>
+            <if test="clientName != null">#{clientName},</if>
+            <if test="systemCode != null">#{systemCode},</if>
+            <if test="source != null">#{source},</if>
+            <if test="taskName != null">#{taskName},</if>
+            <if test="totalAmout != null">#{totalAmout},</if>
+            <if test="payee != null">#{payee},</if>
+            <if test="taskType != null">#{taskType},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="ownerFlag != null">#{ownerFlag},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="peocessTypeDesc != null">#{peocessTypeDesc},</if>
+            <if test="businessTypeDesc != null">#{businessTypeDesc},</if>
+            <if test="costTypeDesc != null">#{costTypeDesc},</if>
+            <if test="applicantLevel != null">#{applicantLevel},</if>
+            <if test="isCvm1 != null">#{isCvm1},</if>
+            <if test="isCvm2 != null">#{isCvm2},</if>
+            <if test="resultCvm1 != null">#{resultCvm1},</if>
+        </trim>
+    </insert>
+
+    <update id="updateEpmpending" parameterType="cn.wilmar.work.domain.Epmpending">
+        update work_epmpending
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documentNumber != null">document_number = #{documentNumber},</if>
+            <if test="sourceDocumentNumber != null">source_document_number = #{sourceDocumentNumber},</if>
+            <if test="documentType != null">document_type = #{documentType},</if>
+            <if test="pushTimes != null">push_times = #{pushTimes},</if>
+            <if test="documentRisk != null">document_risk = #{documentRisk},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="processType != null">process_type = #{processType},</if>
+            <if test="pendingDay != null">pending_day = #{pendingDay},</if>
+            <if test="costType != null">cost_type = #{costType},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="applicant != null">applicant = #{applicant},</if>
+            <if test="applyDate != null">apply_date = #{applyDate},</if>
+            <if test="taskDate != null">task_date = #{taskDate},</if>
+            <if test="currentNode != null">current_node = #{currentNode},</if>
+            <if test="instanceFirst != null">instance_first = #{instanceFirst},</if>
+            <if test="instanceSecond != null">instance_second = #{instanceSecond},</if>
+            <if test="companyCode != null">company_code = #{companyCode},</if>
+            <if test="sellOrg != null">sell_org = #{sellOrg},</if>
+            <if test="groupName != null">group_name = #{groupName},</if>
+            <if test="businessDept != null">business_dept = #{businessDept},</if>
+            <if test="clientName != null">client_name = #{clientName},</if>
+            <if test="systemCode != null">system_code = #{systemCode},</if>
+            <if test="source != null">source = #{source},</if>
+            <if test="taskName != null">task_name = #{taskName},</if>
+            <if test="totalAmout != null">total_amout = #{totalAmout},</if>
+            <if test="payee != null">payee = #{payee},</if>
+            <if test="taskType != null">task_type = #{taskType},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="ownerFlag != null">owner_flag = #{ownerFlag},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="peocessTypeDesc != null">peocess_type_desc = #{peocessTypeDesc},</if>
+            <if test="businessTypeDesc != null">business_type_desc = #{businessTypeDesc},</if>
+            <if test="costTypeDesc != null">cost_type_desc = #{costTypeDesc},</if>
+            <if test="applicantLevel != null">applicant_level = #{applicantLevel},</if>
+            <if test="isCvm1 != null">is_cvm1 = #{isCvm1},</if>
+            <if test="isCvm2 != null">is_cvm2 = #{isCvm2},</if>
+            <if test="resultCvm1 != null">result_cvm1 = #{resultCvm1},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateLevelByDocumentNumber">
+        update work_epmpending
+        set document_level = document_level+2
+        where document_number = #{documentNumber}
+    </update>
+
+    <update id="setBillFlagBatch">
+        update work_epmpending
+        set bill_flag = #{flag}
+        where FIND_IN_SET(document_number, CONVERT(CONCAT(#{documentNumberListStr}) USING utf8mb4) COLLATE utf8mb4_0900_ai_ci)
+    </update>
+
+    <parameterMap type="java.util.Map" id="doCommitProcedureMap">
+        <parameter property="documentNumber" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="pushTimes" mode="IN" jdbcType="INTEGER"/>
+        <parameter property="ownerFlag" mode="OUT" jdbcType="VARCHAR"/>
+        <parameter property="billFlag" mode="OUT" jdbcType="VARCHAR"/>
+        <parameter property="remark" mode="OUT" jdbcType="VARCHAR"/>
+    </parameterMap>
+
+    <update id="doCommitProcedure" statementType="CALLABLE" parameterMap="doCommitProcedureMap">
+        call GetAllCommit_pushtimes(
+                ?,
+                ?,
+                ?,
+                ?,
+                ?)
+    </update>
+
+    <!--传给存储过程的参数Map-->
+    <parameterMap type="java.util.Map" id="transMap">
+        <parameter property="documentNumber" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="pushTimes" mode="IN" jdbcType="INTEGER"/>
+        <parameter property="userCode" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="owner_name" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="oper_name" mode="IN" jdbcType="VARCHAR"/>
+        <parameter property="dispatchFlag" mode="OUT" jdbcType="VARCHAR"/>
+        <parameter property="errorMsg" mode="OUT" jdbcType="VARCHAR"/>
+    </parameterMap>
+
+    <update id="handleTransDocument" statementType="CALLABLE" parameterMap="transMap">
+        call proc_transfer_pushtimes(?,?,?,?,?,?,?)
+    </update>
+
+    <delete id="deleteEpmpendingById" parameterType="String">
+        delete from work_epmpending where id = #{id}
+    </delete>
+
+    <delete id="deleteEpmpendingByIds" parameterType="String">
+        delete from work_epmpending where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="getUnSyncDocuments" resultType="cn.wilmar.work.domain.Epmpending">
+        SELECT
+            epm.id,
+            epm.document_number,
+            epm.source_document_number,
+            epm.document_type,
+            epm.document_type_code,
+            epm.push_times,
+            epm.document_risk,
+            epm.business_type,
+            epm.process_type,
+            epm.pending_day,
+            epm.cost_type,
+            epm.reason,
+            epm.applicant,
+            epm.apply_date,
+            epm.task_date,
+            epm.current_node,
+            epm.current_node_id,
+            epm.instance_first,
+            epm.instance_second,
+            epm.company_code,
+            epm.sell_org,
+            epm.group_name,
+            epm.business_dept,
+            epm.client_name,
+            epm.system_code,
+            epm.source,
+            epm.task_name,
+            epm.total_amout,
+            epm.payee,
+            epm.task_type,
+            epm.owner_id,
+            epm.owner_flag,
+            epm.bill_flag,
+            epm.create_by,
+            epm.create_time,
+            epm.update_by,
+            epm.update_time,
+            epm.is_deleted,
+            epm.peocess_type_desc,
+            epm.business_type_desc,
+            epm.cost_type_desc,
+            epm.applicant_level,
+            epm.is_cvm1,
+            epm.is_cvm2,
+            epm.result_cvm1,
+            epm.document_level,
+            epm.submitter,
+            epm.submitter_desc,
+            epm.instance_reject,
+            epm.applicant_desc
+        FROM
+            work_epmpending epm
+                INNER JOIN
+            work_epmpending_flow flow ON epm.document_number = flow.document_number and epm.push_times = flow.push_times
+                and ((epm.bill_flag = 9 and flow.bill_flag != 9) or (epm.bill_flag = 3 and flow.bill_flag != 3))
+    </select>
+    <!-- 根据ID列表获取 document_number 和 push_times（主表无 is_xc_flag，经 flow.document_id = epm.id 关联 flow 再筛） -->
+    <select id="getDocumentPushTimesByIds" resultType="map">
+        SELECT DISTINCT epm.document_number, epm.push_times
+        FROM work_epmpending epm
+        INNER JOIN work_epmpending_flow flow
+            ON flow.document_id = epm.id
+        WHERE epm.id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND epm.is_deleted = 0
+        AND flow.is_deleted = 0
+        AND flow.is_xc_flag = '0'
+        AND flow.bill_xc_flag = '0'
+        AND flow.bill_flag > 8
+    </select>
+
+    <select id="getDocumentPushTimesForFlawRepairByTimeRange" resultType="map">
+        SELECT DISTINCT epm.document_number, epm.push_times
+        FROM work_epmpending epm
+        INNER JOIN work_epmpending_flow flow
+            ON flow.document_id = epm.id
+        WHERE epm.is_deleted = 0
+          AND flow.is_deleted = 0
+          AND epm.bill_flag = '9'
+          AND flow.bill_xc_flag = '0'
+          AND epm.approve_time &gt;= #{startTime}
+          AND epm.approve_time &lt;= #{endTime}
+    </select>
+
+    <!-- 调用存储过程getDocument_XC_create -->
+    <select id="callGetDocumentXCCreate" statementType="CALLABLE">
+        { CALL getDocument_XC_create_Cschma(
+                #{documentNumber, mode=IN, jdbcType=VARCHAR},
+                #{pushTimes, mode=IN, jdbcType=INTEGER},
+                #{param3, mode=IN, jdbcType=VARCHAR},
+                #{param4, mode=IN, jdbcType=VARCHAR},
+                #{param5, mode=IN, jdbcType=VARCHAR}
+        )}
+    </select>
+
+    <select id="callGetDocumentXCCreateRepair" statementType="CALLABLE">
+        { CALL getDocument_XC_create_Cschma_repair(
+                #{documentNumber, mode=IN, jdbcType=VARCHAR},
+                #{pushTimes, mode=IN, jdbcType=INTEGER}
+        )}
+    </select>
+</mapper>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.MarketListMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.MarketList" id="MarketListResult">
+        <result property="id"    column="id"    />
+        <result property="payee"    column="payee"    />
+        <result property="payeeCode"    column="payee_code"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMarketListVo">
+        select id, payee, payee_code, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_market_list
+    </sql>
+
+    <select id="selectMarketListList" parameterType="cn.wilmar.work.domain.MarketList" resultMap="MarketListResult">
+        <include refid="selectMarketListVo"/>
+        <where>  
+            <if test="payee != null  and payee != ''"> and payee like concat('%', #{payee}, '%')</if>
+            <if test="payeeCode != null  and payeeCode != ''"> and payee_code like concat('%', #{payeeCode}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectMarketListById" parameterType="String" resultMap="MarketListResult">
+        <include refid="selectMarketListVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertMarketList" parameterType="cn.wilmar.work.domain.MarketList" useGeneratedKeys="true" keyProperty="id">
+        insert into work_market_list
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="payee != null">payee,</if>
+            <if test="payeeCode != null">payee_code,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="payee != null">#{payee},</if>
+            <if test="payeeCode != null">#{payeeCode},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMarketList" parameterType="cn.wilmar.work.domain.MarketList">
+        update work_market_list
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="payee != null">payee = #{payee},</if>
+            <if test="payeeCode != null">payee_code = #{payeeCode},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMarketListById" parameterType="String">
+        delete from work_market_list where id = #{id}
+    </delete>
+
+    <delete id="deleteMarketListByIds" parameterType="String">
+        delete from work_market_list where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

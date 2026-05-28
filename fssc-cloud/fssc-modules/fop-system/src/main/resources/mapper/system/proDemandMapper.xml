@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.proDemandMapper">
+
+    <resultMap type="cn.wilmar.system.domain.proDemand" id="proDemandResult">
+        <result property="id"    column="id"    />
+        <result property="demandTime"    column="demand_time"    />
+        <result property="requestor"    column="requestor"    />
+        <result property="demandFollow"    column="demand_follow"    />
+        <result property="demandRequestCompany"    column="demand_request_company"    />
+        <result property="demandDepartment"    column="demand_department"    />
+        <result property="demandConstituencies"    column="demand_constituencies"    />
+        <result property="demandType"    column="demand_type"    />
+        <result property="demandObjective"    column="demand_objective"    />
+        <result property="demandScope"    column="demand_scope"    />
+        <result property="demandSystem"    column="demand_system"    />
+        <result property="demandDesc"    column="demand_desc"    />
+        <result property="suggestedScenary"    column="suggested_scenary"    />
+        <result property="demandIncome"    column="demand_income"    />
+        <result property="optimizationType"    column="optimization_type"    />
+        <result property="incomeDays"    column="income_days"    />
+        <result property="incomeDaysBussiness"    column="income_days_bussiness"    />
+        <result property="incomeDaysFsscActual"    column="income_days_fssc_actual"    />
+        <result property="incomeDaysBussinessActual"    column="income_days_bussiness_actual"    />
+        <result property="departmentLeader"    column="department_leader"    />
+        <result property="departmentRecommend"    column="department_recommend"    />
+        <result property="demandLine"    column="demand_line"    />
+        <result property="departmentalEvaluators"    column="departmental_evaluators"    />
+        <result property="developReviewers"    column="develop_reviewers"    />
+        <result property="developReviewTime"    column="develop_review_time"    />
+        <result property="developReviewFlag"    column="develop_review_flag"    />
+        <result property="developDays"    column="develop_days"    />
+        <result property="developAppraisalOpinion"    column="develop_appraisal_opinion"    />
+        <result property="projectType"    column="project_type"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="level"    column="level"    />
+        <result property="demandSource"    column="demand_source"    />
+        <result property="demandSummary"    column="demand_summary"    />
+        <result property="fileUrl"    column="file_url"    />
+        <result property="developBlueprint"    column="develop_blueprint"    />
+        <result property="developOperationManual"    column="develop_operation_manual"    />
+        <result property="planRefined"    column="plan_refined"    />
+        <result property="demandFlg"    column="demand_flg"    />
+        <result property="expectTime"    column="expect_time"    />
+        <result property="developName"    column="develop_name"    />
+        <result property="planStart"    column="plan_start"    />
+        <result property="planEnd"    column="plan_end"    />
+        <result property="actualStart"    column="actual_start"    />
+        <result property="actualDevelopDays"    column="actual_develop_days"    />
+        <result property="actualEnd"    column="actual_end"    />
+        <result property="actualOnlineTime"    column="actual_online_time"    />
+        <result property="projectRemark"    column="project_remark"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="demandKeyword"    column="demand_keyword"    />
+        <result property="demandName"    column="demand_name"    />
+        <result property="department"    column="department"    />
+        <result property="demandRemark"    column="demand_remark"    />
+        <result property="output"    column="output"    />
+        <result property="outputPan"    column="output_pan"    />
+        <result property="projectCode"    column="project_code"    />
+        <result property="demandCoding"    column="demand_coding"    />
+        <result property="isProject"    column="is_project"    />
+        <result property="incomeDaysFrontBussiness"    column="income_days_front_bussiness"    />
+    </resultMap>
+
+    <sql id="selectproDemandVo">
+        select id, demand_time, requestor, demand_follow, demand_request_company, demand_department, demand_constituencies, demand_type, demand_objective, demand_scope, demand_system, demand_desc, suggested_scenary, demand_income, optimization_type, income_days, income_days_bussiness, income_days_fssc_actual, income_days_bussiness_actual, department_leader, department_recommend, demand_line, departmental_evaluators, develop_reviewers, develop_review_time, develop_review_flag, develop_days, develop_appraisal_opinion, project_type, project_name, level, demand_source, demand_summary, file_url, develop_blueprint, develop_operation_manual, plan_refined, demand_flg, expect_time, develop_name, plan_start, plan_end, actual_start, actual_develop_days, actual_end, actual_online_time, project_remark, update_time, create_by, create_time, update_by, remark, version, is_deleted, demand_keyword, demand_name, department, demand_remark, output, output_pan, project_code, demand_coding, demand_coding, is_project, income_days_front_bussiness from pro_demand
+    </sql>
+
+    <select id="selectproDemandList" parameterType="cn.wilmar.system.domain.proDemand" resultMap="proDemandResult">
+        <include refid="selectproDemandVo"/>
+        <where>
+            <if test="demandTime != null "> and demand_time = #{demandTime}</if>
+            <if test="requestor != null  and requestor != ''"> and requestor = #{requestor}</if>
+            <if test="demandFollow != null  and demandFollow != ''"> and demand_follow = #{demandFollow}</if>
+            <if test="demandRequestCompany != null  and demandRequestCompany != ''"> and demand_request_company = #{demandRequestCompany}</if>
+            <if test="demandDepartment != null  and demandDepartment != ''"> and demand_department = #{demandDepartment}</if>
+            <if test="demandConstituencies != null  and demandConstituencies != ''"> and demand_constituencies = #{demandConstituencies}</if>
+            <if test="demandType != null  and demandType != ''"> and demand_type = #{demandType}</if>
+            <if test="demandObjective != null  and demandObjective != ''"> and demand_objective = #{demandObjective}</if>
+            <if test="demandScope != null  and demandScope != ''"> and demand_scope = #{demandScope}</if>
+            <if test="demandSystem != null  and demandSystem != ''"> and demand_system = #{demandSystem}</if>
+            <if test="demandDesc != null  and demandDesc != ''"> and demand_desc = #{demandDesc}</if>
+            <if test="suggestedScenary != null  and suggestedScenary != ''"> and suggested_scenary = #{suggestedScenary}</if>
+            <if test="demandIncome != null  and demandIncome != ''"> and demand_income = #{demandIncome}</if>
+            <if test="optimizationType != null  and optimizationType != ''"> and optimization_type = #{optimizationType}</if>
+            <if test="incomeDays != null "> and income_days = #{incomeDays}</if>
+            <if test="incomeDaysBussiness != null "> and income_days_bussiness = #{incomeDaysBussiness}</if>
+            <if test="incomeDaysFsscActual != null "> and income_days_fssc_actual = #{incomeDaysFsscActual}</if>
+            <if test="incomeDaysBussinessActual != null "> and income_days_bussiness_actual = #{incomeDaysBussinessActual}</if>
+            <if test="departmentLeader != null  and departmentLeader != ''"> and department_leader = #{departmentLeader}</if>
+            <if test="departmentRecommend != null  and departmentRecommend != ''"> and department_recommend = #{departmentRecommend}</if>
+            <if test="demandLine != null  and demandLine != ''"> and demand_line = #{demandLine}</if>
+            <if test="departmentalEvaluators != null  and departmentalEvaluators != ''"> and departmental_evaluators = #{departmentalEvaluators}</if>
+            <if test="developReviewers != null  and developReviewers != ''"> and develop_reviewers = #{developReviewers}</if>
+            <if test="developReviewTime != null "> and develop_review_time = #{developReviewTime}</if>
+            <if test="developReviewFlag != null  and developReviewFlag != ''"> and develop_review_flag = #{developReviewFlag}</if>
+            <if test="developDays != null "> and develop_days = #{developDays}</if>
+            <if test="developAppraisalOpinion != null  and developAppraisalOpinion != ''"> and develop_appraisal_opinion = #{developAppraisalOpinion}</if>
+            <if test="projectType != null  and projectType != ''"> and project_type = #{projectType}</if>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="level != null  and level != ''"> and level = #{level}</if>
+            <if test="demandSource != null  and demandSource != ''"> and demand_source = #{demandSource}</if>
+            <if test="demandSummary != null  and demandSummary != ''"> and demand_summary = #{demandSummary}</if>
+            <if test="fileUrl != null  and fileUrl != ''"> and file_url = #{fileUrl}</if>
+            <if test="developBlueprint != null  and developBlueprint != ''"> and develop_blueprint = #{developBlueprint}</if>
+            <if test="developOperationManual != null  and developOperationManual != ''"> and develop_operation_manual = #{developOperationManual}</if>
+            <if test="planRefined != null  and planRefined != ''"> and plan_refined = #{planRefined}</if>
+            <if test="demandFlg != null "> and demand_flg = #{demandFlg}</if>
+            <if test="expectTime != null "> and expect_time = #{expectTime}</if>
+            <if test="developName != null  and developName != ''"> and develop_name like concat('%', #{developName}, '%')</if>
+            <if test="planStart != null "> and plan_start = #{planStart}</if>
+            <if test="planEnd != null "> and plan_end = #{planEnd}</if>
+            <if test="actualStart != null "> and actual_start = #{actualStart}</if>
+            <if test="actualDevelopDays != null "> and actual_develop_days = #{actualDevelopDays}</if>
+            <if test="actualEnd != null "> and actual_end = #{actualEnd}</if>
+            <if test="actualOnlineTime != null "> and actual_online_time = #{actualOnlineTime}</if>
+            <if test="projectRemark != null  and projectRemark != ''"> and project_remark = #{projectRemark}</if>
+            <if test="true"> and is_deleted = 0</if>
+            <if test="projectCode != null  and projectCode != ''"> and project_code = #{projectCode}</if>
+            <if test="demandCoding != null  and demandCoding != ''"> and demand_coding = #{demandCoding}</if>
+            <if test="isProject != null  and isProject != ''"> and is_project = #{isProject}</if>
+            <if test="incomeDaysFrontBussiness != null "> and income_days_front_bussiness = #{incomeDaysFrontBussiness}</if>
+        </where>
+    </select>
+
+    <select id="selectproDemandById" parameterType="String" resultMap="proDemandResult">
+        <include refid="selectproDemandVo"/>
+        where id = #{id}
+    </select>
+    <select id="getFileDates" resultType="cn.wilmar.system.domain.ProDemandInfo">
+        select * from pro_demand_info where id = #{id} and is_deleted = 0
+    </select>
+
+
+    <select id="getProjectListInfos" resultType="cn.wilmar.system.domain.ProInfo">
+        select project_code, project_name from project_info where is_deleted = 0
+    </select>
+
+    <insert id="insertproDemand" parameterType="cn.wilmar.system.domain.proDemand" useGeneratedKeys="true" keyProperty="id">
+        insert into pro_demand
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="demandTime != null">demand_time,</if>
+            <if test="requestor != null and requestor != ''">requestor,</if>
+            <if test="demandFollow != null">demand_follow,</if>
+            <if test="demandRequestCompany != null">demand_request_company,</if>
+            <if test="demandDepartment != null and demandDepartment != ''">demand_department,</if>
+            <if test="demandConstituencies != null and demandConstituencies != ''">demand_constituencies,</if>
+            <if test="demandType != null">demand_type,</if>
+            <if test="demandObjective != null and demandObjective != ''">demand_objective,</if>
+            <if test="demandScope != null and demandScope != ''">demand_scope,</if>
+            <if test="demandSystem != null and demandSystem != ''">demand_system,</if>
+            <if test="demandDesc != null and demandDesc != ''">demand_desc,</if>
+            <if test="suggestedScenary != null">suggested_scenary,</if>
+            <if test="demandIncome != null and demandIncome != ''">demand_income,</if>
+            <if test="optimizationType != null and optimizationType != ''">optimization_type,</if>
+            <if test="incomeDays != null">income_days,</if>
+            <if test="incomeDaysBussiness != null">income_days_bussiness,</if>
+            <if test="incomeDaysFsscActual != null">income_days_fssc_actual,</if>
+            <if test="incomeDaysBussinessActual != null">income_days_bussiness_actual,</if>
+            <if test="departmentLeader != null">department_leader,</if>
+            <if test="departmentRecommend != null">department_recommend,</if>
+            <if test="demandLine != null and demandLine != ''">demand_line,</if>
+            <if test="departmentalEvaluators != null">departmental_evaluators,</if>
+            <if test="developReviewers != null">develop_reviewers,</if>
+            <if test="developReviewTime != null">develop_review_time,</if>
+            <if test="developReviewFlag != null">develop_review_flag,</if>
+            <if test="developDays != null">develop_days,</if>
+            <if test="developAppraisalOpinion != null">develop_appraisal_opinion,</if>
+            <if test="projectType != null">project_type,</if>
+            <if test="projectName != null">project_name,</if>
+            <if test="level != null">level,</if>
+            <if test="demandSource != null">demand_source,</if>
+            <if test="demandSummary != null">demand_summary,</if>
+            <if test="fileUrl != null">file_url,</if>
+            <if test="developBlueprint != null">develop_blueprint,</if>
+            <if test="developOperationManual != null">develop_operation_manual,</if>
+            <if test="planRefined != null">plan_refined,</if>
+            <if test="demandFlg != null">demand_flg,</if>
+            <if test="expectTime != null">expect_time,</if>
+            <if test="developName != null">develop_name,</if>
+            <if test="planStart != null">plan_start,</if>
+            <if test="planEnd != null">plan_end,</if>
+            <if test="actualStart != null">actual_start,</if>
+            <if test="actualDevelopDays != null">actual_develop_days,</if>
+            <if test="actualEnd != null">actual_end,</if>
+            <if test="actualOnlineTime != null">actual_online_time,</if>
+            <if test="projectRemark != null">project_remark,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="demandKeyword != null">demand_keyword,</if>
+            <if test="demandName != null">demand_name,</if>
+            <if test="department != null">department,</if>
+            <if test="demandRemark != null">demand_remark,</if>
+            <if test="output != null">output,</if>
+            <if test="outputPan != null">output_pan,</if>
+            <if test="projectCode != null">project_code,</if>
+            <if test="demandCoding != null">demand_coding,</if>
+            <if test="isProject != null">is_project,</if>
+            <if test="incomeDaysFrontBussiness != null">income_days_front_bussiness,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="demandTime != null">#{demandTime},</if>
+            <if test="requestor != null and requestor != ''">#{requestor},</if>
+            <if test="demandFollow != null">#{demandFollow},</if>
+            <if test="demandRequestCompany != null">#{demandRequestCompany},</if>
+            <if test="demandDepartment != null and demandDepartment != ''">#{demandDepartment},</if>
+            <if test="demandConstituencies != null and demandConstituencies != ''">#{demandConstituencies},</if>
+            <if test="demandType != null">#{demandType},</if>
+            <if test="demandObjective != null and demandObjective != ''">#{demandObjective},</if>
+            <if test="demandScope != null and demandScope != ''">#{demandScope},</if>
+            <if test="demandSystem != null and demandSystem != ''">#{demandSystem},</if>
+            <if test="demandDesc != null and demandDesc != ''">#{demandDesc},</if>
+            <if test="suggestedScenary != null">#{suggestedScenary},</if>
+            <if test="demandIncome != null and demandIncome != ''">#{demandIncome},</if>
+            <if test="optimizationType != null and optimizationType != ''">#{optimizationType},</if>
+            <if test="incomeDays != null">#{incomeDays},</if>
+            <if test="incomeDaysBussiness != null">#{incomeDaysBussiness},</if>
+            <if test="incomeDaysFsscActual != null">#{incomeDaysFsscActual},</if>
+            <if test="incomeDaysBussinessActual != null">#{incomeDaysBussinessActual},</if>
+            <if test="departmentLeader != null">#{departmentLeader},</if>
+            <if test="departmentRecommend != null">#{departmentRecommend},</if>
+            <if test="demandLine != null and demandLine != ''">#{demandLine},</if>
+            <if test="departmentalEvaluators != null">#{departmentalEvaluators},</if>
+            <if test="developReviewers != null">#{developReviewers},</if>
+            <if test="developReviewTime != null">#{developReviewTime},</if>
+            <if test="developReviewFlag != null">#{developReviewFlag},</if>
+            <if test="developDays != null">#{developDays},</if>
+            <if test="developAppraisalOpinion != null">#{developAppraisalOpinion},</if>
+            <if test="projectType != null">#{projectType},</if>
+            <if test="projectName != null">#{projectName},</if>
+            <if test="level != null">#{level},</if>
+            <if test="demandSource != null">#{demandSource},</if>
+            <if test="demandSummary != null">#{demandSummary},</if>
+            <if test="fileUrl != null">#{fileUrl},</if>
+            <if test="developBlueprint != null">#{developBlueprint},</if>
+            <if test="developOperationManual != null">#{developOperationManual},</if>
+            <if test="planRefined != null">#{planRefined},</if>
+            <if test="demandFlg != null">#{demandFlg},</if>
+            <if test="expectTime != null">#{expectTime},</if>
+            <if test="developName != null">#{developName},</if>
+            <if test="planStart != null">#{planStart},</if>
+            <if test="planEnd != null">#{planEnd},</if>
+            <if test="actualStart != null">#{actualStart},</if>
+            <if test="actualDevelopDays != null">#{actualDevelopDays},</if>
+            <if test="actualEnd != null">#{actualEnd},</if>
+            <if test="actualOnlineTime != null">#{actualOnlineTime},</if>
+            <if test="projectRemark != null">#{projectRemark},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="demandKeyword != null">#{demandKeyword},</if>
+            <if test="demandName != null">#{demandName},</if>
+            <if test="department != null">#{department},</if>
+            <if test="demandRemark != null">#{demandRemark},</if>
+            <if test="output != null">#{output},</if>
+            <if test="outputPan != null">#{outputPan},</if>
+            <if test="projectCode != null">#{projectCode},</if>
+            <if test="demandCoding != null">#{demandCoding},</if>
+            <if test="isProject!=null">#{isProject},</if>
+            <if test="incomeDaysFrontBussiness != null">#{incomeDaysFrontBussiness},</if>
+        </trim>
+    </insert>
+    <insert id="addFile">
+        insert into pro_demand_info(
+            file_url,
+            id,
+            create_time,
+            create_by
+        )values(
+                   #{fileUrl},
+                   #{id},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+
+    <update id="updateproDemand" parameterType="cn.wilmar.system.domain.proDemand">
+        update pro_demand
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="demandTime != null">demand_time = #{demandTime},</if>
+            <if test="requestor != null and requestor != ''">requestor = #{requestor},</if>
+            <if test="demandFollow != null">demand_follow = #{demandFollow},</if>
+            <if test="demandRequestCompany != null">demand_request_company = #{demandRequestCompany},</if>
+            <if test="demandDepartment != null and demandDepartment != ''">demand_department = #{demandDepartment},</if>
+            <if test="demandConstituencies != null and demandConstituencies != ''">demand_constituencies = #{demandConstituencies},</if>
+            <if test="demandType != null">demand_type = #{demandType},</if>
+            <if test="demandObjective != null and demandObjective != ''">demand_objective = #{demandObjective},</if>
+            <if test="demandScope != null and demandScope != ''">demand_scope = #{demandScope},</if>
+            <if test="demandSystem != null and demandSystem != ''">demand_system = #{demandSystem},</if>
+            <if test="demandDesc != null and demandDesc != ''">demand_desc = #{demandDesc},</if>
+            <if test="suggestedScenary != null">suggested_scenary = #{suggestedScenary},</if>
+            <if test="demandIncome != null and demandIncome != ''">demand_income = #{demandIncome},</if>
+            <if test="optimizationType != null and optimizationType != ''">optimization_type = #{optimizationType},</if>
+            <if test="incomeDays != null">income_days = #{incomeDays},</if>
+            <if test="incomeDaysBussiness != null">income_days_bussiness = #{incomeDaysBussiness},</if>
+            <if test="incomeDaysFsscActual != null">income_days_fssc_actual = #{incomeDaysFsscActual},</if>
+            <if test="incomeDaysBussinessActual != null">income_days_bussiness_actual = #{incomeDaysBussinessActual},</if>
+            <if test="departmentLeader != null">department_leader = #{departmentLeader},</if>
+            <if test="departmentRecommend != null">department_recommend = #{departmentRecommend},</if>
+            <if test="demandLine != null and demandLine != ''">demand_line = #{demandLine},</if>
+            <if test="departmentalEvaluators != null">departmental_evaluators = #{departmentalEvaluators},</if>
+            <if test="developReviewers != null">develop_reviewers = #{developReviewers},</if>
+            <if test="developReviewTime != null">develop_review_time = #{developReviewTime},</if>
+            <if test="developReviewFlag != null">develop_review_flag = #{developReviewFlag},</if>
+            <if test="developDays != null">develop_days = #{developDays},</if>
+            <if test="developAppraisalOpinion != null">develop_appraisal_opinion = #{developAppraisalOpinion},</if>
+            <if test="projectType != null">project_type = #{projectType},</if>
+            <if test="projectName != null">project_name = #{projectName},</if>
+            <if test="level != null">level = #{level},</if>
+            <if test="demandSource != null">demand_source = #{demandSource},</if>
+            <if test="demandSummary != null">demand_summary = #{demandSummary},</if>
+            <if test="fileUrl != null">file_url = #{fileUrl},</if>
+            <if test="developBlueprint != null">develop_blueprint = #{developBlueprint},</if>
+            <if test="developOperationManual != null">develop_operation_manual = #{developOperationManual},</if>
+            <if test="planRefined != null">plan_refined = #{planRefined},</if>
+            <if test="demandFlg != null">demand_flg = #{demandFlg},</if>
+            <if test="expectTime != null">expect_time = #{expectTime},</if>
+            <if test="developName != null">develop_name = #{developName},</if>
+            <if test="planStart != null">plan_start = #{planStart},</if>
+            <if test="planEnd != null">plan_end = #{planEnd},</if>
+            <if test="actualStart != null">actual_start = #{actualStart},</if>
+            <if test="actualDevelopDays != null">actual_develop_days = #{actualDevelopDays},</if>
+            <if test="actualEnd != null">actual_end = #{actualEnd},</if>
+            <if test="actualOnlineTime != null">actual_online_time = #{actualOnlineTime},</if>
+            <if test="projectRemark != null">project_remark = #{projectRemark},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="demandKeyword != null">demand_keyword = #{demandKeyword},</if>
+            <if test="demandName != null">demand_name = #{demandName},</if>
+            <if test="department != null">department = #{department},</if>
+            <if test="demandRemark != null">demand_remark = #{demandRemark},</if>
+            <if test="output != null">output = #{output},</if>
+            <if test="outputPan != null">output_pan = #{outputPan},</if>
+            <if test="projectCode != null">project_code = #{projectCode},</if>
+            <if test="demandCoding!=null">demand_coding = #{demandCoding},</if>
+            <if test="isProject!=null">is_project = #{isProject},</if>
+            <if test="incomeDaysFrontBussiness != null">income_days_front_bussiness = #{incomeDaysFrontBussiness},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateProjectCode">
+        update pro_demand set project_code = #{code}
+        where FIND_IN_SET(id,#{idList});
+    </update>
+
+    <!--    <delete id="deleteproDemandById" parameterType="Long">-->
+    <!--        delete from pro_demand where id = #{id}-->
+    <!--    </delete>-->
+
+    <update id="deleteproDemandById" parameterType="Long">
+        update pro_demand set is_deleted = 1 where id = #{id}
+    </update>
+
+    <!--    <delete id="deleteproDemandByIds" parameterType="String">-->
+    <!--        delete from pro_demand where id in -->
+    <!--        <foreach item="id" collection="array" open="(" separator="," close=")">-->
+    <!--            #{id}-->
+    <!--        </foreach>-->
+    <!--    </delete>-->
+
+    <update id="deleteproDemandByIds" parameterType="String">
+        update pro_demand set is_deleted = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <!--    <delete id="delFile">-->
+    <!--        delete from pro_demand_info where id = #{id}-->
+    <!--    </delete>-->
+
+    <update id="delFile">
+        update pro_demand_info set is_deleted = 1 where id = #{id}
+    </update>
+</mapper>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PerformanceCheckpointMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PerformanceCheckpoint" id="PerformancecheckpointResult">
+        <result property="id"    column="id"    />
+        <result property="pageCode"    column="page_code"    />
+        <result property="isDisabled"    column="is_disabled"    />
+        <result property="columnName"    column="column_name"    />
+        <result property="rule"    column="rule"    />
+        <result property="checkOutcome"    column="check_outcome"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="version"    column="version"    />
+        <result property="isDeleted"    column="is_deleted"    />
+    </resultMap>
+
+    <sql id="selectPerformancecheckpointVo">
+        select id, page_code, is_disabled, column_name, rule, check_outcome, create_by, create_time, update_by, update_time, remark, version, is_deleted from work_performance_checkpoint
+    </sql>
+
+    <select id="selectPerformancecheckpointList" parameterType="cn.wilmar.work.domain.PerformanceCheckpoint" resultMap="PerformancecheckpointResult">
+        <include refid="selectPerformancecheckpointVo"/>
+        <where>  
+            <if test="pageCode != null  and pageCode != ''"> and page_code = #{pageCode}</if>
+            <if test="isDisabled != null  and isDisabled != ''"> and is_disabled = #{isDisabled}</if>
+            <if test="columnName != null  and columnName != ''"> and column_name like concat('%', #{columnName}, '%')</if>
+            <if test="rule != null  and rule != ''"> and rule = #{rule}</if>
+            <if test="checkOutcome != null  and checkOutcome != ''"> and check_outcome = #{checkOutcome}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectPerformancecheckpointById" parameterType="String" resultMap="PerformancecheckpointResult">
+        <include refid="selectPerformancecheckpointVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertPerformancecheckpoint" parameterType="cn.wilmar.work.domain.PerformanceCheckpoint" useGeneratedKeys="true" keyProperty="id">
+        insert into work_performance_checkpoint
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="pageCode != null">page_code,</if>
+            <if test="isDisabled != null">is_disabled,</if>
+            <if test="columnName != null">column_name,</if>
+            <if test="rule != null">rule,</if>
+            <if test="checkOutcome != null">check_outcome,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="version != null">version,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="pageCode != null">#{pageCode},</if>
+            <if test="isDisabled != null">#{isDisabled},</if>
+            <if test="columnName != null">#{columnName},</if>
+            <if test="rule != null">#{rule},</if>
+            <if test="checkOutcome != null">#{checkOutcome},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="version != null">#{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePerformancecheckpoint" parameterType="cn.wilmar.work.domain.PerformanceCheckpoint">
+        update work_performance_checkpoint
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="pageCode != null">page_code = #{pageCode},</if>
+            <if test="isDisabled != null">is_disabled = #{isDisabled},</if>
+            <if test="columnName != null">column_name = #{columnName},</if>
+            <if test="rule != null">rule = #{rule},</if>
+            <if test="checkOutcome != null">check_outcome = #{checkOutcome},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePerformancecheckpointById" parameterType="String">
+        delete from work_performance_checkpoint where id = #{id}
+    </delete>
+
+    <delete id="deletePerformancecheckpointByIds" parameterType="String">
+        delete from work_performance_checkpoint where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

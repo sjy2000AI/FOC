@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormRuleModifyLogMapper">
+
+    <resultMap id="ruleModifyLogMap" type="cn.wilmar.acrc.domain.AcrcFormRuleModifyLog">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="businessId" column="business_id" jdbcType="VARCHAR"/>
+            <result property="fieldName" column="field_name" jdbcType="VARCHAR"/>
+            <result property="fieldDesc" column="field_desc" jdbcType="VARCHAR"/>
+            <result property="oldValue" column="old_value" jdbcType="VARCHAR"/>
+            <result property="modifyValue" column="modify_value" jdbcType="VARCHAR"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="ruleModifyLog_Column_List">
+        id,business_id,field_name,field_desc,
+        old_value,modify_value,create_by,
+        create_time,update_by,update_time
+    </sql>
+</mapper>

@@ -11,12 +11,12 @@
     >
       <vxe-form-item title="表类型" field="dataTableType" :span="6" :item-render="{}">
         <template #default="{ data }">
-            <vxe-input
-                    v-model="data.dataTableType"
-                    placeholder="请输入"
-                    clearable
-                    @keyup.enter="handleQuery"
-            />
+          <vxe-input
+            v-model="data.dataTableType"
+            placeholder="请输入"
+            clearable
+            @keyup.enter="handleQuery"
+          />
         </template>
       </vxe-form-item>
       <vxe-form-item title="数据新表名" field="dataTableName" :span="6" :item-render="{}">
@@ -246,14 +246,7 @@
     </vxe-pager>
 
     <!-- 添加或修改对话框 -->
-    <vxe-modal
-      v-model="open"
-      :title="title"
-      width="1000"
-      resize
-      esc-closable
-      destroy-on-close
-    >
+    <vxe-modal v-model="open" :title="title" width="1000" resize esc-closable destroy-on-close>
       <template #default>
         <vxe-form
           :data="form"
@@ -273,12 +266,16 @@
           </vxe-form-item>
           <vxe-form-item field="dataEndTime" title="数据结束时间" :span="12" :item-render="{}">
             <template #default="{ data }">
-              <vxe-input v-model="data.dataEndTime" placeholder="日期选择" type="datetime"></vxe-input>
+              <vxe-input
+                v-model="data.dataEndTime"
+                placeholder="日期选择"
+                type="datetime"
+              ></vxe-input>
             </template>
           </vxe-form-item>
           <vxe-form-item field="dataTableType" title="表类型" :span="12" :item-render="{}">
             <template #default="{ data }">
-                <vxe-input v-model="data.dataTableType" placeholder="请输入" />
+              <vxe-input v-model="data.dataTableType" placeholder="请输入" />
             </template>
           </vxe-form-item>
           <vxe-form-item field="dataTableName" title="数据保存新表名" :span="12" :item-render="{}">
@@ -864,17 +861,16 @@ function submitForm() {
 // 删除按钮操作
 function handleDelete(row) {
   const ids = row.id || checkedRows.value.map((item) => item.id)
-    proxy.$modal
+  proxy.$modal
     .confirm('是否确认删除')
     .then(function () {
       return delSpilitDataConfig(ids)
     })
     .then(() => {
       getList()
-        proxy.$modal.message({ content: '删除成功', status: 'success' })
+      proxy.$modal.message({ content: '删除成功', status: 'success' })
     })
-    .catch(() => {
-    })
+    .catch(() => {})
 }
 
 // 导出按钮操作

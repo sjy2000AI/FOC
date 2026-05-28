@@ -1,0 +1,45 @@
+package com.ruoyi.system.api.domain;
+
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.ruoyi.common.core.web.domain.BaseEntity;
+import lombok.Data;
+
+import java.io.Serial;
+import java.io.Serializable;
+
+/**
+ * 物料中类
+ *
+ * @TableName mdm_material_mid_class
+ */
+@TableName(value = "mdm_material_mid_class")
+@Data
+public class MdmMaterialMidClass extends BaseEntity implements Serializable {
+    /**
+     * 物料中类
+     */
+    @TableId
+    private String midClass;
+
+    /**
+     * 物料中类描述
+     */
+    private String midClassTxt;
+
+    /**
+     * 物料大类编码
+     */
+    private String bigClass;
+
+    /**
+     * 删除标记
+     */
+    private Integer deleteFlag;
+
+
+    @Serial
+    @TableField(exist = false)
+    private static final long serialVersionUID = 1L;
+}

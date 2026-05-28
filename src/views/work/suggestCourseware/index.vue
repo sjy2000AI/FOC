@@ -1,6 +1,12 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="100px">
+    <el-form
+      :model="queryParams"
+      ref="queryRef"
+      :inline="true"
+      v-show="showSearch"
+      label-width="100px"
+    >
       <el-form-item label="课件名称" prop="itemName">
         <el-input
           v-model="queryParams.itemName"
@@ -12,7 +18,12 @@
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="全部" clearable style="width: 160px">
-          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
+          <el-option
+            v-for="dict in sys_normal_disable"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -23,7 +34,12 @@
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['work:suggestCourseware:add']"
+        <el-button
+          type="primary"
+          plain
+          icon="Plus"
+          @click="handleAdd"
+          v-hasPermi="['work:suggestCourseware:add']"
           >新增</el-button
         >
       </el-col>
@@ -74,7 +90,13 @@
 
     <el-table v-loading="loading" :data="dataList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="课件名称" prop="itemName" align="center" show-overflow-tooltip min-width="200" />
+      <el-table-column
+        label="课件名称"
+        prop="itemName"
+        align="center"
+        show-overflow-tooltip
+        min-width="200"
+      />
       <el-table-column label="状态" align="center" prop="status" width="100">
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
@@ -85,7 +107,12 @@
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="140" class-name="small-padding fixed-width">
+      <el-table-column
+        label="操作"
+        align="center"
+        width="140"
+        class-name="small-padding fixed-width"
+      >
         <template #default="scope">
           <el-button
             link
@@ -118,7 +145,12 @@
     <el-dialog :title="title" v-model="open" width="520px" append-to-body destroy-on-close>
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
         <el-form-item label="课件名称" prop="itemName">
-          <el-input v-model="form.itemName" placeholder="与改善建议表单中选项一致" maxlength="500" show-word-limit />
+          <el-input
+            v-model="form.itemName"
+            placeholder="与改善建议表单中选项一致"
+            maxlength="500"
+            show-word-limit
+          />
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-radio-group v-model="form.status">
@@ -154,7 +186,11 @@
         <template #tip>
           <div class="el-upload__tip text-center">
             <div><span>仅允许 xls、xlsx</span></div>
-            <el-link type="primary" :underline="false" style="font-size: 12px" @click="importTemplate"
+            <el-link
+              type="primary"
+              :underline="false"
+              style="font-size: 12px"
+              @click="importTemplate"
               >下载模板</el-link
             >
           </div>
@@ -197,8 +233,8 @@ const upload = reactive({
   title: '',
   isUploading: false,
   updateSupport: false,
-  headers: { Authorization: 'Bearer ' + getToken() },
-  url: import.meta.env.VITE_APP_BASE_API + '/work/suggestCourseware/importData'
+  headers: { Authorization: `Bearer ${getToken()}` },
+  url: `${import.meta.env.VITE_APP_BASE_API}/work/suggestCourseware/importData`
 })
 
 const data = reactive({
@@ -274,7 +310,7 @@ function handleUpdate(row) {
 }
 
 function submitForm() {
-  proxy.$refs['formRef'].validate((valid) => {
+  proxy.$refs.formRef.validate((valid) => {
     if (!valid) return
     const req = form.value.id ? updateSuggestCourseware : addSuggestCourseware
     req(form.value).then(() => {
@@ -299,7 +335,11 @@ function handleDelete(row) {
 }
 
 function handleExport() {
-  proxy.download('work/suggestCourseware/export', { ...queryParams.value }, `培训课件名称_${new Date().getTime()}.xlsx`)
+  proxy.download(
+    'work/suggestCourseware/export',
+    { ...queryParams.value },
+    `培训课件名称_${new Date().getTime()}.xlsx`
+  )
 }
 
 function handleImport() {
@@ -308,7 +348,11 @@ function handleImport() {
 }
 
 function importTemplate() {
-  proxy.download('work/suggestCourseware/importTemplate', {}, `培训课件名称模板_${new Date().getTime()}.xlsx`)
+  proxy.download(
+    'work/suggestCourseware/importTemplate',
+    {},
+    `培训课件名称模板_${new Date().getTime()}.xlsx`
+  )
 }
 
 function handleFileUploadProgress() {
@@ -318,11 +362,11 @@ function handleFileUploadProgress() {
 function handleFileSuccess(response, file) {
   upload.open = false
   upload.isUploading = false
-  proxy.$refs['uploadRef'].handleRemove(file)
+  proxy.$refs.uploadRef.handleRemove(file)
   proxy.$alert(
-    "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-      (response.msg || '') +
-      '</div>',
+    `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>${
+      response.msg || ''
+    }</div>`,
     '导入结果',
     { dangerouslyUseHTMLString: true }
   )
@@ -330,7 +374,7 @@ function handleFileSuccess(response, file) {
 }
 
 function submitFileForm() {
-  proxy.$refs['uploadRef'].submit()
+  proxy.$refs.uploadRef.submit()
 }
 
 onMounted(() => {

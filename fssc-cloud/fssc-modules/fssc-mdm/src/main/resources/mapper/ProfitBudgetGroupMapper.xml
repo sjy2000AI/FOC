@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.ProfitBudgetGroupMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.mdm.domain.ProfitBudgetGroup">
+        <id property="id" column="id"/>
+        <result property="companyCode" column="company_code"/>
+        <result property="yearPeriod" column="year_period"/>
+        <result property="ytdCurrent" column="ytd_current"/>
+        <result property="ytdLastYear" column="ytd_last_year"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <delete id="deleteByYearPeriod">
+        DELETE FROM prft_budget_group_upload WHERE year_period = #{yearPeriod}
+    </delete>
+
+    <insert id="batchInsert">
+        INSERT INTO prft_budget_group_upload
+        (company_code, year_period, ytd_current, ytd_last_year, create_by, create_time, update_by, update_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.companyCode}, #{item.yearPeriod}, #{item.ytdCurrent}, #{item.ytdLastYear},
+             #{item.createBy}, #{item.createTime}, #{item.updateBy}, #{item.updateTime})
+        </foreach>
+    </insert>
+</mapper>

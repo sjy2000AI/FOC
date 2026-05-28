@@ -20,7 +20,7 @@ export function listAllFocCompany() {
 // 查询上线企业详细
 export function getFocCompany(id) {
   return request({
-    url: '/work/company/' + id,
+    url: `/work/company/${id}`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addFocCompany(data) {
   return request({
     url: '/work/company',
     method: 'post',
-    data: data
+    data
   })
 }
 
@@ -39,7 +39,7 @@ export function updateFocCompany(data) {
   return request({
     url: '/work/company',
     method: 'put',
-    data: data
+    data
   })
 }
 
@@ -47,14 +47,14 @@ export function updateFocCompanyDic(data) {
   return request({
     url: '/work/company/dic',
     method: 'put',
-    data: data
+    data
   })
 }
 
 // 删除上线企业
 export function delFocCompany(id) {
   return request({
-    url: '/work/company/' + id,
+    url: `/work/company/${id}`,
     method: 'delete'
   })
 }
@@ -96,7 +96,7 @@ export function getflawPushTimes(documentNumber) {
     url: '/work/qualitySamplingInfo/flawPushTimes',
     method: 'get',
     params: { documentNumber }
-  });
+  })
 }
 
 // 获取瑕疵责任节点下拉选项
@@ -108,5 +108,5 @@ export function getFlawNodeOptions(flawPushTimes, documentNumber) {
       flawPushTimes,
       documentNumber
     }
-  });
+  })
 }

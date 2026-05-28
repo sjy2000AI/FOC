@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.system.mapper.WorkSysteminfoMapper">
+
+    <resultMap type="cn.wilmar.system.domain.WorkSysteminfo" id="WorkSysteminfoResult">
+        <result property="id"    column="id"    />
+        <result property="systemId"    column="system_id"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="sysName"    column="sys_name"    />
+        <result property="isPublic"    column="is_public"    />
+        <result property="isDomain"    column="is_domain"    />
+        <result property="systemUrl"    column="system_url"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectWorkSysteminfoVo">
+        select id, system_id, parent_id, sys_name, is_public, is_domain, system_url, create_by, create_time, update_by, update_time, remark
+        from sys_systeminfo
+    </sql>
+
+    <select id="selectWorkSysteminfoList" parameterType="cn.wilmar.system.domain.WorkSysteminfo" resultMap="WorkSysteminfoResult">
+        <include refid="selectWorkSysteminfoVo"/>
+        <where>  
+            <if test="systemId != null "> and system_id = #{systemId}</if>
+            <if test="parentId != null "> and parent_id = #{parentId}</if>
+            <if test="sysName != null  and sysName != ''"> and sys_name like concat('%', #{sysName}, '%')</if>
+            <if test="isPublic != null "> and is_public = #{isPublic}</if>
+            <if test="isDomain != null "> and is_domain = #{isDomain}</if>
+            <if test="systemUrl != null  and systemUrl != ''"> and system_url = #{systemUrl}</if>
+        </where>
+    </select>
+    
+    <select id="selectWorkSysteminfoById" parameterType="Long" resultMap="WorkSysteminfoResult">
+        <include refid="selectWorkSysteminfoVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertWorkSysteminfo" parameterType="cn.wilmar.system.domain.WorkSysteminfo" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_systeminfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="systemId != null">system_id,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="sysName != null">sys_name,</if>
+            <if test="isPublic != null">is_public,</if>
+            <if test="isDomain != null">is_domain,</if>
+            <if test="systemUrl != null">system_url,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="systemId != null">#{systemId},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="sysName != null">#{sysName},</if>
+            <if test="isPublic != null">#{isPublic},</if>
+            <if test="isDomain != null">#{isDomain},</if>
+            <if test="systemUrl != null">#{systemUrl},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWorkSysteminfo" parameterType="cn.wilmar.system.domain.WorkSysteminfo">
+        update sys_systeminfo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="systemId != null">system_id = #{systemId},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="sysName != null">sys_name = #{sysName},</if>
+            <if test="isPublic != null">is_public = #{isPublic},</if>
+            <if test="isDomain != null">is_domain = #{isDomain},</if>
+            <if test="systemUrl != null">system_url = #{systemUrl},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWorkSysteminfoById" parameterType="Long">
+        delete from sys_systeminfo where id = #{id}
+    </delete>
+
+    <delete id="deleteWorkSysteminfoByIds" parameterType="String">
+        delete from sys_systeminfo where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="BindPost" useGeneratedKeys="true">
+        insert into sys_system_post(system_id,post_id)
+        values
+        <foreach collection="postIdList" item="item" separator=",">
+            ( #{systemId},#{item} )
+        </foreach>
+    </insert>
+
+    <insert id="commitOutSystem" parameterType="cn.wilmar.system.domain.WorkSysteminfo">
+        insert into sys_systemlink(user_name, system_id)
+        values
+        <foreach collection="systeminfoList" separator="," item="item">
+            (#{username},#{item.id})
+        </foreach>
+    </insert>
+
+    <delete id="deleteBindPost">
+        delete from sys_system_post
+        where system_id = #{systemId}
+    </delete>
+
+    <delete id="deleteOutSystemByUsername">
+        delete from sys_systemlink
+        where user_name = #{username}
+    </delete>
+
+    <select id="getPostIdsBySystemId" resultType="Long">
+        select post_id
+        from sys_system_post
+        where system_id = #{systemId}
+    </select>
+
+
+    <resultMap type="cn.wilmar.system.domain.SystemLink" id="systemlinkMap">
+        <result property="id"    column="id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="systemId"    column="system_id"    />
+    </resultMap>
+
+    <select id="getOutSystemByUserName" resultMap="systemlinkMap">
+        select id, user_name, system_id from sys_systemlink
+        where user_name = #{username}
+    </select>
+
+</mapper>

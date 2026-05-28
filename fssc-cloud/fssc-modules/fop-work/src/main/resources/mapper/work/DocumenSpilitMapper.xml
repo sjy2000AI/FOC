@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.DocumenSpilitMapper">
+
+    <resultMap type="cn.wilmar.work.domain.DocumenSpilit" id="DocumenSpilitResult">
+        <result property="id"    column="id"    />
+        <result property="flowtype"    column="flowtype"    />
+        <result property="businesstype"    column="businesstype"    />
+        <result property="costClass"    column="cost_class"    />
+        <result property="documentRisk"    column="document_risk"    />
+        <result property="applicantCredit"    column="applicant_credit"    />
+        <result property="auditResultCvm"    column="audit_result_cvm"    />
+        <result property="auditIsPerson"    column="audit_is_person"    />
+        <result property="auditPostFirst"    column="audit_post_first"    />
+        <result property="auditPostSecond"    column="audit_post_second"    />
+        <result property="auditPostReject"    column="audit_post_reject"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="documentTypeCode"    column="document_type_code"    />
+        <result property="documentTypeDesc"    column="document_type_desc"    />
+    </resultMap>
+
+    <sql id="selectDocumenSpilitVo">
+        select id, flowtype, businesstype, cost_class, document_risk, applicant_credit, audit_result_cvm, audit_is_person, audit_post_first, audit_post_second, audit_post_reject, create_by, create_time, update_by, update_time, remark, is_deleted, document_type_code, document_type_desc from work_documen_spilit
+    </sql>
+
+    <select id="selectDocumenSpilitList" parameterType="cn.wilmar.work.domain.DocumenSpilit" resultMap="DocumenSpilitResult">
+        <include refid="selectDocumenSpilitVo"/>
+        <where>
+            <if test="flowtype != null  and flowtype != ''"> and flowtype = #{flowtype}</if>
+            <if test="businesstype != null  and businesstype != ''"> and businesstype = #{businesstype}</if>
+            <if test="costClass != null  and costClass != ''"> and cost_class = #{costClass}</if>
+            <if test="documentRisk != null  and documentRisk != ''"> and document_risk = #{documentRisk}</if>
+            <if test="applicantCredit != null  and applicantCredit != ''"> and applicant_credit = #{applicantCredit}</if>
+            <if test="auditResultCvm != null  and auditResultCvm != ''"> and audit_result_cvm = #{auditResultCvm}</if>
+            <if test="auditIsPerson != null "> and audit_is_person = #{auditIsPerson}</if>
+            <if test="auditPostFirst != null  and auditPostFirst != ''"> and audit_post_first = #{auditPostFirst}</if>
+            <if test="auditPostSecond != null  and auditPostSecond != ''"> and audit_post_second = #{auditPostSecond}</if>
+            <if test="auditPostReject != null  and auditPostReject != ''"> and audit_post_reject = #{auditPostReject}</if>
+            <if test="updateBy != null  and updateBy != ''"> and update_by = #{updateBy}</if>
+            <if test="updateTime != null "> and update_time = #{updateTime}</if>
+            <if test="documentTypeCode != null  and documentTypeCode != ''"> and document_type_code = #{documentTypeCode}</if>
+            <if test="documentTypeDesc != null  and documentTypeDesc != ''"> and document_type_desc = #{documentTypeDesc}</if>
+
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+
+    <select id="selectDocumenSpilitById" parameterType="String" resultMap="DocumenSpilitResult">
+        <include refid="selectDocumenSpilitVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectDistinctDocuNumber" resultType="java.lang.String">
+        select distinct document_number from work_epmpending;
+    </select>
+
+    <select id="selectDocuNumberByIds" resultType="java.lang.String">
+        select document_number from work_epmpending
+        where FIND_IN_SET(id, #{ids})
+    </select>
+
+    <select id="getCost" resultType="java.lang.String">
+        SELECT cost_class
+        FROM work_documen_spilit
+        WHERE second_id = #{secondId}
+          AND is_deleted = 0;
+    </select>
+
+    <select id="getColum" resultType="java.lang.String">
+        select column_comment from information_schema.columns where table_name = 'work_documen_spilit' AND column_name = #{data} limit 1
+    </select>
+
+    <insert id="insertDocumenSpilit" parameterType="cn.wilmar.work.domain.DocumenSpilit" useGeneratedKeys="true" keyProperty="id">
+        insert into work_documen_spilit
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="flowtype != null">flowtype,</if>
+            <if test="businesstype != null">businesstype,</if>
+            <if test="costClass != null">cost_class,</if>
+            <if test="documentRisk != null">document_risk,</if>
+            <if test="applicantCredit != null">applicant_credit,</if>
+            <if test="auditResultCvm != null">audit_result_cvm,</if>
+            <if test="auditIsPerson != null">audit_is_person,</if>
+            <if test="auditPostFirst != null">audit_post_first,</if>
+            <if test="auditPostSecond != null">audit_post_second,</if>
+            <if test="auditPostReject != null">audit_post_reject,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="documentTypeCode != null">document_type_code,</if>
+            <if test="documentTypeDesc != null">document_type_desc,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="flowtype != null">#{flowtype},</if>
+            <if test="businesstype != null">#{businesstype},</if>
+            <if test="costClass != null">#{costClass},</if>
+            <if test="documentRisk != null">#{documentRisk},</if>
+            <if test="applicantCredit != null">#{applicantCredit},</if>
+            <if test="auditResultCvm != null">#{auditResultCvm},</if>
+            <if test="auditIsPerson != null">#{auditIsPerson},</if>
+            <if test="auditPostFirst != null">#{auditPostFirst},</if>
+            <if test="auditPostSecond != null">#{auditPostSecond},</if>
+            <if test="auditPostReject != null">#{auditPostReject},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="documentTypeCode != null">#{documentTypeCode},</if>
+            <if test="documentTypeDesc != null">#{documentTypeDesc},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDocumenSpilit" parameterType="cn.wilmar.work.domain.DocumenSpilit">
+        update work_documen_spilit
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="documenSpilit.flowtype != null">flowtype = #{documenSpilit.flowtype},</if>
+            <if test="documenSpilit.flowtypeParam != null">flowtype_param = #{documenSpilit.flowtypeParam},</if>
+            <if test="documenSpilit.businesstype != null">businesstype = #{documenSpilit.businesstype},</if>
+            <if test="documenSpilit.businesstypeParam != null">businesstype_param = #{documenSpilit.businesstypeParam},</if>
+            <if test="documenSpilit.costClassParam != null">cost_class_param = #{documenSpilit.costClassParam},</if>
+            <if test="documenSpilit.sellOrg != null">sell_org = #{documenSpilit.sellOrg},</if>
+            <if test="documenSpilit.sellOrgParam != null">sell_org_param = #{documenSpilit.sellOrgParam},</if>
+            <if test="documenSpilit.groupName != null">group_name = #{documenSpilit.groupName},</if>
+            <if test="documenSpilit.groupNameParam != null">group_name_param = #{documenSpilit.groupNameParam},</if>
+            <if test="documenSpilit.systemCode != null">system_code = #{documenSpilit.systemCode},</if>
+            <if test="documenSpilit.systemCodeParam != null">system_code_param = #{documenSpilit.systemCodeParam},</if>
+            <if test="documenSpilit.client != null">client = #{documenSpilit.client},</if>
+            <if test="documenSpilit.clientParam != null">client_param = #{documenSpilit.clientParam},</if>
+            <if test="documenSpilit.invoiceMethodTxt != null">invoice_method_txt = #{documenSpilit.invoiceMethodTxt},</if>
+            <if test="documenSpilit.invoiceMethodTxtParam != null">invoice_method_txt_param = #{documenSpilit.invoiceMethodTxtParam},</if>
+            <if test="documenSpilit.documentRisk != null">document_risk = #{documenSpilit.documentRisk},</if>
+            <if test="documenSpilit.documentRiskParam != null">document_risk_param = #{documenSpilit.documentRiskParam},</if>
+            <if test="documenSpilit.applicantCredit != null">applicant_credit = #{documenSpilit.applicantCredit},</if>
+            <if test="documenSpilit.applicantCreditParam != null">applicant_credit_param = #{documenSpilit.applicantCreditParam},</if>
+            <if test="documenSpilit.auditResultCvm != null">audit_result_cvm = #{documenSpilit.auditResultCvm},</if>
+            <if test="documenSpilit.auditResultCvmParam != null">audit_result_cvm_param = #{documenSpilit.auditResultCvmParam},</if>
+            <if test="documenSpilit.auditIsPerson != null">audit_is_person = #{documenSpilit.auditIsPerson},</if>
+            <if test="documenSpilit.documentLevel != null">document_level = #{documenSpilit.documentLevel},</if>
+            <if test="documenSpilit.auditPostFirst != null">audit_post_first = #{documenSpilit.auditPostFirst},</if>
+            <if test="documenSpilit.auditPostSecond != null">audit_post_second = #{documenSpilit.auditPostSecond},</if>
+            <if test="documenSpilit.isPostSecondActive != null">is_post_second_active = #{documenSpilit.isPostSecondActive},</if>
+            <if test="documenSpilit.postSecondActiveCondition != null">post_second_active_condition = #{documenSpilit.postSecondActiveCondition},</if>
+            <if test="documenSpilit.auditPostReject != null">audit_post_reject = #{documenSpilit.auditPostReject},</if>
+            <if test="documenSpilit.createBy != null">create_by = #{documenSpilit.createBy},</if>
+            <if test="documenSpilit.createTime != null">create_time = #{documenSpilit.createTime},</if>
+            <if test="documenSpilit.updateBy != null">update_by = #{documenSpilit.updateBy},</if>
+            <if test="documenSpilit.updateTime != null">update_time = #{documenSpilit.updateTime},</if>
+            <if test="documenSpilit.remark != null">remark = #{documenSpilit.remark},</if>
+            <if test="documenSpilit.isDeleted != null">is_deleted = #{documenSpilit.isDeleted},</if>
+            <if test="documenSpilit.documentTypeCode != null">document_type_code = #{documenSpilit.documentTypeCode},</if>
+            <if test="documenSpilit.documentTypeDesc != null">document_type_desc = #{documenSpilit.documentTypeDesc},</if>
+            <if test="documenSpilit.levelMinScore != null">level_min_score = #{documenSpilit.levelMinScore},</if>
+            <if test="documenSpilit.levelMaxScore != null">level_max_score = #{documenSpilit.levelMaxScore},</if>
+            <if test="documenSpilit.levelScoreParam != null">level_score_param = #{documenSpilit.levelScoreParam},</if>
+        </trim>
+        where second_id = #{documenSpilit.secondId} and cost_class = #{costClass}
+    </update>
+
+    <update id="doSplit">
+        call Proc_spilit_document_pushtimes(#{documentNumber}, #{pushTimes})
+    </update>
+    <update id="updateIsDeletedByUserCode" parameterType="String">
+        update work_position_permit set is_deleted ='2',update_time = sysdate() where user_code = #{userCode} and is_deleted='0'
+    </update>
+    <update id="updateBackIsDeletedByUserCode">
+        update work_position_permit set is_deleted ='0',update_time = sysdate() where user_code = #{userCode} and is_deleted='2'
+    </update>
+
+    <delete id="deleteDocumenSpilitById" parameterType="String">
+        delete from work_documen_spilit where id = #{id}
+    </delete>
+
+    <delete id="deleteDocumenSpilitByCo" parameterType="String">
+        update work_documen_spilit set  is_deleted ='1',update_by=#{username},update_time = sysdate() where second_id = #{secondId} and cost_class = #{costClass} and is_deleted='0'
+    </delete>
+
+    <delete id="deleteDocumenSpilitByIds" parameterType="String">
+        update work_documen_spilit set is_deleted ='1', update_time = sysdate(),update_by=#{username} where second_id in
+        <foreach item="item" collection="id" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+</mapper>

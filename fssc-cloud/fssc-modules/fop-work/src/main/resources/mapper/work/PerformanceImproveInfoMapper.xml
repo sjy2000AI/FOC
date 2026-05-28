@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.PerformanceImproveInfoMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.PerformanceImproveInfo" id="PerformanceImproveInfoResult">
+        <result property="id"    column="id"    />
+        <result property="performanceImproveNumber"    column="performance_improve_number"    />
+        <result property="performanceImprovePhase"    column="performance_improve_phase"    />
+        <result property="phaseDocumentStandCountTarget"    column="phase_document_stand_count_target"    />
+        <result property="phaseDocumentStandCountFinished"    column="phase_document_stand_count_finished"    />
+        <result property="improveDimension"    column="improve_dimension"    />
+        <result property="phaseGoalCompletion"    column="phase_goal_completion"    />
+        <result property="phaseResult"    column="phase_result"    />
+        <result property="stageStartTime"    column="stage_start_time"    />
+        <result property="stageEndTime"    column="stage_end_time"    />
+        <result property="billFlag"    column="bill_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectPerformanceImproveInfoVo">
+        select id, performance_improve_number, performance_improve_phase, phase_document_stand_count_target, phase_document_stand_count_finished, improve_dimension, phase_goal_completion, phase_result, stage_start_time, stage_end_time, bill_flag, create_by, create_time, update_by, update_time, remark, is_deleted, version from work_performance_improve_info
+    </sql>
+
+    <select id="selectPerformanceImproveInfoList" parameterType="cn.wilmar.work.domain.PerformanceImproveInfo" resultMap="PerformanceImproveInfoResult">
+        <include refid="selectPerformanceImproveInfoVo"/>
+        <where>  
+            <if test="performanceImproveNumber != null  and performanceImproveNumber != ''"> and performance_improve_number = #{performanceImproveNumber}</if>
+            <if test="performanceImprovePhase != null  and performanceImprovePhase != ''"> and performance_improve_phase = #{performanceImprovePhase}</if>
+            <if test="phaseDocumentStandCountTarget != null "> and phase_document_stand_count_target = #{phaseDocumentStandCountTarget}</if>
+            <if test="phaseDocumentStandCountFinished != null "> and phase_document_stand_count_finished = #{phaseDocumentStandCountFinished}</if>
+            <if test="improveDimension != null  and improveDimension != ''"> and improve_dimension = #{improveDimension}</if>
+            <if test="phaseGoalCompletion != null "> and phase_goal_completion = #{phaseGoalCompletion}</if>
+            <if test="phaseResult != null  and phaseResult != ''"> and phase_result = #{phaseResult}</if>
+            <if test="stageStartTime != null "> and stage_start_time = #{stageStartTime}</if>
+            <if test="stageEndTime != null "> and stage_end_time = #{stageEndTime}</if>
+            <if test="billFlag != null  and billFlag != ''"> and bill_flag = #{billFlag}</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectPerformanceImproveInfoById" parameterType="String" resultMap="PerformanceImproveInfoResult">
+        <include refid="selectPerformanceImproveInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectByImproveNumber" parameterType="string" resultMap="PerformanceImproveInfoResult">
+        SELECT * FROM work_performance_improve_info WHERE performance_improve_number = #{improveNumber}
+    </select>
+
+    <insert id="insertPerformanceImproveInfo" parameterType="cn.wilmar.work.domain.PerformanceImproveInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into work_performance_improve_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="performanceImproveNumber != null">performance_improve_number,</if>
+            <if test="performanceImprovePhase != null">performance_improve_phase,</if>
+            <if test="phaseDocumentStandCountTarget != null">phase_document_stand_count_target,</if>
+            <if test="phaseDocumentStandCountFinished != null">phase_document_stand_count_finished,</if>
+            <if test="improveDimension != null">improve_dimension,</if>
+            <if test="phaseGoalCompletion != null">phase_goal_completion,</if>
+            <if test="phaseResult != null">phase_result,</if>
+            <if test="stageStartTime != null">stage_start_time,</if>
+            <if test="stageEndTime != null">stage_end_time,</if>
+            <if test="billFlag != null">bill_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="performanceImproveNumber != null">#{performanceImproveNumber},</if>
+            <if test="performanceImprovePhase != null">#{performanceImprovePhase},</if>
+            <if test="phaseDocumentStandCountTarget != null">#{phaseDocumentStandCountTarget},</if>
+            <if test="phaseDocumentStandCountFinished != null">#{phaseDocumentStandCountFinished},</if>
+            <if test="improveDimension != null">#{improveDimension},</if>
+            <if test="phaseResult != null">#{phaseResult},</if>
+            <if test="phaseGoalCompletion != null">#{phaseGoalCompletion},</if>
+            <if test="stageStartTime != null">#{stageStartTime},</if>
+            <if test="stageEndTime != null">#{stageEndTime},</if>
+            <if test="billFlag != null">#{billFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+                <if test="phaseGoalCompletion != null">#{phaseGoalCompletion},</if></insert>
+
+    <update id="updatePerformanceImproveInfo" parameterType="cn.wilmar.work.domain.PerformanceImproveInfo">
+        update work_performance_improve_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="performanceImproveNumber != null">performance_improve_number = #{performanceImproveNumber},</if>
+            <if test="performanceImprovePhase != null">performance_improve_phase = #{performanceImprovePhase},</if>
+            <if test="phaseDocumentStandCountTarget != null">phase_document_stand_count_target = #{phaseDocumentStandCountTarget},</if>
+            <if test="phaseDocumentStandCountFinished != null">phase_document_stand_count_finished = #{phaseDocumentStandCountFinished},</if>
+            <if test="improveDimension != null">improve_dimension = #{improveDimension},</if>
+            <if test="phaseGoalCompletion != null">phase_goal_completion = #{phaseGoalCompletion},</if>
+            <if test="phaseResult != null">phase_result = #{phaseResult},</if>
+            <if test="stageStartTime != null">stage_start_time = #{stageStartTime},</if>
+            <if test="stageEndTime != null">stage_end_time = #{stageEndTime},</if>
+            <if test="billFlag != null">bill_flag = #{billFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null and isDeleted != ''">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePerformanceImproveInfoById" parameterType="String">
+        delete from work_performance_improve_info where id = #{id}
+    </delete>
+
+    <delete id="deletePerformanceImproveInfoByIds" parameterType="String">
+        delete from work_performance_improve_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

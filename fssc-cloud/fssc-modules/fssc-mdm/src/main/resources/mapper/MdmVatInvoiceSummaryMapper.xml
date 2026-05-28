@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.mdm.mapper.MdmVatInvoiceSummaryMapper">
+
+    <resultMap id="BaseResultMap" type="com.ruoyi.system.api.domain.MdmVatInvoiceSummary">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="vatnum" column="vatnum" jdbcType="VARCHAR"/>
+        <result property="zposnr" column="zposnr" jdbcType="VARCHAR"/>
+        <result property="bukrs" column="bukrs" jdbcType="VARCHAR"/>
+        <result property="amount" column="amount" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,vatnum,zposnr,bukrs,amount,
+        create_by,create_time,update_by,update_time
+    </sql>
+
+    <insert id="saveOrUpdate" parameterType="java.util.List">
+        insert into mdm_vat_invoice_summary(
+        vatnum,zposnr,bukrs,amount,
+        create_by,create_time,update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.vatnum}, #{item.zposnr}, #{item.bukrs}, #{item.amount},
+            #{item.createBy}, sysdate(), #{item.updateBy}, sysdate()
+            )
+        </foreach>
+        on duplicate key update
+        bukrs = values(bukrs),
+        amount = values(amount),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+    <delete id="deleteByVatnumList" parameterType="java.util.List">
+        delete from mdm_vat_invoice_summary
+        where vatnum in
+        <foreach collection="list" item="vatnum" open="(" separator="," close=")">
+            #{vatnum}
+        </foreach>
+    </delete>
+
+</mapper>

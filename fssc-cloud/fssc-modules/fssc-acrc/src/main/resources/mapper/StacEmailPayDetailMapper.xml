@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.StacEmailPayDetailMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.StacEmailPayDetail">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="jzdat" column="jzdat" jdbcType="TIMESTAMP"/>
+        <result property="fkzje" column="fkzje" jdbcType="DECIMAL"/>
+        <result property="fph" column="fph" jdbcType="VARCHAR"/>
+        <result property="fprq" column="fprq" jdbcType="TIMESTAMP"/>
+        <result property="fpje" column="fpje" jdbcType="DECIMAL"/>
+        <result property="vkorg" column="vkorg" jdbcType="VARCHAR"/>
+        <result property="vtext" column="vtext" jdbcType="VARCHAR"/>
+        <result property="kunnr" column="kunnr" jdbcType="VARCHAR"/>
+        <result property="kunnrName" column="kunnr_name" jdbcType="VARCHAR"/>
+        <result property="docNo" column="doc_no" jdbcType="VARCHAR"/>
+        <result property="mailSentTime" column="mail_sent_time" jdbcType="TIMESTAMP"/>
+        <result property="mailSender" column="mail_sender" jdbcType="VARCHAR"/>
+        <result property="mailSubject" column="mail_subject" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="CHAR"/>
+        <result property="errorMsg" column="error_msg" jdbcType="VARCHAR"/>
+        <result property="stacBusinessId" column="stac_business_id" jdbcType="VARCHAR"/>
+        <result property="mailWebLink" column="mail_web_link" jdbcType="OTHER"/>
+        <result property="fileKey" column="file_key" jdbcType="VARCHAR"/>
+        <result property="fileName" column="file_name" jdbcType="VARCHAR"/>
+        <result property="fileSize" column="file_size" jdbcType="BIGINT"/>
+        <result property="fileType" column="file_type" jdbcType="VARCHAR"/>
+        <result property="deleteBy" column="delete_by" jdbcType="VARCHAR"/>
+        <result property="deleteTime" column="delete_time" jdbcType="TIMESTAMP"/>
+        <result property="deleteReason" column="delete_reason" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,jzdat,fkzje,fph,fprq,fpje,
+        vkorg,vtext,kunnr,kunnr_name,
+        mail_sent_time,mail_sender,mail_subject,mail_web_link,
+        status,error_msg,stac_business_id,
+        file_key,file_name,file_size,file_type,
+        delete_by,delete_time,
+        delete_reason,create_by,create_time,
+        update_by,update_time
+    </sql>
+</mapper>

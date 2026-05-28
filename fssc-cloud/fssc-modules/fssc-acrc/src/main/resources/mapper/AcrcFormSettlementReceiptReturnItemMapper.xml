@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.acrc.mapper.AcrcFormSettlementReceiptReturnItemMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wilmar.acrc.domain.AcrcFormSettlementReceiptReturnItem">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="pBusinessId" column="p_business_id" jdbcType="VARCHAR"/>
+            <result property="rrBusinessLineId" column="rr_business_line_id" jdbcType="VARCHAR"/>
+            <result property="pBusinessLineId" column="p_business_line_id" jdbcType="VARCHAR"/>
+            <result property="sItemDesc" column="s_item_desc" jdbcType="VARCHAR"/>
+            <result property="sItemCode" column="s_item_code" jdbcType="VARCHAR"/>
+            <result property="sBarcode" column="s_barcode" jdbcType="VARCHAR"/>
+            <result property="sPackageSize" column="s_package_size" jdbcType="VARCHAR"/>
+            <result property="sPackageQty" column="s_package_qty" jdbcType="DECIMAL"/>
+            <result property="sPackageUnitPriceWithoutTax" column="s_package_unit_price_without_tax" jdbcType="DECIMAL"/>
+            <result property="sPackageUnitPriceWithTax" column="s_package_unit_price_with_tax" jdbcType="DECIMAL"/>
+            <result property="sUnit" column="s_unit" jdbcType="VARCHAR"/>
+            <result property="sQty" column="s_qty" jdbcType="DECIMAL"/>
+            <result property="sUnitPriceWithoutTax" column="s_unit_price_without_tax" jdbcType="DECIMAL"/>
+            <result property="sUnitPriceWithTax" column="s_unit_price_with_tax" jdbcType="DECIMAL"/>
+            <result property="sTaxRate" column="s_tax_rate" jdbcType="DECIMAL"/>
+            <result property="sDiscountRate" column="s_discount_rate" jdbcType="DECIMAL"/>
+            <result property="sAmountWithTax" column="s_amount_with_tax" jdbcType="DECIMAL"/>
+            <result property="sAmountWithoutTax" column="s_amount_without_tax" jdbcType="DECIMAL"/>
+            <result property="sNetAmountWithTax" column="s_net_amount_with_tax" jdbcType="DECIMAL"/>
+            <result property="sNetAmountWithoutTax" column="s_net_amount_without_tax" jdbcType="DECIMAL"/>
+            <result property="lineNo" column="line_no" jdbcType="VARCHAR"/>
+            <result property="documentType" column="document_type" jdbcType="VARCHAR"/>
+            <result property="documentTypeName" column="document_type_name" jdbcType="VARCHAR"/>
+            <result property="documentNo" column="document_no" jdbcType="VARCHAR"/>
+            <result property="documentLineNo" column="document_line_no" jdbcType="VARCHAR"/>
+            <result property="pDataLineMd5" column="p_data_line_md5" jdbcType="VARCHAR"/>
+            <result property="pDeleteFlag" column="p_delete_flag" jdbcType="TINYINT"/>
+            <result property="refPoNo" column="ref_po_no" jdbcType="VARCHAR"/>
+            <result property="previousSettlementNo" column="previous_settlement_no" jdbcType="VARCHAR"/>
+            <result property="documentDate" column="document_date" jdbcType="TIMESTAMP"/>
+            <result property="categoryCode" column="category_code" jdbcType="VARCHAR"/>
+            <result property="categoryDesc" column="category_desc" jdbcType="VARCHAR"/>
+            <result property="itemCode" column="item_code" jdbcType="VARCHAR"/>
+            <result property="barcode" column="barcode" jdbcType="VARCHAR"/>
+            <result property="itemDesc" column="item_desc" jdbcType="VARCHAR"/>
+            <result property="goodsTaxNo" column="goods_tax_no" jdbcType="VARCHAR"/>
+            <result property="packageSize" column="package_size" jdbcType="VARCHAR"/>
+            <result property="packageQty" column="package_qty" jdbcType="DECIMAL"/>
+            <result property="packageUnit" column="package_unit" jdbcType="VARCHAR"/>
+            <result property="packageUnitPrice" column="package_unit_price" jdbcType="DECIMAL"/>
+            <result property="unit" column="unit" jdbcType="VARCHAR"/>
+            <result property="unitDesc" column="unit_desc" jdbcType="VARCHAR"/>
+            <result property="qty" column="qty" jdbcType="DECIMAL"/>
+            <result property="unitPriceWithoutTax" column="unit_price_without_tax" jdbcType="DECIMAL"/>
+            <result property="unitPriceWithTax" column="unit_price_with_tax" jdbcType="DECIMAL"/>
+            <result property="invoicePriceWithoutTax" column="invoice_price_without_tax" jdbcType="DECIMAL"/>
+            <result property="invoicePriceWithTax" column="invoice_price_with_tax" jdbcType="DECIMAL"/>
+            <result property="innerDiscountWithTax" column="inner_discount_with_tax" jdbcType="DECIMAL"/>
+            <result property="innerDiscountWithoutTax" column="inner_discount_without_tax" jdbcType="DECIMAL"/>
+            <result property="innerDiscountTax" column="inner_discount_tax" jdbcType="DECIMAL"/>
+            <result property="outterDiscountWithTax" column="outter_discount_with_tax" jdbcType="DECIMAL"/>
+            <result property="outterDiscountWithoutTax" column="outter_discount_without_tax" jdbcType="DECIMAL"/>
+            <result property="outterDiscountTax" column="outter_discount_tax" jdbcType="DECIMAL"/>
+            <result property="amountWithTax" column="amount_with_tax" jdbcType="DECIMAL"/>
+            <result property="amountWithoutTax" column="amount_without_tax" jdbcType="DECIMAL"/>
+            <result property="taxAmount" column="tax_amount" jdbcType="DECIMAL"/>
+            <result property="taxRate" column="tax_rate" jdbcType="DECIMAL"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="freeQty" column="free_qty" jdbcType="DECIMAL"/>
+            <result property="discountRate" column="discount_rate" jdbcType="DECIMAL"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,p_business_id,rr_business_line_id,
+        p_business_line_id,s_item_desc,s_item_code,
+        s_barcode,s_package_size,s_package_qty,
+        s_package_unit_price_without_tax,s_package_unit_price_with_tax,s_unit,
+        s_qty,s_unit_price_without_tax,s_unit_price_with_tax,
+        s_tax_rate,s_discount_rate,s_amount_with_tax,
+        s_amount_without_tax,s_net_amount_with_tax,s_net_amount_without_tax,
+        line_no,document_type,document_type_name,
+        document_no,document_line_no,p_data_line_md5,
+        p_delete_flag,ref_po_no,previous_settlement_no,
+        document_date,category_code,category_desc,
+        item_code,barcode,item_desc,
+        goods_tax_no,package_size,package_qty,
+        package_unit,package_unit_price,unit,
+        unit_desc,qty,unit_price_without_tax,
+        unit_price_with_tax,invoice_price_without_tax,invoice_price_with_tax,
+        inner_discount_with_tax,inner_discount_without_tax,inner_discount_tax,
+        outter_discount_with_tax,outter_discount_without_tax,outter_discount_tax,
+        amount_with_tax,amount_without_tax,tax_amount,
+        tax_rate,remark,free_qty,
+        discount_rate,create_by,create_time,
+        update_by,update_time
+    </sql>
+
+    <insert id="coverData" parameterType="java.util.List">
+        insert into acrc_form_settlement_receipt_return_item(
+        p_business_id,rr_business_line_id,
+        p_business_line_id,s_item_desc,s_item_code,
+        s_barcode,s_package_size,s_package_qty,
+        s_package_unit_price_without_tax,s_package_unit_price_with_tax,s_unit,
+        s_qty,s_unit_price_without_tax,s_unit_price_with_tax,
+        s_tax_rate,s_discount_rate,s_amount_with_tax,
+        s_amount_without_tax,s_net_amount_with_tax,s_net_amount_without_tax,
+        line_no,document_type,document_type_name,
+        document_no,document_line_no,p_data_line_md5,
+        p_delete_flag,ref_po_no,previous_settlement_no,
+        document_date,category_code,category_desc,
+        item_code,barcode,item_desc,
+        goods_tax_no,package_size,package_qty,
+        package_unit,package_unit_price,unit,
+        unit_desc,qty,unit_price_without_tax,
+        unit_price_with_tax,invoice_price_without_tax,invoice_price_with_tax,
+        inner_discount_with_tax,inner_discount_without_tax,inner_discount_tax,
+        outter_discount_with_tax,outter_discount_without_tax,outter_discount_tax,
+        amount_with_tax,amount_without_tax,tax_amount,
+        tax_rate,remark,free_qty,
+        discount_rate,create_by,create_time,
+        update_by,update_time
+        ) values
+        <foreach collection="list" separator="," item="item">
+            (
+            #{item.pBusinessId},
+            #{item.rrBusinessLineId},
+            #{item.pBusinessLineId},
+            #{item.sItemDesc},
+            #{item.sItemCode},
+            #{item.sBarcode},
+            #{item.sPackageSize},
+            #{item.sPackageQty},
+            #{item.sPackageUnitPriceWithoutTax},
+            #{item.sPackageUnitPriceWithTax},
+            #{item.sUnit},
+            #{item.sQty},
+            #{item.sUnitPriceWithoutTax},
+            #{item.sUnitPriceWithTax},
+            #{item.sTaxRate},
+            #{item.sDiscountRate},
+            #{item.sAmountWithTax},
+            #{item.sAmountWithoutTax},
+            #{item.sNetAmountWithTax},
+            #{item.sNetAmountWithoutTax},
+            #{item.lineNo},
+            #{item.documentType},
+            #{item.documentTypeName},
+            #{item.documentNo},
+            #{item.documentLineNo},
+            #{item.pDataLineMd5},
+            #{item.pDeleteFlag},
+            #{item.refPoNo},
+            #{item.previousSettlementNo},
+            #{item.documentDate},
+            #{item.categoryCode},
+            #{item.categoryDesc},
+            #{item.itemCode},
+            #{item.barcode},
+            #{item.itemDesc},
+            #{item.goodsTaxNo},
+            #{item.packageSize},
+            #{item.packageQty},
+            #{item.packageUnit},
+            #{item.packageUnitPrice},
+            #{item.unit},
+            #{item.unitDesc},
+            #{item.qty},
+            #{item.unitPriceWithoutTax},
+            #{item.unitPriceWithTax},
+            #{item.invoicePriceWithoutTax},
+            #{item.invoicePriceWithTax},
+            #{item.innerDiscountWithTax},
+            #{item.innerDiscountWithoutTax},
+            #{item.innerDiscountTax},
+            #{item.outterDiscountWithTax},
+            #{item.outterDiscountWithoutTax},
+            #{item.outterDiscountTax},
+            #{item.amountWithTax},
+            #{item.amountWithoutTax},
+            #{item.taxAmount},
+            #{item.taxRate},
+            #{item.remark},
+            #{item.freeQty},
+            #{item.discountRate},
+            #{item.createBy},
+            sysdate(),
+            #{item.updateBy},
+            sysdate()
+            )
+        </foreach>
+        on duplicate key
+        update
+        p_business_id = values(p_business_id),
+        rr_business_line_id = values(rr_business_line_id),
+        p_business_line_id = values(p_business_line_id),
+        s_item_desc = values(s_item_desc),
+        s_item_code = values(s_item_code),
+        s_barcode = values(s_barcode),
+        s_package_size = values(s_package_size),
+        s_package_qty = values(s_package_qty),
+        s_package_unit_price_without_tax = values(s_package_unit_price_without_tax),
+        s_package_unit_price_with_tax = values(s_package_unit_price_with_tax),
+        s_unit = values(s_unit),
+        s_qty = values(s_qty),
+        s_unit_price_without_tax = values(s_unit_price_without_tax),
+        s_unit_price_with_tax = values(s_unit_price_with_tax),
+        s_tax_rate = values(s_tax_rate),
+        s_discount_rate = values(s_discount_rate),
+        s_amount_with_tax = values(s_amount_with_tax),
+        s_amount_without_tax = values(s_amount_without_tax),
+        s_net_amount_with_tax = values(s_net_amount_with_tax),
+        s_net_amount_without_tax = values(s_net_amount_without_tax),
+        line_no = values(line_no),
+        document_type = values(document_type),
+        document_type_name = values(document_type_name),
+        document_no = values(document_no),
+        document_line_no = values(document_line_no),
+        p_data_line_md5 = values(p_data_line_md5),
+        p_delete_flag = values(p_delete_flag),
+        ref_po_no = values(ref_po_no),
+        previous_settlement_no = values(previous_settlement_no),
+        document_date = values(document_date),
+        category_code = values(category_code),
+        category_desc = values(category_desc),
+        item_code = values(item_code),
+        barcode = values(barcode),
+        item_desc = values(item_desc),
+        goods_tax_no = values(goods_tax_no),
+        package_size = values(package_size),
+        package_qty = values(package_qty),
+        package_unit = values(package_unit),
+        package_unit_price = values(package_unit_price),
+        unit = values(unit),
+        unit_desc = values(unit_desc),
+        qty = values(qty),
+        unit_price_without_tax = values(unit_price_without_tax),
+        unit_price_with_tax = values(unit_price_with_tax),
+        invoice_price_without_tax = values(invoice_price_without_tax),
+        invoice_price_with_tax = values(invoice_price_with_tax),
+        inner_discount_with_tax = values(inner_discount_with_tax),
+        inner_discount_without_tax = values(inner_discount_without_tax),
+        inner_discount_tax = values(inner_discount_tax),
+        outter_discount_with_tax = values(outter_discount_with_tax),
+        outter_discount_without_tax = values(outter_discount_without_tax),
+        outter_discount_tax = values(outter_discount_tax),
+        amount_with_tax = values(amount_with_tax),
+        amount_without_tax = values(amount_without_tax),
+        tax_amount = values(tax_amount),
+        tax_rate = values(tax_rate),
+        remark = values(remark),
+        free_qty = values(free_qty),
+        discount_rate = values(discount_rate),
+        update_by = values(update_by),
+        update_time = sysdate()
+    </insert>
+
+</mapper>

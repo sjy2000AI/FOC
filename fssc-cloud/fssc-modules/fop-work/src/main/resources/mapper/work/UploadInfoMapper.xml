@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wilmar.work.mapper.UploadInfoMapper">
+    
+    <resultMap type="cn.wilmar.work.domain.UploadInfo" id="UploadInfoResult">
+        <result property="id"    column="id"    />
+        <result property="type"    column="type"    />
+        <result property="url"    column="url"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDeleted"    column="is_deleted"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectUploadInfoVo">
+        select id, type, url, create_time, create_by, update_time, update_by, remark, is_deleted, version from work_upload_info
+    </sql>
+
+    <select id="selectUploadInfoList" parameterType="cn.wilmar.work.domain.UploadInfo" resultMap="UploadInfoResult">
+        <include refid="selectUploadInfoVo"/>
+        <where>  
+            <if test="type != null  and type != ''"> and type like concat('%', #{type}, '%')</if>
+            <if test="true"> and is_deleted = 0</if>
+        </where>
+    </select>
+    
+    <select id="selectUploadInfoById" parameterType="String" resultMap="UploadInfoResult">
+        <include refid="selectUploadInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getFiles" resultType="cn.wilmar.work.domain.UploadInfo">
+        select id,type,url,create_time as createTime,create_by as createBy from work_upload_info where type=#{type}  and is_deleted = 0
+    </select>
+
+    <insert id="insertUploadInfo" parameterType="cn.wilmar.work.domain.UploadInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into work_upload_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="type != null">type,</if>
+            <if test="url != null">url,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDeleted != null">is_deleted,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="type != null">#{type},</if>
+            <if test="url != null">#{url},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDeleted != null">#{isDeleted},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <insert id="addFile">
+        insert into work_upload_info(
+            type,
+            url,
+            create_time,
+            create_by
+        )values(
+                   #{type},
+                   #{url},
+                   sysdate(),
+                   #{createBy}
+               )
+    </insert>
+
+    <update id="updateUploadInfo" parameterType="cn.wilmar.work.domain.UploadInfo">
+        update work_upload_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="type != null">type = #{type},</if>
+            <if test="url != null">url = #{url},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDeleted != null">is_deleted = #{isDeleted},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUploadInfoById" parameterType="String">
+        delete from work_upload_info where id = #{id}
+    </delete>
+
+    <delete id="deleteUploadInfoByIds" parameterType="String">
+        delete from work_upload_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
