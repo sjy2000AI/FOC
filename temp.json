@@ -1,0 +1,3 @@
+select t1.* from work_epmpending t1
+inner join work_epmpending_turnover t2 
+on t1.document_number = t2.document_number an t1.push_times = t2.push_times

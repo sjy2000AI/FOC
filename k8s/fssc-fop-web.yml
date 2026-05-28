@@ -1,0 +1,61 @@
+---
+#auth-deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: fssc-fop-web
+  name: fssc-fop-web
+  namespace: fssc-sit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fssc-fop-web
+  strategy: { }
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: fssc-fop-web
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: projectname
+                    operator: In
+                    values:
+                      - fssc
+      containers:
+        - image: docker-devops.wilmar.cn/fssc/fssc-fop-web:1.1.22
+          name: fssc-fop-web
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+              protocol: TCP
+
+---
+# service
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: null
+  labels:
+    app: fssc-fop-web-svc
+  name: fssc-fop-web-svc
+  namespace: fssc-sit
+spec:
+  ports:
+    - name: web
+      port: 80
+      protocol: TCP
+      targetPort: 80
+      nodePort: 30518
+  selector:
+    app: fssc-fop-web
+  type: NodePort
+status:
+  loadBalancer: { }

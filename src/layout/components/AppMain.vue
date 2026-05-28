@@ -1,0 +1,81 @@
+<template>
+  <section class="app-main">
+    <router-view v-slot="{ Component, route }">
+      <transition name="fade-transform" mode="out-in">
+        <div :key="route.path">
+          <keep-alive :include="tagsViewStore.cachedViews">
+            <component
+                v-if="!route.meta.link"
+                :is="Component"
+                :key="route.path"
+            />
+          </keep-alive>
+        </div>
+      </transition>
+    </router-view>
+
+    <iframe-toggle />
+    <!-- 全局培训通知弹窗：登录后任意页面可见 -->
+    <train-notice-popup />
+  </section>
+</template>
+
+<script setup>
+import iframeToggle from "./IframeToggle/index"
+import useTagsViewStore from "@/store/modules/tagsView"
+import TrainNoticePopup from '@/components/TrainNoticePopup.vue'
+
+const tagsViewStore = useTagsViewStore()
+</script>
+
+<style lang="scss" scoped>
+.app-main {
+  /* 50= navbar  50  */
+  min-height: calc(100vh - 50px);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  //background-color: #f2f5f5;
+  background-color: #ffffff;
+  transition: all 0.28s;
+}
+
+.fixed-header + .app-main {
+  padding-top: 50px;
+  transition: all 0.28s;
+}
+
+.hasTagsView {
+  .app-main {
+    /* 84 = navbar + tags-view = 50 + 34 */
+    min-height: calc(100vh - 84px);
+  }
+
+  .fixed-header + .app-main {
+    padding-top: 37px;
+  }
+}
+</style>
+
+<style lang="scss">
+// fix css style bug in open el-dialog
+.el-popup-parent--hidden {
+  .fixed-header {
+    padding-right: 6px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #c0c0c0;
+  border-radius: 3px;
+}
+</style>

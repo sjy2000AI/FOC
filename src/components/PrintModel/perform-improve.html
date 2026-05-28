@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>绩效改进计划</title>
+  <style>
+      .print-container {
+          width: 210mm;
+          min-height: 297mm;
+          padding: 10mm;
+          margin: 0 auto;
+          box-sizing: border-box;
+          font-family: "Microsoft YaHei", sans-serif;
+          position: relative;
+          overflow: visible;
+      }
+      .print-element {
+          position: static !important; /* 强制取消绝对定位，改为流布局 */
+          box-sizing: border-box;
+          width: 100%; /* 元素宽度铺满容器 */
+          margin-bottom: 5mm; /* 元素间距，避免重叠 */
+      }
+      /* 分页符核心样式 */
+      .page-break {
+          page-break-after: always; /* 强制分页 */
+          page-break-inside: avoid;
+          clear: both;
+          height: 0;
+          overflow: hidden;
+      }
+      /* 修复1：调整Logo容器样式，适配Logo+文字比例 */
+      .print-image {
+          width: 100mm; /* 扩大宽度容纳Logo+文字 */
+          height: 20mm;
+          display: flex;
+          align-items: center; /* 垂直居中 */
+          margin-bottom: 2mm;
+      }
+      .print-image > div {
+          display: flex;
+          align-items: center;
+          height: 100%;
+      }
+      .print-image img {
+          height: 12mm; /* 固定Logo高度，保持比例 */
+          width: auto; /* 宽度自适应，避免拉伸 */
+          margin-right: 5mm; /* 与文字间距 */
+      }
+      .print-image span {
+          font-size: 12px;
+          color: #000;
+          font-weight: bold;
+      }
+      /* 修复2：调整右侧标题位置，与Logo垂直对齐 */
+      .print-title-right {
+          text-align: right;
+          margin-top: -22mm; /* 相对定位对齐Logo */
+          margin-bottom: 10mm;
+          font-size: 9px;
+          line-height: 15mm;
+          width: 80mm;
+          margin-left: auto;
+      }
+      /* 修复3：强化黑线样式，确保显示 */
+      .print-hline {
+          width: 190mm;
+          height: 0.5mm;
+          background-color: #000 !important;
+          border: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          display: block !important;
+          /* 添加以下属性确保打印时显示 */
+          -webkit-print-color-adjust: exact !important;
+          color-adjust: exact !important;
+          box-shadow: none !important;
+      }
+      .print-main-title {
+          font-size: 20px;
+          font-weight: bold;
+          text-align: center;
+          line-height: 20mm;
+          margin: 0;
+          letter-spacing: 5px;
+          height: 20mm;
+      }
+      .print-username {
+          font-size: 12px;
+          line-height: 15mm;
+          margin: 0;
+          height: 15mm;
+      }
+      /* 1. 首行缩进2字符 + 调整行高减少间距 */
+      .print-desc {
+          font-size: 12px;
+          line-height: 1.5;
+          margin: 0;
+          text-indent: 2em; /* 首行缩进2字符 */
+          min-height: 20mm;
+      }
+      /* 2. 缩小模块间距：调整所有section的间距 */
+      .print-section1-title {
+          font-size: 12px;
+          font-weight: bold;
+          line-height: 15mm;
+          margin: 0;
+          height: 15mm;
+      }
+      .print-section1-content {
+          font-size: 11px;
+          line-height: 8mm;
+          border: 0.5px solid #000;
+          padding: 2mm;
+          box-sizing: border-box;
+          min-height: 25mm;
+          width: 100%;
+      }
+      .print-section2-title {
+          font-size: 12px;
+          font-weight: bold;
+          line-height: 15mm;
+          margin: 0;
+          height: 15mm;
+      }
+      .print-section2-content {
+          font-size: 11px;
+          line-height: 8mm;
+          border: 0.5px solid #000;
+          padding: 2mm;
+          box-sizing: border-box;
+          min-height: 25mm;
+          width: 100%;
+      }
+      .print-section3-title {
+          font-size: 12px;
+          font-weight: bold;
+          line-height: 15mm;
+          margin: 0;
+          height: 15mm;
+      }
+      .print-section3-content {
+          font-size: 11px;
+          line-height: 8mm;
+          border: 0.5px solid #000;
+          padding: 2mm;
+          box-sizing: border-box;
+          min-height: 25mm;
+          width: 100%;
+      }
+      .print-section4-title {
+          font-size: 12px;
+          font-weight: bold;
+          line-height: 15mm;
+          margin: 0;
+          height: 15mm;
+      }
+      .print-improve-time-label {
+          font-size: 11px;
+          line-height: 15mm;
+          margin: 0;
+          display: inline-block;
+          width: 60mm;
+      }
+      /* 3. 时间段样式优化：去掉边框+缩小宽度+紧跟文字+垂直对齐 */
+      .print-improve-time-content {
+          font-size: 11px;
+          border: none; /* 去掉边框 */
+          padding: 0; /* 去掉内边距 */
+          box-sizing: border-box;
+          line-height: 15mm; /* 与文字平齐 */
+          text-align: left; /* 左对齐更贴合文字 */
+          display: inline-block;
+          width: 80mm;
+      }
+      .print-section-target-title {
+          font-size: 11px;
+          line-height: 15mm;
+          margin: 0;
+          height: 15mm;
+      }
+      .print-table-wrap {
+          width: 100%;
+          min-height: 80mm;
+          overflow: hidden;
+      }
+      .print-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 10px;
+      }
+      .print-table th, .print-table td {
+          border: 0.5px solid #000;
+          padding: 3mm;
+          text-align: left;
+      }
+      .print-table th {
+          height: 8mm;
+      }
+      /* 打印核心配置 */
+      @media print {
+          .print-container {
+              position: relative;
+              top: 0;
+              left: 0;
+              visibility: visible;
+              width: 210mm;
+              min-height: 297mm;
+              overflow: hidden;
+          }
+          @page {
+              size: A4 portrait;
+              margin: 10mm; /* 页边距 */
+              /* 彻底隐藏浏览器默认页眉页脚 */
+              @top-left { content: ""; }
+              @top-right { content: ""; }
+              @bottom-left { content: ""; }
+              @bottom-right { content: ""; }
+          }
+          /* 确保分页符生效 */
+          .page-break {
+              display: block !important;
+          }
+          /* 避免表格/大区块被截断 */
+          table, .print-section1-content, .print-section2-content, .print-signature-section {
+              page-break-inside: avoid;
+          }
+          /* 打印时强制显示黑线 */
+          .print-hline {
+              display: block !important;
+              background-color: #000 !important;
+              -webkit-print-color-adjust: exact !important;
+              color-adjust: exact !important;
+              visibility: visible !important;
+          }
+      }
+      .print-section5-title {
+          font-size: 12px;
+          font-weight: bold;
+          line-height: 15mm;
+          margin: 0;
+          height: 15mm;
+      }
+      .print-confirmation-section {
+          font-size: 11px;
+          line-height: 15mm;
+          margin: 0;
+          width: 100%;
+      }
+      .print-row {
+          display: flex;
+          margin-bottom: 0px;
+          align-items: flex-start;
+          width: 100%;
+      }
+      .print-label {
+          width: 150px;
+          font-weight: bold;
+          color: #333;
+          padding-right: 10px;
+          white-space: nowrap;
+      }
+      .print-value.no-border {
+          border: none;
+          padding: 0mm;
+          min-height: 15mm;
+          word-wrap: break-word;
+          flex: 1;
+      }
+      .print-value {
+          flex: 1;
+          border: 0.5px solid #000;
+          padding: 0mm;
+          min-height: 25mm; /* 调整为与原因分析框相同的高度 */
+          word-wrap: break-word;
+          display: block;
+      }
+      .print-signature-section {
+          margin: 0px 0;
+          border: 1px solid #000;
+          padding: 0px;
+          width: 100%;
+      }
+      .print-ceo-opinion {
+          width: 100%;
+          min-height: 80mm;
+          margin: 20px 0;
+          border: 1px solid #ddd;
+          padding: 10px;
+      }
+      .print-hr-opinion {
+          width: 100%;
+          min-height: 80mm;
+          margin: 20px 0;
+          border: 1px solid #ddd;
+          padding: 10px;
+      }
+      .print-dept-opinion {
+          width: 100%;
+          min-height: 80mm;
+          margin: 20px 0;
+          border: 1px solid #ddd;
+          padding: 10px;
+      }
+      .print-label {
+          font-weight: bold;
+          margin-bottom: 10px;
+      }
+      .print-content {
+          padding: 10px;
+      }
+      .print-signature {
+          margin-top: 20px;
+          text-align: right;
+      }
+  </style>
+</head>
+<body>
+<div class="print-container" id="printContainer">
+  <!-- 1. 调整Logo容器：包含Logo+文字，控制比例  1-->
+  <div class="print-element print-image">
+    <div>
+      <img id="print-logo" src="" alt="益海嘉里Logo">
+    </div>
+  </div>
+  <!-- 2. 标题右侧对齐+调整位置 -->
+  <p class="print-element print-title-right">益海嘉里集团财务共享服务中心</p>
+  <!-- 3. 修复黑线：强制显示黑色实线 -->
+  <hr class="print-element print-hline">
+
+  <h1 class="print-element print-main-title">绩效改进计划</h1>
+  <p class="print-element print-username" id="print-username"> 您好：</p>
+  <p class="print-element print-desc">
+    经综合评估，您的月度绩效考评与任职岗位的要求存在差距。根据公司绩效管理相关规定，并基于您能正确认识到工作表现中存在的不足及有改进的愿望，经公司批准，给予您绩效及行为改进的机会。有关改进计划内容如下：
+  </p>
+  <p class="print-element print-section1-title">一、绩效表现中存在的不足</p>
+  <div class="print-element print-section1-content" id="print-nonCompliantDesc"></div>
+  <p class="print-element print-section2-title">二、原因分析</p>
+  <div class="print-element print-section2-content" id="print-causeAnalysisDesc"></div>
+  <p class="print-element print-section3-title">三、改进措施</p>
+  <div class="print-element print-section3-content" id="print-improveMethods"></div>
+  <p class="print-element print-section4-title">四、绩效改进计划</p>
+  <p class="print-element print-improve-time-label">1、绩效改进期：</p>
+  <p class="print-element print-improve-time-content" id="print-improveTime"> 至 </p>
+  <p class="print-element print-section-target-title">2、阶段改进计划&目标：</p>
+  <div class="print-element print-table-wrap">
+    <table class="print-table">
+      <thead>
+      <tr>
+        <th style="width: 25%;">开始时间</th>
+        <th style="width: 25%;">结束时间</th>
+        <th style="width: 30%;">改进维度</th>
+        <th style="width: 20%;">目标值</th>
+      </tr>
+      </thead>
+      <tbody id="print-table-body">
+      </tbody>
+    </table>
+  </div>
+  <div class="print-element print-section5-title">五、改进结果确认</div>
+  <div class="print-element print-confirmation-section">
+    <div class="print-row">
+      <div class="print-label">是否达到改进目标：</div>
+      <div class="print-value no-border" id="print-isMeetImprovementTarget"></div>
+    </div>
+    <div>
+      <div class="print-label">未达改进目标，差距体现：</div>
+      <div class="print-value" id="print-improveGap"></div>
+    </div>
+  </div>
+  <div class="print-element print-signature-section">
+    <table class="print-table">
+      <tr>
+        <td style="width: 50%; padding: 8px; border: 1px solid #ccc;">考核责任者</td>
+        <td style="width: 50%; padding: 8px; border: 1px solid #ccc;">员工</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #ccc;">日期</td>
+        <td style="padding: 8px; border: 1px solid #ccc;">日期</td>
+      </tr>
+    </table>
+  </div>
+  <div class="print-element print-dept-opinion">
+    <div class="print-label">部门经理意见</div>
+    <div class="print-content">
+      <p>达到改进目标，公司继续履行劳动合同</p>
+      <p>没有达到改进目标：<br>
+        <span style="margin-left: 20px;">○ 调整至______岗位</span><br>
+        <span style="margin-left: 20px;">○ 解除/终止劳动合同</span><br>
+        <span style="margin-left: 20px;">○ 降级</span>
+      </p>
+      <div class="print-signature">
+        <div style="text-align: right; margin-top: 20px; margin-right: 100px;">
+          <p>部门经理：</p>
+          <p>日期：</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="print-element print-hr-opinion">
+    <div class="print-label">人事经理意见</div>
+    <div class="print-content">
+      <div class="print-signature">
+        <div style="text-align: right; margin-top: 160px; margin-right: 100px;">
+          <p>人事经理：</p>
+          <p>日期：</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="print-element print-ceo-opinion">
+    <div class="print-label">总经理意见</div>
+    <div class="print-content">
+      <div class="print-signature">
+        <div style="text-align: right; margin-top: 160px; margin-right: 100px;">
+          <p>总经理：</p>
+          <p>日期：</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 动态自动分页核心函数
+  function autoPageBreak() {
+    const container = document.getElementById('printContainer');
+    const A4_PAGE_HEIGHT = 297 - 20; // A4高度297mm - 上下边距各10mm = 277mm
+    const elements = container.querySelectorAll('.print-element');
+    let currentPageHeight = 0; // 当前页累计高度
+
+    // 遍历所有元素计算高度，动态插入分页符
+    elements.forEach(el => {
+      // 跳过隐藏元素
+      if (el.offsetParent === null) return;
+
+      // 获取元素实际高度（px转mm：1px ≈ 0.264583mm）
+      const elHeight = el.offsetHeight * 0.264583;
+
+      // 如果当前元素加入后超过单页高度，插入分页符
+      if (currentPageHeight + elHeight > A4_PAGE_HEIGHT) {
+        const pageBreak = document.createElement('div');
+        pageBreak.className = 'page-break';
+        el.before(pageBreak); // 在当前元素前插入分页符
+        currentPageHeight = elHeight; // 重置当前页高度
+      } else {
+        currentPageHeight += elHeight; // 累计高度
+      }
+    });
+  }
+
+  // 接收主页面传递的最新数据并渲染
+  window.addEventListener('message', function(e) {
+    const data = e.data;
+
+    // 1. 渲染Logo - 确保图片路径正确设置
+    if (data.logoUrl) {
+      const logoImg = document.getElementById('print-logo');
+      logoImg.src = data.logoUrl;
+      // 添加错误处理，防止图片加载失败
+      logoImg.onerror = function() {
+        console.error('Logo图片加载失败:', data.logoUrl);
+        // 可以设置一个默认图片或隐藏元素
+      };
+    }
+
+    // 2. 渲染基础信息
+    document.getElementById('print-username').textContent = `${data.userName || '未知用户'} 您好：`;
+    document.getElementById('print-nonCompliantDesc').textContent = data.nonCompliantDesc || '无';
+    document.getElementById('print-causeAnalysisDesc').textContent = data.causeAnalysisDesc || '无';
+    document.getElementById('print-improveMethods').textContent = data.improveMethods || '无';
+    document.getElementById('print-improveTime').textContent = data.improveTime || '未设置';
+    document.getElementById('print-isMeetImprovementTarget').textContent = data.isMeetImprovementTarget === '1' ? '是' : (data.isMeetImprovementTarget === '0' ? '否' : '无');
+    document.getElementById('print-improveGap').textContent = data.improveGap || '无';
+
+    // 3. 渲染表格数据
+    const tableBody = document.getElementById('print-table-body');
+    if (data.tableData && data.tableData.length > 0) {
+      tableBody.innerHTML = data.tableData.map(item => `
+          <tr>
+            <td>${item.stageStartTime || ''}</td>
+            <td>${item.stageEndTime || ''}</td>
+            <td>${item.improveDimension || ''}</td>
+            <td>${item.phaseDocumentStandCountTarget || ''}</td>
+          </tr>
+        `).join('');
+    } else {
+      // 无数据时显示空行
+      tableBody.innerHTML = `
+          <tr>
+            <td colspan="4">暂无改进计划数据</td>
+          </tr>
+        `;
+    }
+
+    // 4. 数据渲染完成后执行动态分页（延迟确保渲染完成）
+    setTimeout(autoPageBreak, 200);
+  });
+</script>
+</body>
+</html>

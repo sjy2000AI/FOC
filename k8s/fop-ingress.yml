@@ -1,0 +1,22 @@
+# ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fop-web-ingress
+  namespace: fssc-sit
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "5M"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: fop-sit.wilmar.cn
+      http:
+        paths:
+          - backend:
+              service:
+                name: fssc-fop-web-svc
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
